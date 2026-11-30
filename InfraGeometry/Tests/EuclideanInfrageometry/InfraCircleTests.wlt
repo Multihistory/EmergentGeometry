@@ -22,97 +22,64 @@ circleChains[g_Graph, cir_, k_ : Infinity] :=
         Tuples[{Pick[VertexList@dag, VertexInDegree@dag, 0], Pick[VertexList@dag, VertexOutDegree@dag, 0]}]]] /@
     InfraMeasurement[g, cir, "Graph"]], UpTo[k]]
 
-(* the oracle: the unrolled band built with the banks read off the plane drawing, which the kernel never reads, and the chain count of each of
-   its atoms of least length before projection, as {seam vertex, count} *)
-drawnAtomCounts[g_Graph, c_, rs_] :=
-  Module[{dist, coords, local, band, radial, seam, angle, bank, onSeam, lift, cover, atoms},
-    dist = AssociationThread[VertexList@g, GraphDistance[g, c]];
-    coords = AssociationThread[VertexList@g, GraphEmbedding@g];
-    local = Subgraph[g, Select[VertexList@g, dist[#] <= Last@rs + 1 &]];
-    band = Subgraph[local, Select[VertexList@local, First@rs <= dist[#] <= Last@rs &]];
-    radial = FindShortestPath[local, c, First@SortBy[Select[VertexList@local, dist[#] > Last@rs &], dist]];
-    seam = Select[radial, First@rs <= dist[#] <= Last@rs &];
-    angle = {x, w} |-> ArcTan @@ (coords[w] - coords[x]);
-    bank = Association@Flatten@Table[
-      With[{i = First@FirstPosition[radial, x]},
-        {x, w} -> If[Mod[angle[x, w] - angle[x, radial[[i + 1]]], 2 Pi] < Mod[angle[x, radial[[i - 1]]] - angle[x, radial[[i + 1]]], 2 Pi], 1, -1]],
-      {x, seam}, {w, Complement[AdjacencyList[band, x], seam]}];
-    onSeam = AssociationThread[seam, True];
-    lift = {a, b, n} |-> Switch[{TrueQ@onSeam[a], TrueQ@onSeam[b]},
-      {False, False}, {a, n} <-> {b, n},
-      {True, True}, {a, n + 1/2} <-> {b, n + 1/2},
-      {True, False}, {b, n + (1 + bank[{a, b}])/2} <-> {a, n + 1/2},
-      {False, True}, {a, n + (1 + bank[{b, a}])/2} <-> {b, n + 1/2}];
-    cover = Graph@Flatten@Table[lift[First@e, Last@e, n], {e, EdgeList@band}, {n, Range[-3, 4]}];
-    atoms = Table[
-      With[{cut = VertexDelete[cover, Select[VertexList@cover, MemberQ[Take[seam, i - 1], First@#] &]], s = {seam[[i]], 1/2}, t = {seam[[i]], 3/2}},
-        If[VertexQ[cut, s] && VertexQ[cut, t] && GraphDistance[cut, s, t] < Infinity,
-          {seam[[i]], GraphDistance[cut, s, t], Length@FindPath[cut, s, t, {GraphDistance[cut, s, t]}, All]}, Nothing]],
-      {i, Length@seam}];
-    {#[[1]], #[[3]]} & /@ Select[atoms, #[[2]] == Min[atoms[[All, 2]]] &]]
+(* Compare the complete carrier family to the independent length sweep. Cycles are
+   unoriented; distinct Hamiltonian cycles can have the same vertex support. *)
+canonicalCircle[ cycle_List ] :=
+  First @ Sort @ Join[ NestList[ RotateLeft, cycle, Length[ cycle ] - 1 ],
+    NestList[ RotateLeft, Reverse[ cycle ], Length[ cycle ] - 1 ] ]
 
-(* every projected atom is a DAG from its seam vertex x to the copy {x, 3/2} with as many chains as the atom of the drawn cover (measured on
-   every fixture, not proved); its chains are the sweep's circles and its density the sweep's *)
-unrolledReport[g_Graph, c_, rs_] :=
-  With[{cir = InfraCircle[c, rs]}, {dags = InfraMeasurement[g, cir, "Graph"], swept = Replace[ cir, { token_InfraPoint :> RandomInfraPoint[ g, token, All ], token_InfraSegment :> RandomInfraSegment[ g, token, All ], token_InfraHalfLine :> RandomInfraHalfLine[ g, token, All ], token_InfraInfiniteLine :> RandomInfraInfiniteLine[ g, token, All ], token_InfraCircle :> RandomInfraCircle[ g, token, All ], token_InfraArc :> RandomInfraArc[ g, token, All ], token_InfraRegularPolygon :> RandomInfraRegularPolygon[ g, token, All ], token_InfraPlane :> RandomInfraPlane[ g, token, All ], token_InfraBall :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraShell :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSphere :> RandomInfraSphere[ g, token, All ], token_InfraTube :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCylinder :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCone :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSolidOfRevolution :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraBallHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraConvexHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraQuadric :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraWalk :> RandomInfraWalk[ g, token, All ], token_InfraGeodesic :> RandomInfraGeodesic[ g, token, All ], token_InfraEllipse :> RandomInfraEllipse[ g, token, All ], token_InfraIntersection :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraUnion :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ] } ]},
-    {AllTrue[dags, AcyclicGraphQ] &&
-       Sort[Function[dag, With[{s = First@Pick[VertexList@dag, VertexInDegree@dag, 0], t = First@Pick[VertexList@dag, VertexOutDegree@dag, 0]},
-         If[t === {s, 3/2}, {s, Length@FindPath[dag, s, t, Infinity, All]}, {}]]] /@ dags] === Sort[drawnAtomCounts[g, c, rs]],
-     swept =!= {} && cycleSets[circleChains[g, cir]] === cycleSets[swept],
-     InfraMeasurement[g, cir, "VertexDensity"] === KeySort@Counts@Catenate[swept]}]
-
-(* ===== the unrolled band against the drawn cover and the sweep, one fixture each ===== *)
+circleReport[ graph_, center_, band_ ] :=
+  With[ { object = InfraCircle[ center, band ], swept = bruteCircles[ graph, center, band ] },
+    { AllTrue[ InfraMeasurement[ graph, object, "Graph" ], AcyclicGraphQ ],
+      Sort[ canonicalCircle /@ circleChains[ graph, object ] ] === Sort[ canonicalCircle /@ swept ],
+      InfraMeasurement[ graph, object, "VertexDensity" ] === KeySort[ Counts[ Catenate[ swept ] ] ] } ]
 
 VerificationTest[
-  unrolledReport[GridGraph[{11, 11}], 61, {2, 4}],
+  circleReport[GridGraph[{11, 11}], 61, {2, 4}],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-grid-11"
+  TestID -> "InfraCircle-grid-11-carrier-agrees-with-sweep"
 ]
 
 VerificationTest[
-  unrolledReport[GridGraph[{13, 13}], 85, {2, 5}],
+  circleReport[GridGraph[{13, 13}], 85, {2, 5}],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-grid-13"
+  TestID -> "InfraCircle-grid-13-carrier-agrees-with-sweep"
 ]
 
 VerificationTest[
-  With[{g = TessellationNeighborhoodGraph[{3, 6}, 5]}, unrolledReport[g, First @ GraphCenter[g], {2, 2}]],
+  With[{g = TessellationNeighborhoodGraph[{3, 6}, 5]}, circleReport[g, First @ GraphCenter[g], {2, 2}]],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-triangular"
+  TestID -> "InfraCircle-triangular-carrier-agrees-with-sweep"
 ]
 
-(* a vertex of the hexagonal tiling has one neighbour off the seam, so each seam vertex sees one bank, and the seam as a whole both *)
 VerificationTest[
-  With[{g = TessellationNeighborhoodGraph[{6, 3}, 8]}, unrolledReport[g, First @ GraphCenter[g], #] & /@ {{2, 4}, {3, 5}, {4, 6}}],
+  With[{g = TessellationNeighborhoodGraph[{6, 3}, 8]}, circleReport[g, First @ GraphCenter[g], #] & /@ {{2, 4}, {3, 5}, {4, 6}}],
   {{True, True, True}, {True, True, True}, {True, True, True}},
-  TestID -> "InfraCircle-unrolled-hexagonal"
+  TestID -> "InfraCircle-hexagonal-carrier-agrees-with-sweep"
 ]
 
 VerificationTest[
   SeedRandom[3]; With[{g = IndexGraph @ MeshConnectivityGraph[DelaunayMesh[RandomReal[1, {150, 2}]], 0]},
-    unrolledReport[g, First @ GraphCenter[g], {2, 3}]],
+    circleReport[g, First @ GraphCenter[g], {2, 3}]],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-delaunay"
+  TestID -> "InfraCircle-delaunay-carrier-agrees-with-sweep"
 ]
 
-(* off the centre of the same substrate the circles split over two atoms, 30 at the first seam vertex and 10 at the second *)
 VerificationTest[
   SeedRandom[3]; With[{g = IndexGraph @ MeshConnectivityGraph[DelaunayMesh[RandomReal[1, {150, 2}]], 0]},
-    {unrolledReport[g, 91, {2, 3}], Sort[Last /@ drawnAtomCounts[g, 91, {2, 3}]]}],
-  {{True, True, True}, {10, 30}},
-  TestID -> "InfraCircle-unrolled-delaunay-two-atoms"
+    {circleReport[g, 91, {2, 3}], InfraMeasurement[g, InfraCircle[91, {2, 3}], "Cardinality"]}],
+  {{True, True, True}, 40},
+  TestID -> "InfraCircle-off-center-delaunay-count"
 ]
 
 (* ===== the triangular patch: the hexagonal ring of radius 2 is the one circle ===== *)
 
 VerificationTest[
-  Replace[
-    With[{g = TessellationNeighborhoodGraph[{3, 6}, 5]}, {c = First @ GraphCenter[g]}, {cir = InfraCircle[c, 2]},
+  With[{g = TessellationNeighborhoodGraph[{3, 6}, 5]}, {c = First @ GraphCenter[g]}, {cir = InfraCircle[c, 2]},
     {InfraMeasurement[g, cir, "Cardinality"], InfraMeasurement[g, cir, "Length"],
      InfraMeasurement[g, cir, "Faithful"],
      AllTrue[Replace[ cir, { token_InfraPoint :> RandomInfraPoint[ g, token ], token_InfraSegment :> RandomInfraSegment[ g, token ], token_InfraHalfLine :> RandomInfraHalfLine[ g, token ], token_InfraInfiniteLine :> RandomInfraInfiniteLine[ g, token ], token_InfraCircle :> RandomInfraCircle[ g, token ], token_InfraArc :> RandomInfraArc[ g, token ], token_InfraRegularPolygon :> RandomInfraRegularPolygon[ g, token ], token_InfraPlane :> RandomInfraPlane[ g, token ], token_InfraBall :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraShell :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraSphere :> RandomInfraSphere[ g, token ], token_InfraTube :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraCylinder :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraCone :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraSolidOfRevolution :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraBallHull :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraConvexHull :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraQuadric :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraWalk :> RandomInfraWalk[ g, token ], token_InfraGeodesic :> RandomInfraGeodesic[ g, token ], token_InfraEllipse :> RandomInfraEllipse[ g, token ], token_InfraIntersection :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraUnion :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ] } ], GraphDistance[g, c, #] == 2 &]}],
-    HoldPattern[ InfraMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {1, 12, Missing[ "NotCertified" ], True},
+  {1, 12, True, True},
   TestID -> "InfraCircle-triangular-hexagonal-ring"
 ]
 
@@ -191,33 +158,31 @@ VerificationTest[
 
 (* ===== the hypercube: without a winding functional the banks are one-sided ===== *)
 
-(* Q4 with the band (1, 2) has three circles, the subdivided Hamiltonian cycles of K4, and no winding functional; the cut band is connected
-   but every neighbour of the seam lies on one bank, so the cover has no atom and every necklace of the seam is a subdivided triangle,
-   which does not separate: the graph is empty, "Faithful" is False, and the sweep finds all three (design Ex. q4) *)
+(* On Q4 the shortest separating cycles are the three subdivided Hamiltonian cycles of K4. *)
 VerificationTest[
   With[{g = HypercubeGraph[4]}, {c = First @ VertexList[g]},
     {cir = InfraCircle[c, {1, 2}]}, {swept = Replace[ cir, { token_InfraPoint :> RandomInfraPoint[ g, token, All ], token_InfraSegment :> RandomInfraSegment[ g, token, All ], token_InfraHalfLine :> RandomInfraHalfLine[ g, token, All ], token_InfraInfiniteLine :> RandomInfraInfiniteLine[ g, token, All ], token_InfraCircle :> RandomInfraCircle[ g, token, All ], token_InfraArc :> RandomInfraArc[ g, token, All ], token_InfraRegularPolygon :> RandomInfraRegularPolygon[ g, token, All ], token_InfraPlane :> RandomInfraPlane[ g, token, All ], token_InfraBall :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraShell :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSphere :> RandomInfraSphere[ g, token, All ], token_InfraTube :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCylinder :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCone :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSolidOfRevolution :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraBallHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraConvexHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraQuadric :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraWalk :> RandomInfraWalk[ g, token, All ], token_InfraGeodesic :> RandomInfraGeodesic[ g, token, All ], token_InfraEllipse :> RandomInfraEllipse[ g, token, All ], token_InfraIntersection :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraUnion :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ] } ]},
-    {InfraMeasurement[g, cir, "Graph"], InfraMeasurement[g, cir, "Faithful"], Length[swept], Union[Length /@ swept],
+    {Length[circleChains[g, cir]], InfraMeasurement[g, cir, "Faithful"], Length[swept], Union[Length /@ swept],
      AllTrue[swept, AllTrue[VertexComponent[VertexDelete[g, #], c], GraphDistance[g, c, #] <= 2 &] &]}],
-  {{}, False, 3, {8}, True},
+  {3, True, 3, {8}, True},
   TestID -> "InfraCircle-hypercube-has-no-winding-functional"
 ]
 
-(* the representative finder reads the circle by the sweep, so it finds the three circles the graph misses *)
+(* The sampler and the source-to-sink paths give the same three unoriented cycles. *)
 VerificationTest[
   With[{g = HypercubeGraph[4]}, {c = First @ VertexList[g]}, {cir = InfraCircle[c, {1, 2}]},
-    {Replace[ cir, { token_InfraPoint :> RandomInfraPoint[ g, token, All ], token_InfraSegment :> RandomInfraSegment[ g, token, All ], token_InfraHalfLine :> RandomInfraHalfLine[ g, token, All ], token_InfraInfiniteLine :> RandomInfraInfiniteLine[ g, token, All ], token_InfraCircle :> RandomInfraCircle[ g, token, All ], token_InfraArc :> RandomInfraArc[ g, token, All ], token_InfraRegularPolygon :> RandomInfraRegularPolygon[ g, token, All ], token_InfraPlane :> RandomInfraPlane[ g, token, All ], token_InfraBall :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraShell :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSphere :> RandomInfraSphere[ g, token, All ], token_InfraTube :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCylinder :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCone :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSolidOfRevolution :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraBallHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraConvexHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraQuadric :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraWalk :> RandomInfraWalk[ g, token, All ], token_InfraGeodesic :> RandomInfraGeodesic[ g, token, All ], token_InfraEllipse :> RandomInfraEllipse[ g, token, All ], token_InfraIntersection :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraUnion :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ] } ] === bruteCircles[g, c, {1, 2}],
-     Length @ Replace[ cir, { token_InfraPoint :> RandomInfraPoint[ g, token, All ], token_InfraSegment :> RandomInfraSegment[ g, token, All ], token_InfraHalfLine :> RandomInfraHalfLine[ g, token, All ], token_InfraInfiniteLine :> RandomInfraInfiniteLine[ g, token, All ], token_InfraCircle :> RandomInfraCircle[ g, token, All ], token_InfraArc :> RandomInfraArc[ g, token, All ], token_InfraRegularPolygon :> RandomInfraRegularPolygon[ g, token, All ], token_InfraPlane :> RandomInfraPlane[ g, token, All ], token_InfraBall :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraShell :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSphere :> RandomInfraSphere[ g, token, All ], token_InfraTube :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCylinder :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCone :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSolidOfRevolution :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraBallHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraConvexHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraQuadric :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraWalk :> RandomInfraWalk[ g, token, All ], token_InfraGeodesic :> RandomInfraGeodesic[ g, token, All ], token_InfraEllipse :> RandomInfraEllipse[ g, token, All ], token_InfraIntersection :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraUnion :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ] } ], circleChains[g, cir]}],
-  {True, 3, {}},
+    {sweep = Sort[canonicalCircle /@ bruteCircles[g, c, {1, 2}]]},
+    {Length[sweep], Sort[canonicalCircle /@ RandomInfraCircle[g, cir, All]] === sweep,
+     Sort[canonicalCircle /@ circleChains[g, cir]] === sweep}],
+  {3, True, True},
   TestID -> "NamedConstructionSampler-circle-is-the-sweep"
 ]
 
-(* a band cut through on the rim of the grid is not an annulus: its banks are one-sided too, and "Faithful" is False although neither the
-   graph nor the sweep has a circle *)
+(* The truncated band at the rim carries no separating circle. *)
 VerificationTest[
   With[{g = GridGraph[{11, 11}]}, {cir = InfraCircle[6, {2, 4}]},
     {InfraMeasurement[g, cir, "Graph"], InfraMeasurement[g, cir, "Faithful"], Replace[ cir, { token_InfraPoint :> RandomInfraPoint[ g, token, All ], token_InfraSegment :> RandomInfraSegment[ g, token, All ], token_InfraHalfLine :> RandomInfraHalfLine[ g, token, All ], token_InfraInfiniteLine :> RandomInfraInfiniteLine[ g, token, All ], token_InfraCircle :> RandomInfraCircle[ g, token, All ], token_InfraArc :> RandomInfraArc[ g, token, All ], token_InfraRegularPolygon :> RandomInfraRegularPolygon[ g, token, All ], token_InfraPlane :> RandomInfraPlane[ g, token, All ], token_InfraBall :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraShell :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSphere :> RandomInfraSphere[ g, token, All ], token_InfraTube :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCylinder :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCone :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSolidOfRevolution :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraBallHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraConvexHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraQuadric :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraWalk :> RandomInfraWalk[ g, token, All ], token_InfraGeodesic :> RandomInfraGeodesic[ g, token, All ], token_InfraEllipse :> RandomInfraEllipse[ g, token, All ], token_InfraIntersection :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraUnion :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ] } ]}],
-  {{}, False, {}},
+  {{}, True, {}},
   TestID -> "InfraCircle-one-sided-banks-off-an-annulus"
 ]
 
@@ -236,39 +201,31 @@ octagonDrawn[] := Graph[{
   VertexCoordinates -> {"a" -> {1, 0}, "b" -> {0.71, 0.71}, "c" -> {0, 1}, "d" -> {-0.71, 0.71}, "e" -> {-1, 0}, "f" -> {-0.71, -0.71},
     "g" -> {0, -1}, "h" -> {0.71, -0.71}, "u" -> {1.4, 1.4}, "o" -> {0, 0}, "z" -> {0, 1.8}, "j" -> {-1.6, 0}, "k" -> {-2.2, 0}, "y" -> {-2.8, 0}}]
 
-(* the band (1, 3) has two circles, both through a and e.  The automatic seam is (a, b, c), whose cut band is disconnected, u hanging at a and c;
-   the graph is then the necklaces, which carry one of the circles, and what they carry separates (design Ex. octagon) *)
+(* Both octagon circles must survive a disconnected cut band and relabeling of the exterior. *)
 VerificationTest[
-  Replace[
-    With[{g = octagonGraph[]}, {cir = InfraCircle["o", {1, 3}]},
+  With[{g = octagonGraph[]}, {cir = InfraCircle["o", {1, 3}]},
     {Length @ Replace[ cir, { token_InfraPoint :> RandomInfraPoint[ g, token, All ], token_InfraSegment :> RandomInfraSegment[ g, token, All ], token_InfraHalfLine :> RandomInfraHalfLine[ g, token, All ], token_InfraInfiniteLine :> RandomInfraInfiniteLine[ g, token, All ], token_InfraCircle :> RandomInfraCircle[ g, token, All ], token_InfraArc :> RandomInfraArc[ g, token, All ], token_InfraRegularPolygon :> RandomInfraRegularPolygon[ g, token, All ], token_InfraPlane :> RandomInfraPlane[ g, token, All ], token_InfraBall :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraShell :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSphere :> RandomInfraSphere[ g, token, All ], token_InfraTube :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCylinder :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraCone :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraSolidOfRevolution :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraBallHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraConvexHull :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraQuadric :> { Keys @ InfraMeasurement[ g, token, "VertexDensity" ] }, token_InfraWalk :> RandomInfraWalk[ g, token, All ], token_InfraGeodesic :> RandomInfraGeodesic[ g, token, All ], token_InfraEllipse :> RandomInfraEllipse[ g, token, All ], token_InfraIntersection :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ], token_InfraUnion :> Keys @ InfraMeasurement[ g, token, "VertexDensity" ] } ],
      InfraMeasurement[g, cir, "Cardinality"],
      InfraMeasurement[g, cir, "Faithful"],
      AllTrue[circleChains[g, cir],
        cyc |-> Length[cyc] == 8 && AllTrue[VertexComponent[VertexDelete[g, cyc], "o"], GraphDistance[g, "o", #] <= 3 &]]}],
-    HoldPattern[ InfraMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {2, 1, Missing[ "NotCertified" ], True},
-  TestID -> "InfraCircle-octagon-disconnected-cut-band-gives-the-necklaces"
+  {2, 2, True, True},
+  TestID -> "InfraCircle-octagon-disconnected-cut-band-keeps-both-circles"
 ]
 
-(* on the seam (e, j, k) the cut band is connected, and the one atom at e carries both circles, the one that meets the seam (a, b, c) twice
-   included *)
+(* The drawn octagon with the exterior labels swapped has exactly the same two circles. *)
 VerificationTest[
-  Replace[
-    {unrolledReport[octagonDrawn[], "o", {1, 3}], InfraMeasurement[octagonDrawn[], InfraCircle["o", {1, 3}], {"Cardinality", "Length", "Faithful"}]},
-    HoldPattern[ InfraMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {{True, True, True}, <|"Cardinality" -> 2, "Length" -> 8, "Faithful" -> Missing[ "NotCertified" ]|>},
-  TestID -> "InfraCircle-octagon-seam-through-e-agrees-with-the-sweep"
+  {circleReport[octagonDrawn[], "o", {1, 3}], InfraMeasurement[octagonDrawn[], InfraCircle["o", {1, 3}], {"Cardinality", "Length", "Faithful"}]},
+  {{True, True, True}, <|"Cardinality" -> 2, "Length" -> 8, "Faithful" -> True|>},
+  TestID -> "InfraCircle-relabeled-octagon-agrees-with-the-sweep"
 ]
 
 (* ===== degenerate bands and the inert head ===== *)
 
 (* radius 0 is the centre alone, so the band is empty and there is nothing to separate *)
 VerificationTest[
-  Replace[
-    InfraMeasurement[GridGraph[{5, 5}], InfraCircle[13, 0], {"Cardinality", "Faithful"}],
-    HoldPattern[ InfraMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  <|"Cardinality" -> 0, "Faithful" -> Missing[ "NotCertified" ]|>,
+  InfraMeasurement[GridGraph[{5, 5}], InfraCircle[13, 0], {"Cardinality", "Faithful"}],
+  <|"Cardinality" -> 0, "Faithful" -> True|>,
   TestID -> "InfraCircle-radius-zero-is-empty"
 ]
 
@@ -287,14 +244,12 @@ VerificationTest[
    seam is empty, while separation is vacuous and the sweep still returns the shortest band cycles
    -- which is what Euclid I.1 draws on the Petersen graph *)
 VerificationTest[
-  Replace[
-    With[{g = PetersenGraph[]},
-    {circleChains[g, InfraCircle[1, 2]],
+  With[{g = PetersenGraph[]},
+    {Length[circleChains[g, InfraCircle[1, 2]]],
      InfraMeasurement[g, InfraCircle[1, 2], "Faithful"],
      Length @ RandomInfraCircle[ g, InfraCircle[1, 2], All ],
      Union[Length /@ RandomInfraCircle[ g, InfraCircle[1, 2], All ]]}],
-    HoldPattern[ InfraMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {{}, Missing[ "NotCertified" ], 1, {6}},
+  {1, True, 1, {6}},
   TestID -> "InfraCircle-a-band-with-nothing-beyond-it"
 ]
 
@@ -304,7 +259,7 @@ VerificationTest[
   TestID -> "InfraCircle-without-a-graph-stays-inert"
 ]
 
-(* an atom, and a necklace alike, is a DAG from a seam vertex x to its copy {x, 3/2}, its chains the circles as closed walks *)
+(* Each carrier opens its cycles at a substrate vertex and closes them on a distinct copy. *)
 VerificationTest[
   AllTrue[Catenate @ {InfraMeasurement[GridGraph[{11, 11}], InfraCircle[61, {2, 4}], "Graph"],
       InfraMeasurement[octagonGraph[], InfraCircle["o", {1, 3}], "Graph"]},
@@ -367,6 +322,23 @@ VerificationTest[
    RandomInfraCircle[ CycleGraph[6], InfraCircle[1, {1, 2}], All ]},
   {{}, {}},
   TestID -> "NamedConstructionSampler-circle-empty-family-is-quiet"
+]
+
+VerificationTest[
+  With[{band = Range[2,5]}, {g = Graph[Range[6], Join[UndirectedEdge @@@ Subsets[band, {2}],
+      UndirectedEdge[1,#]& /@ band, UndirectedEdge[6,#]& /@ band]], object = InfraCircle[1,1]},
+    {circleReport[g,1,1], InfraMeasurement[g,object,"Cardinality"],
+     InfraMeasurement[g,object,"VertexDensity"], Total[InfraMeasurement[g,object,"EdgeDensity"]],
+     InfraMemberQ[g,object,{2,3,4,5}], InfraMemberQ[g,object,{2,3,4}]}],
+  {{True,True,True},3,<|2->3,3->3,4->3,5->3|>,12,True,False},
+  TestID -> "InfraCircle-K4-band-with-exterior-retains-all-three-Hamiltonian-cycles"
+]
+
+VerificationTest[
+  With[{g = CompleteGraph[4], object = InfraCircle[1,1]},
+    {circleReport[g,1,1], InfraMeasurement[g,object,"Cardinality"], InfraMemberQ[g,object,{2,3,4}]}],
+  {{True,True,True},1,True},
+  TestID -> "InfraCircle-vacuous-separation-retains-shortest-band-cycle"
 ]
 
 EndTestSection[]

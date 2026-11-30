@@ -105,7 +105,8 @@ InfraMeasurement[ graph_Graph, object_Graph, "VertexDensity" ] :=
   If[ VertexQ[ graph, object ], <| object -> 1 |>,
     KeySort @ Which[
       AllTrue[ VertexList[ object ], MatchQ[ { _Integer, _ } ] ] &&
-          Sort[ First /@ VertexList[ object ] ] === Range[ VertexCount[ object ] ],
+          Sort[ First /@ VertexList[ object ] ] === Range[ VertexCount[ object ] ] &&
+          ! AllTrue[ VertexList[ object ], vertex |-> VertexQ[ graph, vertex ] ],
         Counts[ Last /@ VertexList[ object ] ],
       ! LoopFreeGraphQ[ object ] || ! AcyclicGraphQ[ object ], Counts[ VertexList[ object ] ],
       True,
@@ -188,15 +189,15 @@ InfraMeasurement[ graph_Graph,
 
 InfraMeasurement[ graph_Graph, obj : Except[ _InfraDeformation | _InfraCircleThrough | _InfraMidpoint | _InfraPerpendicularBisector | _InfraEquidistantSet | _InfraRegionNearest | _List ], "Subgraph" ] :=
   With[ { density = InfraMeasurement[ graph, obj, "VertexDensity" ] },
-    Subgraph[ graph, Keys @ density ] /; AssociationQ @ density ]
+    Subgraph[ graph, Keys @ Select[ density, value |-> ! TrueQ[ value == 0 ] ] ] /; AssociationQ @ density ]
 
 InfraMeasurement[ graph_Graph, obj : Except[ _InfraDeformation | _InfraCircleThrough | _InfraMidpoint | _InfraPerpendicularBisector | _InfraEquidistantSet | _InfraRegionNearest | _List ], "CountingMeasure" ] :=
   With[ { density = InfraMeasurement[ graph, obj, "VertexDensity" ] },
-    Length @ density /; AssociationQ @ density ]
+    Count[ Values[ density ], value_ /; ! TrueQ[ value == 0 ] ] /; AssociationQ @ density ]
 
 InfraMeasurement[ graph_Graph, obj : Except[ _InfraDeformation | _InfraCircleThrough | _InfraMidpoint | _InfraPerpendicularBisector | _InfraEquidistantSet | _InfraRegionNearest | _List ], "RiemannianMeasure" ] :=
   With[ { density = InfraMeasurement[ graph, obj, "VertexDensity" ] },
-    With[ { support = Keys @ density },
+    With[ { support = Keys @ Select[ density, value |-> ! TrueQ[ value == 0 ] ] },
       { inside = AssociationThread[ support, True ] },
       Count[ support, v_ /; AllTrue[ AdjacencyList[ graph, v ], TrueQ @ Lookup[ inside, Key @ # ] & ] ] ] /; AssociationQ @ density ]
 

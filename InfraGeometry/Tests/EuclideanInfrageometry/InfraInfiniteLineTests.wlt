@@ -516,3 +516,21 @@ VerificationTest[
 ]
 
 EndTestSection[]
+
+VerificationTest[
+  With[{g = CycleGraph[4], obj = InfraInfiniteLine[1, 2]},
+    {Sort[RandomInfraInfiniteLine[g, obj, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> 17]],
+     RandomInfraInfiniteLine[g, obj, 3, "NextVertexFunction" -> RandomChoice]}],
+  {{{1, 2, 3}, {4, 1, 2}}, {}},
+  TestID -> "RandomInfraInfiniteLine-samples-both-cycle-atoms-without-retries"
+]
+
+VerificationTest[
+  With[{g = Graph[{1, 2, 3}, {1 <-> 2}], obj = InfraInfiniteLine[1, 2]},
+    With[{atoms = InfraMeasurement[g, obj, "Graph"]},
+      {Length[atoms], VertexList /@ atoms, AllTrue[atoms, AcyclicGraphQ],
+       RandomInfraInfiniteLine[g, obj, All], InfraMeasurement[g, InfraInfiniteLine[1, 3], "Graph"],
+       RandomInfraInfiniteLine[g, InfraInfiniteLine[3], All]}]],
+  {1, {{1, 2}}, True, {{1, 2}}, {}, {{3}}},
+  TestID -> "InfraInfiniteLine-atoms-stay-in-the-anchor-component"
+]

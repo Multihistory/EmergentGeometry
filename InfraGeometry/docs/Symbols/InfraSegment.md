@@ -37,7 +37,7 @@ A segment can have many members. On the square grid, with *a* steps from *p* to 
 | `"CountingMeasure"` | the number of vertices of the interval |
 | `"RiemannianMeasure"` | the number of vertices of the interval all of whose neighbours lie in it |
 
-A member of a polyline is one member of each piece, joined. So the cardinality of a polyline is the product of the cardinalities of its pieces, and its length is the sum of their lengths.
+A polyline may start or end in a region. Each interior waypoint must be a vertex of the substrate, where its two adjacent pieces meet. A regional interior waypoint gives an empty family. A member of a polyline is one member of each piece, joined. So the cardinality of a polyline is the product of the cardinalities of its pieces, and its length is the sum of their lengths.
 
 Corresponding notions in the classical axiom systems:
 

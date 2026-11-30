@@ -353,3 +353,47 @@ VerificationTest[
 ]
 
 EndTestSection[]
+
+VerificationTest[
+  With[{g = PathGraph[Range[5]], obj = InfraSegment[1, {2, 4}, 5]},
+    {RandomInfraSegment[g, obj, All], RandomInfraSegment[g, obj],
+     Values @ InfraMeasurement[g, obj, {"Graph", "Cardinality", "Length", "VertexDensity", "EdgeDensity"}],
+     InfraMemberQ[g, obj, {1, 2, 5}]}],
+  {{}, {}, {{}, 0, {}, <||>, <||>}, False},
+  TestID -> "InfraSegment-interior-regions-have-no-independent-join"
+]
+
+VerificationTest[
+  With[{g = PathGraph[Range[5]], obj = InfraSegment[{1, 2}, 3, {4, 5}]},
+    With[{members = RandomInfraSegment[g, obj, All]},
+      {members, InfraMeasurement[g, obj, "Length"], AllTrue[members, InfraMemberQ[g, obj, #] &],
+       InfraMeasurement[g, obj, "VertexDensity"] === KeySort[Counts[Catenate[members]]]}]],
+  {{{2, 3, 4}}, 2, True, True},
+  TestID -> "InfraSegment-regional-ends-share-a-concrete-interior-vertex"
+]
+
+VerificationTest[
+  With[{g = PathGraph[{{1, 2}, {2, 4}, {3, 5}}], obj = InfraSegment[{1, 2}, {2, 4}, {3, 5}]},
+    RandomInfraSegment[g, obj, All]],
+  {{{1, 2}, {2, 4}, {3, 5}}},
+  TestID -> "InfraSegment-list-valued-vertex-is-a-valid-interior-waypoint"
+]
+
+VerificationTest[
+  With[{g = PathGraph[Range[4]], obj = InfraSegment[{1, 4}, {2, 3}]},
+    {Sort[RandomInfraSegment[g, obj, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> 17]],
+     RandomInfraSegment[g, obj, 3, "NextVertexFunction" -> RandomChoice],
+     Sort[RandomInfraSegment[g, obj, UpTo[3], "NextVertexFunction" -> RandomChoice]]}],
+  {{{1, 2}, {4, 3}}, {}, {{1, 2}, {4, 3}}},
+  TestID -> "RandomInfraSegment-samples-all-regional-sources-without-retries"
+]
+
+VerificationTest[
+  With[{g = CycleGraph[4], obj = InfraSegment[1, 3, 1]},
+    With[{expected = Sort[RandomInfraSegment[g, obj, All]]},
+      {Length[expected], And @@ Table[
+         Sort[RandomInfraSegment[g, obj, 4, "NextVertexFunction" -> mode, RandomSeeding -> 8]] === expected,
+         {mode, {Automatic, RandomChoice}}]}]],
+  {4, True},
+  TestID -> "RandomInfraSegment-covers-every-pair-of-polyline-pieces-once"
+]

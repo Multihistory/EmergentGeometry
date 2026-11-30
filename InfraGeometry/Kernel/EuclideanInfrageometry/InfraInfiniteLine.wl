@@ -1,5 +1,8 @@
 Package[ "WolframInstitute`InfraGeometry`" ]
 
+PackageScope[ sampleInfraPathDAGs ]
+PackageScope[ enumerateInfraPathDAGs ]
+
 (* WolframInstitute`InfraGeometry` :: EuclideanInfrageometry :: InfraInfiniteLine *)
 
 (* InfraInfiniteLine[p, q] is inert: the line through p and q.  Its graph is the List of atoms K_{a, b} = I(a, p) union I(p, q) union I(q, b), one per pair
@@ -16,8 +19,8 @@ InfraMeasurement[ graph_Graph,
     { d = dist[ p, q ] },
     { pairs = If[ d === Infinity, { },
         Select[
-          Tuples @ { Select[ vs, dist[ #, q ] == dist[ #, p ] + d & ],
-                     Select[ vs, dist[ p, # ] == d + dist[ q, # ] & ] },
+          Tuples @ { Select[ vs, dist[ #, p ] < Infinity && dist[ #, q ] == dist[ #, p ] + d & ],
+                     Select[ vs, dist[ q, # ] < Infinity && dist[ p, # ] == d + dist[ q, # ] & ] },
           Apply[ { a, b } |->
             dist[ a, b ] == dist[ a, p ] + d + dist[ q, b ] &&
             NoneTrue[ AdjacencyList[ graph, a ], dist[ #, b ] > dist[ a, b ] & ] &&
@@ -59,8 +62,8 @@ InfraMeasurement[ graph_Graph, InfraInfiniteLine[ germ : Except[ _Rule | _RuleDe
           interval ] ] },
     { pairs = If[ d === Infinity, { },
         Select[
-          Tuples @ { Select[ vs, dist[ #, q ] == dist[ #, p ] + d & ],
-                     Select[ vs, dist[ p, # ] == d + dist[ q, # ] & ] },
+          Tuples @ { Select[ vs, dist[ #, p ] < Infinity && dist[ #, q ] == dist[ #, p ] + d & ],
+                     Select[ vs, dist[ q, # ] < Infinity && dist[ p, # ] == d + dist[ q, # ] & ] },
           Apply[ { a, b } |->
             dist[ a, b ] == dist[ a, p ] + d + dist[ q, b ] &&
             NoneTrue[ AdjacencyList[ graph, a ], dist[ #, b ] > dist[ a, b ] & ] &&
@@ -607,143 +610,17 @@ RandomInfraInfiniteLine[ graph_Graph,
     count : ( _Integer?( n |-> n >= 0 ) | UpTo[ _Integer?( n |-> n >= 0 ) ] | All | Automatic ) : Automatic, opts : OptionsPattern[] ] /; MemberQ[ Flatten @ { opts }, RandomSeeding -> None ] &&
     ( SubsetQ[ First /@ Options[ RandomInfraInfiniteLine ], First /@ { opts } ] &&
     ( OptionValue[ RandomInfraInfiniteLine, { opts }, "NextVertexFunction" ] =!= RandomChoice || count =!= All ) ) :=
-  With[ {
-      cap = Replace[ count, { All -> Infinity, Automatic -> 1, UpTo[ n_ ] :> n } ],
-      nextFn = OptionValue[ RandomInfraInfiniteLine, { opts }, "NextVertexFunction" ],
-      dags = Select[ Replace[ InfraMeasurement[ graph, obj, "Graph" ], dag_Graph :> { dag } ], VertexCount[ # ] > 0 & ] },
-    { engines = Map[
-        dag |-> With[ { out = GroupBy[ List @@@ EdgeList @ dag, First -> Last ] },
-          { beta = Fold[ { a, w } |-> Append[ a, w -> Replace[ Lookup[ out, Key @ w, { } ],
-                  { { } -> 1, qs_ :> Total @ Lookup[ a, Key /@ qs ] } ] ],
-              <| |>, Reverse @ TopologicalSort @ dag ] },
-          { out, beta, Sort @ Pick[ VertexList @ dag, VertexInDegree @ dag, 0 ] } ],
-        dags ] },
-    { draw = { out, beta, sources } |->
-        NestWhile[
-          path |-> With[ { nexts = Lookup[ out, Key @ Last @ path, { } ] },
-            Append[ path, RandomChoice[ Lookup[ beta, Key /@ nexts ] -> nexts ] ] ],
-          { RandomChoice[ Lookup[ beta, Key /@ sources ] -> sources ] },
-          path |-> Lookup[ out, Key @ Last @ path, { } ] =!= { } ] },
-    { randomDraw = ignored |-> If[ engines === { }, { },
-        With[ { weights = Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines },
-          draw @@ RandomChoice[ weights -> engines ] ] ] },
-    { enumerate = limit |-> Catenate @ Last @ Reap @ Fold[
-          { found, engine } |-> With[ { out = First @ engine },
-            Last @ NestWhile[
-              Apply[ { stack, got } |-> With[ { path = First @ stack },
-                { nexts = Sort @ Lookup[ out, Key @ Last @ path, { } ] },
-                { selected = If[ nexts === { } || nextFn === Automatic, nexts,
-                    Replace[ nextFn @ nexts,
-                      candidate_ /; MemberQ[ nexts, Verbatim @ candidate ] :> { candidate } ] ] },
-                If[ nexts === { },
-                  ( Sow[ path ]; { Rest @ stack, got + 1 } ),
-                  { Join[ Append[ path, # ] & /@ selected, Rest @ stack ],
-                    got } ] ] ],
-              { List /@ Last @ engine, found },
-              state |-> First @ state =!= { } && Last @ state < limit ] ],
-          0, engines ] },
-    { randomWalk = ignored |-> First[ enumerate @ 1, { } ] },
-    { cardinality = Total @ ( Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines ) },
-    { members = Which[
-        count === Automatic && nextFn === Automatic,
-          { randomDraw[ Null ] },
-        nextFn === RandomChoice,
-          If[ cap > cardinality && ! MatchQ[ count, _UpTo ], { },
-            First @ NestWhile[
-              state |-> With[ { member = randomWalk[ Null ] },
-                If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-              { { }, 0 },
-              Last @ # < If[ MatchQ[ count, _UpTo ], Min[ cap, cardinality ], cap ] & ] ],
-        nextFn =!= Automatic,
-          enumerate @ cap,
-        count === All,
-          enumerate @ Infinity,
-        cap > cardinality && ! MatchQ[ count, _UpTo ],
-          { },
-        2 cap >= cardinality,
-          RandomSample[ enumerate @ Infinity, Replace[ count, UpTo[ n_ ] :> UpTo[ n ] ] ],
-        True,
-          First @ NestWhile[
-            state |-> With[ { member = randomDraw[ Null ] },
-              If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-            { { }, 0 },
-            Last @ # < cap & ] ] },
-    Switch[ count,
-      Automatic, First[ members, { } ],
-      All,       members,
-      _UpTo,     If[ nextFn === Automatic, members, Take[ members, count ] ],
-      _,         If[ Length[ members ] < count, { }, Take[ members, count ] ] ] ]
-
+  With[ { dags = Select[ Replace[ InfraMeasurement[ graph, obj, "Graph" ], dag_Graph :> { dag } ], VertexCount[ # ] > 0 & ],
+          nextFn = OptionValue[ RandomInfraInfiniteLine, { opts }, "NextVertexFunction" ] },
+    If[ count =!= All && MemberQ[ { Automatic, RandomChoice }, nextFn ],
+      sampleInfraPathDAGs[ { dags }, count, nextFn ], enumerateInfraPathDAGs[ dags, count, nextFn ] ] ]
 
 RandomInfraInfiniteLine[ graph_Graph,
     obj : InfraInfiniteLine[ germ : Except[ _Rule | _RuleDelayed ] ],
     count : ( _Integer?( n |-> n >= 0 ) | UpTo[ _Integer?( n |-> n >= 0 ) ] | All | Automatic ) : Automatic, opts : OptionsPattern[] ] /; MemberQ[ Flatten @ { opts }, RandomSeeding -> None ] &&
     ( SubsetQ[ First /@ Options[ RandomInfraInfiniteLine ], First /@ { opts } ] &&
     ( OptionValue[ RandomInfraInfiniteLine, { opts }, "NextVertexFunction" ] =!= RandomChoice || count =!= All ) && ( VertexQ[ graph, germ ] || GraphQ[ germ ] ) ) :=
-  With[ {
-      cap = Replace[ count, { All -> Infinity, Automatic -> 1, UpTo[ n_ ] :> n } ],
-      nextFn = OptionValue[ RandomInfraInfiniteLine, { opts }, "NextVertexFunction" ],
-      dags = Select[ Replace[ InfraMeasurement[ graph, obj, "Graph" ], dag_Graph :> { dag } ], VertexCount[ # ] > 0 & ] },
-    { engines = Map[
-        dag |-> With[ { out = GroupBy[ List @@@ EdgeList @ dag, First -> Last ] },
-          { beta = Fold[ { a, w } |-> Append[ a, w -> Replace[ Lookup[ out, Key @ w, { } ],
-                  { { } -> 1, qs_ :> Total @ Lookup[ a, Key /@ qs ] } ] ],
-              <| |>, Reverse @ TopologicalSort @ dag ] },
-          { out, beta, Sort @ Pick[ VertexList @ dag, VertexInDegree @ dag, 0 ] } ],
-        dags ] },
-    { draw = { out, beta, sources } |->
-        NestWhile[
-          path |-> With[ { nexts = Lookup[ out, Key @ Last @ path, { } ] },
-            Append[ path, RandomChoice[ Lookup[ beta, Key /@ nexts ] -> nexts ] ] ],
-          { RandomChoice[ Lookup[ beta, Key /@ sources ] -> sources ] },
-          path |-> Lookup[ out, Key @ Last @ path, { } ] =!= { } ] },
-    { randomDraw = ignored |-> If[ engines === { }, { },
-        With[ { weights = Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines },
-          draw @@ RandomChoice[ weights -> engines ] ] ] },
-    { enumerate = limit |-> Catenate @ Last @ Reap @ Fold[
-          { found, engine } |-> With[ { out = First @ engine },
-            Last @ NestWhile[
-              Apply[ { stack, got } |-> With[ { path = First @ stack },
-                { nexts = Sort @ Lookup[ out, Key @ Last @ path, { } ] },
-                { selected = If[ nexts === { } || nextFn === Automatic, nexts,
-                    Replace[ nextFn @ nexts,
-                      candidate_ /; MemberQ[ nexts, Verbatim @ candidate ] :> { candidate } ] ] },
-                If[ nexts === { },
-                  ( Sow[ path ]; { Rest @ stack, got + 1 } ),
-                  { Join[ Append[ path, # ] & /@ selected, Rest @ stack ],
-                    got } ] ] ],
-              { List /@ Last @ engine, found },
-              state |-> First @ state =!= { } && Last @ state < limit ] ],
-          0, engines ] },
-    { randomWalk = ignored |-> First[ enumerate @ 1, { } ] },
-    { cardinality = Total @ ( Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines ) },
-    { members = Which[
-        count === Automatic && nextFn === Automatic,
-          { randomDraw[ Null ] },
-        nextFn === RandomChoice,
-          If[ cap > cardinality && ! MatchQ[ count, _UpTo ], { },
-            First @ NestWhile[
-              state |-> With[ { member = randomWalk[ Null ] },
-                If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-              { { }, 0 },
-              Last @ # < If[ MatchQ[ count, _UpTo ], Min[ cap, cardinality ], cap ] & ] ],
-        nextFn =!= Automatic,
-          enumerate @ cap,
-        count === All,
-          enumerate @ Infinity,
-        cap > cardinality && ! MatchQ[ count, _UpTo ],
-          { },
-        2 cap >= cardinality,
-          RandomSample[ enumerate @ Infinity, Replace[ count, UpTo[ n_ ] :> UpTo[ n ] ] ],
-        True,
-          First @ NestWhile[
-            state |-> With[ { member = randomDraw[ Null ] },
-              If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-            { { }, 0 },
-            Last @ # < cap & ] ] },
-    Switch[ count,
-      Automatic, First[ members, { } ],
-      All,       members,
-      _UpTo,     If[ nextFn === Automatic, members, Take[ members, count ] ],
-      _,         If[ Length[ members ] < count, { }, Take[ members, count ] ] ] ]
-
+  With[ { dags = Select[ Replace[ InfraMeasurement[ graph, obj, "Graph" ], dag_Graph :> { dag } ], VertexCount[ # ] > 0 & ],
+          nextFn = OptionValue[ RandomInfraInfiniteLine, { opts }, "NextVertexFunction" ] },
+    If[ count =!= All && MemberQ[ { Automatic, RandomChoice }, nextFn ],
+      sampleInfraPathDAGs[ { dags }, count, nextFn ], enumerateInfraPathDAGs[ dags, count, nextFn ] ] ]

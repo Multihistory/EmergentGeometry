@@ -95,14 +95,14 @@ VerificationTest[
 
 (* ===== faithfulness ===== *)
 
-(* segments, rays and lines carry a theorem; circles and arcs need (W), and this band of the circle is cut by its seam into pieces *)
+(* Circle families have exact carriers; an open arc has its own faithfulness contract. *)
 VerificationTest[
   Replace[
     With[{g = GridGraph[{5, 5}]},
     InfraMeasurement[g, #, "Faithful"] & /@
       {InfraSegment[1, 25], InfraHalfLine[1, 2], InfraInfiniteLine[1, 2], InfraCircle[13, 3], InfraArc[13, {3, 11}]}],
     HoldPattern[ InfraMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {True, True, True, Missing[ "NotCertified" ], Missing[ "NotCertified" ]},
+  {True, True, True, True, Missing[ "NotCertified" ]},
   TestID -> "InfraMeasurement-Faithful-per-head"
 ]
 
@@ -674,6 +674,27 @@ VerificationTest[
     { Keys @ readings, readings[ "CountingMeasure" ], readings[ "RiemannianMeasure" ], VertexList @ readings[ "Subgraph" ] } ],
   { { "VertexDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" }, 4, 1, { 1, 2, 4, 5 } },
   TestID -> "InfraMeasurement-density-All-is-the-set-readings"
+]
+
+VerificationTest[
+  With[ { g = PathGraph[ { 1, 2 } ], density = <| 1 -> -1, 2 -> 0 |> },
+    { InfraMeasurement[ g, density, "VertexDensity" ],
+      InfraMeasurement[ g, density, "CountingMeasure" ],
+      InfraMeasurement[ g, density, "RiemannianMeasure" ],
+      VertexList @ InfraMeasurement[ g, density, "Subgraph" ],
+      InfraDistance[ g, density, 2 ],
+      InfraGeometricTest[ g, InfraGeometricAssertion[ { 2, density }, "Member" ] ],
+      InfraMeasurement[ g, InfraUnion[ density, <| 1 -> 1 |> ], "CountingMeasure" ] } ],
+  { <| 1 -> -1, 2 -> 0 |>, 1, 0, { 1 }, 1, False, 0 },
+  TestID -> "InfraMeasurement-nonzero-support-agrees-with-distance-and-membership"
+]
+
+VerificationTest[
+  With[ { p = { 1, 10 }, q = { 2, 20 } },
+    { g = PathGraph[ { p, q } ], carrier = Graph[ { p, q }, { DirectedEdge[ p, q ] } ] },
+    InfraMeasurement[ g, carrier, "VertexDensity" ] ],
+  <| { 1, 10 } -> 1, { 2, 20 } -> 1 |>,
+  TestID -> "InfraMeasurement-preserves-position-shaped-substrate-labels"
 ]
 
 EndTestSection[]

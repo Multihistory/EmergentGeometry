@@ -216,3 +216,13 @@ VerificationTest[
   True,
   TestID -> "FindInfraEquidistantSet-window-monotone"
 ]
+
+VerificationTest[
+  With[ { p = { 1, 10 }, q = { 2, 20 }, outside = { 3, 30 } },
+    { g = Graph[ { p, q, outside }, { UndirectedEdge[ p, q ] } ] },
+    { FindInfraEquidistantSet[ g, { p } ],
+      Keys @ InfraMeasurement[ g, InfraEquidistantSet[ { p } ], "VertexDensity" ],
+      FindInfraEquidistantSet[ g, { p, q }, { -1, 0 } ] } ],
+  { { { 1, 10 }, { 2, 20 } }, { { 1, 10 }, { 2, 20 } }, { { 1, 10 } } },
+  TestID -> "equidistant-locus-uses-finite-distances-with-list-labels"
+]

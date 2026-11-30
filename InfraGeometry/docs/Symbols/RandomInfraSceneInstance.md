@@ -28,7 +28,7 @@ RelatedGuides: [EuclideanInfrageometry]
 
 A substrate-bound result retains the [InfraScene]() head, substrate, hypotheses and construction steps.
 Its `"Parameters"` property gives saved rules and its `"Graphics"` property draws the saved branch.
-Sampling an already instantiated scene keeps its saved bindings; a supplied binding association overrides those initial values.
+Sampling an already instantiated scene uses its saved bindings. A supplied binding association can override those values. Each fixed target must still be a member of its construction. A full instance requires initial values for declared objects that have no construction.
 A partial instance can therefore be continued by passing it back to this function.
 
 An instance binds every object of the scene to a vertex, a vertex list or a member of its construction, so that every assertion holds. With an explicit graph argument it is an [InfraSceneInstance]() and gives the value of an object *x* as <code>[InfraSceneInstance]()[*inst*, *x*]</code>.

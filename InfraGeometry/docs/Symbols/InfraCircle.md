@@ -28,12 +28,18 @@ A circle need not be unique. On the square grid, away from the rim, the band {*r
 
 | Property | Value |
 |---|---|
-| `"Graph"` | a list of DAGs; each runs from a vertex *x* to a copy `{x, 3/2}` of it, and its paths are the circles through *x* opened at *x* |
+| `"Graph"` | a list of DAGs; their source-to-sink paths represent every shortest separating cycle once, up to rotation and reversal; the sink is a distinct copy of the source |
 | `"Cardinality"` | the number of circles |
 | `"Length"` | their common length; `{}` when there is none |
 | `"VertexDensity"` | the number of circles through each vertex |
+| `"EdgeDensity"` | the number of traversals of each directed edge in the orientations used by the carrier |
+| `"Faithful"` | `True` for a valid center and band |
 
-The circles of the band of *p* that pass through *p* are the closed arc <code>[InfraArc]()[*c*, {*p*}]</code>. [InfraCircleThrough]() asks for circles through several given points.
+The usual closing copy has label `{x, 3/2}`. If the substrate already has that vertex, the carrier wraps the label again until the copy is distinct.
+
+When the ball one step beyond the band is a full square-lattice diamond, a shortest separating cycle meets the four coordinate rays and has length at least *8r*, where *r* is the inner integer radius. For a band at least two layers wide, the cycles attaining equality consist of four monotone paths between consecutive axial vertices. Their directed acyclic graph gives counts and densities without listing all the cycles. The implementation checks the lattice neighborhood from adjacency and distances. On other substrates it searches cycles in order of length, retains every separator at the first successful length, and opens each of these cycles into a path. This general search can take exponential time.
+
+[InfraCircleThrough]() minimizes the cycle length after prescribing vertices that the cycle must contain. Filtering an existing circle family by incidence keeps its original minimum length.
 
 In an [InfraScene](), <code>[InfraCircle]()[*c*, *r*]</code> is the circle about the point *c*.
 
@@ -110,7 +116,7 @@ With[{g = InfraSubstrate["SquareMeshGraph", "Small", "KeepCoordinates" -> True]}
     {circle, RandomInfraCircle[g, InfraCircle[c, {3, 4}], All]}]]
 ```
 
-The members of the closed arc through *p* are the circles through *p*:
+On this square mesh, compare the closed arc through *p* with the circles in the band that pass through *p*:
 
 ```wl
 With[{g = InfraSubstrate["SquareMeshGraph", "Small", "KeepCoordinates" -> True]}, {c = First @ GraphCenter[g]},

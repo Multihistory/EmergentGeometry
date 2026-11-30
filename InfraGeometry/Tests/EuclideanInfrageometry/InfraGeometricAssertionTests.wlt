@@ -203,8 +203,15 @@ VerificationTest[
 ]
 
 VerificationTest[
-  With[ { graph = Graph[ { { p, InfraHalfLine[ 1, 2 ] }, { 3, 4 } }, { UndirectedEdge[ { p, InfraHalfLine[ 1, 2 ] }, { 3, 4 } ] } ], scene = InfraScene[ { p, q }, { q == InfraPoint[ { 3, 4 } ], InfraGeometricAssertion[ { q, { p, InfraHalfLine[ 1, 2 ] } }, "Distinct" ] } ] }, Length @ RandomInfraSceneInstance[ scene, graph, All ] ],
-  1,
+  With[ { literal = { p, InfraHalfLine[ 1, 2 ] }, other = { 3, 4 } },
+    With[ { graph = Graph[ { literal, other }, { UndirectedEdge[ literal, other ] } ],
+        scene = InfraScene[ { p, q }, {
+          InfraSceneStep[ { q == InfraPoint[] } ],
+          InfraSceneStep[ { p == InfraPoint[ other ] } ],
+          InfraGeometricAssertion[ { q, literal }, "Distinct" ] } ] },
+      { InfraSceneInstance[ #, q ] & /@ RandomInfraSceneInstance[ scene, graph, All, "Steps" -> 1 ],
+        InfraSceneInstance[ #, { p, q } ] & /@ RandomInfraSceneInstance[ scene, graph, All ] } ] ],
+  { { { 3, 4 } }, { { { 3, 4 }, { 3, 4 } } } },
   TestID -> "synthetic-t6-assertion-label-interior-not-dependency"
 ]
 
@@ -215,8 +222,11 @@ VerificationTest[
 ]
 
 VerificationTest[
-  With[ { scene = InfraScene[ { p, q }, { { p, q } == InfraSegment[ { 1, 2 }, { 3, 4 } ] } ] }, { ( instance |-> InfraSceneInstance[ instance, { p, q } ] ) /@ RandomInfraSceneInstance[ scene, CompleteGraph[ 4 ], All, <| p -> 1 |> ], InfraSceneInstance[ RandomInfraSceneInstance[ scene, CompleteGraph[ 4 ], <| p -> 4, q -> 4 |> ], { p, q } ] } ],
-  { { { 1, 3 }, { 1, 4 } }, { 4, 4 } },
+  With[ { scene = InfraScene[ { p, q }, { { p, q } == InfraSegment[ { 1, 2 }, { 3, 4 } ] } ],
+      graph = CompleteGraph[ 4 ] },
+    { InfraSceneInstance[ #, { p, q } ] & /@ RandomInfraSceneInstance[ scene, graph, All, <| p -> 1 |> ],
+      RandomInfraSceneInstance[ scene, graph, <| p -> 4, q -> 4 |> ] } ],
+  { { { 1, 3 }, { 1, 4 } }, {} },
   TestID -> "synthetic-t6-fixed-partial-tuple"
 ]
 

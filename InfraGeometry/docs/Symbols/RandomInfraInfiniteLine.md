@@ -34,6 +34,8 @@ In the plane two points lie on one line. On a graph they lie on many: two vertic
 
 The lines through *p* and *q* are the lines through the shortest paths from *p* to *q*, each line through exactly one of them.
 
+For an unbounded line object with `"NextVertexFunction" -> RandomChoice`, a draw chooses uniformly among eligible atoms, then sources, then onward vertices. In a bounded sample each choice must lead to an unused line. With `Automatic` each remaining whole line has the same probability.
+
 A line through a shortest path grows on both sides in turn, the shorter side first. A side that cannot continue stays stopped, and the other side continues alone.
 
 With `UpTo[k]` before the count, each side stops after *k* added vertices; a side ends earlier only where the stretch cannot continue. Without it there is no limit. A token with `UpTo[k]` is grown from its shortest paths, not drawn uniformly from its lines.

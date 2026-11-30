@@ -183,4 +183,51 @@ VerificationTest[
   TestID -> "InfraSubstrateCode-pair-syntax"
 ]
 
+VerificationTest[
+  With[ { scene = InfraScene[ PathGraph[ Range[ 3 ] ], { objectPoint }, { objectPoint == InfraPoint[ 1 ] } ] },
+    { RandomInfraSceneInstance[ scene, <| objectPoint -> 3 |> ],
+      RandomInfraSceneInstance[ scene, <| objectPoint -> 99 |> ],
+      RandomInfraSceneInstance[ scene, <| objectPoint -> 1 |>, "NextVertexFunction" -> ({} &) ][ "Parameters" ] } ],
+  { {}, {}, { objectPoint -> 1 } },
+  TestID -> "InfraSceneObject-prebound-point-must-satisfy-construction"
+]
+
+VerificationTest[
+  With[ { scene = InfraScene[ { objectPoint, objectEnd },
+      { { objectPoint, objectEnd } == InfraSegment[ { 1, 2 }, { 3, 4 } ] } ] },
+    RandomInfraSceneInstance[ scene, CompleteGraph[ 4 ], All, <| objectPoint -> 1, objectEnd -> 2 |> ] ],
+  {},
+  TestID -> "InfraSceneObject-fully-fixed-tuple-must-belong-to-family"
+]
+
+VerificationTest[
+  With[ { scene = InfraScene[ PathGraph[ Range[ 3 ] ], { objectPoint, objectEnd },
+      { objectPoint == InfraPoint[ 1 ] } ] },
+    { RandomInfraSceneInstance[ scene ], RandomInfraSceneInstance[ scene, "Steps" -> 99 ],
+      RandomInfraSceneInstance[ scene, <| objectEnd -> 2 |> ][ "Parameters" ] } ],
+  { {}, {}, { objectPoint -> 1, objectEnd -> 2 } },
+  TestID -> "InfraSceneObject-full-search-requires-external-parameters"
+]
+
+VerificationTest[
+  With[ { scene = InfraScene[ PathGraph[ Range[ 3 ] ], { objectPoint, objectEnd, objectSegment },
+      { objectPoint == InfraPoint[ 1 ], InfraSceneStep[ { objectEnd == InfraPoint[ 3 ] }, "end" ],
+        objectSegment == InfraSegment[ objectPoint, objectEnd ] } ] },
+    { scene[ "Labels" ], RandomInfraSceneInstance[ scene, "Steps" -> 1 ][ "Parameters" ],
+      RandomInfraSceneInstance[ scene ][ "Parameters" ] } ],
+  { { None, "end", None }, { objectPoint -> 1 },
+    { objectPoint -> 1, objectEnd -> 3, objectSegment -> { 1, 2, 3 } } },
+  TestID -> "InfraSceneObject-mixed-constructions-follow-written-steps"
+]
+
+VerificationTest[
+  { MatchQ[ InfraScene[ { objectPoint }, { objectPoint == InfraPoint[ 1 ], objectPoint == InfraPoint[ 2 ] } ],
+      InfraScene[ _List, _List ] ],
+    MatchQ[ InfraScene[ { objectPoint, objectEnd },
+      { InfraSceneStep[ { { objectPoint, objectEnd } == InfraSegment[ 1, 2 ] } ], objectEnd == InfraPoint[ 3 ] } ],
+      InfraScene[ _List, _List ] ] },
+  { True, True },
+  TestID -> "InfraSceneObject-duplicate-and-overlapping-targets-remain-unevaluated"
+]
+
 EndTestSection[]

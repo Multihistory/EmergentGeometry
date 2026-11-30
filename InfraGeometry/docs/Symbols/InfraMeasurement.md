@@ -39,9 +39,9 @@ The support *A* is the set of vertices the members pass through; *occ(v)* is the
 | `"CountingMeasure"` | *\|A\|* |
 | `"RiemannianMeasure"` | *\|A°\|*, with *A° = {v ∈ A : every neighbour of v lies in A}* |
 
-A region has no `"Graph"` and no `"Length"`; its density is 1 on the support. The density of an [InfraIntersection]() is the product of the densities of its parts, that of an [InfraUnion]() the sum.
+A region has no `"Graph"` and no `"Length"`; its density is 1 on the support. The density of an [InfraIntersection]() is the product of the densities of its parts, that of an [InfraUnion]() the sum. Vertices of weight zero are excluded from the support subgraph and both support measures.
 
-*A°* is the [InfraInterior]() of *A*. On a manifold the boundary of a region has measure zero; on a graph it does not, and for a ball of radius *r* the two measures differ by a share of order *1/r*. The rim of a finite graph is not a boundary.
+*A°* is the [InfraInterior]() of *A*. The two measures differ by the number of vertices with a neighbour outside *A*. In the square-grid example below, the relative difference is of order *1/r*. On a general graph it depends on the growth of the outer layer. The rim of a finite graph is not a boundary.
 
 For the *s*-neighbourhood *Tₛ(X)* of a vertex set *X* and *s ≥ 1*, *Tₛ(X)° = Tₛ₋₁(X) ∪ {w : d(w, X) = s, no neighbour of w at distance s + 1}*: the Riemannian measure of a ball or tube is the counting measure one step thinner, plus the dead ends of the outer layer.
 
