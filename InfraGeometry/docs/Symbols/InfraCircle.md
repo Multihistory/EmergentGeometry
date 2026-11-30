@@ -28,7 +28,7 @@ A circle need not be unique. On the square grid, away from the rim, the band {*r
 
 | Property | Value |
 |---|---|
-| `"Graph"` | a list of DAGs; their source-to-sink paths represent every shortest separating cycle once, up to rotation and reversal; the sink is a distinct copy of the source |
+| `"Graph"` | one directed path per shortest separating cycle, up to rotation and reversal, ending at a distinct copy of its first vertex |
 | `"Cardinality"` | the number of circles |
 | `"Length"` | their common length; `{}` when there is none |
 | `"VertexDensity"` | the number of circles through each vertex |
@@ -37,7 +37,7 @@ A circle need not be unique. On the square grid, away from the rim, the band {*r
 
 The usual closing copy has label `{x, 3/2}`. If the substrate already has that vertex, the carrier wraps the label again until the copy is distinct.
 
-When the ball one step beyond the band is a full square-lattice diamond, a shortest separating cycle meets the four coordinate rays and has length at least *8r*, where *r* is the inner integer radius. For a band at least two layers wide, the cycles attaining equality consist of four monotone paths between consecutive axial vertices. Their directed acyclic graph gives counts and densities without listing all the cycles. The implementation checks the lattice neighborhood from adjacency and distances. On other substrates it searches cycles in order of length, retains every separator at the first successful length, and opens each of these cycles into a path. This general search can take exponential time.
+The search examines cycles in order of length and retains every separating cycle at the first successful length. Measurements and sampling use that same family. The search can take exponential time, and even a single sample currently requires finding the family.
 
 [InfraCircleThrough]() minimizes the cycle length after prescribing vertices that the cycle must contain. Filtering an existing circle family by incidence keeps its original minimum length.
 
@@ -105,7 +105,7 @@ On the square grid the bands {*r*, *r* + 1} and {*r*, *r* + 2}: one circle and *
 ```wl
 With[{g = InfraSubstrate["SquareGridGraph", "Medium", "KeepCoordinates" -> True]}, {c = First @ GraphCenter[g]},
   Table[{InfraMeasurement[g, InfraCircle[c, {r, r + 1}], "Cardinality"], InfraMeasurement[g, InfraCircle[c, {r, r + 2}], "Cardinality"],
-    16^(r - 1), InfraMeasurement[g, InfraCircle[c, {r, r + 2}], "Length"]}, {r, 1, 5}]]
+    16^(r - 1), InfraMeasurement[g, InfraCircle[c, {r, r + 2}], "Length"]}, {r, 1, 3}]]
 ```
 
 Every circle separates: without it, the vertices still joined to *c* lie within distance 3, inside the band {3, 4}:

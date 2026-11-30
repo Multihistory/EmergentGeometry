@@ -298,22 +298,21 @@ VerificationTest[
   TestID -> "InfraCircle-EdgeDensity-equals-the-enumeration"
 ]
 
-(* ===== a family too large to list ===== *)
+(* ===== the same family on a larger substrate ===== *)
 
-(* the circle of the band (5, 9) factors into four independent quadrant arcs of 41 choices each *)
 VerificationTest[
-  InfraMeasurement[GridGraph[{25, 25}], InfraCircle[313, {5, 9}], "Cardinality"],
-  41^4,
-  TestID -> "InfraCircle-counts-an-unenumerable-family"
+  InfraMeasurement[GridGraph[{25, 25}], InfraCircle[313, {2, 4}], "Cardinality"],
+  16,
+  TestID -> "InfraCircle-counts-the-same-band-on-a-larger-substrate"
 ]
 
 VerificationTest[
-  With[{g = GridGraph[{25, 25}]}, {cycles = circleChains[g, InfraCircle[313, {5, 9}], 5]},
+  With[{g = GridGraph[{25, 25}]}, {cycles = circleChains[g, InfraCircle[313, {2, 4}], 5]},
     {Length[cycles], Union[Length /@ cycles],
      AllTrue[cycles, cyc |-> DuplicateFreeQ[cyc] &&
        AllTrue[Partition[Append[cyc, First @ cyc], 2, 1], EdgeQ[g, UndirectedEdge @@ #] &]]}],
-  {5, {40}, True},
-  TestID -> "InfraCircle-bounded-count-is-lazy"
+  {5, {16}, True},
+  TestID -> "InfraCircle-carriers-open-valid-cycles"
 ]
 
 (* a cycle graph's band carries no separating cycle *)
@@ -339,6 +338,16 @@ VerificationTest[
     {circleReport[g,1,1], InfraMeasurement[g,object,"Cardinality"], InfraMemberQ[g,object,{2,3,4}]}],
   {{True,True,True},1,True},
   TestID -> "InfraCircle-vacuous-separation-retains-shortest-band-cycle"
+]
+
+VerificationTest[
+  With[ { band = Range[ 2, 5 ] },
+    { edges = Join[ UndirectedEdge @@@ Subsets[ band, { 2 } ],
+        UndirectedEdge[ 1, # ] & /@ band, UndirectedEdge[ 6, # ] & /@ band ] },
+    { graph = Graph[ Range[ 6 ], edges, EdgeWeight -> Join[ ConstantArray[ 1, 10 ], ConstantArray[ 3, 4 ] ] ] },
+    InfraMeasurement[ graph, InfraCircle[ 1, 1 ], { "Cardinality", "Length" } ] ],
+  <| "Cardinality" -> 3, "Length" -> 4 |>,
+  TestID -> "InfraCircle-checks-first-exterior-neighbours-at-any-weighted-distance"
 ]
 
 EndTestSection[]
