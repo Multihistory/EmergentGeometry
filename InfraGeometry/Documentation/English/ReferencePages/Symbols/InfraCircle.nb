@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[    371079,       7540]
-NotebookOptionsPosition[    362108,       7375]
-NotebookOutlinePosition[    363256,       7409]
-CellTagsIndexPosition[    363175,       7404]
+NotebookDataLength[    372948,       7562]
+NotebookOptionsPosition[    363787,       7395]
+NotebookOutlinePosition[    364935,       7429]
+CellTagsIndexPosition[    364854,       7424]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -24,7 +24,7 @@ Cell["InfraCircle", "ObjectName",
  CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"b831ea1f-9810-4f68-926b-1e2c5d8f414a"],
+ Cell["   ", "ModInfo",ExpressionUUID->"9f39a209-f4c8-4c73-b349-cae5c5078cae"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -38,7 +38,7 @@ Cell[TextData[{
     StyleBox["c", "TI"], ",", " ", 
     StyleBox["r", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "eaa144eb-92b1-4c2f-a332-bc5eba0e96bc"],
+  "af65d583-d211-4fd6-9da9-7b35656cd4fc"],
  "\[LineSeparator]",
  "is the family of circles around ",
  StyleBox["c", "TI"],
@@ -46,7 +46,7 @@ Cell[TextData[{
  StyleBox["r", "TI"],
  ".",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"fddcfcfb-17c1-4e7d-ad3f-e011a29b4a78"],
+ Cell["   ", "ModInfo",ExpressionUUID->"74ea21b3-15f3-4e13-b3cc-ad76e1b2f01a"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -63,14 +63,14 @@ Cell[TextData[{
       StyleBox["r", "TI"], ",", " ", 
       StyleBox["s", "TI"]}], "}"}]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "3a24e80e-7bbd-4346-b0bf-49a319f69b34"],
+  "8d60a606-537a-4639-9527-58d005bc1fe8"],
  "\[LineSeparator]",
  "is the family of circles around ",
  StyleBox["c", "TI"],
  " in the band ",
  StyleBox["r \[LessEqual] d(c, v) \[LessEqual] s", "TI"],
  "."
-}], "Usage",ExpressionUUID->"752572c0-04fd-4bc8-bfea-7734e7768c14"],
+}], "Usage",ExpressionUUID->"a57d0773-6a6f-4a73-b623-1044de3c1bbe"],
 
 Cell[TextData[{
  "Let ",
@@ -86,7 +86,7 @@ Cell[TextData[{
  ". When nothing lies beyond ",
  StyleBox["W", "TI"],
  " the condition is empty."
-}], "Notes",ExpressionUUID->"77b13609-0b5a-47de-9fd4-2fbee5eea8c4"],
+}], "Notes",ExpressionUUID->"06770e06-74b6-479a-9b08-1dcc4a312e45"],
 
 Cell[TextData[{
  "A circle need not exist. On a bipartite graph, such as the square grid, no \
@@ -96,7 +96,7 @@ On the square grid the band {",
  ", ",
  StyleBox["r", "TI"],
  " + 1} does. On the mesh a single shell usually carries one."
-}], "Notes",ExpressionUUID->"b9858153-c740-497d-b6b3-71f71dea2444"],
+}], "Notes",ExpressionUUID->"6d7c541a-4863-45f7-b095-baeeceaa06cb"],
 
 Cell[TextData[{
  "A circle need not be unique. On the square grid, away from the rim, the \
@@ -113,7 +113,7 @@ band {",
  ", all of length ",
  StyleBox["8r", "TI"],
  ": the circle of the \[ScriptL]\.b9 norm."
-}], "Notes",ExpressionUUID->"73342d84-d164-42e9-9701-f9b90edef421"],
+}], "Notes",ExpressionUUID->"ab62550c-c25d-4afc-993d-0c952b2b9317"],
 
 Cell[TextData[{
  Cell[BoxData[
@@ -124,7 +124,7 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "7b3e7891-90c9-4cc6-8f97-60999940d4b4"],
+  "be71fdfc-e23c-4424-a831-0be2b0b4d12e"],
  " is a symbolic object: ",
  Cell[BoxData[
   TemplateBox[{
@@ -134,7 +134,7 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "74b5831b-02a7-4732-970e-3173c9b022b6"],
+  "efd73bec-e27e-4c0b-b724-74696d8ce43a"],
  " evaluates it on a graph and ",
  Cell[BoxData[
   TemplateBox[{
@@ -144,91 +144,109 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "8ee93451-fc2e-4f99-a302-1a4a00eae0d1"],
+  "ba3e6acd-92c9-4baf-af4b-b8ca5d73b230"],
  " draws members. A member is a cyclic vertex list; its first vertex is not \
 repeated, and its length is its number of vertices."
-}], "Notes",ExpressionUUID->"51c850dd-2844-4abb-a468-4d863b3fc073"],
+}], "Notes",ExpressionUUID->"8c3dc63b-58a6-40ff-ab06-dc70f3ed31a6"],
 
 Cell[BoxData[GridBox[{
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "1029e742-cfcb-46ad-b745-e17fb76dcf25"], Cell["Property", "TableText",
-     FontWeight->Bold,ExpressionUUID->"575b17c2-be43-4e3d-82fa-0e3d219d198f"],
+     "78cc32f8-aefb-4294-b45f-d7b0c79a06d5"], Cell["Property", "TableText",
+     FontWeight->Bold,ExpressionUUID->"ead4f949-5725-4f87-9826-60526d151899"],
      Cell["Value", "TableText",
-     FontWeight->Bold,ExpressionUUID->"ea15a1a6-6894-46a9-8fae-5679d421bed0"]},
+     FontWeight->Bold,ExpressionUUID->"39a1e5f2-3a3b-4a6e-94be-4b146ebaa6c9"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "5bc747ea-3686-4a67-9a33-32a199615a38"], Cell[TextData[Cell[
+     "0e654710-3a5a-4cf4-9a7d-d44c9a460aa9"], Cell[TextData[Cell[
     BoxData["\"\<Graph\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "52195b0b-268c-4427-a40d-a2125435058f"]], "TableText",ExpressionUUID->
-     "3b374d72-1e15-442a-b033-738cbe1c7d60"], Cell[TextData[{
-     "a list of DAGs; each runs from a vertex ",
-     StyleBox["x", "TI"],
-     " to a copy ",
-     Cell[BoxData[
-      RowBox[{"{", 
-       RowBox[{"x", ",", " ", 
-        RowBox[{"3", "/", "2"}]}], "}"}]], "InlineFormula",
-      FontSize->0.9 Inherited,ExpressionUUID->
-      "054c39e8-0628-4ec0-8ea9-e6d64ecc8940"],
-     " of it, and its paths are the circles through ",
-     StyleBox["x", "TI"],
-     " opened at ",
-     StyleBox["x", "TI"]
-    }], "TableText",ExpressionUUID->"b5856e02-27be-4425-a1f7-deb227f397fc"]},
+     "dda044c2-5b7c-49c4-b00c-17b960b31cfa"]], "TableText",ExpressionUUID->
+     "86f3d930-1e05-4475-a75f-cda5fdadf909"], Cell["\<\
+a list of DAGs; their source-to-sink paths represent every shortest \
+separating cycle once, up to rotation and reversal; the sink is a distinct \
+copy of the source\
+\>", "TableText",ExpressionUUID->"52ad3e44-831f-4e2e-af99-b6b2916ea262"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "fb52d553-474f-4a18-a20d-9b442dc3d7b5"], Cell[TextData[Cell[
+     "6cef5fa0-a930-4dbb-8553-627016e91747"], Cell[TextData[Cell[
     BoxData["\"\<Cardinality\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "72df1083-1a31-4ab5-a28f-f4c3d6a48a29"]], "TableText",ExpressionUUID->
-     "7e728beb-e2ed-420b-ae49-ac11b6e933c8"], Cell[
+     "0ac2d39b-353b-40f0-9ecf-2704b3aab8dd"]], "TableText",ExpressionUUID->
+     "61545a73-b77b-4a59-8531-1e5e6fa55248"], Cell[
     "the number of circles", "TableText",ExpressionUUID->
-     "57b94190-33bf-4461-bab6-199fe372c57f"]},
+     "e0faaaf2-f958-4587-85ea-898c7b6a7575"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "13e45056-a242-4066-8057-0ff556a2ee39"], Cell[TextData[Cell[
+     "d24b7d95-2589-4d7e-bce7-47feff9f4921"], Cell[TextData[Cell[
     BoxData["\"\<Length\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "a3078d82-024a-481d-980c-5b2948401f3c"]], "TableText",ExpressionUUID->
-     "91c6a355-0f19-4144-bb45-03b8e492c88a"], Cell[TextData[{
+     "8cfb5c51-506c-4c84-9fd9-f1075cc83e4a"]], "TableText",ExpressionUUID->
+     "5ffa582c-c72d-4861-b12b-24c6c85bdbf3"], Cell[TextData[{
      "their common length; ",
      Cell[BoxData[
       RowBox[{"{", "}"}]], "InlineFormula",
       FontSize->0.9 Inherited,ExpressionUUID->
-      "829f2906-2489-4803-b00e-e1c0abaf509a"],
+      "9c1aeb13-ecaa-4179-ad27-01c3d300d91e"],
      " when there is none"
-    }], "TableText",ExpressionUUID->"955f74dc-d8fa-4a95-952c-b97121f52d83"]},
+    }], "TableText",ExpressionUUID->"cede1813-fd6c-46c8-8e90-52e8a58d2f11"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "d22846dd-1d9f-4cc6-9ac9-2d68e2e66f77"], Cell[TextData[Cell[
+     "788a10d9-c585-4a3c-8c73-afab1df1f6f0"], Cell[TextData[Cell[
     BoxData["\"\<VertexDensity\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "5c1ae988-f100-4f56-9db6-2aa569319031"]], "TableText",ExpressionUUID->
-     "cea68cb3-7894-44af-bce7-fbbd1358f4cb"], Cell[
+     "35991ef7-a812-4d7a-8086-2c21661db1c8"]], "TableText",ExpressionUUID->
+     "5be23271-8f54-446c-878b-b68e30adc353"], Cell[
     "the number of circles through each vertex", "TableText",ExpressionUUID->
-     "b5fd79d8-bd8f-4fee-8e02-a1bed91a9e18"]}
-  }]], "2ColumnTableMod",ExpressionUUID->"f624abae-1df7-4e18-8e5f-\
-26eef44f9b4d"],
+     "c8642cf7-6132-4b9c-84ea-98d7ae3fb485"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "50009b25-4809-4f14-aa84-688ef8fbdf0c"], Cell[TextData[Cell[
+    BoxData["\"\<EdgeDensity\>\""], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "97d51665-9176-472f-a6d9-9254b7294faf"]], "TableText",ExpressionUUID->
+     "273b1645-9b49-4786-9eea-69b8436c845c"], Cell["\<\
+the number of traversals of each directed edge in the orientations used by \
+the carrier\
+\>", "TableText",ExpressionUUID->"c370a967-b3cf-467a-9ef9-75d83bd2c1a2"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "218b2329-8587-4b3c-984a-fca7348e10c0"], Cell[TextData[Cell[
+    BoxData["\"\<Faithful\>\""], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "80d3d8fe-083e-4732-a2f4-cf664c84cb17"]], "TableText",ExpressionUUID->
+     "32ca1bdb-1328-4a94-abf8-e6745bfffe4f"], Cell[TextData[{
+     Cell[BoxData["True"], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "cc6efce9-9dde-467d-a8dc-17cc8a14e138"],
+     " for a valid center and band"
+    }], "TableText",ExpressionUUID->"188b48fa-1c3f-4ec9-bcdf-b49f21789b02"]}
+  }]], "2ColumnTableMod",ExpressionUUID->"3822ba91-71c2-478c-ba9a-\
+a2d6ff374b5e"],
 
 Cell[TextData[{
- "The circles of the band of ",
- StyleBox["p", "TI"],
- " that pass through ",
- StyleBox["p", "TI"],
- " are the closed arc ",
+ "The usual closing copy has label ",
  Cell[BoxData[
-  RowBox[{
-   TemplateBox[{
-     Cell[
-      TextData["InfraArc"]], 
-     "paclet:WolframInstitute/InfraGeometry/ref/InfraArc", 
-     "WolframInstitute/InfraGeometry Package Symbol"},
-    "PackageLink",
-    BaseStyle->"InlineFormula"], "[", 
-   RowBox[{
-    StyleBox["c", "TI"], ",", " ", 
-    RowBox[{"{", 
-     StyleBox["p", "TI"], "}"}]}], "]"}]], "InlineFormula",
+  RowBox[{"{", 
+   RowBox[{"x", ",", " ", 
+    RowBox[{"3", "/", "2"}]}], "}"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "3b80d02e-6758-4589-87a7-17079c57b7e4"],
- ". ",
+  "24f1e6bd-ce44-470d-bf6c-eef83d8dd4ec"],
+ ". If the substrate already has that vertex, the carrier wraps the label \
+again until the copy is distinct."
+}], "Notes",ExpressionUUID->"47c7c388-3908-48ac-9f17-e9bade4627a0"],
+
+Cell[TextData[{
+ "When the ball one step beyond the band is a full square-lattice diamond, a \
+shortest separating cycle meets the four coordinate rays and has length at \
+least ",
+ StyleBox["8r", "TI"],
+ ", where ",
+ StyleBox["r", "TI"],
+ " is the inner integer radius. For a band at least two layers wide, the \
+cycles attaining equality consist of four monotone paths between consecutive \
+axial vertices. Their directed acyclic graph gives counts and densities \
+without listing all the cycles. The implementation checks the lattice \
+neighborhood from adjacency and distances. On other substrates it searches \
+cycles in order of length, retains every separator at the first successful \
+length, and opens each of these cycles into a path. This general search can \
+take exponential time."
+}], "Notes",ExpressionUUID->"8c60ce82-4a18-48cf-adf2-9b057a2b9f67"],
+
+Cell[TextData[{
  Cell[BoxData[
   TemplateBox[{
     Cell[
@@ -237,9 +255,11 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "4b6eef4e-adab-4552-aa42-04bb1cab5539"],
- " asks for circles through several given points."
-}], "Notes",ExpressionUUID->"ec19f1dc-6586-415e-b221-04e526f5eaca"],
+  "c52b7910-3585-4e6e-9ac5-ca0a63557271"],
+ " minimizes the cycle length after prescribing vertices that the cycle must \
+contain. Filtering an existing circle family by incidence keeps its original \
+minimum length."
+}], "Notes",ExpressionUUID->"75685e06-6fc8-4fbd-b20e-bf24ed45de44"],
 
 Cell[TextData[{
  "In an ",
@@ -251,7 +271,7 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "8a4a3dca-060e-4390-91c2-783d06969ffd"],
+  "c53d4f62-d978-4923-8fb4-d4872b343ff8"],
  ", ",
  Cell[BoxData[
   RowBox[{
@@ -266,48 +286,48 @@ Cell[TextData[{
     StyleBox["c", "TI"], ",", " ", 
     StyleBox["r", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "9e296234-5fc0-414f-9d8e-36a3395c072e"],
+  "994107f5-efdb-4e3b-8c54-c3bcb7b3a8fd"],
  " is the circle about the point ",
  StyleBox["c", "TI"],
  "."
-}], "Notes",ExpressionUUID->"ae3d4b50-f0bc-4af0-ba08-7db67e0c8190"],
+}], "Notes",ExpressionUUID->"dc2143ab-2e12-4fb2-83f9-d0d240fd7d39"],
 
-Cell["Corresponding notions in the classical axiom systems:", "Notes",ExpressionUUID->"ea2076d4-0793-417b-851b-f6f5fb79be88"],
+Cell["Corresponding notions in the classical axiom systems:", "Notes",ExpressionUUID->"f7acc205-d753-4130-8d2b-a4a7c90ca470"],
 
 Cell[BoxData[GridBox[{
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "92758692-febb-46ed-a65f-9b1c05194b3b"], Cell["System", "TableText",
-     FontWeight->Bold,ExpressionUUID->"544f7e52-9775-4a8d-8321-bfa22ca73596"],
+     "10464894-9b8f-4570-9c33-145fee460f60"], Cell["System", "TableText",
+     FontWeight->Bold,ExpressionUUID->"df33817d-4242-4246-8d09-f87b75bed781"],
      Cell["Name", "TableText",
-     FontWeight->Bold,ExpressionUUID->"4a08e237-5803-4ef5-8a1c-1df22e39fc0c"],
+     FontWeight->Bold,ExpressionUUID->"0c4f45fa-2b0c-42b4-90a7-bffffbb92264"],
      Cell["Statement", "TableText",
-     FontWeight->Bold,ExpressionUUID->"85ebd5de-c2fe-449a-990b-bf78f64f1acf"]},
+     FontWeight->Bold,ExpressionUUID->"a982fd8d-2c74-4a1f-8810-414e80e379c7"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "136560c4-39aa-4037-85da-11aeb4947164"], Cell[
+     "9ae654c8-a9f6-45fc-867e-3e74b32405d3"], Cell[
     "Euclid", "TableText",ExpressionUUID->
-     "16f20a2a-369a-44cb-a87c-b68a3ac068f8"], Cell[
+     "0d19fb3c-2a1a-4c99-b878-ba597efbbca0"], Cell[
     "Postulate 3", "TableText",ExpressionUUID->
-     "eaded159-fdd6-4b1f-a5ed-2b1ee5df29af"], Cell[
+     "a37f4438-a116-4607-a428-f19f7a5f18fe"], Cell[
     "To describe a circle with any centre and distance.", "TableText",
-     ExpressionUUID->"4becafd9-cc2c-4205-9878-264f53801a56"]},
+     ExpressionUUID->"e9c3f308-aaf8-4a54-9a7b-444b4cc28f9b"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "2fe45878-558c-4057-8fd5-3277c98ab549"], Cell[
+     "1fee3a71-1346-46f5-83d4-810b79348978"], Cell[
     "Hilbert", "TableText",ExpressionUUID->
-     "7eb49979-89c9-4355-b695-55d6fc0488d0"], Cell[
+     "59f4a28a-e152-41a0-8373-6e5bc39e5330"], Cell[
     "(not primitive)", "TableText",ExpressionUUID->
-     "04846ca8-25d1-4820-8e81-fc486efb1b41"], Cell[
+     "ef1b53e3-8a7f-4dfa-b24b-d75d775c4550"], Cell[
     "Circles are defined from congruence.", "TableText",ExpressionUUID->
-     "f11b76a3-d630-4a22-9322-d6c20e6ad8cf"]},
+     "ad9c9a54-7f38-436e-ab27-cd1bc4e027f8"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "a7a033a7-3d64-4541-97da-77f4f5c8a780"], Cell[
+     "ba6de8ba-7278-423c-8ecc-897bac28a6a5"], Cell[
     "Tarski", "TableText",ExpressionUUID->
-     "2aa7b910-e757-40f5-8875-c2e3928359d3"], Cell[
+     "7f1df9dd-9207-4145-95b4-5376c458ae55"], Cell[
     "Equidistance", "TableText",ExpressionUUID->
-     "a748cc18-394b-4c34-ae8c-9f9ea24c8019"], Cell["\<\
+     "aba9d975-5231-4e15-80e3-82e130ac793e"], Cell["\<\
 The points at a fixed distance from a centre, from the congruence relation.\
-\>", "TableText",ExpressionUUID->"b4239b75-54c3-4675-9282-e14b12b91ec8"]}
-  }]], "3ColumnTableMod",ExpressionUUID->"83d8645b-dcca-43da-bba2-\
-d4daeaa8c797"]
+\>", "TableText",ExpressionUUID->"bcf12712-7b89-4c4d-90bb-f4ef25022860"]}
+  }]], "3ColumnTableMod",ExpressionUUID->"1c1ad21f-74d6-4627-b953-\
+135fa1106d2c"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -336,7 +356,7 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "754aad5d-7367-4fb2-8810-cde1df0b7b4a"],
+  "1f4a0423-6b4b-4aff-a538-b0d5c03b4fcd"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -346,7 +366,7 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "c73d7306-9037-41e2-8515-51e32b76f7c9"],
+  "9ba8cb15-ca01-402a-bc98-457b95987367"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -356,7 +376,7 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "c6938565-3b2a-4fcc-a44e-8a513bbf57ce"],
+  "bd6630c1-a0c0-4367-bfd0-1069223413ac"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -366,7 +386,7 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "7d8b3490-41ba-4ea8-8b76-7d1ae8438d0d"],
+  "8df013b9-d60e-40a5-909a-13aff76a0a9c"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -376,8 +396,8 @@ Cell[TextData[{
     "WolframInstitute/InfraGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "60851198-f7e5-486f-ac2e-cf404f05e773"]
-}], "SeeAlso",ExpressionUUID->"656f3c0b-4d3b-4ba4-8ab5-faf4111c4e60"]
+  "cb6ab56f-127f-423f-b9d1-1214e5253054"]
+}], "SeeAlso",ExpressionUUID->"0cc5eb08-76a8-4352-8e38-0f000feab461"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -404,8 +424,8 @@ Cell[TextData[Cell[BoxData[
   BaseStyle->"Link",
   ButtonData->
    "paclet:WolframInstitute/InfraGeometry/guide/EuclideanInfrageometry"]], \
-"InlineFormula",ExpressionUUID->"6bcc4598-9e01-4e4c-8a8d-b2d4e0eee90a"]], \
-"MoreAbout",ExpressionUUID->"38dd9b96-d227-46ea-825c-46e190548191"]
+"InlineFormula",ExpressionUUID->"4df5fde0-3e5e-437f-8427-61fca95ddf15"]], \
+"MoreAbout",ExpressionUUID->"c748cf0f-70b0-42b5-a4de-31e517ea7d9e"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -467,7 +487,7 @@ Cell[BoxData[
 Cell["\<\
 The circles of the band {3, 4} about the centre, on the square grid and on \
 the square mesh:\
-\>", "ExampleText",ExpressionUUID->"70b67168-2b06-4a92-9cab-3e60bd1a5ce2"],
+\>", "ExampleText",ExpressionUUID->"8a2a194d-a2d9-4d6e-9125-2e78c7776da9"],
 
 Cell[CellGroupData[{
 
@@ -502,7 +522,7 @@ Cell[BoxData[
        RowBox[{"\"\<SquareGridGraph\>\"", ",", 
         " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]}]], "Input",\
 
- CellLabel->"In[1]:= ",ExpressionUUID->"0f36b398-3885-4ab5-b9bb-c47bbf879b64"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"ab0c1dcf-5987-47d1-964c-076aab65df79"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -3063,12 +3083,12 @@ K0F0RFSdXj+zDJP4N/eeeMI=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-319.52160000000003`, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"dafc525c-7293-44a7-84fd-7701e0fa54a8"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"31421bff-6dd9-488a-9be6-dd1cbca9d705"]
 }, Open  ]],
 
 Cell["\<\
 Their number and length. The grid has one circle, the mesh many:\
-\>", "ExampleText",ExpressionUUID->"41544237-0d6f-4ecc-9c76-0e181d0cb2a7"],
+\>", "ExampleText",ExpressionUUID->"585ea73c-4d9e-4204-b4ce-c9952b9d54a5"],
 
 Cell[CellGroupData[{
 
@@ -3102,7 +3122,7 @@ Cell[BoxData[
      RowBox[{"{", 
       RowBox[{"\"\<SquareGridGraph\>\"", ",", 
        " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"05ebbcf6-c181-45ee-a4cf-6852d3cadbcd"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"5c300fab-a7cd-4b4a-823f-c4a5dbc591cd"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -3116,10 +3136,10 @@ Cell[BoxData[
      RowBox[{"\<\"Cardinality\"\>", "\[Rule]", "14"}], ",", 
      RowBox[{"\<\"Length\"\>", "\[Rule]", "21"}]}], "\[RightAssociation]"}]}],
    "}"}]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"a58bda88-6c92-4b38-b8d7-a5bb87014960"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"29a15075-5bc2-487e-8fbb-64e0d19e8f96"]
 }, Open  ]],
 
-Cell["One circle of the mesh, drawn as a closed walk:", "ExampleText",ExpressionUUID->"2fe65536-5fa5-4bd1-85d4-33ad6c412e35"],
+Cell["One circle of the mesh, drawn as a closed walk:", "ExampleText",ExpressionUUID->"1813e332-83de-4d44-b39b-eef436fbfd17"],
 
 Cell[CellGroupData[{
 
@@ -3158,7 +3178,7 @@ Cell[BoxData[
        " ", "c"}], "}"}], ",", " ", 
      RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
   "]"}]], "Input",
- CellLabel->"In[3]:= ",ExpressionUUID->"ccd24534-1239-4139-87f4-493efab12afb"],
+ CellLabel->"In[3]:= ",ExpressionUUID->"f91ca5b6-3597-4273-95e1-3e13cfacf68b"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -4145,7 +4165,7 @@ KdwX6T/EiJ4yHTHhP60/ZoTnTOg/oHpdSIkq5z84dP/p/5zmP19IwdzmX+k/
   FormatType->TraditionalForm,
   FrameTicks->None,
   ImageSize->Medium]], "Output",
- CellLabel->"Out[3]= ",ExpressionUUID->"b691571d-ae9d-4d1e-96e0-f178626c5559"]
+ CellLabel->"Out[3]= ",ExpressionUUID->"d765040a-42da-4757-8a4a-d5ba8dc11f82"]
 }, Open  ]]
 }, Open  ]],
 
@@ -4178,7 +4198,7 @@ Cell[BoxData[
 Cell["\<\
 The shell of radius 3 alone. It carries no circle on the grid and one on the \
 mesh:\
-\>", "ExampleText",ExpressionUUID->"27de78e8-cb2a-4720-a3ca-b6d262875f7c"],
+\>", "ExampleText",ExpressionUUID->"6ea15e61-ebd7-4fc5-8593-64cc4c836a0d"],
 
 Cell[CellGroupData[{
 
@@ -4220,7 +4240,7 @@ Cell[BoxData[
        RowBox[{"\"\<SquareGridGraph\>\"", ",", 
         " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]}]], "Input",\
 
- CellLabel->"In[1]:= ",ExpressionUUID->"0661feb3-2eaf-4759-ac95-72d3dc2f5045"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"5c1e34fc-2f8e-4e5b-b324-cc5f93a0e148"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -5998,13 +6018,13 @@ gMIA1z8ghuD1S67nP2kzgekx2Nw/JCC66auZ6D+rFvl47/vgP39NSuNj/+k/
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-332.9262500000001, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"0141e700-cff3-4a88-b125-1cd40d2f65e1"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"2826de63-d1c6-47b2-ba70-a36f3238640f"]
 }, Open  ]],
 
 Cell["\<\
 A thicker band gives more circles. On the grid the band {2, 4} carries 16 \
 circles of length 16, each edge drawn by the number of circles through it:\
-\>", "ExampleText",ExpressionUUID->"bc2bd90e-817d-4021-8796-d01daa2e1823"],
+\>", "ExampleText",ExpressionUUID->"252e059b-1e07-48ff-9ad9-13c2cec94ed1"],
 
 Cell[CellGroupData[{
 
@@ -6043,7 +6063,7 @@ Cell[BoxData[
         "]"}]}], ",", " ", 
      RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
   "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"fc727bce-addc-4331-89d5-0cf1a4143309"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"1480a2e0-3e0c-489b-9fe2-b2c9916abd7d"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -7037,7 +7057,7 @@ v/rvTHbP7LU9cm7mpC+1o6v/jnvuXtlje+Ocfrk8AR3NT+Y=
         RowBox[{"\"Cardinality\"", "\[Rule]", "16"}], ",", 
         RowBox[{"\"Length\"", "\[Rule]", "16"}]}], "\[RightAssociation]"}], 
     TraditionalForm]]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"00345594-c31c-4c3a-a42b-2188a177e0f6"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"1e7e68d2-1c8e-402e-baee-de2fff3d9f87"]
 }, Open  ]]
 }, Open  ]],
 
@@ -7085,7 +7105,7 @@ Cell[TextData[{
  " circles, of length ",
  StyleBox["8r", "TI"],
  ":"
-}], "ExampleText",ExpressionUUID->"45c37dab-f338-4822-a510-24a9b1ba4c79"],
+}], "ExampleText",ExpressionUUID->"8744de0d-d7fc-4162-98b0-a5d51ce41b8c"],
 
 Cell[CellGroupData[{
 
@@ -7136,7 +7156,7 @@ Cell[BoxData[
      RowBox[{"{", 
       RowBox[{"r", ",", " ", "1", ",", " ", "5"}], "}"}]}], "]"}]}], 
   "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"f6673c6e-47b3-4783-ad05-43d6199f6a98"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"95d99806-5b14-4851-a02d-272f85ab741b"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -7152,14 +7172,14 @@ Cell[BoxData[
    RowBox[{"{", 
     RowBox[{"1", ",", "65536", ",", "65536", ",", "40"}], "}"}]}], 
   "}"}]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"d18189d5-9292-4a01-9b26-beb0adf1cb38"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"d6fd4bab-d006-438e-9fd1-7747d78b75c2"]
 }, Open  ]],
 
 Cell[TextData[{
  "Every circle separates: without it, the vertices still joined to ",
  StyleBox["c", "TI"],
  " lie within distance 3, inside the band {3, 4}:"
-}], "ExampleText",ExpressionUUID->"1d793ff0-72dc-481b-8028-11dde7c0ecaa"],
+}], "ExampleText",ExpressionUUID->"711dbe31-4ca7-4efc-9cd6-80b9b6310215"],
 
 Cell[CellGroupData[{
 
@@ -7201,21 +7221,21 @@ Cell[BoxData[
             RowBox[{"{", 
              RowBox[{"3", ",", " ", "4"}], "}"}]}], "]"}], ",", " ", "All"}], 
          "]"}]}], "}"}]}], "]"}]}]}], "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"33bd519d-2538-4883-91dd-539790b8c377"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"6b26aad0-7657-4fcc-b358-847b796fd559"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"2", ",", "3"}], "}"}]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"ce974353-10a1-4913-bc1b-7dc436825f49"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"efe1b341-991a-4012-aeb0-1ef0e6311f7f"]
 }, Open  ]],
 
 Cell[TextData[{
- "The members of the closed arc through ",
+ "On this square mesh, compare the closed arc through ",
  StyleBox["p", "TI"],
- " are the circles through ",
+ " with the circles in the band that pass through ",
  StyleBox["p", "TI"],
  ":"
-}], "ExampleText",ExpressionUUID->"383e24a2-1ae7-40bf-8284-7e150e355dcc"],
+}], "ExampleText",ExpressionUUID->"4d8f92ce-55e9-435e-a3b6-1edd31465f7a"],
 
 Cell[CellGroupData[{
 
@@ -7266,10 +7286,10 @@ Cell[BoxData[
          RowBox[{"MemberQ", "[", 
           RowBox[{"#", ",", " ", "p"}], "]"}], " ", "&"}]}], "]"}]}], 
      "]"}]}]}], "]"}]], "Input",
- CellLabel->"In[3]:= ",ExpressionUUID->"890a1fa5-d50e-481e-aa20-ad65c785cd5b"],
+ CellLabel->"In[3]:= ",ExpressionUUID->"cbd200e6-7de0-4d9a-bbff-24e511e602a6"],
 
 Cell[BoxData["True"], "Output",
- CellLabel->"Out[3]= ",ExpressionUUID->"719db9b8-291b-42ba-b25b-9325a6b23c74"]
+ CellLabel->"Out[3]= ",ExpressionUUID->"4a369019-6ec4-4216-8f37-d7802ace646d"]
 }, Open  ]]
 }, Open  ]],
 
@@ -7344,7 +7364,7 @@ Cell["WolframInstitute`InfraGeometry`", "Categorization",
  CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
 
 Cell["WolframInstitute/InfraGeometry/ref/InfraCircle", "Categorization",
- CellLabel->"URI",ExpressionUUID->"7131b4d7-bff0-4f50-9914-7caa40a82011"]
+ CellLabel->"URI",ExpressionUUID->"814f558b-c000-4b1c-810a-8158fda8152b"]
 }, Closed]],
 
 Cell["Keywords", "KeywordsSection",
@@ -7396,14 +7416,14 @@ ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
 (*CellTagsOutline
 CellTagsIndex->{
  "ExtendedExamples"->{
-  Cell[203432, 4153, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+  Cell[205074, 4173, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
    CellTags->"ExtendedExamples",
    CellID->533848431]}
  }
 *)
 (*CellTagsIndex
 CellTagsIndex->{
- {"ExtendedExamples", 362979, 7397}
+ {"ExtendedExamples", 364658, 7417}
  }
 *)
 (*NotebookFileOutline
@@ -7411,134 +7431,136 @@ Notebook[{
 Cell[CellGroupData[{
 Cell[576, 22, 109, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
  CellID->1224892054],
-Cell[688, 25, 1527, 47, 70, "Usage",ExpressionUUID->"752572c0-04fd-4bc8-bfea-7734e7768c14"],
-Cell[2218, 74, 474, 14, 70, "Notes",ExpressionUUID->"77b13609-0b5a-47de-9fd4-2fbee5eea8c4"],
-Cell[2695, 90, 387, 8, 70, "Notes",ExpressionUUID->"b9858153-c740-497d-b6b3-71f71dea2444"],
-Cell[3085, 100, 460, 15, 70, "Notes",ExpressionUUID->"73342d84-d164-42e9-9701-f9b90edef421"],
-Cell[3548, 117, 1246, 32, 70, "Notes",ExpressionUUID->"51c850dd-2844-4abb-a468-4d863b3fc073"],
-Cell[4797, 151, 2829, 56, 70, "2ColumnTableMod",ExpressionUUID->"f624abae-1df7-4e18-8e5f-26eef44f9b4d"],
-Cell[7629, 209, 1065, 32, 70, "Notes",ExpressionUUID->"ec19f1dc-6586-415e-b221-04e526f5eaca"],
-Cell[8697, 243, 927, 29, 70, "Notes",ExpressionUUID->"ae3d4b50-f0bc-4af0-ba08-7db67e0c8190"],
-Cell[9627, 274, 125, 0, 70, "Notes",ExpressionUUID->"ea2076d4-0793-417b-851b-f6f5fb79be88"],
-Cell[9755, 276, 1824, 33, 70, "3ColumnTableMod",ExpressionUUID->"83d8645b-dcca-43da-bba2-d4daeaa8c797"]
+Cell[688, 25, 1527, 47, 70, "Usage",ExpressionUUID->"a57d0773-6a6f-4a73-b623-1044de3c1bbe"],
+Cell[2218, 74, 474, 14, 70, "Notes",ExpressionUUID->"06770e06-74b6-479a-9b08-1dcc4a312e45"],
+Cell[2695, 90, 387, 8, 70, "Notes",ExpressionUUID->"6d7c541a-4863-45f7-b095-baeeceaa06cb"],
+Cell[3085, 100, 460, 15, 70, "Notes",ExpressionUUID->"ab62550c-c25d-4afc-993d-0c952b2b9317"],
+Cell[3548, 117, 1246, 32, 70, "Notes",ExpressionUUID->"8c3dc63b-58a6-40ff-ab06-dc70f3ed31a6"],
+Cell[4797, 151, 3648, 66, 70, "2ColumnTableMod",ExpressionUUID->"3822ba91-71c2-478c-ba9a-a2d6ff374b5e"],
+Cell[8448, 219, 432, 10, 70, "Notes",ExpressionUUID->"47c7c388-3908-48ac-9f17-e9bade4627a0"],
+Cell[8883, 231, 862, 15, 70, "Notes",ExpressionUUID->"8c60ce82-4a18-48cf-adf2-9b057a2b9f67"],
+Cell[9748, 248, 588, 13, 70, "Notes",ExpressionUUID->"75685e06-6fc8-4fbd-b20e-bf24ed45de44"],
+Cell[10339, 263, 927, 29, 70, "Notes",ExpressionUUID->"dc2143ab-2e12-4fb2-83f9-d0d240fd7d39"],
+Cell[11269, 294, 125, 0, 70, "Notes",ExpressionUUID->"f7acc205-d753-4130-8d2b-a4a7c90ca470"],
+Cell[11397, 296, 1824, 33, 70, "3ColumnTableMod",ExpressionUUID->"1c1ad21f-74d6-4627-b953-135fa1106d2c"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[11616, 314, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
+Cell[13258, 334, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
  CellID->1559318232],
-Cell[12078, 329, 1816, 50, 70, "SeeAlso",ExpressionUUID->"656f3c0b-4d3b-4ba4-8ab5-faf4111c4e60"]
+Cell[13720, 349, 1816, 50, 70, "SeeAlso",ExpressionUUID->"0cc5eb08-76a8-4352-8e38-0f000feab461"]
 }, Open  ]],
-Cell[13909, 382, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
+Cell[15551, 402, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
  CellID->792424486],
 Cell[CellGroupData[{
-Cell[14369, 398, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
+Cell[16011, 418, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
  CellID->38303248],
-Cell[14488, 401, 321, 6, 70, "MoreAbout",ExpressionUUID->"38dd9b96-d227-46ea-825c-46e190548191"]
+Cell[16130, 421, 321, 6, 70, "MoreAbout",ExpressionUUID->"c748cf0f-70b0-42b5-a4de-31e517ea7d9e"]
 }, Open  ]],
-Cell[14824, 410, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
+Cell[16466, 430, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
  CellID->47113304],
 Cell[CellGroupData[{
-Cell[15320, 427, 531, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5",
+Cell[16962, 447, 531, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5",
  CellID->1718580883],
-Cell[15854, 443, 276, 4, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502",
+Cell[17496, 463, 276, 4, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502",
  CellID->1969679695]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[16167, 452, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
+Cell[17809, 472, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
  CellID->880084151],
-Cell[16612, 466, 179, 3, 70, "ExampleText",ExpressionUUID->"70b67168-2b06-4a92-9cab-3e60bd1a5ce2"],
+Cell[18254, 486, 179, 3, 70, "ExampleText",ExpressionUUID->"8a2a194d-a2d9-4d6e-9125-2e78c7776da9"],
 Cell[CellGroupData[{
-Cell[16816, 473, 1213, 31, 70, "Input",ExpressionUUID->"0f36b398-3885-4ab5-b9bb-c47bbf879b64"],
-Cell[18032, 506, 128866, 2559, 70, "Output",ExpressionUUID->"dafc525c-7293-44a7-84fd-7701e0fa54a8"]
+Cell[18458, 493, 1213, 31, 70, "Input",ExpressionUUID->"ab0c1dcf-5987-47d1-964c-076aab65df79"],
+Cell[19674, 526, 128866, 2559, 70, "Output",ExpressionUUID->"31421bff-6dd9-488a-9be6-dd1cbca9d705"]
 }, Open  ]],
-Cell[146913, 3068, 150, 2, 70, "ExampleText",ExpressionUUID->"41544237-0d6f-4ecc-9c76-0e181d0cb2a7"],
+Cell[148555, 3088, 150, 2, 70, "ExampleText",ExpressionUUID->"585ea73c-4d9e-4204-b4ce-c9952b9d54a5"],
 Cell[CellGroupData[{
-Cell[147088, 3074, 1176, 30, 70, "Input",ExpressionUUID->"05ebbcf6-c181-45ee-a4cf-6852d3cadbcd"],
-Cell[148267, 3106, 516, 12, 70, "Output",ExpressionUUID->"a58bda88-6c92-4b38-b8d7-a5bb87014960"]
+Cell[148730, 3094, 1176, 30, 70, "Input",ExpressionUUID->"5c300fab-a7cd-4b4a-823f-c4a5dbc591cd"],
+Cell[149909, 3126, 516, 12, 70, "Output",ExpressionUUID->"29a15075-5bc2-487e-8fbb-64e0d19e8f96"]
 }, Open  ]],
-Cell[148798, 3121, 125, 0, 70, "ExampleText",ExpressionUUID->"2fe65536-5fa5-4bd1-85d4-33ad6c412e35"],
+Cell[150440, 3141, 125, 0, 70, "ExampleText",ExpressionUUID->"1813e332-83de-4d44-b39b-eef436fbfd17"],
 Cell[CellGroupData[{
-Cell[148948, 3125, 1351, 35, 70, "Input",ExpressionUUID->"ccd24534-1239-4139-87f4-493efab12afb"],
-Cell[150302, 3162, 53081, 985, 70, "Output",ExpressionUUID->"b691571d-ae9d-4d1e-96e0-f178626c5559"]
+Cell[150590, 3145, 1351, 35, 70, "Input",ExpressionUUID->"f91ca5b6-3597-4273-95e1-3e13cfacf68b"],
+Cell[151944, 3182, 53081, 985, 70, "Output",ExpressionUUID->"d765040a-42da-4757-8a4a-d5ba8dc11f82"]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[203432, 4153, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+Cell[205074, 4173, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
  CellTags->"ExtendedExamples",
  CellID->533848431],
 Cell[CellGroupData[{
-Cell[203944, 4170, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
+Cell[205586, 4190, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
  CellID->1293636265],
-Cell[204189, 4177, 170, 3, 70, "ExampleText",ExpressionUUID->"27de78e8-cb2a-4720-a3ca-b6d262875f7c"],
+Cell[205831, 4197, 170, 3, 70, "ExampleText",ExpressionUUID->"6ea15e61-ebd7-4fc5-8593-64cc4c836a0d"],
 Cell[CellGroupData[{
-Cell[204384, 4184, 1521, 38, 70, "Input",ExpressionUUID->"0661feb3-2eaf-4759-ac95-72d3dc2f5045"],
-Cell[205908, 4224, 98106, 1776, 70, "Output",ExpressionUUID->"0141e700-cff3-4a88-b125-1cd40d2f65e1"]
+Cell[206026, 4204, 1521, 38, 70, "Input",ExpressionUUID->"5c1e34fc-2f8e-4e5b-b324-cc5f93a0e148"],
+Cell[207550, 4244, 98106, 1776, 70, "Output",ExpressionUUID->"2826de63-d1c6-47b2-ba70-a36f3238640f"]
 }, Open  ]],
-Cell[304029, 6003, 236, 3, 70, "ExampleText",ExpressionUUID->"bc2bd90e-817d-4021-8796-d01daa2e1823"],
+Cell[305671, 6023, 236, 3, 70, "ExampleText",ExpressionUUID->"252e059b-1e07-48ff-9ad9-13c2cec94ed1"],
 Cell[CellGroupData[{
-Cell[304290, 6010, 1359, 35, 70, "Input",ExpressionUUID->"fc727bce-addc-4331-89d5-0cf1a4143309"],
-Cell[305652, 6047, 45059, 992, 70, "Output",ExpressionUUID->"00345594-c31c-4c3a-a42b-2188a177e0f6"]
+Cell[305932, 6030, 1359, 35, 70, "Input",ExpressionUUID->"1480a2e0-3e0c-489b-9fe2-b2c9916abd7d"],
+Cell[307294, 6067, 45059, 992, 70, "Output",ExpressionUUID->"1e7e68d2-1c8e-402e-baee-de2fff3d9f87"]
 }, Open  ]]
 }, Open  ]],
-Cell[350738, 7043, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
+Cell[352380, 7063, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
  CellID->1020263627],
-Cell[351006, 7050, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
+Cell[352648, 7070, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
  CellID->2061341341],
-Cell[351253, 7057, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
+Cell[352895, 7077, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
  CellID->258228157],
 Cell[CellGroupData[{
-Cell[351526, 7066, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
+Cell[353168, 7086, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
  CellID->2123667759],
-Cell[351788, 7073, 361, 14, 70, "ExampleText",ExpressionUUID->"45c37dab-f338-4822-a510-24a9b1ba4c79"],
+Cell[353430, 7093, 361, 14, 70, "ExampleText",ExpressionUUID->"8744de0d-d7fc-4162-98b0-a5d51ce41b8c"],
 Cell[CellGroupData[{
-Cell[352174, 7091, 1870, 47, 70, "Input",ExpressionUUID->"f6673c6e-47b3-4783-ad05-43d6199f6a98"],
-Cell[354047, 7140, 554, 14, 70, "Output",ExpressionUUID->"d18189d5-9292-4a01-9b26-beb0adf1cb38"]
+Cell[353816, 7111, 1870, 47, 70, "Input",ExpressionUUID->"95d99806-5b14-4851-a02d-272f85ab741b"],
+Cell[355689, 7160, 554, 14, 70, "Output",ExpressionUUID->"d6fd4bab-d006-438e-9fd1-7747d78b75c2"]
 }, Open  ]],
-Cell[354616, 7157, 232, 4, 70, "ExampleText",ExpressionUUID->"1d793ff0-72dc-481b-8028-11dde7c0ecaa"],
+Cell[356258, 7177, 232, 4, 70, "ExampleText",ExpressionUUID->"711dbe31-4ca7-4efc-9cd6-80b9b6310215"],
 Cell[CellGroupData[{
-Cell[354873, 7165, 1496, 38, 70, "Input",ExpressionUUID->"33bd519d-2538-4883-91dd-539790b8c377"],
-Cell[356372, 7205, 152, 3, 70, "Output",ExpressionUUID->"ce974353-10a1-4913-bc1b-7dc436825f49"]
+Cell[356515, 7185, 1496, 38, 70, "Input",ExpressionUUID->"6b26aad0-7657-4fcc-b358-847b796fd559"],
+Cell[358014, 7225, 152, 3, 70, "Output",ExpressionUUID->"efe1b341-991a-4012-aeb0-1ef0e6311f7f"]
 }, Open  ]],
-Cell[356539, 7211, 211, 6, 70, "ExampleText",ExpressionUUID->"383e24a2-1ae7-40bf-8284-7e150e355dcc"],
+Cell[358181, 7231, 248, 6, 70, "ExampleText",ExpressionUUID->"4d8f92ce-55e9-435e-a3b6-1edd31465f7a"],
 Cell[CellGroupData[{
-Cell[356775, 7221, 1819, 47, 70, "Input",ExpressionUUID->"890a1fa5-d50e-481e-aa20-ad65c785cd5b"],
-Cell[358597, 7270, 110, 1, 70, "Output",ExpressionUUID->"719db9b8-291b-42ba-b25b-9325a6b23c74"]
+Cell[358454, 7241, 1819, 47, 70, "Input",ExpressionUUID->"cbd200e6-7de0-4d9a-bbff-24e511e602a6"],
+Cell[360276, 7290, 110, 1, 70, "Output",ExpressionUUID->"4a369019-6ec4-4216-8f37-d7802ace646d"]
 }, Open  ]]
 }, Open  ]],
-Cell[358734, 7275, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
+Cell[360413, 7295, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
  CellID->1305812373],
-Cell[358989, 7282, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
+Cell[360668, 7302, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
  CellID->1653164318],
-Cell[359249, 7289, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
+Cell[360928, 7309, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
  CellID->589267740]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[359535, 7299, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
+Cell[361214, 7319, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
  CellID->311882160],
-Cell[359648, 7302, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
+Cell[361327, 7322, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
  CellID->341476719],
 Cell[CellGroupData[{
-Cell[360149, 7318, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
+Cell[361828, 7338, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
  CellID->1755438392],
-Cell[360637, 7333, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
+Cell[362316, 7353, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
  CellID->686433507],
-Cell[360774, 7337, 158, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
+Cell[362453, 7357, 158, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
  CellID->605800465],
-Cell[360935, 7341, 155, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
+Cell[362614, 7361, 155, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
  CellID->468444828],
-Cell[361093, 7345, 146, 1, 70, "Categorization",ExpressionUUID->"7131b4d7-bff0-4f50-9914-7caa40a82011"]
+Cell[362772, 7365, 146, 1, 70, "Categorization",ExpressionUUID->"814f558b-c000-4b1c-810a-8158fda8152b"]
 }, Closed]],
-Cell[361254, 7349, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
+Cell[362933, 7369, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
  CellID->477174294],
 Cell[CellGroupData[{
-Cell[361389, 7354, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
+Cell[363068, 7374, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
  CellID->1872225408],
-Cell[361512, 7357, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
+Cell[363191, 7377, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
  CellID->1562036412],
-Cell[361664, 7361, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
+Cell[363343, 7381, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
  CellID->158391909],
-Cell[361804, 7365, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
+Cell[363483, 7385, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
  CellID->1360575930],
-Cell[361943, 7369, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
+Cell[363622, 7389, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
  CellID->793782254]
 }, Closed]]
 }, Open  ]]
