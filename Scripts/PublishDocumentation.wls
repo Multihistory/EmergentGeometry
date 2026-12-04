@@ -32,19 +32,30 @@ unresolvedLinks[ notebook_Notebook, urls_Association ] :=
         ( archeLinkQ[ uri ] && ! KeyExistsQ[ urls, archeLinkKey[ uri ] ] ) :> uri, Infinity ],
     Cases[ notebook,
       HoldPattern[ ButtonData -> uri_String ] /;
+        ( archeLinkQ[ uri ] && ! KeyExistsQ[ urls, archeLinkKey[ uri ] ] ) :> uri, Infinity ],
+    Cases[ notebook,
+      HoldPattern[ ButtonData -> { URL[ uri_String ], _ } ] /;
         ( archeLinkQ[ uri ] && ! KeyExistsQ[ urls, archeLinkKey[ uri ] ] ) :> uri, Infinity ]
   ]
 
-rewriteLinks[ notebook_Notebook, urls_Association ] :=
+webHyperlink[ label_, url_String ] :=
+  TemplateBox[ { Replace[ label, Cell[ TextData[ text_String ], ___ ] :> text ], url }, "HyperlinkURL" ]
+
+rewriteLinks[ notebook_Notebook, urls_Association, indexURL_String ] :=
   notebook /. {
-    TemplateBox[ { label_, uri_String, rest___ }, style_, options___ ] /; StringStartsQ[ uri, "paclet:" ] :>
+    Cell[ _, "AnchorBarGrid", ___ ] :>
+      Cell[ TextData[ Cell[ BoxData[ webHyperlink[ "ArcheGeometry documentation", indexURL ] ], "InlineFormula" ] ], "Text" ],
+    link : TemplateBox[ { label_, uri_String, ___ }, _, ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
       With[ { url = cloudLink[ uri, urls ] },
-        If[ StringQ[ url ], TemplateBox[ { label, { URL[ url ], None }, url }, style, options ],
-          TemplateBox[ { label, uri, rest }, style, options ] ]
+        If[ StringQ[ url ], webHyperlink[ label, url ], link ]
       ],
-    HoldPattern[ ButtonData -> uri_String ] /; StringStartsQ[ uri, "paclet:" ] :>
+    link : ButtonBox[ label_, ___, HoldPattern[ ButtonData -> uri_String ], ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
       With[ { url = cloudLink[ uri, urls ] },
-        ButtonData -> If[ StringQ[ url ], { URL[ url ], None }, uri ]
+        If[ StringQ[ url ], webHyperlink[ label, url ], link ]
+      ],
+    link : ButtonBox[ label_, ___, HoldPattern[ ButtonData -> { URL[ uri_String ], _ } ], ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
+      With[ { url = cloudLink[ uri, urls ] },
+        If[ StringQ[ url ], webHyperlink[ label, url ], link ]
       ]
   }
 
@@ -96,7 +107,7 @@ KeyValueMap[
     With[ { missing = unresolvedLinks[ notebook, urls ] },
       If[ missing =!= {}, fail[ "Unresolved ArcheGeometry links in " <> key <> ": " <> StringRiffle[ missing, ", " ] ] ]
     ];
-    If[ unresolvedLinks[ rewriteLinks[ notebook, urls ], <||> ] =!= {},
+    If[ unresolvedLinks[ rewriteLinks[ notebook, urls, indexURL ], <||> ] =!= {},
       fail[ "Could not translate all ArcheGeometry links in " <> key ] ]
   ],
   pages
@@ -111,7 +122,7 @@ If[ Head[ $CloudRootDirectory ] =!= CloudObject ||
 
 KeyValueMap[
   { key, file } |-> With[ {
-      deployed = CloudDeploy[ rewriteLinks[ Import[ file, "NB" ], urls ],
+      deployed = CloudDeploy[ rewriteLinks[ Import[ file, "NB" ], urls, indexURL ],
         CloudObject[ urls[ key ] ], Permissions -> "Public" ]
     },
     If[ Head[ deployed ] =!= CloudObject, fail[ "Could not deploy " <> key ] ];
