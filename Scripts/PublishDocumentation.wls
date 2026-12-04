@@ -11,15 +11,15 @@ documentationPages[ root_String ] :=
     <| "guide" -> "Guides", "tutorial" -> "Tutorials", "ref" -> "ReferencePages/Symbols" |>
   ]
 
-archeLinkQ[ uri_String ] :=
-  StringStartsQ[ uri, "paclet:ArcheGeometry/" ]
+protoLinkQ[ uri_String ] :=
+  StringStartsQ[ uri, "paclet:ProtoGeometry/" ]
 
-archeLinkKey[ uri_String ] :=
-  First @ StringSplit[ StringDelete[ uri, StartOfString ~~ "paclet:ArcheGeometry/" ], "#" ]
+protoLinkKey[ uri_String ] :=
+  First @ StringSplit[ StringDelete[ uri, StartOfString ~~ "paclet:ProtoGeometry/" ], "#" ]
 
 cloudLink[ uri_String, urls_Association ] :=
   Which[
-    archeLinkQ[ uri ], urls[ archeLinkKey[ uri ] ],
+    protoLinkQ[ uri ], urls[ protoLinkKey[ uri ] ],
     StringMatchQ[ uri, "paclet:" ~~ ( "ref" | "guide" | "tutorial" ) ~~ "/" ~~ __ ],
       "https://reference.wolfram.com/language/" <> StringDelete[ uri, StartOfString ~~ "paclet:" ] <> ".html",
     True, Missing[ "ExternalPaclet" ]
@@ -29,22 +29,36 @@ unresolvedLinks[ notebook_Notebook, urls_Association ] :=
   DeleteDuplicates @ Join[
     Cases[ notebook,
       TemplateBox[ { _, uri_String, ___ }, _, ___ ] /;
-        ( archeLinkQ[ uri ] && ! KeyExistsQ[ urls, archeLinkKey[ uri ] ] ) :> uri, Infinity ],
+        ( protoLinkQ[ uri ] && ! KeyExistsQ[ urls, protoLinkKey[ uri ] ] ) :> uri, Infinity ],
     Cases[ notebook,
       HoldPattern[ ButtonData -> uri_String ] /;
-        ( archeLinkQ[ uri ] && ! KeyExistsQ[ urls, archeLinkKey[ uri ] ] ) :> uri, Infinity ]
+        ( protoLinkQ[ uri ] && ! KeyExistsQ[ urls, protoLinkKey[ uri ] ] ) :> uri, Infinity ],
+    Cases[ notebook,
+      HoldPattern[ ButtonData -> { URL[ uri_String ], _ } ] /;
+        ( protoLinkQ[ uri ] && ! KeyExistsQ[ urls, protoLinkKey[ uri ] ] ) :> uri, Infinity ]
   ]
 
-rewriteLinks[ notebook_Notebook, urls_Association ] :=
+webHyperlink[ label_, url_String ] :=
+  TemplateBox[ { Replace[ label, Cell[ TextData[ text_String ], ___ ] :> text ], url }, "HyperlinkURL" ]
+
+webLinkButton[ label_, url_String ] :=
+  ButtonBox[ label, BaseStyle -> "Hyperlink", ButtonData -> { URL[ url ], None }, ButtonNote -> url ]
+
+rewriteLinks[ notebook_Notebook, urls_Association, indexURL_String ] :=
   notebook /. {
-    TemplateBox[ { label_, uri_String, rest___ }, style_, options___ ] /; StringStartsQ[ uri, "paclet:" ] :>
+    Cell[ _, "AnchorBarGrid", ___ ] :>
+      Cell[ TextData[ Cell[ BoxData[ webHyperlink[ "ProtoGeometry documentation", indexURL ] ], "InlineFormula" ] ], "Text" ],
+    link : TemplateBox[ { label_, uri_String, ___ }, _, ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
       With[ { url = cloudLink[ uri, urls ] },
-        If[ StringQ[ url ], TemplateBox[ { label, { URL[ url ], None }, url }, style, options ],
-          TemplateBox[ { label, uri, rest }, style, options ] ]
+        If[ StringQ[ url ], webHyperlink[ label, url ], link ]
       ],
-    HoldPattern[ ButtonData -> uri_String ] /; StringStartsQ[ uri, "paclet:" ] :>
+    link : ButtonBox[ label_, ___, HoldPattern[ ButtonData -> uri_String ], ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
       With[ { url = cloudLink[ uri, urls ] },
-        ButtonData -> If[ StringQ[ url ], { URL[ url ], None }, uri ]
+        If[ StringQ[ url ], webLinkButton[ label, url ], link ]
+      ],
+    link : ButtonBox[ label_, ___, HoldPattern[ ButtonData -> { URL[ uri_String ], _ } ], ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
+      With[ { url = cloudLink[ uri, urls ] },
+        If[ StringQ[ url ], webLinkButton[ label, url ], link ]
       ]
   }
 
@@ -52,8 +66,8 @@ documentationIndex[ urls_Association ] :=
   StringJoin[
     "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
-    "<title>ArcheGeometry documentation</title></head><body>",
-    "<h1>ArcheGeometry documentation</h1>",
+    "<title>ProtoGeometry documentation</title></head><body>",
+    "<h1>ProtoGeometry documentation</h1>",
     "<p><a href=\"https://github.com/Multihistory/EmergentGeometry\">Emergent Geometry repository</a></p>",
     KeyValueMap[
       { kind, title } |-> StringJoin[
@@ -75,7 +89,7 @@ If[ Length[ args ] != 2 || ! MemberQ[ { "--check", "--publish" }, Last[ args ] ]
 
 build = ExpandFileName[ First[ args ] ];
 info = PacletObject[ File[ build ] ];
-If[ info[ "Name" ] =!= "ArcheGeometry", fail[ "Expected the built ArcheGeometry paclet." ] ];
+If[ info[ "Name" ] =!= "ProtoGeometry", fail[ "Expected the built ProtoGeometry paclet." ] ];
 docRoot = FileNameJoin[ { build, "Documentation", "English" } ];
 If[ ! DirectoryQ[ FileNameJoin[ { docRoot, "Index" } ] ],
   fail[ "The documentation index is missing. Use the directory produced by PacletBuild." ] ];
@@ -83,7 +97,7 @@ pages = documentationPages[ docRoot ];
 If[ pages === <||> || ! AllTrue[ Keys[ pages ], StringMatchQ[ ( "guide" | "tutorial" | "ref" ) ~~ "/" ~~ WordCharacter.. ] ],
   fail[ "Expected built guides, tutorials, and references with symbol-style filenames." ] ];
 
-base = "https://www.wolframcloud.com/obj/hajek_pavel/ArcheGeometry/Documentation";
+base = "https://www.wolframcloud.com/obj/hajek_pavel/ProtoGeometry/Documentation";
 urls = AssociationMap[ key |-> base <> "/" <> key <> ".nb", Keys[ pages ] ];
 indexURL = base <> "/index.html";
 indexDocument = documentationIndex[ urls ];
@@ -94,10 +108,10 @@ KeyValueMap[
   { key, file } |-> With[ { notebook = Import[ file, "NB" ] },
     If[ Head[ notebook ] =!= Notebook, fail[ "Could not read " <> file ] ];
     With[ { missing = unresolvedLinks[ notebook, urls ] },
-      If[ missing =!= {}, fail[ "Unresolved ArcheGeometry links in " <> key <> ": " <> StringRiffle[ missing, ", " ] ] ]
+      If[ missing =!= {}, fail[ "Unresolved ProtoGeometry links in " <> key <> ": " <> StringRiffle[ missing, ", " ] ] ]
     ];
-    If[ unresolvedLinks[ rewriteLinks[ notebook, urls ], <||> ] =!= {},
-      fail[ "Could not translate all ArcheGeometry links in " <> key ] ]
+    If[ unresolvedLinks[ rewriteLinks[ notebook, urls, indexURL ], <||> ] =!= {},
+      fail[ "Could not translate all ProtoGeometry links in " <> key ] ]
   ],
   pages
 ];
@@ -107,11 +121,11 @@ If[ Last[ args ] === "--check", Exit[ 0 ] ];
 CloudConnect[];
 If[ Head[ $CloudRootDirectory ] =!= CloudObject ||
     StringTrim[ First[ $CloudRootDirectory ], "/" ] =!= "https://www.wolframcloud.com/obj/hajek_pavel",
-  fail[ "Connect to the Wolfram Cloud account that owns the ArcheGeometry documentation URL." ] ];
+  fail[ "Connect to the Wolfram Cloud account that owns the ProtoGeometry documentation URL." ] ];
 
 KeyValueMap[
   { key, file } |-> With[ {
-      deployed = CloudDeploy[ rewriteLinks[ Import[ file, "NB" ], urls ],
+      deployed = CloudDeploy[ rewriteLinks[ Import[ file, "NB" ], urls, indexURL ],
         CloudObject[ urls[ key ] ], Permissions -> "Public" ]
     },
     If[ Head[ deployed ] =!= CloudObject, fail[ "Could not deploy " <> key ] ];

@@ -1,0 +1,1057 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Proto Fiber Bundles", "GuideTitle",
+ CellID->942062912,ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3"],
+
+Cell[TextData[StyleBox["Reviewed by Pavel Hajek on 25 October 2026.", "TI"]], \
+"GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "Fiber bundles are ",
+ StyleBox["minimal models of fibrations on graphs",
+  FontWeight->"Bold"],
+ ". Unlike lattice gauge theory, which usually uses continuous or discrete \
+labels for parallel transport on edges and gauge transformations at vertices, \
+fiber bundles operate with ",
+ StyleBox["unlabeled graphs",
+  FontWeight->"Bold"],
+ " and a vertex projection, and all structure is derived from the fibers and \
+their connectivity."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "It turns out that there are natural minimal models of ",
+ StyleBox["sections, connections and holonomy",
+  FontWeight->"Bold"],
+ ", and that certain natural properties make sense even at the ",
+ StyleBox["graph level",
+  FontWeight->"Bold"],
+ ", where all the information is specified by binary vertex connectivity and \
+the projection. We have to relax some conditions because the objects are \
+generally only partially defined. Surprisingly, many constructions still \
+work, and whether they are globally defined becomes a separate question. We \
+also build ",
+ StyleBox["scale dependence",
+  FontWeight->"Bold"],
+ " into our construction to study different properties at different observer \
+scales."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "We use inert objects such as ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ProtoFiberedGraph"]],
+     "paclet:ProtoGeometry/ref/ProtoFiberedGraph",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    StyleBox["projection", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f344efde-61c9-484f-96bb-84032124cfca"],
+ ". ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomProtoSection"]],
+     "paclet:ProtoGeometry/ref/RandomProtoSection",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["fib", "TI"], ",", " ", 
+    StyleBox["partial", "TI"], ",", " ", 
+    StyleBox["k", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "014cc18a-19e4-4080-b320-c9efee319338"],
+ " samples sections extending a prescribed partial section, and ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomProtoConnection"]],
+     "paclet:ProtoGeometry/ref/RandomProtoConnection",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["fib", "TI"], ",", " ", 
+    StyleBox["k", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "45da1ab7-8c69-48aa-80cb-b110c66008f4"],
+ " samples complete connections. ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ProtoHolonomy"]],
+     "paclet:ProtoGeometry/ref/ProtoHolonomy",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["fib", "TI"], ",", " ", 
+    StyleBox["connection", "TI"], ",", " ", 
+    StyleBox["loop", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4b83b5c9-ad33-4778-b4d3-0853bf7e126e"],
+ " gives the map from a fiber to itself obtained by transport around a closed \
+base walk."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "There are many natural examples of fibered graphs. For example, a connected \
+",
+ StyleBox["directed graph can be seen as a fibered graph over a path graph",
+  FontWeight->"Bold"],
+ " when coordinatized by shortest-path distance from its set of sources. In \
+ProtoAnalysis, such graphs are viewed as \"puffed\" real lines. ",
+ StyleBox["Graph coordinatization",
+  FontWeight->"Bold"],
+ " - assigning labels to vertices based on natural choices and constructions, \
+such as shortest-path projections onto a chosen set of orthogonal paths - \
+gives another set of examples. When coordinatization is based on observer \
+chains, as in the Wolfram Physics Project, fibers can be understood as ",
+ StyleBox["internal degrees of freedom",
+  FontWeight->"Bold"],
+ ", which are not visible to mechanical observers."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "There are natural constructions of ",
+ StyleBox["tangent and cotangent fiber bundles",
+  FontWeight->"Bold"],
+ " at a given observer scale r: ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ProtoTangentBundle"]],
+     "paclet:ProtoGeometry/ref/ProtoTangentBundle",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    StyleBox["r", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "7e39e6fb-1c27-444c-ab71-1b594d79eb8a"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ProtoCotangentBundle"]],
+     "paclet:ProtoGeometry/ref/ProtoCotangentBundle",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    StyleBox["r", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0177622e-ecde-4441-bdaf-b309053c6211"],
+ ". These can be used to define graph analogues of a ",
+ StyleBox["Levi-Civita connection",
+  FontWeight->"Bold"],
+ " and a ",
+ StyleBox["canonical 1-form",
+  FontWeight->"Bold"],
+ ", respectively. Whereas the canonical 1-form is an exact construction with \
+a unique result, the Levi-Civita connection need not be uniquely defined. We \
+also distinguish between rays, which take into account the internal \"webbing\
+\" of the fibers, and their endpoints, called ",
+ StyleBox["displacements",
+  FontWeight->"Bold"],
+ ". These give different bundles related by a bundle morphism."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "We expect our constructions to converge to the corresponding objects in a \
+suitable ",
+ StyleBox["Gromov-Hausdorff limit",
+  FontWeight->"Bold"],
+ " along sequences of graphs obtained by subdivision. We also want to show \
+how graphs obtained by expansive rewriting give rise to space and continuous \
+notions when aggregated at large observer scales."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "GuideFunctionsSection",
+ CellID->1866139230,ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774"],
+
+Cell[CellGroupData[{
+
+Cell["Fibered graphs", "GuideFunctionsSubsection",ExpressionUUID->"bc064972-213e-45d8-8636-75c2bc4798b1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraph"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraph",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2609f0e4-7db5-4066-8c50-afa7456eb527"],
+ " \[LongDash] ",
+ "the total graph and its projection, as an inert object"
+}], "GuideText",ExpressionUUID->"d525de3a-cbbc-4a4b-8be7-dcc23494c6c5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoTotalSpace"]],
+    "paclet:ProtoGeometry/ref/ProtoTotalSpace",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c1905b04-0b0b-4cb1-81e9-2624af148411"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoProjection"]],
+    "paclet:ProtoGeometry/ref/ProtoProjection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1a2971d0-400d-4346-a89e-ee0a0c33132e"],
+ " \[LongDash] ",
+ "the total graph and the projection association"
+}], "GuideText",ExpressionUUID->"501c14dd-cac6-4ba4-89fa-138033d4fe23"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoBaseSpace"]],
+    "paclet:ProtoGeometry/ref/ProtoBaseSpace",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "13717282-df63-45c5-b64f-87f20bbd2d4b"],
+ " \[LongDash] ",
+ "the reconstructed base, including isolated projection values"
+}], "GuideText",ExpressionUUID->"100f3377-e3a1-4e03-b18e-1637c36a3fcf"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiber"]],
+    "paclet:ProtoGeometry/ref/ProtoFiber",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ef0ec3ba-28c0-4e7b-b81e-186ac77cdc15"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFibers"]],
+    "paclet:ProtoGeometry/ref/ProtoFibers",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d7ef5ffc-07e5-4959-afba-6b9c52f928d8"],
+ " \[LongDash] ",
+ "the induced graph over one base vertex or every base vertex"
+}], "GuideText",ExpressionUUID->"cbd30e68-239d-41e6-b59d-d0a6f91e73ef"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomProtoFiberedGraph"]],
+    "paclet:ProtoGeometry/ref/RandomProtoFiberedGraph",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "191e49d2-ebe3-4d58-a34d-1b23ab368221"],
+ " \[LongDash] ",
+ "nonempty fibers and transverse edges under explicit property and count \
+constraints"
+}], "GuideText",ExpressionUUID->"2d10d86b-6789-427c-8410-bb19f6fb2c46"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoEdgeLiftMultiplicity"]],
+    "paclet:ProtoGeometry/ref/ProtoEdgeLiftMultiplicity",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "49d1b058-b25a-4dee-83c2-8681288378d8"],
+ " \[LongDash] ",
+ "the transverse neighbour count at every total vertex over every adjacent \
+base vertex"
+}], "GuideText",ExpressionUUID->"ce0f6168-e23f-4b24-bae7-85c1d7314b2f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphQ"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "cc0a12c8-1eb5-4f01-af2a-6138a4fbed98"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoEqualFiberSizesQ"]],
+    "paclet:ProtoGeometry/ref/ProtoEqualFiberSizesQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b66a9886-91e1-46e9-803f-866e1df5ce76"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoIsomorphicFibersQ"]],
+    "paclet:ProtoGeometry/ref/ProtoIsomorphicFibersQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ff8a76de-7cc5-499c-b452-03d72dd08e6c"]
+}], "GuideText",ExpressionUUID->"0332d736-6fe6-448d-ac3c-859942f90140"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFibrationQ"]],
+    "paclet:ProtoGeometry/ref/ProtoFibrationQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "35eb7b6e-7e36-49aa-a2ab-6ab5b9e3fe85"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoAtMostOneEdgeLiftQ"]],
+    "paclet:ProtoGeometry/ref/ProtoAtMostOneEdgeLiftQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "9ca62a5b-9c7c-4a17-bdc8-496ade1f4d3a"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoUniqueEdgeLiftingQ"]],
+    "paclet:ProtoGeometry/ref/ProtoUniqueEdgeLiftingQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c38f500b-0b07-4987-9b86-edd66747a351"]
+}], "GuideText",ExpressionUUID->"3434614b-4036-44b8-862f-74274eb324b7"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberBundleQ"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberBundleQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "417a2b28-9faa-466f-a63e-4ac283417026"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCoveringQ"]],
+    "paclet:ProtoGeometry/ref/ProtoCoveringQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3aa9c017-4789-49b6-919b-d45fb4f0dadd"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoBundleMorphismQ"]],
+    "paclet:ProtoGeometry/ref/ProtoBundleMorphismQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4a0b4428-49cf-473c-95aa-7f49c8628178"]
+}], "GuideText",ExpressionUUID->"d0bee8a0-272d-45d1-920f-ea75d8f37045"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Sections", "GuideFunctionsSubsection",ExpressionUUID->"64645f34-7113-4894-bc74-26192766ac96"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoSection"]],
+    "paclet:ProtoGeometry/ref/ProtoSection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "cede39f0-7a15-4250-8657-7cf29ff5f54d"],
+ " \[LongDash] ",
+ "an inert right inverse on a chosen base domain"
+}], "GuideText",ExpressionUUID->"adcecf88-a6be-44b3-913d-b15ba69f929e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomProtoSection"]],
+    "paclet:ProtoGeometry/ref/RandomProtoSection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c25623d8-a923-44c8-8c08-0baede6d9c1d"],
+ " \[LongDash] ",
+ "sample a section, restrict its domain or extend prescribed values"
+}], "GuideText",ExpressionUUID->"a892fcb7-0d80-4444-943d-8a9b3c07d0ed"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoContinuousSectionQ"]],
+    "paclet:ProtoGeometry/ref/ProtoContinuousSectionQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "6b9939cb-c648-4010-8926-bd10ee903ad3"],
+ " \[LongDash] ",
+ "test adjacency preservation on the section's domain"
+}], "GuideText",ExpressionUUID->"2be5849e-9540-48fa-9188-82d038048a87"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoParallelSectionQ"]],
+    "paclet:ProtoGeometry/ref/ProtoParallelSectionQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "7bf7d513-d379-4bdc-a6cc-cc3fd408deb1"],
+ " \[LongDash] ",
+ "test agreement with a selected complete connection"
+}], "GuideText",ExpressionUUID->"26a31ab2-1516-4978-9a1d-d5ae793b972a"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoSectionQ"]],
+   "paclet:ProtoGeometry/ref/ProtoSectionQ",
+   "ProtoGeometry Package Symbol"},
+  "PackageLink",
+  BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+ TaggingRules->{
+  "PageType" -> 
+   "Function"},ExpressionUUID->"430531c8-f6cf-447b-b02b-a4c5356e68e4"]], \
+"GuideText",ExpressionUUID->"0e958ce0-5916-49c2-aa2c-847fd11cae81"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Connections and transport", "GuideFunctionsSubsection",ExpressionUUID->"5390fb4c-af66-447d-a737-8326441c558e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoConnection"]],
+    "paclet:ProtoGeometry/ref/ProtoConnection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "5999428d-85d1-45fa-8835-c945b89fe384"],
+ " \[LongDash] ",
+ "an inert selection of transverse edges"
+}], "GuideText",ExpressionUUID->"7d2ae40e-6676-48a9-8938-63d6b4fd1fd8"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomProtoConnection"]],
+    "paclet:ProtoGeometry/ref/RandomProtoConnection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "92257beb-bbb3-498e-a927-595e6b95b68c"],
+ " \[LongDash] ",
+ "select complete perfect matchings over every base edge"
+}], "GuideText",ExpressionUUID->"49bf185a-3709-4f3b-8c5d-fad44aa76122"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoHorizontalLift"]],
+    "paclet:ProtoGeometry/ref/ProtoHorizontalLift",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "86327dbf-3d93-49f3-927e-703ff0315cc7"],
+ " \[LongDash] ",
+ "the unique ordered lift from a specified starting vertex"
+}], "GuideText",ExpressionUUID->"69bdb6f2-41c7-41ac-973d-aa5dd9fb5c7b"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoParallelTransport"]],
+    "paclet:ProtoGeometry/ref/ProtoParallelTransport",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "8520dabf-2b83-473e-9bd8-65637463847c"],
+ " \[LongDash] ",
+ "the induced fiber bijection along a base walk"
+}], "GuideText",ExpressionUUID->"f5e3bf03-1a47-4554-a0d7-cffec0389130"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoHolonomy"]],
+    "paclet:ProtoGeometry/ref/ProtoHolonomy",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "02891bae-dece-4175-9027-23484782fce8"],
+ " \[LongDash] ",
+ "the fiber permutation around a closed walk"
+}], "GuideText",ExpressionUUID->"51aa3c69-39e0-4a36-a44f-1307a5db216a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoTrivialMonodromyQ"]],
+    "paclet:ProtoGeometry/ref/ProtoTrivialMonodromyQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "dabe4b25-c7ba-46a3-a282-1e785ba7326b"],
+ " \[LongDash] ",
+ "test trivial global monodromy over all base cycles"
+}], "GuideText",ExpressionUUID->"3faf6c95-a741-47d7-b421-aed1b3649fa6"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoConnectionQ"]],
+    "paclet:ProtoGeometry/ref/ProtoConnectionQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "7a4b40ab-4d5b-40cf-9766-d794958ed0e1"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["PermutationCycles", FontSlant -> "Italic"]]], 
+    "paclet:ref/PermutationCycles"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "7114e936-da41-49a1-8b09-71f7837458f9"],
+ " (WL)"
+}], "GuideText",ExpressionUUID->"59503b4b-a939-417e-840f-813e2435f6d4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Visualization", "GuideFunctionsSubsection",ExpressionUUID->"d8f1a334-c8b2-4688-8688-1fff29dcbc4c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1bbf1e4a-6f30-4b0e-babe-24059b5ef84d"],
+ " \[LongDash] ",
+ "highlight sections, connections, walks and fiber graphs in circular, \
+three-dimensional or total-layout views"
+}], "GuideText",ExpressionUUID->"4d53ad39-9d58-4646-a563-6cdb846a532e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphViewer"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphViewer",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4db50105-3870-480c-b259-137c2ab009fc"],
+ " \[LongDash] ",
+ "inspect fibers, section values and connections by hovering over the total \
+and base graphs"
+}], "GuideText",ExpressionUUID->"79cfe13d-ca1d-4724-bd04-d13e0b8001ac"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoSubstrateHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoSubstrateHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "478595e8-5939-40b6-953e-62fcf072a47c"],
+ " \[LongDash] ",
+ "highlight ordinary objects on the total graph"
+}], "GuideText",ExpressionUUID->"021bf8d7-a5db-44b7-9da6-2580c22d2d26"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Experimental models", "GuideFunctionsSubsection",ExpressionUUID->"29e8668f-3ca8-40d1-a283-06e87f34e875"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoRays"]],
+    "paclet:ProtoGeometry/ref/ProtoRays",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "78d1d5a0-55bc-4960-a37f-4869d4b405fc"],
+ " \[LongDash] ",
+ "geodesic rays of a fixed length"
+}], "GuideText",ExpressionUUID->"76007a10-680c-4996-8849-9569d30fb831"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoTangentBundle"]],
+    "paclet:ProtoGeometry/ref/ProtoTangentBundle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f2188c64-f153-49fb-8948-0455025bf4a6"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCotangentBundle"]],
+    "paclet:ProtoGeometry/ref/ProtoCotangentBundle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4ccbb41f-f13c-44a8-92fa-472c4bc4a079"],
+ " \[LongDash] ",
+ "rays over their initial vertices and reversed rays over their terminal \
+vertices"
+}], "GuideText",ExpressionUUID->"d4af9bf2-0c16-4384-917e-b991aae7ed91"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoDisplacementBundle"]],
+    "paclet:ProtoGeometry/ref/ProtoDisplacementBundle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fec631b7-6f98-44b1-b0f9-aa69fe2bcf28"],
+ " \[LongDash] ",
+ "pairs of base vertices at a fixed distance"
+}], "GuideText",ExpressionUUID->"f6f6307e-1d29-4edf-9cab-c517f4d97094"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoBundleMorphism"]],
+    "paclet:ProtoGeometry/ref/ProtoBundleMorphism",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "480994a3-db7e-493e-bc9c-e939bd99e522"],
+ " \[LongDash] ",
+ "natural maps between these particular models"
+}], "GuideText",ExpressionUUID->"b3976cc1-1ada-4501-8530-931a36c48c29"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedSubstrate"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedSubstrate",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1d6b464f-36f3-418a-83e7-bcba16aaec30"],
+ " \[LongDash] ",
+ "a catalogue of products, coverings, branched examples and geometric models"
+}], "GuideText",ExpressionUUID->"271e033a-65ae-4f21-b735-7eb7742575db"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomProtoFibration"]],
+    "paclet:ProtoGeometry/ref/RandomProtoFibration",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ca1dcbe7-596d-4ca9-8047-b128e5d628d5"],
+ " \[LongDash] ",
+ "a random fibered graph with cyclic-width horizontal bands"
+}], "GuideText",ExpressionUUID->"b1a54c47-0b36-4f1b-b8ce-ef56a8836ce4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindProtoLeviCivitaConnection"]],
+    "paclet:ProtoGeometry/ref/FindProtoLeviCivitaConnection",
+     "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "0a0dae98-abee-453a-aa3b-16df69bc3618"],
+ " \[LongDash] ",
+ "metric-selected partial matchings of a displacement model"
+}], "GuideText",ExpressionUUID->"0e1a7b61-2435-4ab4-a91e-45d7c8c0a1ef"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoHolonomyAngle"]],
+    "paclet:ProtoGeometry/ref/ProtoHolonomyAngle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "99e5b26a-714d-4cb8-ab8d-4a1307ac0b0f"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCovariantDerivative"]],
+    "paclet:ProtoGeometry/ref/ProtoCovariantDerivative",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fac7487e-10fb-46f8-bd28-6ef378c853d0"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCanonicalOneForm"]],
+    "paclet:ProtoGeometry/ref/ProtoCanonicalOneForm",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4233c6a3-2dbf-4c3a-bb5d-178f4f99501c"],
+ " \[LongDash] ",
+ "metric measurements in that model"
+}], "GuideText",ExpressionUUID->"03b12992-1947-48d4-a65c-4cdc41d58f13"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Tech Notes", "GuideTutorialsSection",
+ CellID->415694126,ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoBundles"]],
+   "paclet:ProtoGeometry/tutorial/ProtoBundles"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"34fbc090-1f20-4e3c-a402-f318aab8ddb5"]], \
+"GuideTutorial",
+ CellID->806871991,ExpressionUUID->"c8d52b1f-06c5-4db0-bd0a-f386b59efcef"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ExperimentalProtoBundles"]],
+   "paclet:ProtoGeometry/tutorial/ExperimentalProtoBundles"},
+  
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"c4bf14d3-f953-457c-b19f-952c86dedb42"]], \
+"GuideTutorial",
+ CellID->806871991,ExpressionUUID->"c8d52b1f-06c5-4db0-bd0a-f386b59efcef"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "GuideMoreAboutSection",
+ CellChangeTimes->{{3.8430423939366693`*^9, 3.843042395176153*^9}},
+ CellID->23220180,ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["EuclideanProtoGeometry"]],
+   "paclet:ProtoGeometry/guide/EuclideanProtoGeometry"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"f99ebad8-14d3-43b3-a04c-163fe617d410"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["RiemannianProtoGeometry"]],
+   "paclet:ProtoGeometry/guide/RiemannianProtoGeometry"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"25ce927e-98e5-4a07-8dc6-1bf54731082b"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoTopology"]],
+   "paclet:ProtoGeometry/guide/ProtoTopology"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"85f7c1ae-eef4-4f0e-a69a-2a4073710f93"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoAnalysis"]],
+   "paclet:ProtoGeometry/guide/ProtoAnalysis"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"27246ec0-a75e-4e2e-b221-5dbba0a51afb"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoSubstrates"]],
+   "paclet:ProtoGeometry/guide/ProtoSubstrates"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"8ca6912b-0ad4-42a7-aacf-6872fceb8f06"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["Experimental"]], 
+   "paclet:ProtoGeometry/guide/Experimental"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"9c44d1d8-9c1f-457e-8105-13e12fb40ed4"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"]
+}, Open  ]],
+
+Cell["Related Links", "GuideRelatedLinksSection",
+ CellID->415694148,ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049"],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"8042be5c-0c76-46b3-86b4-3979f9a7592e"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"33838997-9c86-4f7e-a86c-465a8baa0509"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "f4a6f470-53c8-4e44-a786-272e7e70dce6"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b"],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475"],
+
+Cell["ProtoGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c"],
+
+Cell["ProtoGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e"],
+
+Cell["ProtoGeometry/guide/ProtoFiberBundles", \
+"Categorization",
+ CellLabel->"URI",ExpressionUUID->"dd4b3814-e108-424f-ad59-e254051737f0"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead"],
+
+Cell["fibration", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["fiber bundle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["fibered graph", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["base graph", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["fiber", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["tangent bundle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["displacement bundle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["section", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["connection", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["parallel transport", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["holonomy", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["Levi-Civita", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "ProtoFiberBundles", "context" ->
+    "ProtoGeometry`",
+    "keywords" -> {
+     "fibration", "fiber bundle", "fibered graph", "base graph", "fiber", 
+      "tangent bundle", "displacement bundle", "section", "connection", 
+      "parallel transport", "holonomy", "Levi-Civita"}, "summary" -> "", 
+    "paclet" -> "ProtoGeometry", "uri" ->
+    "ProtoGeometry/guide/ProtoFiberBundles", "type" ->
+    "Guide", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"4f3dd705-9635-4464-b348-9b4dec79eac8"
+]
+(* End of Notebook Content *)
