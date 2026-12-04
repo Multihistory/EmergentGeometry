@@ -41,6 +41,9 @@ unresolvedLinks[ notebook_Notebook, urls_Association ] :=
 webHyperlink[ label_, url_String ] :=
   TemplateBox[ { Replace[ label, Cell[ TextData[ text_String ], ___ ] :> text ], url }, "HyperlinkURL" ]
 
+webLinkButton[ label_, url_String ] :=
+  ButtonBox[ label, BaseStyle -> "Hyperlink", ButtonData -> { URL[ url ], None }, ButtonNote -> url ]
+
 rewriteLinks[ notebook_Notebook, urls_Association, indexURL_String ] :=
   notebook /. {
     Cell[ _, "AnchorBarGrid", ___ ] :>
@@ -51,11 +54,11 @@ rewriteLinks[ notebook_Notebook, urls_Association, indexURL_String ] :=
       ],
     link : ButtonBox[ label_, ___, HoldPattern[ ButtonData -> uri_String ], ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
       With[ { url = cloudLink[ uri, urls ] },
-        If[ StringQ[ url ], webHyperlink[ label, url ], link ]
+        If[ StringQ[ url ], webLinkButton[ label, url ], link ]
       ],
     link : ButtonBox[ label_, ___, HoldPattern[ ButtonData -> { URL[ uri_String ], _ } ], ___ ] /; StringStartsQ[ uri, "paclet:" ] :>
       With[ { url = cloudLink[ uri, urls ] },
-        If[ StringQ[ url ], webHyperlink[ label, url ], link ]
+        If[ StringQ[ url ], webLinkButton[ label, url ], link ]
       ]
   }
 
