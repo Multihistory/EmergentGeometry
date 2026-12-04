@@ -183,4 +183,51 @@ VerificationTest[
   TestID -> "ArcheSubstrateCode-pair-syntax"
 ]
 
+VerificationTest[
+  With[ { scene = ArcheScene[ PathGraph[ Range[ 3 ] ], { objectPoint }, { objectPoint == ArchePoint[ 1 ] } ] },
+    { RandomArcheSceneInstance[ scene, <| objectPoint -> 3 |> ],
+      RandomArcheSceneInstance[ scene, <| objectPoint -> 99 |> ],
+      RandomArcheSceneInstance[ scene, <| objectPoint -> 1 |>, "NextVertexFunction" -> ({} &) ][ "Parameters" ] } ],
+  { {}, {}, { objectPoint -> 1 } },
+  TestID -> "ArcheSceneObject-prebound-point-must-satisfy-construction"
+]
+
+VerificationTest[
+  With[ { scene = ArcheScene[ { objectPoint, objectEnd },
+      { { objectPoint, objectEnd } == ArcheSegment[ { 1, 2 }, { 3, 4 } ] } ] },
+    RandomArcheSceneInstance[ scene, CompleteGraph[ 4 ], All, <| objectPoint -> 1, objectEnd -> 2 |> ] ],
+  {},
+  TestID -> "ArcheSceneObject-fully-fixed-tuple-must-belong-to-family"
+]
+
+VerificationTest[
+  With[ { scene = ArcheScene[ PathGraph[ Range[ 3 ] ], { objectPoint, objectEnd },
+      { objectPoint == ArchePoint[ 1 ] } ] },
+    { RandomArcheSceneInstance[ scene ], RandomArcheSceneInstance[ scene, "Steps" -> 99 ],
+      RandomArcheSceneInstance[ scene, <| objectEnd -> 2 |> ][ "Parameters" ] } ],
+  { {}, {}, { objectPoint -> 1, objectEnd -> 2 } },
+  TestID -> "ArcheSceneObject-full-search-requires-external-parameters"
+]
+
+VerificationTest[
+  With[ { scene = ArcheScene[ PathGraph[ Range[ 3 ] ], { objectPoint, objectEnd, objectSegment },
+      { objectPoint == ArchePoint[ 1 ], ArcheSceneStep[ { objectEnd == ArchePoint[ 3 ] }, "end" ],
+        objectSegment == ArcheSegment[ objectPoint, objectEnd ] } ] },
+    { scene[ "Labels" ], RandomArcheSceneInstance[ scene, "Steps" -> 1 ][ "Parameters" ],
+      RandomArcheSceneInstance[ scene ][ "Parameters" ] } ],
+  { { None, "end", None }, { objectPoint -> 1 },
+    { objectPoint -> 1, objectEnd -> 3, objectSegment -> { 1, 2, 3 } } },
+  TestID -> "ArcheSceneObject-mixed-constructions-follow-written-steps"
+]
+
+VerificationTest[
+  { MatchQ[ ArcheScene[ { objectPoint }, { objectPoint == ArchePoint[ 1 ], objectPoint == ArchePoint[ 2 ] } ],
+      ArcheScene[ _List, _List ] ],
+    MatchQ[ ArcheScene[ { objectPoint, objectEnd },
+      { ArcheSceneStep[ { { objectPoint, objectEnd } == ArcheSegment[ 1, 2 ] } ], objectEnd == ArchePoint[ 3 ] } ],
+      ArcheScene[ _List, _List ] ] },
+  { True, True },
+  TestID -> "ArcheSceneObject-duplicate-and-overlapping-targets-remain-unevaluated"
+]
+
 EndTestSection[]

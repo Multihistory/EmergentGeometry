@@ -57,7 +57,7 @@ ArcheCylinder::usage = "ArcheCylinder[axis, r] is the cylinder ArcheTube[axis, r
 ArcheCone::usage = "ArcheCone[axis, slope] is the cone ArcheTube[axis, i |-> slope (i - 1), Method -> \"Sliced\"], apex First[axis] and a flat base.";
 ArcheSolidOfRevolution::usage = "ArcheSolidOfRevolution[axis, profile] is the solid ArcheTube[axis, profile, Method -> \"Sliced\"], the profile read at the nearest axis vertex; a band profile {r, r} is the surface.";
 
-ArcheCircle::usage = "ArcheCircle[c, r | {r, s}] is the family of circles around c in the band r <= d(c, v) <= s; its graph is the List of atoms of the unrolled band, the necklaces where that fails.";
+ArcheCircle::usage = "ArcheCircle[c, r | {r, s}] is the family of shortest separating cycles around c in the band r <= d(c, v) <= s; its \"Graph\" representation has one directed path per cycle.";
 ArcheCircleQ::usage = "ArcheCircleQ[graph, cycle] tests whether cycle is a cyclic edge chain whose vertex set is a metric shell.";
 
 ArcheArc::usage = "ArcheArc[c, {p1, ..., pk}] is the arc around c through the points, the geodesics of the band of the circle through p1; ArcheArc[c, {p, p}] is the closed arc, the circles through p. Option \"RadiusDelta\".";

@@ -353,3 +353,47 @@ VerificationTest[
 ]
 
 EndTestSection[]
+
+VerificationTest[
+  With[{g = PathGraph[Range[5]], obj = ArcheSegment[1, {2, 4}, 5]},
+    {RandomArcheSegment[g, obj, All], RandomArcheSegment[g, obj],
+     Values @ ArcheMeasurement[g, obj, {"Graph", "Cardinality", "Length", "VertexDensity", "EdgeDensity"}],
+     ArcheMemberQ[g, obj, {1, 2, 5}]}],
+  {{}, {}, {{}, 0, {}, <||>, <||>}, False},
+  TestID -> "ArcheSegment-interior-regions-have-no-independent-join"
+]
+
+VerificationTest[
+  With[{g = PathGraph[Range[5]], obj = ArcheSegment[{1, 2}, 3, {4, 5}]},
+    With[{members = RandomArcheSegment[g, obj, All]},
+      {members, ArcheMeasurement[g, obj, "Length"], AllTrue[members, ArcheMemberQ[g, obj, #] &],
+       ArcheMeasurement[g, obj, "VertexDensity"] === KeySort[Counts[Catenate[members]]]}]],
+  {{{2, 3, 4}}, 2, True, True},
+  TestID -> "ArcheSegment-regional-ends-share-a-concrete-interior-vertex"
+]
+
+VerificationTest[
+  With[{g = PathGraph[{{1, 2}, {2, 4}, {3, 5}}], obj = ArcheSegment[{1, 2}, {2, 4}, {3, 5}]},
+    RandomArcheSegment[g, obj, All]],
+  {{{1, 2}, {2, 4}, {3, 5}}},
+  TestID -> "ArcheSegment-list-valued-vertex-is-a-valid-interior-waypoint"
+]
+
+VerificationTest[
+  With[{g = PathGraph[Range[4]], obj = ArcheSegment[{1, 4}, {2, 3}]},
+    {Sort[RandomArcheSegment[g, obj, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> 17]],
+     RandomArcheSegment[g, obj, 3, "NextVertexFunction" -> RandomChoice],
+     Sort[RandomArcheSegment[g, obj, UpTo[3], "NextVertexFunction" -> RandomChoice]]}],
+  {{{1, 2}, {4, 3}}, {}, {{1, 2}, {4, 3}}},
+  TestID -> "RandomArcheSegment-samples-all-regional-sources-without-retries"
+]
+
+VerificationTest[
+  With[{g = CycleGraph[4], obj = ArcheSegment[1, 3, 1]},
+    With[{expected = Sort[RandomArcheSegment[g, obj, All]]},
+      {Length[expected], And @@ Table[
+         Sort[RandomArcheSegment[g, obj, 4, "NextVertexFunction" -> mode, RandomSeeding -> 8]] === expected,
+         {mode, {Automatic, RandomChoice}}]}]],
+  {4, True},
+  TestID -> "RandomArcheSegment-covers-every-pair-of-polyline-pieces-once"
+]

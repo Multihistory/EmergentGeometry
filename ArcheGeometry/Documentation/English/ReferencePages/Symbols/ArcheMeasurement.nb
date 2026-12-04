@@ -13,7 +13,7 @@ Cell["ArcheMeasurement", "ObjectName",
  CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"b23cf9ef-298f-4990-8e57-9ea330a3e517"],
+ Cell["   ", "ModInfo",ExpressionUUID->"c6bc7537-a1a9-4939-af3b-34daef142499"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -28,7 +28,7 @@ Cell[TextData[{
     StyleBox["obj", "TI"], ",", " ", 
     StyleBox["prop", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "6e489172-8c34-4489-926a-aeee623c61cc"],
+  "ca11e6a9-2f52-475c-a9f3-99239a9aafbc"],
  "\[LineSeparator]",
  "gives the property ",
  StyleBox["prop", "TI"],
@@ -38,7 +38,7 @@ Cell[TextData[{
  StyleBox["g", "TI"],
  ".",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"1ccc946d-68c9-4a1b-aa66-38255a85c422"],
+ Cell["   ", "ModInfo",ExpressionUUID->"0382a4c4-dc9a-4739-b969-1fe316ac8507"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -57,7 +57,7 @@ Cell[TextData[{
       StyleBox["prop2", "TI"], ",", " ", "\[Ellipsis]"}], "}"}]}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "6152122c-2af2-4252-b272-af8db73bdb21"],
+  "c89263c9-76fa-4b15-90e6-79081c7d6849"],
  "\[LineSeparator]",
  "gives an ",
  Cell[BoxData[
@@ -66,16 +66,16 @@ Cell[TextData[{
      TextData["Association"]], "paclet:ref/Association"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "2f829084-5443-4343-a71e-99136cc0c082"],
+  "fed62c65-828b-4d0c-bf23-31dc5ca04a5f"],
  " of several properties; ",
  Cell[BoxData["All"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "eaff9a43-448e-4d6f-bb41-48e6a0f199f0"],
+  "7930de8c-a1c0-47e3-91a7-ca6a222d6b92"],
  " in place of the list gives every property ",
  StyleBox["obj", "TI"],
  " has.",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"db6b1531-c50a-4333-9f16-a9b99fec5732"],
+ Cell["   ", "ModInfo",ExpressionUUID->"f547e9c1-f800-4d69-944c-527e16e85a9a"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -93,11 +93,11 @@ Cell[TextData[{
       StyleBox["obj2", "TI"], ",", " ", "\[Ellipsis]"}], "}"}], ",", " ", 
     StyleBox["prop", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "826a0907-5c24-40f7-85b9-8ab220300324"],
+  "a3a2b7e7-a757-4b42-95bd-fee6fe28badf"],
  "\[LineSeparator]",
  "gives the property of each object.",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"b420f2d9-37a8-4bd0-a985-e0a02e69af63"],
+ Cell["   ", "ModInfo",ExpressionUUID->"bebc0b2a-a0c8-49dc-9ff9-96ebca80b203"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -115,14 +115,14 @@ Cell[TextData[{
       StyleBox["v2", "TI"], ",", " ", "\[Ellipsis]"}], "}"}], ",", " ", 
     StyleBox["prop", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "7b56aedd-5788-4a4c-9cb7-14c75dfd5123"],
+  "57be5e9e-6847-4317-a790-c7d2d991e7a4"],
  "\[LineSeparator]",
  "gives the property of the vertex set {",
  StyleBox["v1", "TI"],
  ", ",
  StyleBox["v2", "TI"],
  ", \[Ellipsis]}."
-}], "Usage",ExpressionUUID->"44cefd15-7efc-4884-9b14-a35aaa9a58f8"],
+}], "Usage",ExpressionUUID->"bbb1b64b-4de6-43b3-89a8-db51c5d66d9f"],
 
 Cell[TextData[{
  "An object is a family or a region. A family \[LongDash] ",
@@ -134,7 +134,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "51871c84-9281-47d8-abd8-afc07c2c3144"],
+  "acc758e4-565b-46d6-b7f5-c2e5fbaa2058"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -144,7 +144,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "bd4b67ff-dc9e-4cf4-892f-9092a7464280"],
+  "3044bb04-8ea5-40a1-a82a-4831ede3dceb"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -154,7 +154,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "65198d39-4a54-4ace-a73a-2c3327cb9640"],
+  "8c0a7513-8bc0-4472-a70f-78318917323b"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -164,7 +164,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "7b66b8c2-5a65-4229-a49b-d3f94cf5e154"],
+  "1e357c16-29f9-42ac-bdf0-3c7361a00010"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -174,7 +174,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "6e7f25ee-0136-433d-9a6d-3a2ec81d58de"],
+  "48985343-bdea-4c2c-83af-e96611f2f57b"],
  " \[LongDash] has many members, walks on ",
  StyleBox["g", "TI"],
  ". A region \[LongDash] ",
@@ -186,7 +186,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "bc387c2e-1c7b-481b-a144-641808a3e23d"],
+  "97c0eb7a-60c0-454d-93a4-9d41b7a10d6b"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -196,7 +196,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "f8e22da4-be1e-4a33-baac-374fe662015f"],
+  "740632e2-d697-4c76-938a-6f0510430c62"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -206,7 +206,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "2ba1d969-681d-46b9-bf34-377df6b47f22"],
+  "89e3ba02-936c-4990-976f-d8a4ab5a7814"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -216,7 +216,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "497ca90f-d92b-4c0b-8ff1-c43b3f26f31e"],
+  "e884c637-991a-42fe-bcbb-8c8df09ba3bc"],
  ", ",
  Cell[BoxData[
   TemplateBox[{
@@ -226,9 +226,9 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "17d08c29-fdb4-4d5c-a353-ef2894c1ea28"],
+  "3193b356-9854-4900-879e-39e7686642bd"],
  " \[LongDash] has one member, its vertex set."
-}], "Notes",ExpressionUUID->"38616e65-4b62-41d0-a54a-6739c8f8263c"],
+}], "Notes",ExpressionUUID->"bbbeb980-2cbf-454a-ba87-a5012181c8b9"],
 
 Cell[TextData[{
  "The support ",
@@ -238,45 +238,45 @@ Cell[TextData[{
  " is the number of members through ",
  StyleBox["v", "TI"],
  "."
-}], "Notes",ExpressionUUID->"a34d01f0-ab5d-41f5-a82b-0f30cacd7718"],
+}], "Notes",ExpressionUUID->"07977143-53a1-47b4-a5e0-b4947639ac6a"],
 
 Cell[BoxData[GridBox[{
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "894cbdde-ff07-40db-a70e-055a8db0fa84"], Cell["Property", "TableText",
-     FontWeight->Bold,ExpressionUUID->"c55866fc-9fd5-4c9b-9885-db7aa4002a61"],
+     "e6a3a298-4e46-4e7f-8f99-55f1f2dd829e"], Cell["Property", "TableText",
+     FontWeight->Bold,ExpressionUUID->"9b746c5a-b3a2-487f-b00a-d2f212270b70"],
      Cell["Value", "TableText",
-     FontWeight->Bold,ExpressionUUID->"c4690677-ec6c-4917-9c50-8c95255076d2"]},
+     FontWeight->Bold,ExpressionUUID->"9183640d-14f7-4c2f-8eb7-25550d6a22a2"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "d93ee2fe-0d3c-4335-a116-07b884eb796a"], Cell[TextData[Cell[
+     "e3633295-4fb8-4fc1-9a82-9fdf07aa1f12"], Cell[TextData[Cell[
     BoxData["\"\<Graph\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "2e9124b2-3fb7-495a-9326-eaeb0b18a038"]], "TableText",ExpressionUUID->
-     "9bb73aa7-4cd0-4113-8f47-b9a4c810efaf"], Cell["\<\
+     "b18a89d1-8304-4083-a470-be70649c2f3b"]], "TableText",ExpressionUUID->
+     "fbbfdb17-9121-426f-b986-6de201115453"], Cell["\<\
 a directed acyclic graph whose source-to-sink paths are the members, or a \
 list of them\
-\>", "TableText",ExpressionUUID->"70659a1e-d5de-46a6-b241-2fbabc99dbc3"]},
+\>", "TableText",ExpressionUUID->"456b73e6-83be-4bf7-ab34-71fa4984167e"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "bd830db0-8da0-4c53-8633-77a4d6501d75"], Cell[TextData[Cell[
+     "e7da2e21-72f2-4644-8687-eb8ab6dcb661"], Cell[TextData[Cell[
     BoxData["\"\<Cardinality\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "9a955733-ec5c-4715-ba5d-1b0d8de47086"]], "TableText",ExpressionUUID->
-     "3bfbdebd-2f03-4655-b60c-317e01f09d74"], Cell[
+     "4d385745-74e4-4d12-aa98-3b6391ae3499"]], "TableText",ExpressionUUID->
+     "d385a772-ff7a-4ec8-8775-28b709dd5862"], Cell[
     "the number of members", "TableText",ExpressionUUID->
-     "68d36a81-0763-43e7-b497-074c0aa60957"]},
+     "384b64b2-c603-4875-9f0f-23fd447e7131"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "d96652da-ce16-488f-b67c-253053260676"], Cell[TextData[Cell[
+     "3a3465be-fa14-494f-9c9f-791ff6780e5b"], Cell[TextData[Cell[
     BoxData["\"\<Length\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "93313861-a460-4a7e-8eee-f735f7bb5c92"]], "TableText",ExpressionUUID->
-     "1ef97a5a-6600-413e-be70-8207a4cfd033"], Cell["\<\
+     "de850e7e-1dde-48ca-bb35-81c8be0cc494"]], "TableText",ExpressionUUID->
+     "ea8fe4d1-8414-4ca6-86c7-b746b26f2015"], Cell["\<\
 the length of the members, or the list of lengths when they differ\
-\>", "TableText",ExpressionUUID->"749e06be-a487-4534-baa1-6a3b1d3f3c69"]},
+\>", "TableText",ExpressionUUID->"fd173081-e083-4830-a8e4-4aeccae885f2"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "535cff56-f54e-423b-9f12-839cf20f50e7"], Cell[TextData[Cell[
+     "f442c3e6-cdb9-42d9-aba8-9461962ad87a"], Cell[TextData[Cell[
     BoxData["\"\<VertexDensity\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "448aecd1-ddb2-4525-9125-7cdee3348958"]], "TableText",ExpressionUUID->
-     "43a9ce32-1946-4165-b175-b0809063ebc9"], Cell[TextData[{
+     "1a275162-b128-4d9d-aa1a-c04059d6b414"]], "TableText",ExpressionUUID->
+     "46d729d6-0837-448d-a414-20b3983817c2"], Cell[TextData[{
      Cell[BoxData[
       RowBox[{"<|", 
        RowBox[{
@@ -285,81 +285,81 @@ the length of the members, or the list of lengths when they differ\
           RowBox[{"(", "v", ")"}]}]}], ",", " ", "\[Ellipsis]"}], "|>"}]], 
       "InlineFormula",
       FontSize->0.9 Inherited,ExpressionUUID->
-      "3afd434c-e277-482e-89d1-c8903d637335"],
+      "8969735f-919d-434e-a622-db96ad0ae160"],
      " over the support"
-    }], "TableText",ExpressionUUID->"9125188d-3bc5-4760-9e56-887add950275"]},
+    }], "TableText",ExpressionUUID->"be95eb28-d656-4115-b87d-eb68b9bbcde6"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "3d7e504d-af6f-440e-9708-2c17b5ed8652"], Cell[TextData[Cell[
+     "60f50754-1a51-4ebe-a7fd-677e43281f93"], Cell[TextData[Cell[
     BoxData["\"\<EdgeDensity\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "0bf5f90c-bf13-45f2-a66a-07b9f74e62dd"]], "TableText",ExpressionUUID->
-     "9d420c57-99da-4151-a806-d3ab95fbe863"], Cell[
+     "3edbd0ee-1c92-49fd-9a1b-2f6384190821"]], "TableText",ExpressionUUID->
+     "2f9b17a0-9c8f-4241-b4ea-e0a6bc9ba799"], Cell[
     "the number of members through each directed edge", "TableText",
-     ExpressionUUID->"4bc9334b-8246-482f-bac8-8f4cebf11935"]},
+     ExpressionUUID->"02e1f51b-a92b-4211-8b5e-e0fdaf819d78"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "4fb8fd5b-7adf-4f63-ae44-295d81011d9e"], Cell[TextData[Cell[
+     "8cc8b2f8-c638-465d-917d-5c9a2dca2ceb"], Cell[TextData[Cell[
     BoxData["\"\<Subgraph\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "6903090d-0201-4c95-a4f6-d077f78e28d0"]], "TableText",ExpressionUUID->
-     "d02e67c5-f7a5-4bcf-9b64-92e32ecf8dfb"], Cell[TextData[{
+     "4ee338ea-c618-4cf3-82ee-3182e8b21b61"]], "TableText",ExpressionUUID->
+     "586d9c40-8c99-453a-aa73-eec531706755"], Cell[TextData[{
      "the subgraph of ",
      StyleBox["g", "TI"],
      " induced on the support"
-    }], "TableText",ExpressionUUID->"9a6c720a-5bed-4cc9-8eb9-defbc1fa4cdb"]},
+    }], "TableText",ExpressionUUID->"2fa20433-513c-4e7d-997b-e22e341aa6cf"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "a398b812-ea72-4729-8ab1-2afc7467fceb"], Cell[TextData[Cell[
+     "1c0b08cc-95b0-42fb-881e-b5678f205b96"], Cell[TextData[Cell[
     BoxData["\"\<Faithful\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "e8c50bd9-6d97-47df-ba2d-2212648ac2d9"]], "TableText",ExpressionUUID->
-     "0b303f7d-9494-4931-83f2-15cdde3c017d"], Cell[TextData[{
+     "b1f15a3d-7145-4b4b-a1b3-298a646883b7"]], "TableText",ExpressionUUID->
+     "aa240466-a099-4563-8f68-e96dabac9c4b"], Cell[TextData[{
      Cell[BoxData["True"], "InlineFormula",
       FontSize->0.9 Inherited,ExpressionUUID->
-      "667a1877-4b23-4fb4-bfb3-e25270c64865"],
+      "99cfc8ca-144b-4103-99a4-2af87459eb1d"],
      " when the paths of ",
      Cell[BoxData["\"\<Graph\>\""], "InlineFormula",
       FontSize->0.9 Inherited,ExpressionUUID->
-      "4adefe71-f326-41ff-b09c-571c56a96370"],
+      "3ae49afb-e29d-48ce-b79e-8e47e671569e"],
      " are exactly the members"
-    }], "TableText",ExpressionUUID->"eb35c9d3-c505-41dd-b088-6bf0540c2a5a"]},
+    }], "TableText",ExpressionUUID->"6937a40c-8b0f-47cb-9062-1767afb2424b"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "d957aa6d-f1ee-49d9-8ff0-3791e9d68165"], Cell[TextData[Cell[
+     "07029ccf-996f-496b-989a-d6799bee1188"], Cell[TextData[Cell[
     BoxData["\"\<Midpoint\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "2afb6569-8342-48c5-85b5-fe9345d28145"]], "TableText",ExpressionUUID->
-     "d870df3b-9139-4d1d-bd2e-9359cf9ffb1c"], Cell["\<\
+     "62f50c0a-e016-4950-b091-70b399ba3952"]], "TableText",ExpressionUUID->
+     "cd479f4b-fa8c-4511-9f7d-5035ec354c03"], Cell["\<\
 on a segment, the number of members through each central vertex\
-\>", "TableText",ExpressionUUID->"d6976cfd-c5fd-41ed-a8c6-e8f582260791"]},
+\>", "TableText",ExpressionUUID->"a3a23c27-e8b8-401c-9ad3-00b5bd29295f"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "de5e4945-7f13-4d02-8a3c-787796be86ff"], Cell[TextData[Cell[
+     "2c1b4536-e5ce-4f15-8308-0a32d23d821b"], Cell[TextData[Cell[
     BoxData["\"\<CountingMeasure\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "315f9cf6-6b6d-4f27-bd61-3e81fd69cfd3"]], "TableText",ExpressionUUID->
-     "fcc86c20-ca18-428f-bdd4-ee3139b86400"], Cell[TextData[StyleBox[
+     "ddab2ebe-a852-4277-90a1-e36551f1eb9f"]], "TableText",ExpressionUUID->
+     "dbb92cf3-5b6d-438c-84f8-37b604c1fd2c"], Cell[TextData[StyleBox[
     "|A|", "TI"]], "TableText",ExpressionUUID->
-     "c1ec6e78-e8a7-443c-b5a7-de87cc9c5cc6"]},
+     "c3059284-ac8f-4382-9b7f-bdace64a1eb6"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "a0477b6c-e6cc-450c-b933-830e48e86547"], Cell[TextData[Cell[
+     "b2f89876-6415-4bdf-99cf-1f36fcbf9485"], Cell[TextData[Cell[
     BoxData["\"\<RiemannianMeasure\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "dcf9e455-07b0-4f30-88cf-c9612d3d23f1"]], "TableText",ExpressionUUID->
-     "a25db7cb-c0ef-4677-b652-9dbe05daa174"], Cell[TextData[{
+     "490214f5-c6bf-452e-b04f-d407de40077c"]], "TableText",ExpressionUUID->
+     "ffca1b7d-60b1-48c7-a9c1-994a581a78e4"], Cell[TextData[{
      StyleBox["|A\[Degree]|", "TI"],
      ", with ",
      StyleBox[
      "A\[Degree] = {v \[Element] A : every neighbour of v lies in A}", "TI"]
-    }], "TableText",ExpressionUUID->"921adc88-b8bc-4d44-b564-cc742397a670"]}
-  }]], "2ColumnTableMod",ExpressionUUID->"d40610f4-4008-4f4a-8965-\
-561a7291317c"],
+    }], "TableText",ExpressionUUID->"7749105c-2f3b-4f76-b983-a3e238699a81"]}
+  }]], "2ColumnTableMod",ExpressionUUID->"15b874df-9ae3-48e9-8727-\
+dc8a981d3515"],
 
 Cell[TextData[{
  "A region has no ",
  Cell[BoxData["\"\<Graph\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f34c2840-da8f-4824-a05d-ad9961488698"],
+  "d69739f2-7143-47d5-8dde-5a76c2975c3e"],
  " and no ",
  Cell[BoxData["\"\<Length\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "7d3191ed-4c4e-45f6-87aa-0a8f5a4b205b"],
+  "927fe6ad-e24b-4ef1-be28-693123556378"],
  "; its density is 1 on the support. The density of an ",
  Cell[BoxData[
   TemplateBox[{
@@ -369,7 +369,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "274ef251-3418-4520-a9e3-274eaa6f95cb"],
+  "35fb9c71-beab-4dc8-803d-dcb5f9d37575"],
  " is the product of the densities of its parts, that of an ",
  Cell[BoxData[
   TemplateBox[{
@@ -379,9 +379,10 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "7d8c224f-6fb1-4b4d-852a-7d4b102d1a83"],
- " the sum."
-}], "Notes",ExpressionUUID->"fb8b9768-6028-4cf7-903e-d76d4a1598d5"],
+  "cb06f212-a3bf-42ea-ab23-4bf38b1962fa"],
+ " the sum. Vertices of weight zero are excluded from the support subgraph \
+and both support measures."
+}], "Notes",ExpressionUUID->"2094ce39-c19f-4721-823a-b682f117f3c7"],
 
 Cell[TextData[{
  StyleBox["A\[Degree]", "TI"],
@@ -394,16 +395,17 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "d0965bb2-d394-4fb5-8cef-dee28f1d6bdc"],
+  "1ce8667d-5123-4a08-aa01-e3d151e2371c"],
  " of ",
  StyleBox["A", "TI"],
- ". On a manifold the boundary of a region has measure zero; on a graph it \
-does not, and for a ball of radius ",
- StyleBox["r", "TI"],
- " the two measures differ by a share of order ",
+ ". The two measures differ by the number of vertices with a neighbour \
+outside ",
+ StyleBox["A", "TI"],
+ ". In the square-grid example below, the relative difference is of order ",
  StyleBox["1/r", "TI"],
- ". The rim of a finite graph is not a boundary."
-}], "Notes",ExpressionUUID->"0a923b63-a616-4571-8166-c63c678626c6"],
+ ". On a general graph it depends on the growth of the outer layer. The rim \
+of a finite graph is not a boundary."
+}], "Notes",ExpressionUUID->"a0e78d1e-6bbc-4937-aea6-7668da478e1d"],
 
 Cell[TextData[{
  "For the ",
@@ -419,7 +421,7 @@ Cell[TextData[{
 s, no neighbour of w at distance s + 1}", "TI"],
  ": the Riemannian measure of a ball or tube is the counting measure one step \
 thinner, plus the dead ends of the outer layer."
-}], "Notes",ExpressionUUID->"2a81136c-dd1d-449d-a893-3b5d7dc6a42d"],
+}], "Notes",ExpressionUUID->"1b626ffd-0006-4b66-8ea3-c45f3ad6234f"],
 
 Cell[TextData[{
  "On the square grid, away from the rim, with a segment whose interval is an \
@@ -428,65 +430,65 @@ Cell[TextData[{
  " + 1) \[Times] (",
  StyleBox["b", "TI"],
  " + 1) rectangle:"
-}], "Notes",ExpressionUUID->"679ad9a1-5d6a-43ab-963d-6eef5f13bc46"],
+}], "Notes",ExpressionUUID->"5769c792-02fd-4ae9-a26d-6e76558c22e1"],
 
 Cell[BoxData[GridBox[{
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "fbf666da-14a0-40ff-bd79-59273623af20"], Cell["Region", "TableText",
-     FontWeight->Bold,ExpressionUUID->"6d58b358-538e-4b68-8051-3ecc56039148"],
+     "cc0b809c-5ed7-48b5-8933-20724d78f6df"], Cell["Region", "TableText",
+     FontWeight->Bold,ExpressionUUID->"6b70f90a-1122-45e9-9882-8f3bb2aefd76"],
      Cell[TextData[Cell[BoxData["\"\<CountingMeasure\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "9e942493-da45-4b91-a33d-d94951f11803"]], "TableText",
-     FontWeight->Bold,ExpressionUUID->"3ad16eaa-aa06-4d4d-80ef-c2eb53f53b32"],
+     "5a6b741b-bf8d-41c8-be7d-ef68758f5f42"]], "TableText",
+     FontWeight->Bold,ExpressionUUID->"c249116a-0a38-47e2-b4ac-3b2ce7260e1c"],
      Cell[TextData[Cell[
     BoxData["\"\<RiemannianMeasure\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "880bbc90-8064-4779-bfb7-d89de5962b67"]], "TableText",
-     FontWeight->Bold,ExpressionUUID->"eb27f41e-4550-4488-9f1f-e57a98ee5d24"]},
+     "ba33fe8c-2e1f-4f49-9a2e-0666b79205c0"]], "TableText",
+     FontWeight->Bold,ExpressionUUID->"6d1416a8-0c3d-49fb-bddc-7b7fd58162e1"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "63ef8db7-a854-442c-8341-dd773a5e8007"], Cell[TextData[{
+     "3f2a2726-fbc3-42e2-bb78-b2425a5ecd1e"], Cell[TextData[{
      "ball of radius ",
      StyleBox["r", "TI"]
-    }], "TableText",ExpressionUUID->"bd9724d8-808a-4fdd-8623-442c7725716b"], 
+    }], "TableText",ExpressionUUID->"b5233102-cb9d-4086-9fe3-006c56251ef2"],
     Cell[TextData[StyleBox[
     "2r\.b2 + 2r + 1", "TI"]], "TableText",ExpressionUUID->
-     "4cfeab49-8d37-4c85-9286-1150f10208a3"], Cell[TextData[{
+     "3f799700-c4e7-4401-8167-7a0583c60558"], Cell[TextData[{
      StyleBox["2r\.b2 \[Minus] 2r + 1", "TI"],
      " for ",
      StyleBox["r \[GreaterEqual] 1", "TI"]
-    }], "TableText",ExpressionUUID->"32b26649-0600-4ec7-90d6-a9e5e76fcd1c"]},
+    }], "TableText",ExpressionUUID->"e5e12d62-8e4f-4ebf-824d-12eea291ab58"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "3e033f29-135e-40f8-b3fb-0189be19ebcf"], Cell[TextData[{
+     "be6d8c1b-75d7-4f5a-9cff-a0dc67c05c49"], Cell[TextData[{
      "shell of radius ",
      StyleBox["r \[GreaterEqual] 1", "TI"]
-    }], "TableText",ExpressionUUID->"c5c30cac-b9c4-4342-8f61-0e01f3dc991b"], 
+    }], "TableText",ExpressionUUID->"bd29fe45-71c0-4026-bf7c-083758339d12"],
     Cell[TextData[StyleBox[
     "4r", "TI"]], "TableText",ExpressionUUID->
-     "836ae378-4637-4d38-83b4-92224294367b"], Cell[
+     "de4d3389-9538-43cd-8480-c90de3fd311d"], Cell[
     "0", "TableText",ExpressionUUID->
-     "43955293-2031-45d0-87c0-9f94c3e87ddb"]},
+     "9d82d136-9da9-4176-b0bb-01362c5c27e9"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "b19429f5-8ad8-471c-8097-702d53b7d531"], Cell[TextData[{
+     "0335e004-e493-480b-af84-703c3bb0486e"], Cell[TextData[{
      "tube of radius ",
      StyleBox["s", "TI"],
      " about the segment"
-    }], "TableText",ExpressionUUID->"1c014e5a-f077-487e-be6e-837b48631db8"], 
+    }], "TableText",ExpressionUUID->"024a4cc9-f93a-4678-a82f-b6a488a35748"],
     Cell[TextData[StyleBox[
     "(a + 1)(b + 1) + 2s(a + b + 2) + 2s(s \[Minus] 1)", "TI"]], "TableText",
-     ExpressionUUID->"f6ecc5b0-34f5-4249-a647-e51ea1176770"], Cell[TextData[{
+     ExpressionUUID->"1f6b67f0-defc-42d7-8228-59788ed85387"], Cell[TextData[{
      "the count at ",
      StyleBox["s \[Minus] 1", "TI"],
      ", for ",
      StyleBox["s \[GreaterEqual] 1", "TI"]
-    }], "TableText",ExpressionUUID->"767b3908-2cd6-4ca9-ae29-f8055c8d26d5"]}
-  }]], "3ColumnTableMod",ExpressionUUID->"6b530a5d-f4e3-455a-a3e9-\
-374bb084d74b"],
+    }], "TableText",ExpressionUUID->"ad87089f-d6ee-46ca-9000-d2aca810e29c"]}
+  }]], "3ColumnTableMod",ExpressionUUID->"99756bad-066d-4138-94f3-\
+74b925cd409f"],
 
 Cell[TextData[{
  "A vertex, an association of masses and a walk graph also have a ",
  Cell[BoxData["\"\<VertexDensity\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "9df9f79d-8084-4daf-af02-31f1719b7fb0"],
+  "bc1738a9-8111-4328-94ca-80aeab8df112"],
  ", and so do the tokens ",
  Cell[BoxData[
   TemplateBox[{
@@ -496,7 +498,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "6e5b7294-783d-4a4f-9c03-efb773ec7d8b"],
+  "77a3a167-7702-4f60-b8f6-3adc88026823"],
  ", its number of visits to each vertex, and ",
  Cell[BoxData[
   TemplateBox[{
@@ -506,28 +508,28 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "79a4afbf-6c1d-4528-86bb-e70930aae877"],
+  "037a92e1-0312-472a-becc-89218d2379cf"],
  ", 1 on the vertices it can be. A list of vertex lists or walk graphs has \
 the sum of their densities."
-}], "Notes",ExpressionUUID->"781d4881-91a3-4381-847b-2284bf2f8c6b"],
+}], "Notes",ExpressionUUID->"28c99220-b8ae-4153-87ca-df8ac1f7657a"],
 
 Cell[TextData[{
  "A list of vertices is one vertex set for every property: its density counts \
 repeated vertices, and its ",
  Cell[BoxData["\"\<CountingMeasure\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "c7240e00-cba0-49a7-b6b3-5c77eff043fc"],
+  "2aca976e-197e-4d0d-b473-5e6479bcc7a5"],
  ", ",
  Cell[BoxData["\"\<RiemannianMeasure\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "8b916c35-d766-4a4c-ad3f-ad80de0f49f6"],
+  "ccdedb4f-e369-49bd-b7d7-a08dcf31c221"],
  " and ",
  Cell[BoxData["\"\<Subgraph\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f37e0051-33b2-453d-8daf-efea100b4110"],
+  "3da30e4f-6cfe-4ff9-82fc-0cdbfedccfda"],
  " are those of the set, as for a density. Any other list is measured object \
 by object."
-}], "Notes",ExpressionUUID->"634c6d98-2671-4e15-8616-89ef50bf7cb3"],
+}], "Notes",ExpressionUUID->"2ff6367d-88b9-452d-9915-7c9c93e77ee6"],
 
 Cell[TextData[{
  "The members of ",
@@ -544,21 +546,21 @@ Cell[TextData[{
     StyleBox["germ", "TI"], ",", " ", 
     StyleBox["s", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f965a5e8-6c35-434e-8a44-69261e1e7807"],
+  "4c3bab44-2e9c-4150-b9a2-21fcb61514c7"],
  " at a finite scale ",
  StyleBox["s", "TI"],
  " are listed to read its ",
  Cell[BoxData["\"\<Cardinality\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "e0c91f3d-4079-414c-a1b5-fb2741a810e7"],
+  "a27db749-97bd-4848-8605-7afc76574ea1"],
  ", ",
  Cell[BoxData["\"\<Length\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "32280cb2-693a-4251-9f5f-20b099a79f6e"],
+  "ffb41322-7cb6-4878-a272-0d2fa6acd40e"],
  " and densities; its ",
  Cell[BoxData["\"\<Graph\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "b134bd36-1a04-4e1f-8ee7-f8fb01775ccb"],
+  "2e16c108-58fc-4e69-bba5-025021e6a8c4"],
  " is a window graph, not a graph of the members. At scale ",
  Cell[BoxData[
   TemplateBox[{
@@ -566,7 +568,7 @@ Cell[TextData[{
      TextData["Infinity"]], "paclet:ref/Infinity"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "e5f32d11-9721-43f6-a23d-d04a88571a82"],
+  "5e270fb5-1ed1-4aa7-81c5-2ce7c044eb71"],
  " the family is ",
  Cell[BoxData[
   RowBox[{
@@ -579,9 +581,9 @@ Cell[TextData[{
     BaseStyle->"InlineFormula"], "[", 
    StyleBox["germ", "TI"], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "38a294e6-6f7e-4d8c-b3b7-ea68677c827d"],
+  "226f4719-1a46-4e03-937c-00247d698131"],
  " and is read as such."
-}], "Notes",ExpressionUUID->"60c7311d-2e8a-42c9-b36d-3e7a11c59d9f"],
+}], "Notes",ExpressionUUID->"bd715f36-0b64-48b4-8fb9-1b2609e75817"],
 
 Cell[TextData[{
  "The simple-path family ",
@@ -593,29 +595,29 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "81d7882c-bc76-4045-86fb-08eca14e61c1"],
+  "14ef5e5c-b357-4968-ad5d-d9675fa7f77d"],
  " also has a ",
  Cell[BoxData["\"\<CountsByExcess\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "57fe6e35-9aa6-47ae-b6da-6df47fa6d2a7"],
+  "524fc65d-4a2f-450a-a84c-542f5aacd36a"],
  " reading, an association giving the exact count at each requested excess, \
 including zeros. Its ",
  Cell[BoxData["\"\<Graph\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "980c62d7-6a3e-499a-9125-892433e20a9c"],
+  "c8afd8d3-79b0-4647-90c3-3ff577b2b1f0"],
  " is a single directed acyclic graph of elapsed-step and path-history states \
 with a terminal state. Source-to-terminal paths encode members; counts and \
 projected substrate densities do not require listing them. ",
  Cell[BoxData["All"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "343c635c-c5e8-4e4d-acfc-5093bdb45237"],
+  "e3e83943-771b-4739-b5c3-0aee6d9e254a"],
  " returns the graph, cardinality, counts by excess, lengths, both densities, \
 support subgraph and two support measures. Reaching the family's ",
  Cell[BoxData["\"\<MaxStates\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "2f091465-2b15-4521-964e-73549935f4c7"],
+  "45e48c3c-75e9-44e0-a64e-4bda41f75bbb"],
  " leaves these measurements unevaluated, without returning a partial count."
-}], "Notes",ExpressionUUID->"0c62ecb2-dce2-4243-8388-4414f161917c"],
+}], "Notes",ExpressionUUID->"02e09ede-2378-40c5-8bd3-3849ae2f3b93"],
 
 Cell[TextData[{
  "The forward-walk family ",
@@ -627,7 +629,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "b42e49f7-b84a-46b3-8f81-e55b76afaa55"],
+  "165df990-bfbb-4772-8e4f-9eb42931bb15"],
  " has graph, cardinality, length and density readings. Its graphs use \
 position states {",
  StyleBox["step", "TI"],
@@ -638,7 +640,7 @@ densities project to substrate vertices and directed edges, counting every \
 visit and traversal over all members, including repetitions. The length \
 reading is a scalar for one attainable length, otherwise a list. Support and \
 region measures are read from these projected densities."
-}], "Notes",ExpressionUUID->"4b1d6443-7f1b-4718-9a1d-c695ed3434e3"]
+}], "Notes",ExpressionUUID->"9a0dbe5a-441b-4e8e-b42c-018d02884e1f"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -667,7 +669,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "aab5bc70-c5c3-4186-8215-70138a1f1102"],
+  "a212dd00-753a-40f3-baf7-dcb58d708e2e"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -677,7 +679,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "fe174910-e77f-48be-9f0a-aa304726d5a4"],
+  "e680e3b4-be99-4b33-9981-57377da5df39"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -687,7 +689,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "2dcd9ba9-9ea2-435f-b6a1-81029c137fa6"],
+  "02c4996f-a9b1-473e-a665-46bc87880cd1"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -697,7 +699,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "196394bf-4a9e-40ec-8db6-ed77dfb8fa59"],
+  "91dbcdd0-662b-4d2d-8edb-aa96e51bcb5e"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -707,7 +709,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "fb4bd459-050f-43ef-997c-e13a00dc2e51"],
+  "2e55c30d-a346-49b0-8c0f-2b0e172fcf96"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -717,7 +719,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "83f4e976-bf5f-496b-96ed-00426953c5b7"],
+  "e2c42515-6dc8-4c8e-b2e9-5b0006d9b656"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -727,7 +729,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "ab322325-5aea-47d0-8b05-850235d4df39"],
+  "d883de15-6232-470f-8834-71643cb43b6b"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -737,7 +739,7 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "3c0eb0e5-98c5-4c3a-94d5-448d076fc0f5"],
+  "e568bf74-ecd0-47cc-b766-96e78a487f43"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -747,8 +749,8 @@ Cell[TextData[{
     "ArcheGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "9d199670-c3dc-4bda-956f-166a9f10450c"]
-}], "SeeAlso",ExpressionUUID->"654bfe92-e407-433b-9214-0e2f3e55ff3f"]
+  "1dd55925-994a-43a1-9c14-471db0157bcc"]
+}], "SeeAlso",ExpressionUUID->"ef906e77-405e-45aa-bf55-78de2ae0e8b9"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -776,14 +778,14 @@ Cell[TextData[{
    BaseStyle->"Link",
    ButtonData->
     "paclet:ArcheGeometry/guide/EuclideanArcheGeometry"]],
-  "InlineFormula",ExpressionUUID->"0fe89b7c-b4fa-484c-a90e-0e05c6c1a185"],
+  "InlineFormula",ExpressionUUID->"d41e5f5e-f38b-416d-aaf2-85e2947ae511"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   ButtonBox["ArcheTopology",
    BaseStyle->"Link",
    ButtonData->"paclet:ArcheGeometry/guide/ArcheTopology"]],
-  "InlineFormula",ExpressionUUID->"f9c72be2-b335-4641-a537-5ccfb1e16679"]
-}], "MoreAbout",ExpressionUUID->"f2652498-b1db-4c6b-b9a3-832f00c45f69"]
+  "InlineFormula",ExpressionUUID->"1eb3f611-240c-49a4-9153-42efe855d512"]
+}], "MoreAbout",ExpressionUUID->"26301ed6-a68e-42cc-b917-073a93c2e363"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -845,7 +847,7 @@ Cell[BoxData[
 Cell["\<\
 A segment from the centre to a vertex at distance 4: its cardinality, length \
 and two measures:\
-\>", "ExampleText",ExpressionUUID->"200022d7-43a3-42f4-a7e5-1383f890869d"],
+\>", "ExampleText",ExpressionUUID->"1d1c9935-d56d-4e09-8dfb-53ccdcd357ec"],
 
 Cell[CellGroupData[{
 
@@ -896,7 +898,7 @@ Cell[BoxData[
        RowBox[{"\"\<SquareGridGraph\>\"", ",", 
         " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]}]], "Input",\
 
- CellLabel->"In[1]:= ",ExpressionUUID->"6eb2b9de-58bb-42af-bd3f-3f52fdeb6263"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"da31ee7e-bc14-4968-817d-36cf29dca0e3"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -2335,13 +2337,13 @@ K0F0RFSdXj+zDJP4N/eeeMI=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-332.9262500000001, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"da43f8c7-fc09-48f6-89f4-1c08cecb214a"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"9818239d-ddac-4133-8b07-5e0a7336af0a"]
 }, Open  ]],
 
 Cell["\<\
 A ball, a band and a tube, each with its interior drawn over it. The counting \
 measure counts the region, the Riemannian measure its interior:\
-\>", "ExampleText",ExpressionUUID->"9536e835-7022-4cc3-a730-706678e8f1b6"],
+\>", "ExampleText",ExpressionUUID->"173415a1-e214-441c-aa3b-a2ce264ad9d0"],
 
 Cell[CellGroupData[{
 
@@ -2401,7 +2403,7 @@ Cell[BoxData[
           RowBox[{"ArcheTube", "[",
            RowBox[{"seg", ",", " ", "1"}], "]"}]}], "}"}]}], "}"}]}], 
      "]"}]}]}], "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"765a6cda-5814-4ceb-9a72-f0f8da25ad3f"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"2e7447a8-ff87-41c7-92a7-c72b3ca97ba6"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -5533,10 +5535,10 @@ v/rvTHbP7LU9cm7mpC+1o6v/jnvuXtlje+Ocfrk8AR3NT+Y=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 645.}, {-228.08625, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"4cb612e3-f126-4516-9ae8-f60a94b3e381"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"abf91538-4c3e-44fb-8727-29c2cc79a947"]
 }, Open  ]],
 
-Cell["The vertex density and the edge density of a segment:", "ExampleText",ExpressionUUID->"6314e450-6a9b-4a1b-9276-36eb25faaace"],
+Cell["The vertex density and the edge density of a segment:", "ExampleText",ExpressionUUID->"689291b7-8f50-43ac-b3e1-3c999bea212f"],
 
 Cell[CellGroupData[{
 
@@ -5579,7 +5581,7 @@ Cell[BoxData[
          RowBox[{"ArcheMeasurement", "[",
           RowBox[{"g", ",", " ", "seg", ",", " ", "\"\<EdgeDensity\>\""}], 
           "]"}], "}"}]}], "]"}]}], "}"}], "]"}]}], "]"}]], "Input",
- CellLabel->"In[3]:= ",ExpressionUUID->"dae534dc-ad0e-4776-b471-135d93e3a104"],
+ CellLabel->"In[3]:= ",ExpressionUUID->"13545863-bf97-4778-993f-adf5056e6831"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -7223,7 +7225,7 @@ v/rvTHbP7LU9cm7mpC+1o6v/jnvuXtlje+Ocfrk8AR3NT+Y=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-319.52160000000003`, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[3]= ",ExpressionUUID->"4153ccf2-ff53-4852-8779-ea48ab404b06"]
+ CellLabel->"Out[3]= ",ExpressionUUID->"8b2fc154-1d01-4ed0-955b-0ebe24f6449e"]
 }, Open  ]]
 }, Open  ]],
 
@@ -7256,10 +7258,10 @@ Cell[BoxData[
 Cell[TextData[{
  Cell[BoxData["All"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f19128e9-ca37-49d9-907d-e5e3373c8b9d"],
+  "2f2071f1-7174-4e25-83b2-64bab15c12d9"],
  " gives every property the object has. A segment has a graph and a length, a \
 ball does not:"
-}], "ExampleText",ExpressionUUID->"7498ff55-f4a2-40cb-af53-33a5150596ec"],
+}], "ExampleText",ExpressionUUID->"f8ab4ebd-c3a6-4872-a52b-49e0bcef5ab2"],
 
 Cell[CellGroupData[{
 
@@ -7287,7 +7289,7 @@ Cell[BoxData[
        RowBox[{"c", ",", " ", "49"}], "]"}], ",", " ", 
       RowBox[{"ArcheBall", "[",
        RowBox[{"c", ",", " ", "3"}], "]"}]}], "}"}]}]}], "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"dc8f4566-816b-4522-bb98-d16fb156c486"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"13496d97-f8bc-4599-831f-f8d495673c48"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -7303,7 +7305,7 @@ Cell[BoxData[
      ",", "\<\"VertexDensity\"\>", ",", "\<\"EdgeDensity\"\>", 
      ",", "\<\"Subgraph\"\>", ",", "\<\"CountingMeasure\"\>", 
      ",", "\<\"RiemannianMeasure\"\>"}], "}"}]}], "}"}]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"15a59b2c-56f8-4a54-80fd-929e9bceeaaf"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"082383fd-5268-4ca0-9d43-5e76141784e3"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -7311,7 +7313,7 @@ Cell[TextData[{
 ball on the square grid, ",
  StyleBox["2r\.b2 + 2r + 1", "TI"],
  ":"
-}], "ExampleText",ExpressionUUID->"b7c427c8-184a-4cee-a8a5-a0ea26d624c7"],
+}], "ExampleText",ExpressionUUID->"e12cd7e9-1349-41ea-b395-b2b793a2782c"],
 
 Cell[CellGroupData[{
 
@@ -7336,20 +7338,20 @@ Cell[BoxData[
        RowBox[{"{", 
         RowBox[{"r", ",", " ", "0", ",", " ", "6"}], "}"}]}], "]"}], ",", 
      " ", "\"\<CountingMeasure\>\""}], "]"}]}], "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"3982e1e9-8985-4221-b746-4cfb46177c81"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"15d9f8fc-7fee-45ac-b5e7-69bfd20e40d9"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{
   "1", ",", "5", ",", "13", ",", "25", ",", "41", ",", "61", ",", "85"}], 
   "}"}]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"43bd5e31-5bd0-450f-83ee-d95faf398f00"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"1b4ed4d5-5545-4b37-8e7c-35540579ccf2"]
 }, Open  ]],
 
 Cell["\<\
 A segment cut by a ball. The density of the intersection is the product of \
 the densities:\
-\>", "ExampleText",ExpressionUUID->"a36df85b-7743-420c-87fb-37a934fc6169"],
+\>", "ExampleText",ExpressionUUID->"c4eba293-1854-4201-bf26-46c06b725eb5"],
 
 Cell[CellGroupData[{
 
@@ -7400,7 +7402,7 @@ Cell[BoxData[
        RowBox[{"g", ",", " ", 
         RowBox[{"{", "cut", "}"}]}], "]"}]}], "}"}], "]"}]}], "]"}]], "Input",\
 
- CellLabel->"In[3]:= ",ExpressionUUID->"605827ac-74b2-44cf-9a5c-e4a8faf96fd8"],
+ CellLabel->"In[3]:= ",ExpressionUUID->"9fc83d1c-9d3e-407f-a614-0c9250a7691d"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -10069,10 +10071,10 @@ K0F0RFSdXj+zDJP4N/eeeMI=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-319.5216, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[3]= ",ExpressionUUID->"5dadd92a-c86d-4c31-b3ca-d618bd0af104"]
+ CellLabel->"Out[3]= ",ExpressionUUID->"cdeeb033-7582-4cda-9df3-3f29a06d27b7"]
 }, Open  ]],
 
-Cell["Five shortest paths and the sum of their densities:", "ExampleText",ExpressionUUID->"53670f26-55b4-41fd-82e8-f1d7914eed7c"],
+Cell["Five shortest paths and the sum of their densities:", "ExampleText",ExpressionUUID->"ad47003f-fc95-4e3b-a9fd-b5dfff28f8c5"],
 
 Cell[CellGroupData[{
 
@@ -10112,7 +10114,7 @@ Cell[BoxData[
        "]"}], "}"}], ",", " ", 
      RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
   "]"}]], "Input",
- CellLabel->"In[4]:= ",ExpressionUUID->"f8b6e31e-a207-4ea7-b421-6188da53eea7"],
+ CellLabel->"In[4]:= ",ExpressionUUID->"b54b6e61-adca-405c-9e44-518c0354b24c"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -11005,7 +11007,7 @@ v/rvTHbP7LU9cm7mpC+1o6v/jnvuXtlje+Ocfrk8AR3NT+Y=
   FormatType->TraditionalForm,
   FrameTicks->None,
   ImageSize->Medium]], "Output",
- CellLabel->"Out[4]= ",ExpressionUUID->"0f6b3e8d-4378-4694-93ef-9cc9fc76c731"]
+ CellLabel->"Out[4]= ",ExpressionUUID->"32caa2de-3dd7-4515-aba8-f9fff6bcc31e"]
 }, Open  ]]
 }, Open  ]],
 
@@ -11047,7 +11049,7 @@ Cell[TextData[{
  " = 3, ",
  StyleBox["b", "TI"],
  " = 2:"
-}], "ExampleText",ExpressionUUID->"e8a4b15e-4b5e-4fa2-ade7-95f633208ed2"],
+}], "ExampleText",ExpressionUUID->"07297d18-7c20-4066-b389-064fc7458139"],
 
 Cell[CellGroupData[{
 
@@ -11107,10 +11109,10 @@ Cell[BoxData[
       RowBox[{"{", 
        RowBox[{"s", ",", " ", "0", ",", " ", "5"}], "}"}]}], "]"}]}]}], 
   "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"80b0334a-e39c-4d16-a5d7-f3c49e5d49c8"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"e9db5844-b7d6-4b60-877f-91a5b0ca4608"],
 
 Cell[BoxData["True"], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"bc061cdf-c67d-4b7a-be25-ffd538d44516"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"ea36a067-aa7e-415d-a5e5-76481df87129"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -11120,7 +11122,7 @@ Cell[TextData[{
  StyleBox["r \[Minus] 1", "TI"],
  ". It is 0 on the grid; on the mesh the dead ends of the outer layer add to \
 the interior:"
-}], "ExampleText",ExpressionUUID->"d14b55e4-ed53-4b62-aa52-f42ce2c9d465"],
+}], "ExampleText",ExpressionUUID->"5f9043ba-9635-44c2-9e20-739f2936a889"],
 
 Cell[CellGroupData[{
 
@@ -11169,7 +11171,7 @@ Cell[BoxData[
     RowBox[{"{", 
      RowBox[{"\"\<SquareGridGraph\>\"", ",", " ", "\"\<SquareMeshGraph\>\""}],
       "}"}]}]}], "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"cee734a9-ed61-4d1b-888b-9e4cee51519a"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"0f13891e-aed2-4d10-ac03-b8d151219da6"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -11736,12 +11738,12 @@ Cell[BoxData[
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"921dd113-b63e-4c37-a5a0-0102afe56779"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"183c4091-687a-4e65-bb52-9c212f8cc2b9"]
 }, Open  ]],
 
 Cell["\<\
 The two measures are the sizes of the support and of its interior:\
-\>", "ExampleText",ExpressionUUID->"bc3d11e4-3014-47ec-85f4-04938711e676"],
+\>", "ExampleText",ExpressionUUID->"b869132c-c3f3-4412-908c-acfcaec9c0b2"],
 
 Cell[CellGroupData[{
 
@@ -11781,16 +11783,16 @@ Cell[BoxData[
         RowBox[{"\"\<CountingMeasure\>\"", ",", 
          " ", "\"\<RiemannianMeasure\>\""}], "}"}]}], "]"}]}]}]}], 
   "]"}]], "Input",
- CellLabel->"In[3]:= ",ExpressionUUID->"fbda3dc3-e52a-4b11-a0c0-2b6afc5ffaf6"],
+ CellLabel->"In[3]:= ",ExpressionUUID->"75606b2f-1ca4-468c-9f9b-4ff7046d3e8b"],
 
 Cell[BoxData["True"], "Output",
- CellLabel->"Out[3]= ",ExpressionUUID->"ff2536b8-6905-4439-ba10-85de27b529e1"]
+ CellLabel->"Out[3]= ",ExpressionUUID->"71b99666-efb8-4941-8d05-484c11e2e97c"]
 }, Open  ]],
 
 Cell["\<\
 A vertex list is one set. The ball of radius 2 given as its vertex list has \
 the measures of the ball:\
-\>", "ExampleText",ExpressionUUID->"437926e5-3e38-452d-93e2-66d5abc24758"],
+\>", "ExampleText",ExpressionUUID->"8fb7bea3-ffbc-4681-b379-3731a884608a"],
 
 Cell[CellGroupData[{
 
@@ -11829,10 +11831,10 @@ Cell[BoxData[
        RowBox[{"\"\<CountingMeasure\>\"", ",", 
         " ", "\"\<RiemannianMeasure\>\""}], "}"}]}], "]"}]}]}], 
   "]"}]], "Input",
- CellLabel->"In[4]:= ",ExpressionUUID->"feeae790-d614-4b2f-9eec-f26047a114a6"],
+ CellLabel->"In[4]:= ",ExpressionUUID->"ae0077a9-a1e2-40f6-b3f6-89f75c316966"],
 
 Cell[BoxData["True"], "Output",
- CellLabel->"Out[4]= ",ExpressionUUID->"282fc2c1-fce0-4038-bf40-4009faa8468c"]
+ CellLabel->"Out[4]= ",ExpressionUUID->"77d01c95-5041-4ed9-82ad-36dac6d0ea95"]
 }, Open  ]]
 }, Open  ]],
 
@@ -11848,7 +11850,7 @@ Cell[BoxData[
 Cell["\<\
 A shell of the square grid has no two adjacent vertices, so it carries no \
 circle. The band of radii 3 and 4 carries one:\
-\>", "ExampleText",ExpressionUUID->"b776e5d3-a6df-4fbf-9808-818999b65ef1"],
+\>", "ExampleText",ExpressionUUID->"02b8268e-9ab6-453b-bd47-b5cbaa01a8fc"],
 
 Cell[CellGroupData[{
 
@@ -11892,7 +11894,7 @@ Cell[BoxData[
         RowBox[{"{", 
          RowBox[{"3", ",", " ", "4"}], "}"}]}], "}"}]}], "}"}]}], 
    "]"}]}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"c0794f88-7f93-4104-9d16-930e666ae037"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"881ec89c-6640-4a2d-9c94-4465c7a4a786"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -13779,7 +13781,7 @@ q4CDL4LGh5krg4OPSxzGx2UuLnfgcjeMj8vfiHACAOlyEcs=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-332.92625, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"e4f968e7-4562-4565-af6e-66129fad098d"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"1a903479-656c-4660-a544-4a0b834f933a"]
 }, Open  ]]
 }, Open  ]],
 
@@ -13847,7 +13849,7 @@ Cell["ArcheGeometry`", "Categorization",
  CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
 
 Cell["ArcheGeometry/ref/ArcheMeasurement", "Categorization",
- CellLabel->"URI",ExpressionUUID->"53d7b503-996d-4a8d-8dc2-15c2a371ce55"]
+ CellLabel->"URI",ExpressionUUID->"5b7582e4-405e-402b-9d28-985503a78151"]
 }, Closed]],
 
 Cell["Keywords", "KeywordsSection",

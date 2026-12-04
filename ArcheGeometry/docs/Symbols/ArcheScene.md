@@ -27,7 +27,7 @@ The scene displays its saved realization automatically while retaining the [Arch
 Display does not search for another realization.
 The explicit-graph form <code>[RandomArcheSceneInstance]()[*scene*, *g*]</code> continues to return [ArcheSceneInstance]().
 
-A hypothesis `x == token` with an object on the left is a construction. Every other hypothesis is an assertion.
+A hypothesis `x == token` with an object on the left is a construction. Each object can be the target of one construction, either individually or as part of a tuple. A scene with overlapping targets stays unevaluated. Every other hypothesis is an assertion.
 
 A token names a construction, with objects in place of points:
 
@@ -44,7 +44,7 @@ A construction on a graph rarely has one result. Each realisation of a token is 
 
 An assertion is a condition on objects: a comparison of [ArcheDistance]() values, or a test such as `ArcheSegmentQ[x]` or `ArcheParallelQ[x, y]` written without its graph. A branch survives only if every assertion holds on it. A scene with a test it cannot give the graph stays unevaluated.
 
-The steps are the levels of the dependency graph: first the objects that depend on no other, then those that depend only on them, and so on. With [ArcheSceneStep]() they are the steps written, in order.
+The steps are the levels of the dependency graph: first the objects that depend on no other, then those that depend only on them, and so on. With [ArcheSceneStep]() they are the steps written, in order. Each construction written outside a labelled or unlabelled step forms its own step at that position.
 
 | Property | Value |
 |---|---|

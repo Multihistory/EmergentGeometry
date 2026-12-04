@@ -516,3 +516,21 @@ VerificationTest[
 ]
 
 EndTestSection[]
+
+VerificationTest[
+  With[{g = CycleGraph[4], obj = ArcheInfiniteLine[1, 2]},
+    {Sort[RandomArcheInfiniteLine[g, obj, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> 17]],
+     RandomArcheInfiniteLine[g, obj, 3, "NextVertexFunction" -> RandomChoice]}],
+  {{{1, 2, 3}, {4, 1, 2}}, {}},
+  TestID -> "RandomArcheInfiniteLine-samples-both-cycle-atoms-without-retries"
+]
+
+VerificationTest[
+  With[{g = Graph[{1, 2, 3}, {1 <-> 2}], obj = ArcheInfiniteLine[1, 2]},
+    With[{atoms = ArcheMeasurement[g, obj, "Graph"]},
+      {Length[atoms], VertexList /@ atoms, AllTrue[atoms, AcyclicGraphQ],
+       RandomArcheInfiniteLine[g, obj, All], ArcheMeasurement[g, ArcheInfiniteLine[1, 3], "Graph"],
+       RandomArcheInfiniteLine[g, ArcheInfiniteLine[3], All]}]],
+  {1, {{1, 2}}, True, {{1, 2}}, {}, {{3}}},
+  TestID -> "ArcheInfiniteLine-atoms-stay-in-the-anchor-component"
+]

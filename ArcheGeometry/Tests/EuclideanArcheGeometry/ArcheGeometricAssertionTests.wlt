@@ -203,8 +203,15 @@ VerificationTest[
 ]
 
 VerificationTest[
-  With[ { graph = Graph[ { { p, ArcheHalfLine[ 1, 2 ] }, { 3, 4 } }, { UndirectedEdge[ { p, ArcheHalfLine[ 1, 2 ] }, { 3, 4 } ] } ], scene = ArcheScene[ { p, q }, { q == ArchePoint[ { 3, 4 } ], ArcheGeometricAssertion[ { q, { p, ArcheHalfLine[ 1, 2 ] } }, "Distinct" ] } ] }, Length @ RandomArcheSceneInstance[ scene, graph, All ] ],
-  1,
+  With[ { literal = { p, ArcheHalfLine[ 1, 2 ] }, other = { 3, 4 } },
+    With[ { graph = Graph[ { literal, other }, { UndirectedEdge[ literal, other ] } ],
+        scene = ArcheScene[ { p, q }, {
+          ArcheSceneStep[ { q == ArchePoint[] } ],
+          ArcheSceneStep[ { p == ArchePoint[ other ] } ],
+          ArcheGeometricAssertion[ { q, literal }, "Distinct" ] } ] },
+      { ArcheSceneInstance[ #, q ] & /@ RandomArcheSceneInstance[ scene, graph, All, "Steps" -> 1 ],
+        ArcheSceneInstance[ #, { p, q } ] & /@ RandomArcheSceneInstance[ scene, graph, All ] } ] ],
+  { { { 3, 4 } }, { { { 3, 4 }, { 3, 4 } } } },
   TestID -> "synthetic-t6-assertion-label-interior-not-dependency"
 ]
 
@@ -215,8 +222,11 @@ VerificationTest[
 ]
 
 VerificationTest[
-  With[ { scene = ArcheScene[ { p, q }, { { p, q } == ArcheSegment[ { 1, 2 }, { 3, 4 } ] } ] }, { ( instance |-> ArcheSceneInstance[ instance, { p, q } ] ) /@ RandomArcheSceneInstance[ scene, CompleteGraph[ 4 ], All, <| p -> 1 |> ], ArcheSceneInstance[ RandomArcheSceneInstance[ scene, CompleteGraph[ 4 ], <| p -> 4, q -> 4 |> ], { p, q } ] } ],
-  { { { 1, 3 }, { 1, 4 } }, { 4, 4 } },
+  With[ { scene = ArcheScene[ { p, q }, { { p, q } == ArcheSegment[ { 1, 2 }, { 3, 4 } ] } ],
+      graph = CompleteGraph[ 4 ] },
+    { ArcheSceneInstance[ #, { p, q } ] & /@ RandomArcheSceneInstance[ scene, graph, All, <| p -> 1 |> ],
+      RandomArcheSceneInstance[ scene, graph, <| p -> 4, q -> 4 |> ] } ],
+  { { { 1, 3 }, { 1, 4 } }, {} },
   TestID -> "synthetic-t6-fixed-partial-tuple"
 ]
 

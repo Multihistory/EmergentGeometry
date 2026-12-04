@@ -95,14 +95,14 @@ VerificationTest[
 
 (* ===== faithfulness ===== *)
 
-(* segments, rays and lines carry a theorem; circles and arcs need (W), and this band of the circle is cut by its seam into pieces *)
+(* Circle families have exact carriers; an open arc has its own faithfulness contract. *)
 VerificationTest[
   Replace[
     With[{g = GridGraph[{5, 5}]},
     ArcheMeasurement[g, #, "Faithful"] & /@
       {ArcheSegment[1, 25], ArcheHalfLine[1, 2], ArcheInfiniteLine[1, 2], ArcheCircle[13, 3], ArcheArc[13, {3, 11}]}],
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {True, True, True, Missing[ "NotCertified" ], Missing[ "NotCertified" ]},
+  {True, True, True, True, Missing[ "NotCertified" ]},
   TestID -> "ArcheMeasurement-Faithful-per-head"
 ]
 
@@ -674,6 +674,27 @@ VerificationTest[
     { Keys @ readings, readings[ "CountingMeasure" ], readings[ "RiemannianMeasure" ], VertexList @ readings[ "Subgraph" ] } ],
   { { "VertexDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" }, 4, 1, { 1, 2, 4, 5 } },
   TestID -> "ArcheMeasurement-density-All-is-the-set-readings"
+]
+
+VerificationTest[
+  With[ { g = PathGraph[ { 1, 2 } ], density = <| 1 -> -1, 2 -> 0 |> },
+    { ArcheMeasurement[ g, density, "VertexDensity" ],
+      ArcheMeasurement[ g, density, "CountingMeasure" ],
+      ArcheMeasurement[ g, density, "RiemannianMeasure" ],
+      VertexList @ ArcheMeasurement[ g, density, "Subgraph" ],
+      ArcheDistance[ g, density, 2 ],
+      ArcheGeometricTest[ g, ArcheGeometricAssertion[ { 2, density }, "Member" ] ],
+      ArcheMeasurement[ g, ArcheUnion[ density, <| 1 -> 1 |> ], "CountingMeasure" ] } ],
+  { <| 1 -> -1, 2 -> 0 |>, 1, 0, { 1 }, 1, False, 0 },
+  TestID -> "ArcheMeasurement-nonzero-support-agrees-with-distance-and-membership"
+]
+
+VerificationTest[
+  With[ { p = { 1, 10 }, q = { 2, 20 } },
+    { g = PathGraph[ { p, q } ], carrier = Graph[ { p, q }, { DirectedEdge[ p, q ] } ] },
+    ArcheMeasurement[ g, carrier, "VertexDensity" ] ],
+  <| { 1, 10 } -> 1, { 2, 20 } -> 1 |>,
+  TestID -> "ArcheMeasurement-preserves-position-shaped-substrate-labels"
 ]
 
 EndTestSection[]

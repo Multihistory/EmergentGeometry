@@ -161,11 +161,17 @@ ArcheScene[ graph_Graph, objects_List, hypotheses_List ] :=
     ArcheScene[ Append[ First[ scene ], "Substrate" -> graph ] ] /;
       MatchQ[ scene, ArcheScene[ _Association ] ] ]
 
+validSceneHypothesesQ[ objects_List, hypotheses_List ] :=
+  With[ { entries = Join[ DeleteCases[ hypotheses, _ArcheSceneStep ],
+      Catenate[ First /@ Cases[ hypotheses, _ArcheSceneStep ] ] ] },
+    DuplicateFreeQ[ Flatten[ First /@ Select[ entries, constructionPatternQ[ objects, # ] & ], 1 ] ] &&
+      undecidableAssertions[ Select[ entries, ! constructionPatternQ[ objects, # ] & ] ] === { } ]
+
 ArcheScene[ objects_List, hypotheses_List ] /;
-  MemberQ[ hypotheses, _ArcheSceneStep ] &&
-    undecidableAssertions[ Select[ Join[ DeleteCases[ hypotheses, _ArcheSceneStep ], Catenate[ First /@ Cases[ hypotheses, _ArcheSceneStep ] ] ],
-      ! constructionPatternQ[ objects, # ] & ] ] === { } :=
-  With[ { gSteps = Cases[ hypotheses, _ArcheSceneStep ] },
+    MemberQ[ hypotheses, _ArcheSceneStep ] && validSceneHypothesesQ[ objects, hypotheses ] :=
+  With[ { gSteps = Replace[
+      Select[ hypotheses, MatchQ[ #, _ArcheSceneStep ] || constructionPatternQ[ objects, # ] & ],
+      construction : Except[ _ArcheSceneStep ] :> ArcheSceneStep[ { construction } ], { 1 } ] },
     { perStep = Map[
         gStep |-> With[ { hyps = gStep[[ 1 ]] },
           <| "Constructions" -> Association @ Cases[ hyps,
@@ -191,8 +197,7 @@ ArcheScene[ objects_List, hypotheses_List ] /;
     |> ] ]
 
 ArcheScene[ objects_List, hypotheses_List ] /;
-    undecidableAssertions[ Select[ Join[ DeleteCases[ hypotheses, _ArcheSceneStep ], Catenate[ First /@ Cases[ hypotheses, _ArcheSceneStep ] ] ],
-      ! constructionPatternQ[ objects, # ] & ] ] === { } :=
+    FreeQ[ hypotheses, _ArcheSceneStep, { 1 } ] && validSceneHypothesesQ[ objects, hypotheses ] :=
   With[ {
       constructions = Association @ Cases[ hypotheses,
         ( key_ == rhs_ ) /; constructionPatternQ[ objects, key == rhs ] :> ( key -> rhs ) ],
@@ -265,7 +270,7 @@ RandomArcheSceneInstance[ scene : ArcheScene[ data_Association ],
       ArcheScene[ Append[ data, "Bindings" -> First[ instance ] ] ], { 0, 1 } ] /;
       MatchQ[ result, _ArcheSceneInstance | { ___ArcheSceneInstance } ] ]
 
-RandomArcheSceneInstance[ scene_ArcheScene, graph_Graph,
+RandomArcheSceneInstance[ scene : ArcheScene[ _Association ], graph_Graph,
     count : ( _Integer?( n |-> n >= 0 ) | UpTo[ _Integer?( n |-> n >= 0 ) ] | All | Automatic ) : Automatic,
     init : _Association : <| |>, opts : OptionsPattern[] ] :=
   With[ { result = BlockRandom[ Catch[
@@ -321,11 +326,12 @@ RandomArcheSceneInstance[ scene_ArcheScene, graph_Graph,
         capBranches[ applySelectOption[ graph, members, Lookup[ settings, "Select", None ],
           MatchQ[ token, ( ArcheCircle | ArcheCircleThrough | ArcheRegularPolygon )[ __ ] | ArcheArc[ _, { p_, ___, p_ } | { _ }, ___ ] ],
           selectContext[ graph, token ] ], Lookup[ settings, "Branches", All ] ], members ] ] },
+    { activeSteps = Take[ scene[ "Steps" ], steps ] },
     { keys = Catenate @ Map[
-        step |-> With[ { effective = Select[ step, ! KeyExistsQ[ init, # ] & ] },
-          { tuples = Select[ Select[ Keys @ constructions, ListQ ], ContainsAny[ #, effective ] & ] },
-          Join[ Select[ Complement[ effective, Flatten @ tuples ], KeyExistsQ[ constructions, # ] & ], tuples ] ],
-        Take[ scene[ "Steps" ], steps ] ],
+        step |-> With[ { tuples = Select[ Select[ Keys @ constructions, ListQ ], ContainsAny[ #, step ] & ] },
+          Join[ Select[ Complement[ step, Flatten @ tuples ], KeyExistsQ[ constructions, # ] & ], tuples ] ],
+        activeSteps ],
+      missingParameters = Complement[ objects, Flatten[ Keys[ constructions ], 1 ], Keys[ init ] ],
       assertions = Map[ assertion |-> { assertion, Select[ objects, object |->
           AnyTrue[ Position[ assertion, part_ /; part === object, { 0, Infinity }, Heads -> False ],
             position |-> AllTrue[ Range[ 0, Length[ position ] - 1 ],
@@ -348,19 +354,21 @@ RandomArcheSceneInstance[ scene_ArcheScene, graph_Graph,
             True,
               With[ { key = keys[[ index ]] },
                 { targets = If[ ListQ @ key, key, { key } ] },
-                { candidates = If[ AllTrue[ targets, KeyExistsQ[ bindings, # ] & ],
-                    { bindings },
-                    Select[ With[ { members = pool[ resolveExpression[ constructions[ key ], bindings, graph ] ] },
-                      If[ ListQ[ members ],
-                        If[ ListQ[ key ], Join[ bindings, AssociationThread[ key, # ] ] & /@ members,
-                          Append[ bindings, key -> # ] & /@ members ],
-                        Throw[ "UnsupportedConstruction", "UnsupportedConstruction" ] ] ],
-                      candidate |-> AllTrue[ Intersection[ targets, Keys @ bindings ],
-                        target |-> candidate[ target ] === bindings[ target ] ] ] ] },
-                { next = If[ candidates === { }, { },
-                    Replace[ nextFunction @ candidates, binding_Association :> { binding } ] ] },
+                { members = pool[ resolveExpression[ constructions[ key ], bindings, graph ] ] },
+                { candidates = If[ ListQ[ members ],
+                    With[ { extensions = If[ ListQ[ key ],
+                        AssociationThread[ key, # ] & /@ Select[ members, ListQ[ # ] && Length[ # ] == Length[ key ] & ],
+                        <| key -> # |> & /@ members ] },
+                      Join[ bindings, # ] & /@ Select[ extensions, extension |->
+                        AllTrue[ Intersection[ targets, Keys @ bindings ],
+                          target |-> extension[ target ] === bindings[ target ] ] ] ],
+                    Throw[ "UnsupportedConstruction", "UnsupportedConstruction" ] ] },
+                { next = Which[
+                    candidates === { }, { },
+                    AllTrue[ targets, KeyExistsQ[ bindings, # ] & ], { bindings },
+                    True, Replace[ nextFunction @ candidates, binding_Association :> { binding } ] ] },
                 { Join[ { #, index + 1 } & /@ next, Rest @ stack ], found } ] ] ] ],
-        { { { init, 1 } }, <| |> },
+        { If[ activeSteps === scene[ "Steps" ] && missingParameters =!= { }, { }, { { init, 1 } } ], <| |> },
         state |-> First @ state =!= { } && Length[ Last @ state ] < cap ] },
     Switch[ count,
       Automatic, First[ instances, { } ],
