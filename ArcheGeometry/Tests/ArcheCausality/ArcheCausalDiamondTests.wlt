@@ -1,0 +1,83 @@
+BeginTestSection["ArcheCausalDiamond"]
+
+Needs[ "ArcheGeometry`" ]
+
+$twoSource = Graph[ { 1 -> 3, 2 -> 4, 3 -> 4, 4 -> 5 } ];
+
+$diamond = Graph[ Flatten @ Table[
+  Select[ { { i, j } -> { i + 1, j }, { i, j } -> { i, j + 1 } }, Max @ Last @ # <= 3 & ],
+  { i, 0, 3 }, { j, 0, 3 } ] ];
+
+$cylinder = Graph[ Flatten @ Table[
+  { { k, t } -> { k, t + 1 }, { k, t } -> { Mod[ k + 1, 3 ], t + 1 } },
+  { k, 0, 2 }, { t, 0, 2 } ] ];
+
+$fixtures = <| "TwoSource" -> $twoSource, "Diamond" -> $diamond, "Cylinder" -> $cylinder |>;
+
+$comparablePairs = g |-> Select[ Tuples[ VertexList @ g, 2 ], pair |-> MemberQ[ VertexOutComponent[ g, { First @ pair } ], Last @ pair ] ];
+
+$between = { g, u, w } |-> Intersection[ VertexOutComponent[ g, { u } ], VertexInComponent[ g, { w } ] ];
+
+$convexQ = g |-> AllTrue[ $comparablePairs @ g, pair |->
+  With[ { diamond = Keys @ ArcheMeasurement[ g, ArcheCausalDiamond[ First @ pair, Last @ pair ], "VertexDensity" ] },
+    AllTrue[ Tuples[ diamond, 2 ], uw |-> SubsetQ[ diamond, $between[ g, First @ uw, Last @ uw ] ] ] ] ];
+
+$intersectionQ = g |-> AllTrue[ Tuples[ VertexList @ g, 2 ], pair |->
+  Keys @ ArcheMeasurement[ g, ArcheCausalDiamond[ First @ pair, Last @ pair ], "VertexDensity" ] ===
+    Intersection[ Keys @ ArcheMeasurement[ g, ArcheCausalFuture[ First @ pair ], "VertexDensity" ], Keys @ ArcheMeasurement[ g, ArcheCausalPast[ Last @ pair ], "VertexDensity" ] ] ];
+
+$diamondQAcceptsQ = g |-> AllTrue[ $comparablePairs @ g, pair |-> ArcheCausalDiamondQ[ g, Keys @ ArcheMeasurement[ g, ArcheCausalDiamond[ First @ pair, Last @ pair ], "VertexDensity" ] ] ];
+
+$chainHullQ = { g, p, q } |-> AllTrue[ FindPath[ g, p, q, Infinity, All ], chain |->
+  ArcheMeasurement[ g, ArcheCausalDiamond[ chain ], "VertexDensity" ] === ArcheMeasurement[ g, ArcheCausalDiamond[ p, q ], "VertexDensity" ] ];
+
+VerificationTest[ $convexQ[ $twoSource ], True, TestID -> "ArcheCausalDiamond-TwoSource-convex" ]
+
+VerificationTest[ $convexQ[ $diamond ], True, TestID -> "ArcheCausalDiamond-Diamond-convex" ]
+
+VerificationTest[ $convexQ[ $cylinder ], True, TestID -> "ArcheCausalDiamond-Cylinder-convex" ]
+
+VerificationTest[ $intersectionQ[ $twoSource ], True, TestID -> "ArcheCausalDiamond-TwoSource-intersection-of-cones" ]
+
+VerificationTest[ $intersectionQ[ $diamond ], True, TestID -> "ArcheCausalDiamond-Diamond-intersection-of-cones" ]
+
+VerificationTest[ $intersectionQ[ $cylinder ], True, TestID -> "ArcheCausalDiamond-Cylinder-intersection-of-cones" ]
+
+VerificationTest[
+  AllTrue[ Tuples[ Tuples[ { Range[ 0, 3 ], Range[ 0, 3 ] } ], 2 ], pair |->
+    With[ { span = Last @ pair - First @ pair },
+      ArcheMeasurement[ $diamond, ArcheCausalDiamond @@ pair, "CountingMeasure" ] ==
+        If[ AllTrue[ span, NonNegative ], Times @@ ( span + 1 ), 0 ] ] ],
+  True,
+  TestID -> "ArcheCausalDiamond-Diamond-volume-is-rectangle"
+]
+
+VerificationTest[ AllTrue[ $fixtures, $diamondQAcceptsQ ], True, TestID -> "ArcheCausalDiamondQ-All-accepts-sampled-diamonds" ]
+
+VerificationTest[ ArcheCausalDiamondQ[ $diamond, { { 0, 0 }, { 3, 3 } } ], False, TestID -> "ArcheCausalDiamondQ-Diamond-hollow-pair-rejected" ]
+
+VerificationTest[ ArcheCausalDiamondQ[ $twoSource, { 1, 2, 4 } ], False, TestID -> "ArcheCausalDiamondQ-TwoSource-two-minima-rejected" ]
+
+VerificationTest[ $chainHullQ[ $diamond, { 0, 0 }, { 3, 3 } ], True, TestID -> "ArcheCausalDiamond-Diamond-worldline-hull-is-endpoint-diamond" ]
+
+VerificationTest[ $chainHullQ[ $cylinder, { 0, 0 }, { 0, 3 } ], True, TestID -> "ArcheCausalDiamond-Cylinder-worldline-hull-is-endpoint-diamond" ]
+
+VerificationTest[
+  AllTrue[ $fixtures, g |-> AllTrue[ $comparablePairs @ g, pair |->
+    With[ { diamond = ArcheCausalDiamond @@ pair },
+      ArcheMemberQ[ g, diamond, Reverse @ Keys @ ArcheMeasurement[ g, diamond, "VertexDensity" ] ] &&
+        ArcheMeasurement[ g, diamond, "Cardinality" ] == 1 ] ] ],
+  True,
+  TestID -> "ArcheCausalDiamond-All-single-member-is-the-support"
+]
+
+VerificationTest[
+  AllTrue[ $fixtures, g |-> AllTrue[ $comparablePairs @ g, pair |->
+    With[ { support = Keys @ ArcheMeasurement[ g, ArcheCausalDiamond @@ pair, "VertexDensity" ] },
+      { points = RandomArchePoint[ g, ArcheCausalDiamond @@ pair, Min[ 3, Length @ support ] ] },
+      Length @ points == Min[ 3, Length @ support ] && DuplicateFreeQ @ points && SubsetQ[ support, points ] ] ] ],
+  True,
+  TestID -> "ArcheCausalDiamond-All-random-points-are-distinct-events-of-the-support"
+]
+
+EndTestSection[]

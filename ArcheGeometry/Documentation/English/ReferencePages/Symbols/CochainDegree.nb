@@ -1,0 +1,636 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["CochainDegree", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"29834243-30e1-46b4-be0c-2e26081e2ef6"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["CochainDegree"]], 
+     "paclet:ArcheGeometry/ref/CochainDegree",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   StyleBox["\[Alpha]", "TR"], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8fb15253-0d62-4961-9b3e-2db43228ffd7"],
+ "\[LineSeparator]",
+ "gives the degree ",
+ StyleBox["k", "TI"],
+ " of the cochain ",
+ StyleBox["\[Alpha]", "TI"],
+ ", one less than the number of vertices of the cliques on which it is \
+stored.",
+ "\n"
+}], "Usage",ExpressionUUID->"765b6434-d72e-47d7-aea2-bb23d6c907e3"],
+
+Cell[TextData[{
+ "A ",
+ StyleBox["k", "TI"],
+ "-cochain takes its values on the (",
+ StyleBox["k", "TI"],
+ " + 1)-cliques of a graph, the ",
+ StyleBox["k", "TI"],
+ "-simplices of its clique complex."
+}], "Notes",ExpressionUUID->"8cc7a89c-e268-4d73-a618-3f22f3171562"],
+
+Cell[TextData[{
+ "It is stored as ",
+ Cell[BoxData[
+  RowBox[{"<|", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"v0", ",", " ", "\[Ellipsis]", ",", " ", "vk"}], "}"}], " ", "->",
+      " ", "value"}], ",", " ", "\[Ellipsis]"}], "|>"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0eea6834-8e7b-4f31-888c-c96ebbed520b"],
+ ", and the degree is read off a key. The empty cochain has no key and no \
+degree."
+}], "Notes",ExpressionUUID->"c094f609-f333-4ad8-9b77-e4fd38fbb645"],
+
+Cell[BoxData[GridBox[{
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "dbcb5fd7-42d5-434a-b758-4128d1276a9b"], Cell["Operation", "TableText",
+     FontWeight->Bold,ExpressionUUID->"116d45f6-1f29-4169-ba6a-fe5379c8c697"],
+     Cell["Degree", "TableText",
+     FontWeight->Bold,ExpressionUUID->"aad0280e-5f0f-43a8-86e1-fc27613d7f48"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "8ccce0e2-bee6-4470-a15d-a986df4b8c50"], Cell[TextData[Cell[BoxData[
+     TemplateBox[{
+       Cell[
+        TextData["Coboundary"]], 
+       "paclet:ArcheGeometry/ref/Coboundary",
+       "ArcheGeometry Package Symbol"},
+      "PackageLink",
+      BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+     "73467436-05d6-4efa-b466-4509bd13b45e"]], "TableText",ExpressionUUID->
+     "b83375ce-9348-46df-bff9-6550a6ca66a3"], Cell[TextData[{
+     StyleBox["k", "TI"],
+     " + 1"
+    }], "TableText",ExpressionUUID->"c9ff4095-4d77-4938-b38c-2acd85d0172f"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "15b9c8bc-e6b3-44a5-83e9-65cc0298a916"], Cell[TextData[{
+     Cell[BoxData[
+      TemplateBox[{
+        Cell[
+         TextData["CochainCup"]], 
+        "paclet:ArcheGeometry/ref/CochainCup",
+        "ArcheGeometry Package Symbol"},
+       "PackageLink",
+       BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+      "e9269a0c-f22e-4537-b8e3-b8d447f07c13"],
+     ", ",
+     Cell[BoxData[
+      TemplateBox[{
+        Cell[
+         TextData["OrderedCochainCup"]], 
+        "paclet:ArcheGeometry/ref/OrderedCochainCup",
+        "ArcheGeometry Package Symbol"},
+       "PackageLink",
+       BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+      "5e472393-f2c9-48f2-9860-9652bfb35a57"]
+    }], "TableText",ExpressionUUID->"8bc84f5e-070f-4b0e-9ed8-b2ea0d0604e4"], 
+    Cell[TextData[{
+     StyleBox["p", "TI"],
+     " + ",
+     StyleBox["q", "TI"]
+    }], "TableText",ExpressionUUID->"cbb5956c-798e-409a-9dc2-78a7c2ece4fe"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "a64b0aad-4837-42d2-ad04-e2e1063cd51d"], Cell[TextData[Cell[BoxData[
+     TemplateBox[{
+       Cell[
+        TextData["CochainCupOne"]], 
+       "paclet:ArcheGeometry/ref/CochainCupOne",
+       "ArcheGeometry Package Symbol"},
+      "PackageLink",
+      BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+     "a9d8ddcd-fc61-411c-b48c-7a7fe0096db6"]], "TableText",ExpressionUUID->
+     "3bf7e988-9930-4849-80ce-a2f695c15f76"], Cell[TextData[{
+     StyleBox["p", "TI"],
+     " + ",
+     StyleBox["q", "TI"],
+     " \[Minus] 1"
+    }], "TableText",ExpressionUUID->"dcec0c2e-088c-40a4-a9b2-861f29c9e503"]}
+  }]], "2ColumnTableMod",ExpressionUUID->"e7aa493c-5343-4876-8e2d-\
+5cb94187249b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainValue"]], 
+    "paclet:ArcheGeometry/ref/CochainValue",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "8a34d414-18d5-4208-b6ec-d30607316317"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Coboundary"]], 
+    "paclet:ArcheGeometry/ref/Coboundary",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "7ce6503c-7328-43a5-8f18-487a8e312049"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainCup"]], 
+    "paclet:ArcheGeometry/ref/CochainCup",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "bd76a2b9-e47e-47df-be3d-fe0f0693b4f4"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OrderedCochainCup"]], 
+    "paclet:ArcheGeometry/ref/OrderedCochainCup",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "330ba896-e8ad-4058-9c6a-a22140dd24ae"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainCupOne"]], 
+    "paclet:ArcheGeometry/ref/CochainCupOne",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "198ed6b9-bf55-4f20-a6b0-e62e3a42ea51"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FormDegree"]], 
+    "paclet:ArcheGeometry/ref/FormDegree",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "13f21541-35c5-4452-b128-fe954b479591"]
+}], "SeeAlso",ExpressionUUID->"c294b714-2ac6-4b9b-8a5b-480925e30acc"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["Experimental",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:ArcheGeometry/guide/Experimental"]], \
+"InlineFormula",ExpressionUUID->"903cc1d0-9a9c-4893-9d0f-c04a253980f7"]], \
+"MoreAbout",ExpressionUUID->"0a036796-592d-4d32-9fd3-79ee938f0ca4"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[{
+ RowBox[{"Needs", "[", "\"\<ArcheGeometry`\>\"", "]"}], "\n",
+ RowBox[{"Needs", "[", "\"\<WolframInstitute`DiscreteGeometry`\>\"", 
+  "]"}]}], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell[TextData[{
+ "A 0-cochain, its coboundary and a cup product on the square mesh: the \
+distance ",
+ StyleBox["f", "TI"],
+ " from the centre, ",
+ StyleBox["\[Delta]f", "TI"],
+ ", and ",
+ StyleBox["\[Delta]f \:222a \[Delta]y", "TI"],
+ " for the coordinate ",
+ StyleBox["y", "TI"],
+ ":"
+}], "ExampleText",ExpressionUUID->"9e246b00-3856-4b63-ab1c-44ca103b8fd7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareMeshGraph\>\"", ",", " ", "\"\<Small\>\"", ",", " ", 
+       
+       RowBox[{"\"\<KeepCoordinates\>\"", " ", "->", " ", "True"}]}], "]"}]}],
+     "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"f", " ", "=", " ", 
+      RowBox[{"AssociationThread", "[", 
+       RowBox[{
+        RowBox[{"List", " ", "/@", " ", 
+         RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+        RowBox[{"GraphDistance", "[", 
+         RowBox[{"g", ",", " ", 
+          RowBox[{"First", " ", "@", " ", 
+           RowBox[{"GraphCenter", "[", "g", "]"}]}]}], "]"}]}], "]"}]}], ",", 
+     "\n", "   ", 
+     RowBox[{"y", " ", "=", " ", 
+      RowBox[{"AssociationThread", "[", 
+       RowBox[{
+        RowBox[{"List", " ", "/@", " ", 
+         RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+        RowBox[{
+         RowBox[{"GraphEmbedding", "[", "g", "]"}], "[", 
+         RowBox[{"[", 
+          RowBox[{"All", ",", " ", "2"}], "]"}], "]"}]}], "]"}]}]}], "}"}], ",",
+    "\n", "  ", 
+   RowBox[{"CochainDegree", " ", "/@", " ", 
+    RowBox[{"{", 
+     RowBox[{"f", ",", " ", 
+      RowBox[{"Coboundary", "[", 
+       RowBox[{"g", ",", " ", "f"}], "]"}], ",", " ", 
+      RowBox[{"CochainCup", "[", 
+       RowBox[{"g", ",", " ", 
+        RowBox[{"Coboundary", "[", 
+         RowBox[{"g", ",", " ", "f"}], "]"}], ",", " ", 
+        RowBox[{"Coboundary", "[", 
+         RowBox[{"g", ",", " ", "y"}], "]"}]}], "]"}]}], "}"}]}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"c57f58ba-a0f2-4a32-ba5d-bb0a67e8bf5d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "1", ",", "2"}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"5221e0c6-0116-4d1b-a3f3-66af8d4a01ea"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell["\<\
+The empty cochain has no degree, and the call stays unevaluated. On the \
+square grid, which has no triangles, the cup of two 1-cochains is empty:\
+\>", "ExampleText",ExpressionUUID->"16a323eb-cc8c-4829-ae64-2ce1da658aea"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareGridGraph\>\"", ",", " ", "\"\<Small\>\"", ",", " ", 
+       
+       RowBox[{"\"\<KeepCoordinates\>\"", " ", "->", " ", "True"}]}], "]"}]}],
+     "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"x", " ", "=", " ", 
+      RowBox[{"AssociationThread", "[", 
+       RowBox[{
+        RowBox[{"List", " ", "/@", " ", 
+         RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+        RowBox[{
+         RowBox[{"GraphEmbedding", "[", "g", "]"}], "[", 
+         RowBox[{"[", 
+          RowBox[{"All", ",", " ", "1"}], "]"}], "]"}]}], "]"}]}], ",", "\n", 
+     "   ", 
+     RowBox[{"y", " ", "=", " ", 
+      RowBox[{"AssociationThread", "[", 
+       RowBox[{
+        RowBox[{"List", " ", "/@", " ", 
+         RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+        RowBox[{
+         RowBox[{"GraphEmbedding", "[", "g", "]"}], "[", 
+         RowBox[{"[", 
+          RowBox[{"All", ",", " ", "2"}], "]"}], "]"}]}], "]"}]}]}], "}"}], ",",
+    "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"cup", " ", "=", " ", 
+     RowBox[{"CochainCup", "[", 
+      RowBox[{"g", ",", " ", 
+       RowBox[{"Coboundary", "[", 
+        RowBox[{"g", ",", " ", "x"}], "]"}], ",", " ", 
+       RowBox[{"Coboundary", "[", 
+        RowBox[{"g", ",", " ", "y"}], "]"}]}], "]"}]}], "}"}], ",", "\n", 
+   "  ", 
+   RowBox[{"{", 
+    RowBox[{"cup", ",", " ", 
+     RowBox[{"Head", " ", "@", " ", 
+      RowBox[{"CochainDegree", "[", "cup", "]"}]}]}], "}"}]}], "]"}]], "Input",\
+
+ CellLabel->"In[1]:= ",ExpressionUUID->"fa7a6046-5b6a-4ba1-95d5-93527b94b97d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"\[LeftAssociation]", "\[RightAssociation]"}], ",", 
+   "CochainDegree"}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"f6200051-14d7-46cb-9c02-680787b4c4c3"]
+}, Open  ]],
+
+Cell["A vertex function keyed by the vertices is not a cochain:", \
+"ExampleText",ExpressionUUID->"3c02a966-747f-4ef4-91d7-87769213da33"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareGridGraph\>\"", ",", " ", "\"\<Small\>\""}], "]"}]}],
+     "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"f", " ", "=", " ", 
+     RowBox[{"AssociationThread", "[", 
+      RowBox[{
+       RowBox[{"VertexList", "[", "g", "]"}], ",", " ", 
+       RowBox[{"GraphDistance", "[", 
+        RowBox[{"g", ",", " ", 
+         RowBox[{"First", " ", "@", " ", 
+          RowBox[{"GraphCenter", "[", "g", "]"}]}]}], "]"}]}], "]"}]}], "}"}],
+    ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Head", " ", "@", " ", 
+      RowBox[{"CochainDegree", "[", "f", "]"}]}], ",", " ", 
+     RowBox[{"CochainDegree", "[", 
+      RowBox[{"KeyMap", "[", 
+       RowBox[{"List", ",", " ", "f"}], "]"}], "]"}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"0883937e-439b-4dcc-be58-9d0581c35f43"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"CochainDegree", ",", "0"}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"dcb624b3-5db0-4bc9-91dd-3b48fc863532"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["ArcheGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["ArcheGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["ArcheGeometry/ref/CochainDegree", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"eb59e4ff-fe83-42eb-b5b6-57092330ea7a"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "CochainDegree", "context" -> "ArcheGeometry`",
+     "keywords" -> {"cochain", "degree", "clique complex", "simplex"}, 
+    "summary" -> "", "paclet" -> "ArcheGeometry", "uri" ->
+    "ArcheGeometry/ref/CochainDegree", "type" -> "Symbol",
+    "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)

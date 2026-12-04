@@ -1,0 +1,662 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["FindArcheHomotopyRepresentative", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"b11ec033-7742-4b50-9d90-f52f4a216bcf"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["FindArcheHomotopyRepresentative"]],
+     "paclet:ArcheGeometry/ref/\
+FindArcheHomotopyRepresentative",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    StyleBox["walk", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "fb39c963-2933-48b4-bc04-7e282c74e90f"],
+ "\[LineSeparator]",
+ "gives certified shortest walks homotopic to ",
+ StyleBox["walk", "TI"],
+ ", as walk graphs.",
+ "\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"6185d857-0a22-47ba-893b-ea8f1b2c2a19"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["FindArcheHomotopyRepresentative"]],
+     "paclet:ArcheGeometry/ref/\
+FindArcheHomotopyRepresentative",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    StyleBox["walk", "TI"], ",", " ", 
+    StyleBox["n", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "15d19a58-1ef5-4a87-a9d1-2ba952a8be7b"],
+ "\[LineSeparator]",
+ "gives ",
+ StyleBox["n", "TI"],
+ " of them."
+}], "Usage",ExpressionUUID->"f40eeb0f-27fc-4f54-a976-6e95e4e99b72"],
+
+Cell[TextData[{
+ "The homotopy class of a walk is the set of walks reached from it by the \
+elementary moves of ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["HomotopicQ"]], 
+    "paclet:ArcheGeometry/ref/HomotopicQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "cd4f7573-630a-4635-9c55-0ab55a41aaf5"],
+ ". An open walk keeps its endpoints, a closed walk its base point. A result \
+is returned only when minimal length is certified. Exact reduction in the \
+face-free relation, a constant free path, or attainment of the metric lower \
+bound can supply such a certificate."
+}], "Notes",ExpressionUUID->"28fb6d40-c5e7-42cb-b15c-63f691c6d362"],
+
+Cell["\<\
+There can be several shortest representatives, and a hole can prevent a walk \
+from shrinking.\
+\>", "Notes",ExpressionUUID->"356edc89-59f8-41ff-9ac4-27d7364604fb"],
+
+Cell[TextData[{
+ "Face search obeys ",
+ Cell[BoxData["\"\<MaxLength\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0e275f97-1cfd-44fd-9b47-520ba75c1113"],
+ ", ",
+ Cell[BoxData["\"\<MaxMoves\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "11723610-1201-4573-913f-d913add864d7"],
+ " and ",
+ Cell[BoxData["\"\<MaxStates\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "86952b77-980e-486b-b92a-a17adc9696b6"],
+ "; exact reduction and free-endpoint constructions can bypass these search \
+budgets. A minimum in a bounded search is not automatically a minimum of the \
+full homotopy class: reaching a shorter walk may require a longer \
+intermediate walk. Without a certificate the call remains unevaluated."
+}], "Notes",ExpressionUUID->"689d9fb2-258a-4eca-9e81-76b4f8e986da"],
+
+Cell[TextData[{
+ "The count ",
+ StyleBox["n", "TI"],
+ " can be ",
+ Cell[BoxData["n"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c3200888-7b43-46da-8888-b9c5c44490bb"],
+ ", ",
+ Cell[BoxData[
+  RowBox[{"UpTo", "[", "n", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "5f2bee2d-81c1-4eb6-9017-c3bb17107b14"],
+ " or ",
+ Cell[BoxData["All"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e7de663d-3b5a-4c62-a7be-4896f2e84cbe"],
+ ", the default. The options are those of ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["HomotopicQ"]], 
+    "paclet:ArcheGeometry/ref/HomotopicQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "a2a7a6ad-fbd7-40f9-966d-14cac1473510"],
+ ", including ",
+ Cell[BoxData[
+  RowBox[{"Method", " ", "->", " ", "Automatic"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "a8fea0ec-e53b-4b50-9d94-7038da9254b5"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{"\"\<MaxStates\>\"", " ", "->", " ", "1000"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9327a5b0-3a23-4177-9595-49b2b96434cf"],
+ ". ",
+ Cell[BoxData["All"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "bb8dad83-2cfc-46bb-92d2-5e733d2eba7a"],
+ " returns a result only when completeness of the shortest-representative \
+family is certified; otherwise the call remains unevaluated. ",
+ Cell[BoxData[
+  RowBox[{"UpTo", "[", "n", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "b74d8ac2-88ee-4bab-b89c-b03dba439a49"],
+ " can return found certified minima without claiming the family is \
+complete."
+}], "Notes",ExpressionUUID->"aa129f5c-743f-46d3-a62f-415625c5f961"],
+
+Cell[TextData[{
+ "An exact integer count requires that many certified shortest \
+representatives. A proved shortage gives ",
+ Cell[BoxData[
+  RowBox[{"{", "}"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "b409b265-1b85-477b-b792-29d449bd4bd5"],
+ "; an unresolved shortage leaves the call unevaluated."
+}], "Notes",ExpressionUUID->"6bdf68e0-3b50-47ee-a8b0-0d113257b2a8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArcheHomotopyRepresentativeHomotopy"]],
+    "paclet:ArcheGeometry/ref/\
+FindArcheHomotopyRepresentativeHomotopy",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "47471906-8b11-4793-91a2-bda973947951"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArcheHomotopy"]],
+    "paclet:ArcheGeometry/ref/FindArcheHomotopy",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "d4643db6-6cc5-464f-9ded-9aab66b2d785"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["HomotopicQ"]], 
+    "paclet:ArcheGeometry/ref/HomotopicQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "96d10709-f595-445b-92ce-364848fff760"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["NullHomotopicQ"]], 
+    "paclet:ArcheGeometry/ref/NullHomotopicQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "4727f70a-13ef-43d1-8567-b6edb91df2be"]
+}], "SeeAlso",ExpressionUUID->"68fd37d3-1247-4837-8e98-9d380599528a"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["ArcheTopology",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:ArcheGeometry/guide/ArcheTopology"]], \
+"InlineFormula",ExpressionUUID->"6bc550a1-9085-4647-acc8-322ea38a8ef2"]], \
+"MoreAbout",ExpressionUUID->"edf94da0-b84b-4cec-92de-f5377df787df"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[{
+ RowBox[{"Needs", "[", "\"\<ArcheGeometry`\>\"", "]"}], "\n",
+ RowBox[{"Needs", "[", "\"\<WolframInstitute`DiscreteGeometry`\>\"", 
+  "]"}]}], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["\<\
+A triangle shortcut gives the unique shortest representative:\
+\>", "ExampleText",ExpressionUUID->"69f92804-3a06-4341-b31e-ef8fe0dd11dc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"CycleGraph", "[", "3", "]"}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"Map", "[", 
+    RowBox[{"Last", ",", " ", 
+     RowBox[{"VertexList", " ", "/@", " ", 
+      RowBox[{"FindArcheHomotopyRepresentative", "[",
+       RowBox[{"g", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "2", ",", " ", "3"}], "}"}]}], "]"}]}], ",", 
+     " ", 
+     RowBox[{"{", "2", "}"}]}], "]"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"67f73323-ce38-4c2c-8888-e2341de92263"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "3"}], "}"}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"0fc65e57-21b1-4588-86d7-d0c56102d6c1"]
+}, Open  ]],
+
+Cell["\<\
+A square loop stays nontrivial when only triangles are filled. Declaring the \
+square a face lets it contract:\
+\>", "ExampleText",ExpressionUUID->"a44b9a53-f040-41d2-94b4-9de536125b69"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"CycleGraph", "[", "4", "]"}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Map", "[", 
+      RowBox[{"Last", ",", " ", 
+       RowBox[{"VertexList", " ", "/@", " ", 
+        RowBox[{"FindArcheHomotopyRepresentative", "[",
+         RowBox[{"g", ",", " ", 
+          RowBox[{"{", 
+           RowBox[{
+           "1", ",", " ", "2", ",", " ", "3", ",", " ", "4", ",", " ", "1"}], 
+           "}"}], ",", "\n", "    ", 
+          RowBox[{"\"\<NullHomotopicCycles\>\"", " ", "->", " ", "k"}], ",", 
+          " ", 
+          RowBox[{"\"\<MaxLength\>\"", " ", "->", " ", "5"}]}], "]"}]}], ",", 
+       " ", 
+       RowBox[{"{", "2", "}"}]}], "]"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"3", ",", " ", "4"}], "}"}]}], "}"}]}], "]"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"a062fd20-42fa-4850-bd57-68a32ef71b33"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"1", ",", "2", ",", "3", ",", "4", ",", "1"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", "1", "}"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"89324d6f-4d98-46eb-9be5-344fd9bd1a8b"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell["\<\
+With the square filled, its two shortest routes are both representatives. The \
+search certifies the complete family:\
+\>", "ExampleText",ExpressionUUID->"ad526447-2652-40fb-81ca-65fd74f7716e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"CycleGraph", "[", "4", "]"}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"Map", "[", 
+    RowBox[{"Last", ",", " ", 
+     RowBox[{"VertexList", " ", "/@", " ", 
+      RowBox[{"FindArcheHomotopyRepresentative", "[",
+       RowBox[{"g", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "2", ",", " ", "3"}], "}"}], ",", " ", "All", 
+        ",", "\n", "    ", 
+        RowBox[{"\"\<NullHomotopicCycles\>\"", " ", "->", " ", "4"}], ",", 
+        " ", 
+        RowBox[{"\"\<MaxLength\>\"", " ", "->", " ", "3"}]}], "]"}]}], ",", 
+     " ", 
+     RowBox[{"{", "2", "}"}]}], "]"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"3b4fb285-31b6-48b2-a866-7158d68bdf1a"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"1", ",", "2", ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "4", ",", "3"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"51e071c4-fc76-4a8d-b817-d3339d0e6a5f"]
+}, Open  ]],
+
+Cell["A backtrack reduces without any face relation:", "ExampleText",ExpressionUUID->"3487114b-827e-4e23-9a06-a2012aff0189"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"PathGraph", "[", 
+      RowBox[{"Range", "[", "3", "]"}], "]"}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"Map", "[", 
+    RowBox[{"Last", ",", " ", 
+     RowBox[{"VertexList", " ", "/@", " ", 
+      RowBox[{"FindArcheHomotopyRepresentative", "[",
+       RowBox[{"g", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "2", ",", " ", "3", ",", " ", "2"}], "}"}]}], 
+       "]"}]}], ",", " ", 
+     RowBox[{"{", "2", "}"}]}], "]"}]}], "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"4aefbcbe-2d30-4c65-9698-7397ef287364"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "2"}], "}"}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"70950edf-e46d-4973-8b0b-bae4f9fb6eb7"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell["\<\
+The last walk of a reduction chain is a shortest representative:\
+\>", "ExampleText",ExpressionUUID->"2768530f-d85b-4467-a9db-fe1cdd76a033"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"CycleGraph", "[", "3", "]"}]}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"walk", " ", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", " ", "2", ",", " ", "3"}], "}"}]}], "}"}], ",", "\n", 
+   "  ", 
+   RowBox[{"MemberQ", "[", 
+    RowBox[{
+     RowBox[{"FindArcheHomotopyRepresentative", "[",
+      RowBox[{"g", ",", " ", "walk"}], "]"}], ",", "\n", "    ", 
+     RowBox[{"Last", " ", "@", " ", 
+      RowBox[{"FindArcheHomotopyRepresentativeHomotopy", "[",
+       RowBox[{"g", ",", " ", "walk"}], "]"}]}]}], "]"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"f262698d-aa64-4601-a653-d51c3d3c483e"],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"0e63f036-590b-4ee3-a583-04c59f3c159f"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["ArcheGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["ArcheGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["\<\
+ArcheGeometry/ref/FindArcheHomotopyRepresentative\
+\>", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"647611ac-4736-4a7c-a044-bee9e3733fad"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "FindArcheHomotopyRepresentative", "context" ->
+    "ArcheGeometry`",
+    "keywords" -> {
+     "homotopy class", "shortest representative", "reduced walk", 
+      "geodesic in a homotopy class", "fundamental group"}, "summary" -> "", 
+    "paclet" -> "ArcheGeometry", "uri" ->
+    "ArcheGeometry/ref/FindArcheHomotopyRepresentative",
+    "type" -> "Symbol", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)

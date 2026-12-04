@@ -1,0 +1,2057 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Euclidean ArcheGeometry", "GuideTitle",
+ CellID->942062912,ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3"],
+
+Cell[TextData[StyleBox["Reviewed by Pavel Hajek on 18 October 2026.", "TI"]], \
+"GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell["Euclidean ArcheGeometry studies geometric objects on graphs using synthetic methods. An object may have several realizations on a given graph. We study these families, their mutual relations, and constructions formed by successive operations.", "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell["If space is represented by a large graph, we may view it as a web of paths. Infinitesimality is an idealized abstraction of our large-scale perception of this web. This leads to the idealization of space as a “continuous web” supporting objects such as the “breadthless line.” ArcheGeometry works directly with the discrete substrate at a chosen observer scale and aggregates instead of subdivides.", "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell["A geometric object may have several realizations on a graph. We treat these realizations together as a multi-object. Choosing realizations at successive construction steps generates a branching multiway system. For a fixed construction scheme, the prescribed dependency graph is the same across branches, although the geometric realizations may differ. We call this fixed dependency structure causal invariance.", "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell["We associate each multi-object with vertex and edge densities by counting occurrences across its realizations. For a finite nonempty family, dividing by the number of realizations gives expected occupation under uniform sampling. Further normalization gives probability measures on vertices or edges. We ask when suitable scaling and assumptions on the graph sequence make these measures converge weakly to measures supported on classical “thin” geometric objects.", "GuideAbstract", CellID -> 818260801, ExpressionUUID -> "0438374e-dc24-4195-94e2-2eb28a4046df"],
+
+Cell["We also seek an axiomatic system for Euclidean archegeometry and conditions defining Euclidean-like graph sequences. The aim is to recover the objects, relations and axioms of classical Euclidean geometry in an appropriate scaling limit.", "GuideAbstract", CellID -> 818260802, ExpressionUUID -> "6c6f1d63-c168-414b-9798-ef2d7dd224b6"],
+
+Cell[TextData[{
+ "We use inert objects such as ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ArcheSegment"]],
+     "paclet:ArcheGeometry/ref/ArcheSegment",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["p", "TI"], ",", " ", 
+    StyleBox["q", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "422a2468-7402-4a07-a951-4398e07374c0"],
+ ", independent of a graph substrate. ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ArcheMeasurement"]],
+     "paclet:ArcheGeometry/ref/ArcheMeasurement",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    StyleBox["obj", "TI"], ",", " ", 
+    StyleBox["property", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "b1aa4ecd-cf7a-435a-aca5-4d63e3861090"],
+ " then computes a property of an object on a concrete graph. Ambiguous \
+objects also have named samplers; for example, ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomArcheSegment"]],
+     "paclet:ArcheGeometry/ref/RandomArcheSegment",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    RowBox[{"ArcheSegment", "[",
+     RowBox[{
+      StyleBox["p", "TI"], ",", " ", 
+      StyleBox["q", "TI"]}], "]"}], ",", " ", 
+    StyleBox["k", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "41193634-3528-4928-ab2a-109e348227be"],
+ " gives up to ",
+ StyleBox["k", "TI"],
+ " shortest paths from ",
+ StyleBox["p", "TI"],
+ " to ",
+ StyleBox["q", "TI"],
+ " as vertex lists."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell["\<\
+Segments, rays, lines and arcs have compact representations as directed \
+acyclic graphs such that the chains correspond to individual representatives. \
+This allows densities to be computed efficiently without enumerating every \
+path.\
+\>", "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "Inspired by ",
+ ButtonBox["GeometricScene",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://reference.wolfram.com/language/ref/GeometricScene.html"], 
+    None}],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheScene"]],
+    "paclet:ArcheGeometry/ref/ArcheScene",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "81fe5292-3929-47e8-8dce-486083657c7e"],
+ " lets us describe a construction through named objects and hypotheses. ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomArcheSceneInstance"]],
+     "paclet:ArcheGeometry/ref/RandomArcheSceneInstance",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["scene", "TI"], ",", " ", 
+    StyleBox["graph", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "78a2291e-079e-4fbc-84cf-8c2c3fd964cc"],
+ " draws an admissible instance on a given substrate, and ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ArcheSceneViewer"]],
+     "paclet:ArcheGeometry/ref/ArcheSceneViewer",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["scene", "TI"], ",", " ", 
+    StyleBox["graph", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0395e63d-114e-4861-8686-28c65df9eddf"],
+ " displays the construction step by step in both the causal and branchial \
+directions."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "GuideFunctionsSection",
+ CellID->1866139230,ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774"],
+
+Cell[CellGroupData[{
+
+Cell["Substrates and drawing", "GuideFunctionsSubsection",ExpressionUUID->"661e7051-aa02-4b29-b23f-f2649ed78243"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSubstrate"]],
+    "paclet:ArcheGeometry/ref/ArcheSubstrate",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e9ad7b3a-6b8a-49e4-afd2-7dc3822ab26d"],
+ " \[LongDash] ",
+ "the named example graphs at size \"Small\", \"Medium\" or \"Large\""
+}], "GuideText",ExpressionUUID->"47f24b91-ebab-4b48-9f0f-90fb9b50a501"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSubstrateHighlight"]],
+    "paclet:ArcheGeometry/ref/ArcheSubstrateHighlight",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d20d0b6b-c006-4ecb-bcdd-0f42cbde024c"],
+ " \[LongDash] ",
+ "the densities of a list of objects drawn on a graph, one palette colour each"
+}], "GuideText",ExpressionUUID->"59b76abd-1d53-4118-92f2-94deef590fdf"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Points", "GuideFunctionsSubsection",ExpressionUUID->"d381589a-ce5b-4519-87f2-ea5e6b515a0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArchePoint"]],
+    "paclet:ArcheGeometry/ref/ArchePoint",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "acc9538d-f05a-4f17-a96e-82ee08e2b67a"],
+ " \[LongDash] ",
+ "a point drawn from a region"
+}], "GuideText",ExpressionUUID->"52daec11-8b73-46ca-8702-56a0b6a37edc"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArchePoint"]],
+    "paclet:ArcheGeometry/ref/RandomArchePoint",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2740bd5e-5321-4481-a7f6-1bab0673f59b"],
+ " \[LongDash] ",
+ "a random vertex of a region, or a tuple of vertices at prescribed mutual \
+distances"
+}], "GuideText",ExpressionUUID->"c811ff42-7d4d-492e-8ce8-aa5d183e0aa7"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheRegionNearest"]],
+    "paclet:ArcheGeometry/ref/ArcheRegionNearest",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e95a948f-8fb4-4ccd-b7e5-fdebf21cde8f"],
+ " \[LongDash] ",
+ "the vertices of a region nearest to a query point, retaining all ties"
+}], "GuideText",ExpressionUUID->"d6d27c17-dd47-49fe-b6a0-9dd9ab1e41d8"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheRegionNearest"]],
+    "paclet:ArcheGeometry/ref/RandomArcheRegionNearest",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "26b8aafa-c35c-4fdb-8e31-b28d1078fcc9"],
+ " \[LongDash] ",
+ "a random nearest point when the minimum is tied"
+}], "GuideText",ExpressionUUID->"a707e6b7-8aba-4908-8e48-0b42e3165605"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["GraphDistance", FontSlant -> "Italic"]]], 
+    "paclet:ref/GraphDistance"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "6c914409-cb71-49cb-913b-c3b998cf3b60"],
+ " (WL)",
+ " \[LongDash] ",
+ "the path metric ",
+ Cell[BoxData[
+  StyleBox["d", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d99341e2-71ac-41d1-86f2-b6d154ee703c"],
+ " of the substrate"
+}], "GuideText",ExpressionUUID->"eb397a34-e33f-4ecf-a514-cd9c16a2833a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Segments", "GuideFunctionsSubsection",ExpressionUUID->"c148c6a9-0ea5-4d21-a358-35f92677ab89"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSegment"]],
+    "paclet:ArcheGeometry/ref/ArcheSegment",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a00205e6-0291-48aa-a073-b1f70450d626"],
+ " \[LongDash] ",
+ "the segment from ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "63c4bbba-b026-4e26-a9a2-6ff8fd904500"],
+ " to ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "914b20f9-1714-445b-b25b-a4d73c07eda4"],
+ ", all shortest paths between them at once"
+}], "GuideText",ExpressionUUID->"210c1fd7-3633-43c3-9e88-cf88cc90fbf4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheSegment"]],
+    "paclet:ArcheGeometry/ref/RandomArcheSegment",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e8b804ff-a76c-426f-a3b1-5fc3bcdeb5ef"],
+ " \[LongDash] ",
+ "random shortest paths from ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d20715ea-a3a0-4478-b717-f0a6df9d8868"],
+ " to ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "7688be28-f90b-4a61-aa8f-7be459e96632"],
+ " as vertex lists"
+}], "GuideText",ExpressionUUID->"b13c328b-ea2b-4d89-bd20-3c8d5dc01953"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheMidpoint"]],
+    "paclet:ArcheGeometry/ref/ArcheMidpoint",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "571d6040-c391-4656-9091-66bd9c63c616"],
+ " \[LongDash] ",
+ "the central layer or two central layers of the oriented segment graph"
+}], "GuideText",ExpressionUUID->"4f03a4cd-ec81-4819-bd26-660ba36153e2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheMidpoint"]],
+    "paclet:ArcheGeometry/ref/RandomArcheMidpoint",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ce1077af-cdca-44b1-8259-cc173862624a"],
+ " \[LongDash] ",
+ "a random vertex in the centre of the segment"
+}], "GuideText",ExpressionUUID->"709a1164-d99f-4423-af43-75af9314a916"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArchePerpendicularBisector"]],
+    "paclet:ArcheGeometry/ref/ArchePerpendicularBisector",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "80fe95e3-4d47-49eb-a2f9-e28f77c75f15"],
+ " \[LongDash] ",
+ "the unique equidistant locus ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"{", 
+    StyleBox["v", "TI"]}], ":", 
+   RowBox[{
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     StyleBox["p", "TI"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "=", 
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     StyleBox["q", "TI"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "<", "\[Infinity]", "}"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "59ec7176-bff1-4135-bbae-f53f5a3d3562"]
+}], "GuideText",ExpressionUUID->"ac494246-031f-4b54-bfd0-54ba3432dd73"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheEquidistantSet"]],
+    "paclet:ArcheGeometry/ref/ArcheEquidistantSet",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3bb065ea-f316-4ab8-9dfc-ab8b648c7e00"],
+ " \[LongDash] ",
+ "the unique multipoint equidistant locus"
+}], "GuideText",ExpressionUUID->"d98f3ddf-ac4a-48c4-9fc6-7801a9d3bb04"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["FindShortestPath", FontSlant -> "Italic"]]], 
+    "paclet:ref/FindShortestPath"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4b14211f-43b8-4f83-8637-a636f0871313"],
+ " (WL)",
+ " \[LongDash] ",
+ "one shortest path from ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "1fdf3044-500f-46cf-bdb3-229c11a7e4b3"],
+ " to ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "1ad73628-4656-411e-a2fe-ed173edb8d1d"]
+}], "GuideText",ExpressionUUID->"91790bb5-d679-44c2-b1ef-a2fda6a6740e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSegmentQ"]],
+    "paclet:ArcheGeometry/ref/ArcheSegmentQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "dc821389-2f79-4eab-804b-829db8aa7750"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["UniqueArcheSegmentQ"]],
+    "paclet:ArcheGeometry/ref/UniqueArcheSegmentQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c0ba1fef-d100-4c4b-badf-b853d70fbe9b"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArchePolylineSubdivision"]],
+    "paclet:ArcheGeometry/ref/FindArchePolylineSubdivision",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "5dec3426-7041-4483-b8cf-b0001454a7ef"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MetricInterval"]], 
+    "paclet:ArcheGeometry/ref/MetricInterval",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "79af2d18-e9a0-43d3-8ce7-21b749a988b6"]
+}], "GuideText",ExpressionUUID->"998315f3-9f44-4ae3-863d-242ca1b1f249"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Rays and Lines", "GuideFunctionsSubsection",ExpressionUUID->"6329b3e2-3d82-4050-9853-6acd5f384204"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheHalfLine"]],
+    "paclet:ArcheGeometry/ref/ArcheHalfLine",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "66976497-7d77-4e96-bbff-f3486a3b6195"],
+ " \[LongDash] ",
+ "the ray from ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9bfa9271-4d51-42a5-8f52-fab2280827cd"],
+ " through ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8902ee32-d910-46c0-a1ef-aefec3450ea4"],
+ ", the shortest paths no neighbour prolongs past their end"
+}], "GuideText",ExpressionUUID->"1c3d8965-4115-4825-a78e-3240337cea63"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheInfiniteLine"]],
+    "paclet:ArcheGeometry/ref/ArcheInfiniteLine",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fe407b2e-df96-4497-afcb-d99891e2a877"],
+ " \[LongDash] ",
+ "the line through ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2500092f-9e4e-4181-a179-d74bc3eaf0da"],
+ " and ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c8d00423-c9e7-48c1-af44-82a226221ef9"],
+ ", the shortest paths no neighbour prolongs at either end"
+}], "GuideText",ExpressionUUID->"6ffe7244-d327-4708-bc60-d31b9f535412"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheHalfLine"]],
+    "paclet:ArcheGeometry/ref/RandomArcheHalfLine",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "9eb5b39a-c6b7-4ac4-b0f0-6b3bdf829591"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheInfiniteLine"]],
+    "paclet:ArcheGeometry/ref/RandomArcheInfiniteLine",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "6b32438f-9325-40b2-9cda-3f6b58dbf9f9"],
+ " \[LongDash] ",
+ "random rays and lines as vertex lists"
+}], "GuideText",ExpressionUUID->"f89a59d9-4c1b-4d7c-9303-6591b17f0379"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheHalfLineQ"]],
+    "paclet:ArcheGeometry/ref/ArcheHalfLineQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d62471e5-865c-499d-95b7-3d87791c5dd3"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheInfiniteLineQ"]],
+    "paclet:ArcheGeometry/ref/ArcheInfiniteLineQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "5cb761dc-7e9f-43a8-badb-6962cc2628bb"]
+}], "GuideText",ExpressionUUID->"c62e28a8-e7f4-4b53-ad8e-bd1053a65bb4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Arcs and Circles", "GuideFunctionsSubsection",ExpressionUUID->"a81c5be1-e447-41dd-a590-97280ff42b13"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheArc"]],
+    "paclet:ArcheGeometry/ref/ArcheArc",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fe4fcd13-e04f-481f-bb1b-51489b967fe7"],
+ " \[LongDash] ",
+ "the arc about ",
+ Cell[BoxData[
+  StyleBox["c", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c1fc4e41-669c-4706-bbd5-a94c8984feb4"],
+ " through an ordered list of points"
+}], "GuideText",ExpressionUUID->"ecd7ee8d-7a8f-4ef2-8428-2daded9cceeb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheCircle"]],
+    "paclet:ArcheGeometry/ref/ArcheCircle",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "aacaa43e-eae9-433e-bbea-099075b2b382"],
+ " \[LongDash] ",
+ "the circles about ",
+ Cell[BoxData[
+  StyleBox["c", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c19e8189-c491-4eae-ac50-f4f7a4cd73c3"],
+ " at radius ",
+ Cell[BoxData[
+  StyleBox["r", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c4ec0b24-4ba7-4887-9ab9-766358239115"],
+ ", the shortest cycles of the shell that separate ",
+ Cell[BoxData[
+  StyleBox["c", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f9df1ccb-0d25-4d4d-9006-104b4d9d7280"],
+ " from the outside"
+}], "GuideText",ExpressionUUID->"f000244d-28a1-42b7-9c46-cacf408677e4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheCircleThrough"]],
+    "paclet:ArcheGeometry/ref/ArcheCircleThrough",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "40ef3aa7-5871-4dbd-b0e8-6161b10d2610"],
+ " \[LongDash] ",
+ "the shortest admissible circles through prescribed vertices in a fixed \
+radial band"
+}], "GuideText",ExpressionUUID->"6c0796e3-1ce8-4299-b02f-8636f0e39589"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheArc"]],
+    "paclet:ArcheGeometry/ref/RandomArcheArc",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f325a6a7-c349-4e01-8026-7285c8206aac"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheCircle"]],
+    "paclet:ArcheGeometry/ref/RandomArcheCircle",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ebd8ca94-3060-4ab1-a920-efa892464b6e"],
+ " \[LongDash] ",
+ "random arcs and circles"
+}], "GuideText",ExpressionUUID->"493e44b5-1c80-4473-be2e-e10d2bf81abe"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheCircleThrough"]],
+    "paclet:ArcheGeometry/ref/RandomArcheCircleThrough",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "8544446c-74d2-4639-8e35-ef780aa8a386"],
+ " \[LongDash] ",
+ "random members of a circle-through family"
+}], "GuideText",ExpressionUUID->"2bb26bd5-06ad-48af-b1eb-2aa2e23ec68c"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ArcheCircleQ"]],
+   "paclet:ArcheGeometry/ref/ArcheCircleQ",
+   "ArcheGeometry Package Symbol"},
+  "PackageLink",
+  BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+ TaggingRules->{
+  "PageType" -> 
+   "Function"},ExpressionUUID->"dde180df-af7c-40be-a591-148b579490ec"]], \
+"GuideText",ExpressionUUID->"cc1cd706-ada3-4d44-a171-9238054e71cc"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Balls and Shells", "GuideFunctionsSubsection",ExpressionUUID->"61a0ee12-a9bd-4e7f-9076-bef21f88661b"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheBall"]],
+    "paclet:ArcheGeometry/ref/ArcheBall",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "cf82f662-5c3c-43a5-b352-6eda7c7a25b0"],
+ " \[LongDash] ",
+ "the closed ball ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"{", 
+    StyleBox["v", "TI"]}], ":", 
+   RowBox[{
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     StyleBox["c", "TI"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "\[LessEqual]", 
+    StyleBox["r", "TI"], "}"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "aa3eabf9-98ce-4fa3-aee0-c816f96ed090"],
+ " about a vertex or a vertex set"
+}], "GuideText",ExpressionUUID->"33f39449-91eb-487b-8ac7-b5d6076f19b6"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheShell"]],
+    "paclet:ArcheGeometry/ref/ArcheShell",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2f119047-9c24-4900-811c-c76689edfed2"],
+ " \[LongDash] ",
+ "the shell ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"{", 
+    StyleBox["v", "TI"]}], ":", 
+   RowBox[{
+    SubscriptBox[
+     StyleBox["r", "TI"], 
+     StyleBox[
+      RowBox[{"m", "i", "n"}], "TI"]], "\[LessEqual]", 
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     StyleBox["c", "TI"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "\[LessEqual]", 
+    SubscriptBox[
+     StyleBox["r", "TI"], 
+     StyleBox[
+      RowBox[{"m", "a", "x"}], "TI"]], "}"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4e3a67a6-bf01-40ae-a6d1-6eca2a923622"],
+ ", a level set of the distance"
+}], "GuideText",ExpressionUUID->"9235d1cb-5d9d-4f57-85e5-859dfe24a150"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["NeighborhoodGraph", FontSlant -> "Italic"]]], 
+    "paclet:ref/NeighborhoodGraph"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f5a980f5-a0d0-432e-acd7-ab72a260addb"],
+ " (WL)",
+ " \[LongDash] ",
+ "the ball as an induced subgraph"
+}], "GuideText",ExpressionUUID->"5b1d0bac-e6d5-4cbe-9d4f-f31b190a3a87"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheBallQ"]],
+    "paclet:ArcheGeometry/ref/ArcheBallQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d29922bf-fa2a-492e-8839-59cf1a7a2658"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheShellQ"]],
+    "paclet:ArcheGeometry/ref/ArcheShellQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4368a554-492c-480d-bfed-38b89659748c"]
+}], "GuideText",ExpressionUUID->"930be1e1-dfa6-401e-af91-9823cb2c2b80"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Scenes", "GuideFunctionsSubsection",ExpressionUUID->"20a66d30-494a-4090-81d0-644a47f40e32"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheScene"]],
+    "paclet:ArcheGeometry/ref/ArcheScene",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "8ffc8f48-4abf-45e2-b617-10d6ea2a71f9"],
+ " \[LongDash] ",
+ "a construction stated before any graph: named objects and hypotheses"
+}], "GuideText",ExpressionUUID->"baa450a9-f1f6-4f0e-ba2e-a727c454fc5a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSceneStep"]],
+    "paclet:ArcheGeometry/ref/ArcheSceneStep",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f12c0fdb-1710-4290-b5cb-be9c7b3c7959"],
+ " \[LongDash] ",
+ "one construction step of a scene"
+}], "GuideText",ExpressionUUID->"acbb1fc1-cb36-47e5-a1b0-9bbd8ef24978"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSceneInstance"]],
+    "paclet:ArcheGeometry/ref/ArcheSceneInstance",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "7ea99a58-9018-420c-8592-67aceddf3f32"],
+ " \[LongDash] ",
+ "a binding of names to concrete objects of a scene"
+}], "GuideText",ExpressionUUID->"4c64ffa8-c9d0-4947-b44c-d9415451c334"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheSceneInstance"]],
+    "paclet:ArcheGeometry/ref/RandomArcheSceneInstance",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b0d6457d-4eb7-4418-aa9f-1e0578bb8c20"],
+ " \[LongDash] ",
+ "an admissible instance of a scene on a graph"
+}], "GuideText",ExpressionUUID->"29d8659b-49f2-452c-8bd8-1b22b8aa05e6"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheScenePlot"]],
+    "paclet:ArcheGeometry/ref/ArcheScenePlot",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4df5f19b-6c25-4afd-b745-360ddb14c44d"],
+ " \[LongDash] ",
+ "a static figure from saved scene bindings, or explicit geometry at those \
+bindings"
+}], "GuideText",ExpressionUUID->"0857110b-2c28-4ac8-8b60-0f6284ad8d33"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSceneViewer"]],
+    "paclet:ArcheGeometry/ref/ArcheSceneViewer",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "cb42e847-d46c-4f40-bef7-8a8e884a9ae9"],
+ " \[LongDash] ",
+ "a step-by-step view of a scene"
+}], "GuideText",ExpressionUUID->"0dafbce1-3171-4021-9590-f7d7be2e023a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["GeometricScene", FontSlant -> "Italic"]]], 
+    "paclet:ref/GeometricScene"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "8d458176-2cb8-4cd0-b9e9-a5882b6f340f"],
+ " (WL)",
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["RandomInstance", FontSlant -> "Italic"]]], 
+    "paclet:ref/RandomInstance"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2976556e-1cfe-458e-ae45-9e058bf8a89d"],
+ " (WL)"
+}], "GuideText",ExpressionUUID->"fbbe1a95-451c-4704-90b5-9c3f17f1a77e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Shapes", "GuideFunctionsSubsection",ExpressionUUID->"3674d4b3-74a2-4204-a9b6-17667be5fd82"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSphere"]],
+    "paclet:ArcheGeometry/ref/ArcheSphere",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fbf45e11-941b-447d-add9-c6d873f47528"],
+ " \[LongDash] ",
+ "the inclusion-minimal connected subsets of a shell that separate ",
+ Cell[BoxData[
+  StyleBox["c", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f365d713-a430-4d18-aeda-b20e547ea1a0"],
+ " from the outside"
+}], "GuideText",ExpressionUUID->"390ee801-e579-4fc5-a890-958909577280"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArchePlane"]],
+    "paclet:ArcheGeometry/ref/ArchePlane",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "cd41cca8-f955-4153-9005-cc0dd5057561"],
+ " \[LongDash] ",
+ "the separating vertex sets between ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["p", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0bb4d4f9-f339-4382-9a49-f99881e62105"],
+ " and ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["p", "TI"], "2"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2c552458-1bc7-40f2-ac04-a193769ec24f"]
+}], "GuideText",ExpressionUUID->"0431326c-8873-4f79-9096-7084e7c12962"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheEllipse"]],
+    "paclet:ArcheGeometry/ref/ArcheEllipse",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e9a65097-f128-4f10-8d62-e5873acaa70d"],
+ " \[LongDash] ",
+ "a shortest separating cycle of ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"{", 
+    StyleBox["v", "TI"]}], ":", 
+   RowBox[{
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     SubscriptBox[
+      StyleBox["p", "TI"], "1"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "+", 
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     SubscriptBox[
+      StyleBox["p", "TI"], "2"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "=", 
+    StyleBox["c", "TI"], "}"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "49da8f42-b654-4e86-97ed-765d2ed63dac"]
+}], "GuideText",ExpressionUUID->"44e21457-3146-4740-8f27-f34049a5e833"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheQuadric"]],
+    "paclet:ArcheGeometry/ref/ArcheQuadric",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4616fac1-4565-47ee-89e3-11e4a717abb5"],
+ " \[LongDash] ",
+ "the solid ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"{", 
+    StyleBox["v", "TI"]}], ":", 
+   RowBox[{
+    StyleBox["\[Sum]",
+     FontSize->1.15 Inherited], 
+    SubscriptBox[
+     StyleBox["w", "TI"], 
+     StyleBox["i", "TI"]], 
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     SubscriptBox[
+      StyleBox["p", "TI"], 
+      StyleBox["i", "TI"]], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "\[LessEqual]", 
+    StyleBox["c", "TI"], "}"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9506ab3e-b4aa-4c2b-a447-18d7cdd93801"]
+}], "GuideText",ExpressionUUID->"969a1cfc-c749-4ec2-980a-9b26a3bac0d2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheTube"]],
+    "paclet:ArcheGeometry/ref/ArcheTube",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "cec419ec-1bb6-4e50-95f9-5f0cd4798e64"],
+ " \[LongDash] ",
+ "the union of the balls of radius ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["r", "TI"], 
+   StyleBox["i", "TI"]]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "faf4b794-1599-4ece-b02d-dcce256bba18"],
+ " about vertices ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["a", "TI"], 
+   StyleBox["i", "TI"]]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "a9cb0e3e-0fa4-4023-af91-89a56734f993"],
+ " of a core"
+}], "GuideText",ExpressionUUID->"9308343e-8728-44d2-ba97-7cd32a9fe820"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheCylinder"]],
+    "paclet:ArcheGeometry/ref/ArcheCylinder",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "dddf02fd-0077-491d-b422-fddc72b51fb2"],
+ " \[LongDash] ",
+ "the cylinder of radius ",
+ Cell[BoxData[
+  StyleBox["r", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "cdf45d35-d4fc-43ce-b5d7-b07b371ac08c"],
+ " about a walk, with flat ends"
+}], "GuideText",ExpressionUUID->"67595aa0-d5c3-462e-a613-c1232e1413d4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheCone"]],
+    "paclet:ArcheGeometry/ref/ArcheCone",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "9903c225-0b63-492e-922f-dae060519db0"],
+ " \[LongDash] ",
+ "the cone of a given slope along a walk, apex at its first vertex"
+}], "GuideText",ExpressionUUID->"34425212-9bb4-48b7-8f4e-48cff4ece199"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSolidOfRevolution"]],
+    "paclet:ArcheGeometry/ref/ArcheSolidOfRevolution",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3e6f6c75-e30e-43d1-a9eb-ddd1d3f38d64"],
+ " \[LongDash] ",
+ "the solid about a walk with a given radius profile"
+}], "GuideText",ExpressionUUID->"886e799d-d269-466e-8ede-e80a88408332"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheRegularPolygon"]],
+    "paclet:ArcheGeometry/ref/ArcheRegularPolygon",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f1e2edb3-d966-4c4c-9eb2-0014ff12bf4d"],
+ " \[LongDash] ",
+ "the regular ",
+ Cell[BoxData[
+  StyleBox["n", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f1681d90-1fd6-4425-a3a6-4fdedf0e359d"],
+ "-gon whose diagonals have prescribed lengths"
+}], "GuideText",ExpressionUUID->"b1ba25ff-6ed7-4daa-a464-ff3e84f82db4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheConvexHull"]],
+    "paclet:ArcheGeometry/ref/ArcheConvexHull",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d41f5815-c09a-4b3d-8374-57837fd59904"],
+ " \[LongDash] ",
+ "the convex hull of a set under shortest paths"
+}], "GuideText",ExpressionUUID->"f774d0a0-d5ec-489e-a6ca-39950699837e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheBallHull"]],
+    "paclet:ArcheGeometry/ref/ArcheBallHull",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "943b834c-ef45-4355-aa38-46055e028a16"],
+ " \[LongDash] ",
+ "the intersection of the closed balls containing a set"
+}], "GuideText",ExpressionUUID->"4232080d-1c5c-4103-bc0f-f55f6241508e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheSphere"]],
+    "paclet:ArcheGeometry/ref/RandomArcheSphere",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4d2118dc-4ea5-49e0-8d98-c073945e3642"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArchePlane"]],
+    "paclet:ArcheGeometry/ref/RandomArchePlane",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "8ed0b750-8684-4551-b437-efa5876af387"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheEllipse"]],
+    "paclet:ArcheGeometry/ref/RandomArcheEllipse",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "343571ea-7535-41b0-a9a9-c5b8c1f7e919"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheRegularPolygon"]],
+    "paclet:ArcheGeometry/ref/RandomArcheRegularPolygon",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "8243f8c6-2214-40f5-93b7-3c327b606177"]
+}], "GuideText",ExpressionUUID->"52d8e18a-7c76-41e0-9ac0-44af586f51d4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArchePlaneQ"]],
+    "paclet:ArcheGeometry/ref/ArchePlaneQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3d09efb8-351b-4300-a9af-c2d266caaacf"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheEllipseQ"]],
+    "paclet:ArcheGeometry/ref/ArcheEllipseQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "36c4f962-8052-440a-af9a-90486b837bd4"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheRegularPolygonQ"]],
+    "paclet:ArcheGeometry/ref/ArcheRegularPolygonQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f5efbc7f-db15-42cf-a102-cd37c4f6fc6e"]
+}], "GuideText",ExpressionUUID->"809a2df2-0676-422f-b1a3-e85dde84c23a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Incidence and reflection", "GuideFunctionsSubsection",ExpressionUUID->"8944a99d-2142-4e41-88b5-409dfcfce656"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArcheReflection"]],
+    "paclet:ArcheGeometry/ref/FindArcheReflection",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1cec0d2e-62c4-48e8-97bc-13d930854119"],
+ " \[LongDash] ",
+ "the reflections of ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ef4c7551-bfe6-43c8-b794-34c1961bd7d9"],
+ " through ",
+ Cell[BoxData[
+  StyleBox["a", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "a7e1e2cb-9fb5-4809-9059-ca66b778e681"],
+ ", the vertices ",
+ Cell[BoxData[
+  SuperscriptBox[
+   StyleBox["x", "TI"], "\[Prime]"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "653f3365-d20f-4f6c-8592-bdc769fb037e"],
+ " with ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["d", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["x", "TI"], ",", 
+    StyleBox["a", "TI"]}], 
+   StyleBox[")",
+    SpanMaxSize->1], "=", 
+   StyleBox["d", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["a", "TI"], ",", 
+    SuperscriptBox[
+     StyleBox["x", "TI"], "\[Prime]"]}], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d7807dad-5f99-4317-9ee4-c92e46113b01"],
+ " on a shortest path through ",
+ Cell[BoxData[
+  StyleBox["a", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "80c78e25-5499-4cff-807b-bd0824a49207"]
+}], "GuideText",ExpressionUUID->"bc92a14a-802e-470a-892a-39585bfc173c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArcheCommonPoint"]],
+    "paclet:ArcheGeometry/ref/FindArcheCommonPoint",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f0be2450-43db-48b3-80cc-2449bed081ee"],
+ " \[LongDash] ",
+ "the points lying on every listed line"
+}], "GuideText",ExpressionUUID->"ecd581ec-4162-4de0-9c2a-1e1ec61d6d1c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArcheCommonLine"]],
+    "paclet:ArcheGeometry/ref/FindArcheCommonLine",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "0cc8882d-b494-4d31-a1de-e21b6cd92aa6"],
+ " \[LongDash] ",
+ "the lines containing every listed vertex"
+}], "GuideText",ExpressionUUID->"a2fa88a2-cb4f-4af4-9d12-5cc7c2fb5167"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindClosestArchePoint"]],
+    "paclet:ArcheGeometry/ref/FindClosestArchePoint",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "deed81b2-d7df-4dbb-ab66-89e44db74b1b"],
+ " \[LongDash] ",
+ "the feet of a point on a line"
+}], "GuideText",ExpressionUUID->"326130c0-c8f4-40d7-9843-822cc99d82ec"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheReachableQ"]],
+    "paclet:ArcheGeometry/ref/ArcheReachableQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1b220180-b7c6-481b-8629-91c9c4343b51"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheIntersectQ"]],
+    "paclet:ArcheGeometry/ref/ArcheIntersectQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "39753e7c-c450-4bc3-8908-8bf34eba7a93"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["LineCount"]], 
+    "paclet:ArcheGeometry/ref/LineCount",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "9874392d-ffc1-47a6-b8f4-b2b18e21fa77"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["UniversalLineQ"]], 
+    "paclet:ArcheGeometry/ref/UniversalLineQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "dcbfb267-e6da-4290-8eb0-4ceec7a4e737"]
+}], "GuideText",ExpressionUUID->"258d3721-f04a-4c48-a54f-4d98419297ca"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Parallels and perpendiculars", "GuideFunctionsSubsection",ExpressionUUID->"0c4c4a89-989e-4969-a2b7-3a0a35412e39"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheParallel"]],
+    "paclet:ArcheGeometry/ref/RandomArcheParallel",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4a26d204-81a1-47f9-968e-c22c868e557e"],
+ " \[LongDash] ",
+ "a random parallel to a line through ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "7e96145d-9910-44f0-a6c8-8c076ac20983"],
+ ", at constant distance from it"
+}], "GuideText",ExpressionUUID->"7d3ffb09-dcb4-4b91-858c-4e305d8cf8ab"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArchePerpendicular"]],
+    "paclet:ArcheGeometry/ref/FindArchePerpendicular",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3658697b-3173-45c8-bf2b-a4997456e0cd"],
+ " \[LongDash] ",
+ "the lines through a point perpendicular to a line"
+}], "GuideText",ExpressionUUID->"b806c84c-e8c1-43af-9229-a9822f4e600e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindArcheBisectingHyperplane"]],
+    "paclet:ArcheGeometry/ref/FindArcheBisectingHyperplane",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c1d60ca7-43fa-49ac-a21e-046d051a3a22"],
+ " \[LongDash] ",
+ "the perpendicular bisector ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"{", 
+    StyleBox["v", "TI"]}], ":", 
+   RowBox[{
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     SubscriptBox[
+      StyleBox["p", "TI"], "1"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "=", 
+    StyleBox["d", "TI"], 
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     SubscriptBox[
+      StyleBox["p", "TI"], "2"], ",", 
+     StyleBox["v", "TI"]}], 
+    StyleBox[")",
+     SpanMaxSize->1], "}"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "df184214-a783-4045-b46c-dbc41823abe7"],
+ ", or a slab about it"
+}], "GuideText",ExpressionUUID->"e255eabb-d8d3-451d-86f3-1cf6df491927"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheParallelQ"]],
+    "paclet:ArcheGeometry/ref/ArcheParallelQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b93de1da-1928-4bf2-ad93-ebd4d84da734"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArchePerpendicularQ"]],
+    "paclet:ArcheGeometry/ref/ArchePerpendicularQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c690b42d-032f-4843-81d5-2c6f3a9beab3"]
+}], "GuideText",ExpressionUUID->"69b7eb4f-1c53-496d-a8f7-b69be7d714fa"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Graphs of Multiobjects", "GuideFunctionsSubsection",ExpressionUUID->"217f764a-222b-4025-9d7e-c9b800df9bb9"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IntervalGraph"]], 
+    "paclet:ArcheGeometry/ref/IntervalGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "de87a58f-f84f-47ac-879e-077114b5c976"],
+ " \[LongDash] ",
+ "the directed acyclic graph whose source-to-sink paths are the shortest \
+paths from ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "60f9d3a0-bfc1-499e-9119-47d846aaea6c"],
+ " to ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "609fc16a-0edf-45ae-85f8-8afeffdcdfee"]
+}], "GuideText",ExpressionUUID->"7c01769e-9824-4d7d-a1e8-e31c652bbad2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SprayGraph"]], 
+    "paclet:ArcheGeometry/ref/SprayGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "31e59cd3-604e-43d0-890e-d43dc2b8de57"],
+ " \[LongDash] ",
+ "the directed acyclic graph of all maximal shortest paths from ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8aca8ef3-27de-4264-aa9d-aec26224f6db"]
+}], "GuideText",ExpressionUUID->"5d56d69f-7016-427b-a71c-2d560b446bad"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RayGraph"]], 
+    "paclet:ArcheGeometry/ref/RayGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "5406e4e4-d4ef-4cfb-b755-1b7838e53ff4"],
+ " \[LongDash] ",
+ "the directed acyclic graph of maximal shortest paths from ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "b8e8d5ae-8b37-4372-bde0-30027f3716a0"],
+ " through ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "218b59fe-ca8b-49a6-b418-c21844f3c3b5"]
+}], "GuideText",ExpressionUUID->"3028250c-573e-4500-b49f-c0dbc96e0ec0"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BeamGraph"]], 
+    "paclet:ArcheGeometry/ref/BeamGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "096430bb-7426-4173-93a9-9134f4972295"],
+ " \[LongDash] ",
+ "the directed acyclic graphs of the lines through ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2c9c6585-c334-48c0-9ca5-23c89bafbc7e"],
+ " and ",
+ Cell[BoxData[
+  StyleBox["q", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4373ad42-86da-410e-9d03-cc74acc653d8"]
+}], "GuideText",ExpressionUUID->"e9ab78c5-8716-4a49-befd-cc38c0492d1a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcGraph"]], 
+    "paclet:ArcheGeometry/ref/ArcGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a7561e39-907c-4b87-a710-ce93838aacc3"],
+ " \[LongDash] ",
+ "the carrier graph of an arc about ",
+ Cell[BoxData[
+  StyleBox["c", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "5464e43b-dd86-4c7d-919a-f1b56f8f4648"]
+}], "GuideText",ExpressionUUID->"b6ad61fb-3795-46ed-aa9b-b94a0ab57803"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["PathSubgraph"]], 
+    "paclet:ArcheGeometry/ref/PathSubgraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "45ca448c-d174-4882-a506-72e4b8a4161c"],
+ " \[LongDash] ",
+ "the union of paths between two vertices, with optional path-length bounds"
+}], "GuideText",ExpressionUUID->"d0d6ddb6-dff8-4ba5-ada4-f02d5711151e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["Subgraph", FontSlant -> "Italic"]]], "paclet:ref/Subgraph"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fbd7b6bc-af66-4154-b2f9-50593f1871da"],
+ " (WL)",
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["HighlightGraph", FontSlant -> "Italic"]]], 
+    "paclet:ref/HighlightGraph"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c7475377-ca69-4c7d-9eb7-4321f776af48"],
+ " (WL)"
+}], "GuideText",ExpressionUUID->"72f01694-dabd-4bac-a252-b7f6fcdd7063"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Properties and Measurements", "GuideFunctionsSubsection",ExpressionUUID->"f1fe240a-f8e9-4bb6-9ad4-343eba198c2f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheMeasurement"]],
+    "paclet:ArcheGeometry/ref/ArcheMeasurement",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ae5f673d-95e2-4fac-b421-7c4527aadb89"],
+ " \[LongDash] ",
+ "a property of an object on a graph: its graph, cardinality, length, \
+densities or measures"
+}], "GuideText",ExpressionUUID->"9f37713b-ccb8-4f7e-b86a-4083efab79e2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheAngle"]],
+    "paclet:ArcheGeometry/ref/ArcheAngle",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e305497a-6fc4-4672-9b17-8d9b238cc396"],
+ " \[LongDash] ",
+ "the arc-length measurement between ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["q", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "afd8a447-ac85-40a1-8c66-756e4e350019"],
+ " and ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["q", "TI"], "2"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2445e14c-89b0-496c-b2ea-480acf1f685e"],
+ " about ",
+ Cell[BoxData[
+  StyleBox["p", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "beeea8bb-fcc5-44a1-9701-ce856c2e5457"]
+}], "GuideText",ExpressionUUID->"6ae96c11-f792-41df-93a8-66cf684e4739"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheMemberQ"]],
+    "paclet:ArcheGeometry/ref/ArcheMemberQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2b043d60-07d2-4ac1-a80c-eafe9429e214"],
+ " \[LongDash] ",
+ "whether a vertex list is a member of an object on a graph"
+}], "GuideText",ExpressionUUID->"2f2f2607-d483-40c0-967c-6b2ddc7dc287"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheIntersection"]],
+    "paclet:ArcheGeometry/ref/ArcheIntersection",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b6de7633-55e4-4d58-ad65-94db1b58eb31"],
+ " \[LongDash] ",
+ "the intersection of two objects, with the product of their densities"
+}], "GuideText",ExpressionUUID->"539d86ee-480c-40b3-9a6f-de827382be7c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheUnion"]],
+    "paclet:ArcheGeometry/ref/ArcheUnion",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3b8a6974-8539-4ee9-b906-f2ad018f6e24"],
+ " \[LongDash] ",
+ "the union of two objects, with the sum of their densities"
+}], "GuideText",ExpressionUUID->"5b639c4c-2ac5-4b23-bcbb-c7414f217480"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheGeometricAssertion"]],
+    "paclet:ArcheGeometry/ref/ArcheGeometricAssertion",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e8d23e97-7f52-4680-8b33-7b8339635dd3"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheGeometricTest"]],
+    "paclet:ArcheGeometry/ref/ArcheGeometricTest",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "15d7cc57-525e-4b53-b361-8970322eae7d"]
+}], "GuideText",ExpressionUUID->"528bf3af-65ab-4312-853a-2582b640bb26"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Tech Notes", "GuideTutorialsSection",
+ CellID->415694126,ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["BreathlessLineTutorial"]], 
+   "paclet:ArcheGeometry/tutorial/\
+BreathlessLineTutorial"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"5ee14a7a-abcf-4785-a310-424f220106e0"]], \
+"GuideTutorial",
+ CellID->806871991,ExpressionUUID->"c8d52b1f-06c5-4db0-bd0a-f386b59efcef"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["StraighteningAtScaleTutorial"]], 
+   "paclet:ArcheGeometry/tutorial/\
+StraighteningAtScaleTutorial"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"13c25350-7931-4166-847e-fd1831b3bd63"]], \
+"GuideTutorial",
+ CellID->806871991,ExpressionUUID->"c8d52b1f-06c5-4db0-bd0a-f386b59efcef"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "GuideMoreAboutSection",
+ CellChangeTimes->{{3.8430423939366693`*^9, 3.843042395176153*^9}},
+ CellID->23220180,ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["RiemannianArcheGeometry"]],
+   "paclet:ArcheGeometry/guide/RiemannianArcheGeometry"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"a8d84ce5-45f8-4ed5-b73e-b66ce223852e"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ArcheSubstrates"]],
+   "paclet:ArcheGeometry/guide/ArcheSubstrates"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"c4013a5c-01b6-425b-ab14-99c8e951b85d"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["Experimental"]], 
+   "paclet:ArcheGeometry/guide/Experimental"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"10a003c8-6472-4709-af2a-99e38e6a9ce5"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"]
+}, Open  ]],
+
+Cell["Related Links", "GuideRelatedLinksSection",
+ CellID->415694148,ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049"],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"8042be5c-0c76-46b3-86b4-3979f9a7592e"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"33838997-9c86-4f7e-a86c-465a8baa0509"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "f4a6f470-53c8-4e44-a786-272e7e70dce6"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b"],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475"],
+
+Cell["ArcheGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c"],
+
+Cell["ArcheGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e"],
+
+Cell["ArcheGeometry/guide/EuclideanArcheGeometry", \
+"Categorization",
+ CellLabel->"URI",ExpressionUUID->"8ca69a08-841d-4a37-843a-c6765d75eabf"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead"],
+
+Cell["Euclidean geometry", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["shell", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["synthetic geometry", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["graph", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["symbolic object", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["point", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["segment", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["ray", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["line", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["parallel", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["perpendicular", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["circle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["arc", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["bisector", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["ellipse", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["ball", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["tube", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["cylinder", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["cone", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["polygon", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["hull", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["angle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["shapes", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["gestalt", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["scene", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "EuclideanArcheGeometry", "context" ->
+    "ArcheGeometry`",
+    "keywords" -> {
+     "Euclidean geometry", "shell", "synthetic geometry", "graph", 
+      "symbolic object", "point", "segment", "ray", "line", "parallel", 
+      "perpendicular", "circle", "arc", "bisector", "ellipse", "ball", "tube",
+       "cylinder", "cone", "polygon", "hull", "angle", "shapes", "gestalt", 
+      "scene"}, "summary" -> "", "paclet" -> "ArcheGeometry",
+     "uri" -> "ArcheGeometry/guide/EuclideanArcheGeometry",
+    "type" -> "Guide", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"4f3dd705-9635-4464-b348-9b4dec79eac8"
+]
+(* End of Notebook Content *)

@@ -1,0 +1,1228 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["RandomArcheFibration", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"9e744ea0-6dd5-434a-8f53-82127aa44e78"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomArcheFibration"]],
+     "paclet:ArcheGeometry/ref/RandomArcheFibration",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   StyleBox["base", "TI"], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ba50cd8f-bcf9-4848-9219-700d25ba7062"],
+ "\[LineSeparator]",
+ "gives a random ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheFiberedGraph"]],
+    "paclet:ArcheGeometry/ref/ArcheFiberedGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "e5b7f143-210b-4bb5-919d-a74b829fe379"],
+ " whose base is the graph ",
+ StyleBox["base", "TI"],
+ ".",
+ "\n"
+}], "Usage",ExpressionUUID->"4562b638-4f35-4fca-8111-21b9a0bc381e"],
+
+Cell[TextData[{
+ "The fiber over ",
+ StyleBox["p", "TI"],
+ " has the vertices {",
+ StyleBox["p", "TI"],
+ ", 1}, \[Ellipsis], {",
+ StyleBox["p", "TI"],
+ ", ",
+ StyleBox["n", "TI"],
+ "} and random vertical edges. Over every base edge the transverse edges form \
+a band: with fibers of sizes ",
+ StyleBox["n", "TI"],
+ ", ",
+ StyleBox["m", "TI"],
+ " and density ",
+ StyleBox["d", "TI"],
+ ", the vertices {",
+ StyleBox["p", "TI"],
+ ", ",
+ StyleBox["i", "TI"],
+ "} and {",
+ StyleBox["q", "TI"],
+ ", ",
+ StyleBox["j", "TI"],
+ "} are joined iff ",
+ StyleBox["(i m \[Minus] j n) mod nm < d max(n, m)", "TI"],
+ "."
+}], "Notes",ExpressionUUID->"779d1381-1c54-44ef-94b4-712602aee811"],
+
+Cell[TextData[{
+ "For fibers of equal size ",
+ StyleBox["n", "TI"],
+ " the band is cyclic: {",
+ StyleBox["p", "TI"],
+ ", ",
+ StyleBox["i", "TI"],
+ "} is joined to the {",
+ StyleBox["q", "TI"],
+ ", ",
+ StyleBox["j", "TI"],
+ "} with ",
+ StyleBox["(i \[Minus] j) mod n < d", "TI"],
+ ". So every vertex has exactly ",
+ StyleBox["d", "TI"],
+ " neighbours over each base neighbour, for ",
+ StyleBox["d = 1, \[Ellipsis], n", "TI"],
+ ". Density 1 then joins {",
+ StyleBox["p", "TI"],
+ ", ",
+ StyleBox["i", "TI"],
+ "} to {",
+ StyleBox["q", "TI"],
+ ", ",
+ StyleBox["i", "TI"],
+ "}."
+}], "Notes",ExpressionUUID->"f0a775eb-3d7d-45ab-a229-aeb954eacc1d"],
+
+Cell["The default, one vertex per fiber, gives a copy of the base.", "Notes",ExpressionUUID->"8a139b3e-86da-47ce-be91-01bb4af2510e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheFiberedGraph"]],
+    "paclet:ArcheGeometry/ref/RandomArcheFiberedGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "79ca3c23-ee1a-4342-8f2a-8b3b2be1e392"],
+ " is the general sampler; this one is Experimental and keeps its own options."
+}], "Notes",ExpressionUUID->"37e6c15e-52d9-4e23-9028-3ae8a5ce030b"],
+
+Cell["Options:", "Notes",ExpressionUUID->"8b0365d1-66b8-431a-873e-95074d43d97b"],
+
+Cell[BoxData[GridBox[{
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "6d990c63-4538-4eaf-9dac-ee5483a845cc"], Cell["Option", "TableText",
+     FontWeight->Bold,ExpressionUUID->"b506fef5-2993-419e-af93-94011b3f53ab"],
+     Cell["Default", "TableText",
+     FontWeight->Bold,ExpressionUUID->"818aefce-04a9-4981-8f56-10ae502a0c16"],
+     Cell["Values", "TableText",
+     FontWeight->Bold,ExpressionUUID->"5575c4bb-a24f-4fdd-9846-8af8e2b03e40"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "d7c097be-ee86-4168-9df8-ec52151665a3"], Cell[TextData[Cell[
+    BoxData["\"\<VerticalVertices\>\""], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "a3b3b30b-e846-4b39-a17d-0e2fcc78e15a"]], "TableText",ExpressionUUID->
+     "5cf6191f-ab06-41b3-9593-c4ca049e9fb9"], Cell[
+    "1", "TableText",ExpressionUUID->"0d05e8f8-4896-42e1-bfe9-5a85d657fe89"], 
+    Cell[TextData[{
+     "the fiber size ",
+     StyleBox["n", "TI"],
+     ", or {",
+     StyleBox["lo", "TI"],
+     ", ",
+     StyleBox["hi", "TI"],
+     "} for a random size per fiber"
+    }], "TableText",ExpressionUUID->"c304b4e0-e0e9-45ec-bdee-427f7b76262c"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "3b5b477c-0d81-4837-b171-10971c997ed4"], Cell[TextData[Cell[
+    BoxData["\"\<VerticalEdges\>\""], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "c8c5dab9-7846-4503-a795-054e43842c7c"]], "TableText",ExpressionUUID->
+     "0f2a60ea-7c7b-4ddf-b50a-3888ab0dc022"], Cell[
+    "0", "TableText",ExpressionUUID->"01467398-d5d8-496a-9f60-cf0dcc7bd45d"], 
+    Cell[TextData[{
+     "the number of edges in a fiber, or {",
+     StyleBox["lo", "TI"],
+     ", ",
+     StyleBox["hi", "TI"],
+     "}; capped at ",
+     StyleBox["n(n \[Minus] 1)/2", "TI"]
+    }], "TableText",ExpressionUUID->"e61b33d0-b0bc-439b-b5c1-3b5021df5b72"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "0e7c60ad-b7a6-465d-a591-0f8bbf04c326"], Cell[TextData[Cell[
+    BoxData["\"\<HorizontalEdgesDensity\>\""], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "96ac6c3f-8b72-41f0-bddc-38971718ee06"]], "TableText",ExpressionUUID->
+     "6c8a7823-ce51-4472-a991-9dc1c9a2b229"], Cell[
+    "1", "TableText",ExpressionUUID->"dfc80b42-3005-4683-add5-eddc304f3eb5"], 
+    Cell[TextData[{
+     "the band width ",
+     StyleBox["d", "TI"],
+     " > 0, a range {",
+     StyleBox["lo", "TI"],
+     ", ",
+     StyleBox["hi", "TI"],
+     "} of reals, or ",
+     Cell[BoxData["All"], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "91823e3f-60d8-4103-8425-48db3804b9d2"],
+     " for the complete join"
+    }], "TableText",ExpressionUUID->"ce2669d7-dfa5-408e-983c-b0541ed657fc"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "93b6f029-677e-4538-bf54-d60332a75364"], Cell[TextData[Cell[
+    BoxData["\"\<HorizontalEdgesRadius\>\""], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "39a1eb22-89b5-429e-ae36-595fff16c6ae"]], "TableText",ExpressionUUID->
+     "7bbeff5b-90b2-4ef8-a311-ad82d35ea6ac"], Cell[
+    "1", "TableText",ExpressionUUID->"2b586ba5-e75f-4eb3-bce0-373a7b65e594"], 
+    Cell["only 1", "TableText",ExpressionUUID->
+     "11c90a42-71e1-4dd2-ae23-39174db1bdc9"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "1fd47905-7ada-4568-a02d-cf9a65cf7a6d"], Cell[TextData[Cell[
+    BoxData["\"\<IsomorphicFibers\>\""], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "99c5062e-1dab-4690-9784-96b2cf1a0f34"]], "TableText",ExpressionUUID->
+     "7165b20c-4b14-4e5c-8ff6-a5b1eddd14ed"], Cell[TextData[Cell[BoxData[
+     TemplateBox[{
+       Cell[
+        TextData["False"]], "paclet:ref/False"},
+      "RefLink",
+      BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+     "24cd3d21-b6d1-4a20-96a1-4b4070a80377"]], "TableText",ExpressionUUID->
+     "f4ebca64-15e5-442a-8475-37c232d7c620"], Cell[TextData[{
+     Cell[BoxData[
+      TemplateBox[{
+        Cell[
+         TextData["True"]], "paclet:ref/True"},
+       "RefLink",
+       BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+      "a2a33240-1a4d-4422-88b8-beebbd5c6be4"],
+     " for copies of one random fiber graph"
+    }], "TableText",ExpressionUUID->"36142f60-9396-4401-9de6-cc64587da698"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "fd0e22b4-a1db-49fc-af9e-4f8f1bc5569f"], Cell[TextData[Cell[BoxData[
+     TemplateBox[{
+       Cell[
+        TextData["RandomSeeding"]], "paclet:ref/RandomSeeding"},
+      "RefLink",
+      BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+     "87afa796-5e77-4bca-8300-47768641a998"]], "TableText",ExpressionUUID->
+     "181daa8e-c61e-415b-9528-1600af55b343"], Cell[TextData[Cell[BoxData[
+    "Automatic"], "InlineFormula",
+     FontSize->0.9 Inherited,ExpressionUUID->
+     "47814855-c677-4302-8e19-8b94ca72be4f"]], "TableText",ExpressionUUID->
+     "893f24c4-12fa-443c-9fbb-f040a0b9c3a7"], Cell[TextData[{
+     "an integer or a string for a reproducible draw; ",
+     Cell[BoxData["Inherited"], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "a3b336c2-f42e-4095-9e09-304c958c60cc"],
+     " to draw from the current random state"
+    }], "TableText",ExpressionUUID->"34565446-d0d2-4593-a7f7-b72ae8387ce5"]}
+  }]], "3ColumnTableMod",ExpressionUUID->"7fba8021-6e96-4f5c-8c2e-\
+4c4db67fe641"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheFiberedGraph"]],
+    "paclet:ArcheGeometry/ref/RandomArcheFiberedGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "07b4e381-935a-4356-82c5-447eaf17a644"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheFiberedGraph"]],
+    "paclet:ArcheGeometry/ref/ArcheFiberedGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "1d088d12-03a6-4847-9f1b-7a2fc513b918"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheFibrationQ"]],
+    "paclet:ArcheGeometry/ref/ArcheFibrationQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "93e6ba03-7023-4ae7-bf23-2a4bacacd5f4"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheFiberBundleQ"]],
+    "paclet:ArcheGeometry/ref/ArcheFiberBundleQ",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "476f6e9c-3b81-4425-9001-4bb4c7998247"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheFiberedSubstrate"]],
+    "paclet:ArcheGeometry/ref/ArcheFiberedSubstrate",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "68499c8e-5581-4ef7-8bd1-204dbe161f8d"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheSection"]],
+    "paclet:ArcheGeometry/ref/RandomArcheSection",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "cf3b71eb-8e26-4217-b5dd-0557753f358b"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomArcheConnection"]],
+    "paclet:ArcheGeometry/ref/RandomArcheConnection",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "a0fe1805-6272-4a9e-9e98-cae1a466cb20"]
+}], "SeeAlso",ExpressionUUID->"772bbc61-cbcd-45c0-82e0-d7733727f486"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["ArcheFiberBundles",
+   BaseStyle->"Link",
+   ButtonData->
+    "paclet:ArcheGeometry/guide/ArcheFiberBundles"]],
+  "InlineFormula",ExpressionUUID->"b64dbfce-b62d-4da7-94a1-6539f8dea730"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  ButtonBox["Experimental",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArcheGeometry/guide/Experimental"]],
+  "InlineFormula",ExpressionUUID->"ebd9b901-b71c-47e6-bf42-e9def95ceaaf"]
+}], "MoreAbout",ExpressionUUID->"af490047-35e7-4801-abbb-24185e21107d"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[{
+ RowBox[{"Needs", "[", "\"\<ArcheGeometry`\>\"", "]"}], "\n",
+ RowBox[{"Needs", "[", "\"\<WolframInstitute`DiscreteGeometry`\>\"", 
+  "]"}]}], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["\<\
+Fibers of 3 vertices with one vertical edge over the 4 \[Times] 4 grid:\
+\>", "ExampleText",ExpressionUUID->"e76e0575-286a-43c3-a9ba-4b2d39d88fbc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"fib", " ", "=", " ", 
+     RowBox[{"RandomArcheFibration", "[",
+      RowBox[{
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+       RowBox[{"\"\<VerticalVertices\>\"", " ", "->", " ", "3"}], ",", " ", 
+       RowBox[{"\"\<VerticalEdges\>\"", " ", "->", " ", "1"}], ",", "\n", 
+       "    ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"ArcheFiberedGraphHighlight", "[",
+    RowBox[{"fib", ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"a8757a7a-6c2d-42a6-bf51-5a35e48afb47"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3, 1}, {3, 2}, {
+      3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 2}, {5, 3}, {6, 1}, {6, 2}, {
+      6, 3}, {7, 1}, {7, 2}, {7, 3}, {8, 1}, {8, 2}, {8, 3}, {9, 1}, {9, 2}, {
+      9, 3}, {10, 1}, {10, 2}, {10, 3}, {11, 1}, {11, 2}, {11, 3}, {12, 1}, {
+      12, 2}, {12, 3}, {13, 1}, {13, 2}, {13, 3}, {14, 1}, {14, 2}, {14, 3}, {
+      15, 1}, {15, 2}, {15, 3}, {16, 1}, {16, 2}, {16, 3}}, {
+      Null, {{1, 3}, {4, 5}, {7, 9}, {10, 12}, {13, 14}, {16, 17}, {19, 20}, {
+       22, 24}, {25, 26}, {28, 29}, {31, 32}, {34, 35}, {38, 39}, {40, 41}, {
+       43, 45}, {47, 48}, {1, 4}, {2, 5}, {3, 6}, {1, 13}, {2, 14}, {3, 15}, {
+       4, 7}, {5, 8}, {6, 9}, {4, 16}, {5, 17}, {6, 18}, {7, 10}, {8, 11}, {9,
+        12}, {7, 19}, {8, 20}, {9, 21}, {10, 22}, {11, 23}, {12, 24}, {13, 
+       16}, {14, 17}, {15, 18}, {13, 25}, {14, 26}, {15, 27}, {16, 19}, {17, 
+       20}, {18, 21}, {16, 28}, {17, 29}, {18, 30}, {19, 22}, {20, 23}, {21, 
+       24}, {19, 31}, {20, 32}, {21, 33}, {22, 34}, {23, 35}, {24, 36}, {25, 
+       28}, {26, 29}, {27, 30}, {25, 37}, {26, 38}, {27, 39}, {28, 31}, {29, 
+       32}, {30, 33}, {28, 40}, {29, 41}, {30, 42}, {31, 34}, {32, 35}, {33, 
+       36}, {31, 43}, {32, 44}, {33, 45}, {34, 46}, {35, 47}, {36, 48}, {37, 
+       40}, {38, 41}, {39, 42}, {40, 43}, {41, 44}, {42, 45}, {43, 46}, {44, 
+       47}, {45, 48}}}, {
+      GraphLayout -> {"Dimension" -> 2}, ImageSize -> Medium, 
+       VertexCoordinates -> CompressedData["
+1:eJw90mtMkmEUB/B3rwH2YpqXlS3n1FlEa+F14WY+z6ycSwQvZR9YqSSrpQUr
+rdZiM7WMLJca4BzpvFCyYR/SkqHtrUkt0TQDQZ2uNIRGFqh4DSjahLP9d/bf
+73w8kRxeDhdFECTGnf9bkUiOE+7FINNmmEztIcIgv0NIvpUEi36fCK+7gcGb
+c4yRhAGC139sDIzMi1F4somX1BFMgszPRmnfJQQWNM4IlvQYvJhJ1kcJHMDj
+RFtezdFoO2CExDsoO0lQlhTL+iKxAk5QK7yuxWBKQ0811WzyejxNSbfxdIDY
+n+J42kWEEcFrmSulnSBMpYALfAzqdaUarmwY9/ixjrZH/uUY9HvZsPsK2wXk
+twbYxlxfGGY4kkVYRGFAtpGqohC9HucMGfykQuHDstea/BYXaNQmStprEThN
+H6S6gnygI7dLs6R2AI+jd9LrWbPLoEpuE681uoCUHXJ2NdAKJnJMAZoAH5jw
+SiLKLDR5fZSxUZtdOAYmOBrO2ywXQLamgqYte/EThVuOe5z/95eopAKDvJb0
+hNJmC9CP+xel5vnC+QykXT9uB8kKWlzoQaLXZeT199o3KLRTZ7rfYRZAngt9
+Iq9D4IE6DcdZYwdz/Gtql8YBPD602c69YF4GgnhzRIu701hDPvvDrWBBxNqz
+4L7/2MlMFlw2ef1r2/j5Tv4Y6D09798stAAkQqGUdzHB9ufMx8VDdoCvhqk2
+s8dwj2uyvlMtkRhcL26NFdb34TGUbev4CgkqRSTDaKIBiJ3RH0SDBK9vjMze
+pUhRqJCaJd2+ajxfhp5y8tz/E3X7TOguHXiwlnb8WbUDeHzHMDlNfNgOojNW
+SloD1Xj3YpO6UmHd6jrAyAh3Tv0xeZ3tJJA5Qh1QGqfLz+X04wVV3G+VUA7u
+99IrpwgGcI8+ua/i6jDu8X/oc3dq
+        "], 
+       VertexStyle -> {{10, 3} -> 
+         RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], {9, 3} -> 
+         RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], {14, 3} -> 
+         RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], {13, 
+          2} -> RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], {14, 
+          2} -> RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], {2, 1} -> 
+         RGBColor[0.63647065, 0.72470575, 0.91352935], {12, 2} -> 
+         RGBColor[0.875796249294775, 0.844949583254975, 0.55], {3, 3} -> 
+         RGBColor[1., 0.82352935, 0.55], {4, 1} -> 
+         RGBColor[0.55, 0.8182351, 0.5994118], {8, 2} -> 
+         RGBColor[0.77496805, 0.67864375, 0.89882965], {15, 3} -> 
+         RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], {
+          13, 1} -> RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], {
+          5, 2} -> RGBColor[
+          0.8053417, 0.6954265000000001, 0.8784239500000001], {15, 1} -> 
+         RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], {6,
+           1} -> RGBColor[0.55, 0.81470575, 0.8676469], {8, 1} -> 
+         RGBColor[0.77496805, 0.67864375, 0.89882965], {2, 3} -> 
+         RGBColor[0.63647065, 0.72470575, 0.91352935], {7, 3} -> 
+         RGBColor[0.932725, 0.742375, 0.6093325], {4, 2} -> 
+         RGBColor[0.55, 0.8182351, 0.5994118], {14, 1} -> 
+         RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], {16, 
+          2} -> RGBColor[0.9057646, 0.6405292, 0.55], {1, 3} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {7, 2} -> 
+         RGBColor[0.932725, 0.742375, 0.6093325], {12, 3} -> 
+         RGBColor[0.875796249294775, 0.844949583254975, 0.55], {10, 1} -> 
+         RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], {5, 1} -> 
+         RGBColor[0.8053417, 0.6954265000000001, 0.8784239500000001], {10, 2} -> 
+         RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], {6, 2} -> 
+         RGBColor[0.55, 0.81470575, 0.8676469], {2, 2} -> 
+         RGBColor[0.63647065, 0.72470575, 0.91352935], {12, 1} -> 
+         RGBColor[0.875796249294775, 0.844949583254975, 0.55], {16, 3} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {4, 3} -> 
+         RGBColor[0.55, 0.8182351, 0.5994118], {9, 1} -> 
+         RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], {3, 2} -> 
+         RGBColor[1., 0.82352935, 0.55], {9, 2} -> 
+         RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], {5, 3} -> 
+         RGBColor[0.8053417, 0.6954265000000001, 0.8784239500000001], {1, 1} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {8, 3} -> 
+         RGBColor[0.77496805, 0.67864375, 0.89882965], {7, 1} -> 
+         RGBColor[0.932725, 0.742375, 0.6093325], {16, 1} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {13, 3} -> 
+         RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], {6, 3} -> 
+         RGBColor[0.55, 0.81470575, 0.8676469], {1, 2} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {15, 2} -> 
+         RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], {
+          11, 3} -> RGBColor[0.7395686114767829, 0.6995088331139304, 0.955], {
+          11, 2} -> RGBColor[0.7395686114767829, 0.6995088331139304, 0.955], {
+          3, 1} -> RGBColor[1., 0.82352935, 0.55], {11, 1} -> 
+         RGBColor[0.7395686114767829, 0.6995088331139304, 0.955]}}]]}, 
+    TagBox[GraphicsGroupBox[GraphicsComplexBox[CompressedData["
+1:eJw90mtMkmEUB/B3rwH2YpqXlS3n1FlEa+F14WY+z6ycSwQvZR9YqSSrpQUr
+rdZiM7WMLJca4BzpvFCyYR/SkqHtrUkt0TQDQZ2uNIRGFqh4DSjahLP9d/bf
+73w8kRxeDhdFECTGnf9bkUiOE+7FINNmmEztIcIgv0NIvpUEi36fCK+7gcGb
+c4yRhAGC139sDIzMi1F4somX1BFMgszPRmnfJQQWNM4IlvQYvJhJ1kcJHMDj
+RFtezdFoO2CExDsoO0lQlhTL+iKxAk5QK7yuxWBKQ0811WzyejxNSbfxdIDY
+n+J42kWEEcFrmSulnSBMpYALfAzqdaUarmwY9/ixjrZH/uUY9HvZsPsK2wXk
+twbYxlxfGGY4kkVYRGFAtpGqohC9HucMGfykQuHDstea/BYXaNQmStprEThN
+H6S6gnygI7dLs6R2AI+jd9LrWbPLoEpuE681uoCUHXJ2NdAKJnJMAZoAH5jw
+SiLKLDR5fZSxUZtdOAYmOBrO2ywXQLamgqYte/EThVuOe5z/95eopAKDvJb0
+hNJmC9CP+xel5vnC+QykXT9uB8kKWlzoQaLXZeT199o3KLRTZ7rfYRZAngt9
+Iq9D4IE6DcdZYwdz/Gtql8YBPD602c69YF4GgnhzRIu701hDPvvDrWBBxNqz
+4L7/2MlMFlw2ef1r2/j5Tv4Y6D09798stAAkQqGUdzHB9ufMx8VDdoCvhqk2
+s8dwj2uyvlMtkRhcL26NFdb34TGUbev4CgkqRSTDaKIBiJ3RH0SDBK9vjMze
+pUhRqJCaJd2+ajxfhp5y8tz/E3X7TOguHXiwlnb8WbUDeHzHMDlNfNgOojNW
+SloD1Xj3YpO6UmHd6jrAyAh3Tv0xeZ3tJJA5Qh1QGqfLz+X04wVV3G+VUA7u
+99IrpwgGcI8+ua/i6jDu8X/oc3dq
+       "], {
+        {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+         ArrowBox[{{1, 3}, {1, 4}, {1, 13}, {2, 5}, {2, 14}, {3, 6}, {3, 
+          15}, {4, 5}, {4, 7}, {4, 16}, {5, 8}, {5, 17}, {6, 9}, {6, 18}, {7, 
+          9}, {7, 10}, {7, 19}, {8, 11}, {8, 20}, {9, 12}, {9, 21}, {10, 
+          12}, {10, 22}, {11, 23}, {12, 24}, {13, 14}, {13, 16}, {13, 25}, {
+          14, 17}, {14, 26}, {15, 18}, {15, 27}, {16, 17}, {16, 19}, {16, 
+          28}, {17, 20}, {17, 29}, {18, 21}, {18, 30}, {19, 20}, {19, 22}, {
+          19, 31}, {20, 23}, {20, 32}, {21, 24}, {21, 33}, {22, 24}, {22, 
+          34}, {23, 35}, {24, 36}, {25, 26}, {25, 28}, {25, 37}, {26, 29}, {
+          26, 38}, {27, 30}, {27, 39}, {28, 29}, {28, 31}, {28, 40}, {29, 
+          32}, {29, 41}, {30, 33}, {30, 42}, {31, 32}, {31, 34}, {31, 43}, {
+          32, 35}, {32, 44}, {33, 36}, {33, 45}, {34, 35}, {34, 46}, {35, 
+          47}, {36, 48}, {37, 40}, {38, 39}, {38, 41}, {39, 42}, {40, 41}, {
+          40, 43}, {41, 44}, {42, 45}, {43, 45}, {43, 46}, {44, 47}, {45, 
+          48}, {47, 48}}, 0.03429440301594004]}, 
+        {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[1, 0.03429440301594004]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[2, 0.03429440301594004]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[3, 0.03429440301594004]}, 
+         {RGBColor[0.63647065, 0.72470575, 0.91352935], 
+          DiskBox[4, 0.03429440301594004]}, 
+         {RGBColor[0.63647065, 0.72470575, 0.91352935], 
+          DiskBox[5, 0.03429440301594004]}, 
+         {RGBColor[0.63647065, 0.72470575, 0.91352935], 
+          DiskBox[6, 0.03429440301594004]}, 
+         {RGBColor[1., 0.82352935, 0.55], DiskBox[7, 0.03429440301594004]}, 
+         {RGBColor[1., 0.82352935, 0.55], DiskBox[8, 0.03429440301594004]}, 
+         {RGBColor[1., 0.82352935, 0.55], DiskBox[9, 0.03429440301594004]}, 
+         {RGBColor[0.55, 0.8182351, 0.5994118], 
+          DiskBox[10, 0.03429440301594004]}, 
+         {RGBColor[0.55, 0.8182351, 0.5994118], 
+          DiskBox[11, 0.03429440301594004]}, 
+         {RGBColor[0.55, 0.8182351, 0.5994118], 
+          DiskBox[12, 0.03429440301594004]}, 
+         {RGBColor[0.8053417, 0.6954265000000001, 0.8784239500000001], 
+          DiskBox[13, 0.03429440301594004]}, 
+         {RGBColor[0.8053417, 0.6954265000000001, 0.8784239500000001], 
+          DiskBox[14, 0.03429440301594004]}, 
+         {RGBColor[0.8053417, 0.6954265000000001, 0.8784239500000001], 
+          DiskBox[15, 0.03429440301594004]}, 
+         {RGBColor[0.55, 0.81470575, 0.8676469], 
+          DiskBox[16, 0.03429440301594004]}, 
+         {RGBColor[0.55, 0.81470575, 0.8676469], 
+          DiskBox[17, 0.03429440301594004]}, 
+         {RGBColor[0.55, 0.81470575, 0.8676469], 
+          DiskBox[18, 0.03429440301594004]}, 
+         {RGBColor[0.932725, 0.742375, 0.6093325], 
+          DiskBox[19, 0.03429440301594004]}, 
+         {RGBColor[0.932725, 0.742375, 0.6093325], 
+          DiskBox[20, 0.03429440301594004]}, 
+         {RGBColor[0.932725, 0.742375, 0.6093325], 
+          DiskBox[21, 0.03429440301594004]}, 
+         {RGBColor[0.77496805, 0.67864375, 0.89882965], 
+          DiskBox[22, 0.03429440301594004]}, 
+         {RGBColor[0.77496805, 0.67864375, 0.89882965], 
+          DiskBox[23, 0.03429440301594004]}, 
+         {RGBColor[0.77496805, 0.67864375, 0.89882965], 
+          DiskBox[24, 0.03429440301594004]}, 
+         {RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], 
+          DiskBox[25, 0.03429440301594004]}, 
+         {RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], 
+          DiskBox[26, 0.03429440301594004]}, 
+         {RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], 
+          DiskBox[27, 0.03429440301594004]}, 
+         {RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], 
+          DiskBox[28, 0.03429440301594004]}, 
+         {RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], 
+          DiskBox[29, 0.03429440301594004]}, 
+         {RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], 
+          DiskBox[30, 0.03429440301594004]}, 
+         {RGBColor[0.7395686114767829, 0.6995088331139304, 0.955], 
+          DiskBox[31, 0.03429440301594004]}, 
+         {RGBColor[0.7395686114767829, 0.6995088331139304, 0.955], 
+          DiskBox[32, 0.03429440301594004]}, 
+         {RGBColor[0.7395686114767829, 0.6995088331139304, 0.955], 
+          DiskBox[33, 0.03429440301594004]}, 
+         {RGBColor[0.875796249294775, 0.844949583254975, 0.55], 
+          DiskBox[34, 0.03429440301594004]}, 
+         {RGBColor[0.875796249294775, 0.844949583254975, 0.55], 
+          DiskBox[35, 0.03429440301594004]}, 
+         {RGBColor[0.875796249294775, 0.844949583254975, 0.55], 
+          DiskBox[36, 0.03429440301594004]}, 
+         {RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], 
+          DiskBox[37, 0.03429440301594004]}, 
+         {RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], 
+          DiskBox[38, 0.03429440301594004]}, 
+         {RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], 
+          DiskBox[39, 0.03429440301594004]}, 
+         {RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], 
+          DiskBox[40, 0.03429440301594004]}, 
+         {RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], 
+          DiskBox[41, 0.03429440301594004]}, 
+         {RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], 
+          DiskBox[42, 0.03429440301594004]}, 
+         {RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], 
+          DiskBox[43, 0.03429440301594004]}, 
+         {RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], 
+          DiskBox[44, 0.03429440301594004]}, 
+         {RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], 
+          DiskBox[45, 0.03429440301594004]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[46, 0.03429440301594004]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[47, 0.03429440301594004]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[48, 0.03429440301594004]}}}]],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->Medium]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"4f3956dd-1203-4c7c-b566-1b54cfd46b7a"]
+}, Open  ]],
+
+Cell["\<\
+With the default options the total graph is a copy of the base:\
+\>", "ExampleText",ExpressionUUID->"d691b3fa-2062-4deb-a3ca-28a87e5ec664"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"fib", " ", "=", " ", 
+     RowBox[{"RandomArcheFibration", "[",
+      RowBox[{
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"IsomorphicGraphQ", "[", 
+      RowBox[{
+       RowBox[{"ArcheTotalSpace", "[", "fib", "]"}], ",", " ",
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", " ", "4"}], "}"}], "]"}]}], "]"}], ",", " ", 
+     RowBox[{"ArcheCoveringQ", "[", "fib", "]"}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"8986d85c-df48-4597-81f9-cdcb43019da7"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"44c6d209-6b58-4e6f-94a8-f5139574ec83"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[CellGroupData[{
+
+Cell["VerticalVertices", "ExampleSubsection",ExpressionUUID->"ab4fca4d-79a4-4926-9e00-64b979b8e9bd"],
+
+Cell["A range gives fibers of different sizes:", "ExampleText",ExpressionUUID->"90a27b1a-997e-4865-9b4a-b5a0c24f64dd"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"fib", " ", "=", " ", 
+     RowBox[{"RandomArcheFibration", "[",
+      RowBox[{
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+       RowBox[{"\"\<VerticalVertices\>\"", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "3"}], "}"}]}], ",", " ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"ArcheFiberedGraphHighlight", "[",
+    RowBox[{"fib", ",", " ", 
+     RowBox[{"PlotLabel", " ", "->", " ", 
+      RowBox[{"Union", " ", "@", " ", 
+       RowBox[{"Values", "[", 
+        RowBox[{"VertexCount", " ", "/@", " ", 
+         RowBox[{"ArcheFibers", "[", "fib", "]"}]}], "]"}]}]}], ",", "\n",
+     "    ", 
+     RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"d46a7b1f-5ca3-4f7d-9002-8d73ccd9843c"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{{1, 1}, {1, 2}, {2, 1}, {3, 1}, {3, 2}, {4, 1}, {4, 2}, {5, 1}, {
+      6, 1}, {7, 1}, {8, 1}, {8, 2}, {9, 1}, {10, 1}, {11, 1}, {12, 1}, {13, 
+      1}, {13, 2}, {13, 3}, {14, 1}, {15, 1}, {15, 2}, {16, 1}, {16, 2}, {16, 
+      3}}, {Null, {{1, 3}, {2, 3}, {1, 8}, {2, 8}, {3, 4}, {3, 5}, {3, 9}, {4,
+        6}, {5, 7}, {4, 10}, {5, 10}, {6, 11}, {7, 12}, {8, 9}, {8, 13}, {9, 
+       10}, {9, 14}, {10, 11}, {10, 12}, {10, 15}, {11, 16}, {12, 16}, {13, 
+       14}, {13, 17}, {13, 18}, {13, 19}, {14, 15}, {14, 20}, {15, 16}, {15, 
+       21}, {15, 22}, {16, 23}, {16, 24}, {16, 25}, {17, 20}, {18, 20}, {19, 
+       20}, {20, 21}, {20, 22}, {21, 23}, {22, 24}, {22, 25}}}, {
+      GraphLayout -> {"Dimension" -> 2}, ImageSize -> Medium, 
+       PlotLabel -> {1, 2, 3}, VertexCoordinates -> CompressedData["
+1:eJxTTMoPSmViYGCQBGIQXbb1lO7kQi4HBtflH2K+sjusS+q9pJXLCuf7XXgy
+Z3cWg8Ofd3YB+0I4HOa8v9oUeOGL/b8MJmGnQA4H4SnbZjD2P4XzO3S3iDko
+XLffIcAnvOMdu8OBDLPDTMwX98P4K6sORz8J5nDYoTtT6WIeg8OMy6bTF/cx
+OFT0a/05OYHBYU60SOw3wff2JSvdH03tZXBQ8f6as1Dwir1cm4lHVSacvx/G
+v3aVL8UpjMPB4lNr/51F7+25H0lMWTmRwWFvjRS/Fv97e33/08xqcu/t3dpU
+atiBfAaFNTtWrvWzb1ihlMXW997+VMBjzVeKXA4/shcadk7avd9AneXHfqC/
+d0xlv37e9Lr9tL8qx6aeZIXLxy9lCvmbz+DA8CFGetVtQ/tFp7tsV936Ys8A
+BYo+CnybFz+F86P/snIndV6x3/HkTkNc0J79CS2pD5odVtp3bLdovsV63b7N
+4qZqU9GZ/TB5AILfrb8=
+        "], 
+       VertexStyle -> {{4, 2} -> 
+         RGBColor[0.55, 0.8182351, 0.5994118], {11, 1} -> 
+         RGBColor[0.7395686114767829, 0.6995088331139304, 0.955], {13, 3} -> 
+         RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], {16, 1} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {4, 1} -> 
+         RGBColor[0.55, 0.8182351, 0.5994118], {13, 1} -> 
+         RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], {1, 1} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {16, 3} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {1, 2} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {3, 2} -> 
+         RGBColor[1., 0.82352935, 0.55], {8, 2} -> 
+         RGBColor[0.77496805, 0.67864375, 0.89882965], {15, 1} -> 
+         RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], {
+          15, 2} -> RGBColor[
+          0.93721050009403, 0.76480250047015, 0.5980316497461191], {2, 1} -> 
+         RGBColor[0.63647065, 0.72470575, 0.91352935], {6, 1} -> 
+         RGBColor[0.55, 0.81470575, 0.8676469], {16, 2} -> 
+         RGBColor[0.9057646, 0.6405292, 0.55], {14, 1} -> 
+         RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], {3, 1} -> 
+         RGBColor[1., 0.82352935, 0.55], {13, 2} -> 
+         RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], {8, 1} -> 
+         RGBColor[0.77496805, 0.67864375, 0.89882965], {12, 1} -> 
+         RGBColor[0.875796249294775, 0.844949583254975, 0.55], {9, 1} -> 
+         RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], {10, 1} -> 
+         RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], {7, 1} -> 
+         RGBColor[0.932725, 0.742375, 0.6093325], {5, 1} -> 
+         RGBColor[0.8053417, 0.6954265000000001, 0.8784239500000001]}}]]}, 
+    TagBox[GraphicsGroupBox[GraphicsComplexBox[CompressedData["
+1:eJxTTMoPSmViYGCQBGIQXbb1lO7kQi4HBtflH2K+sjusS+q9pJXLCuf7XXgy
+Z3cWg8Ofd3YB+0I4HOa8v9oUeOGL/b8MJmGnQA4H4SnbZjD2P4XzO3S3iDko
+XLffIcAnvOMdu8OBDLPDTMwX98P4K6sORz8J5nDYoTtT6WIeg8OMy6bTF/cx
+OFT0a/05OYHBYU60SOw3wff2JSvdH03tZXBQ8f6as1Dwir1cm4lHVSacvx/G
+v3aVL8UpjMPB4lNr/51F7+25H0lMWTmRwWFvjRS/Fv97e33/08xqcu/t3dpU
+atiBfAaFNTtWrvWzb1ihlMXW997+VMBjzVeKXA4/shcadk7avd9AneXHfqC/
+d0xlv37e9Lr9tL8qx6aeZIXLxy9lCvmbz+DA8CFGetVtQ/tFp7tsV936Ys8A
+BYo+CnybFz+F86P/snIndV6x3/HkTkNc0J79CS2pD5odVtp3bLdovsV63b7N
+4qZqU9GZ/TB5AILfrb8=
+       "], {
+        {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+         ArrowBox[{{1, 3}, {1, 8}, {2, 3}, {2, 8}, {3, 4}, {3, 5}, {3, 9}, {4,
+           6}, {4, 10}, {5, 7}, {5, 10}, {6, 11}, {7, 12}, {8, 9}, {8, 13}, {
+          9, 10}, {9, 14}, {10, 11}, {10, 12}, {10, 15}, {11, 16}, {12, 16}, {
+          13, 14}, {13, 17}, {13, 18}, {13, 19}, {14, 15}, {14, 20}, {15, 
+          16}, {15, 21}, {15, 22}, {16, 23}, {16, 24}, {16, 25}, {17, 20}, {
+          18, 20}, {19, 20}, {20, 21}, {20, 22}, {21, 23}, {22, 24}, {22, 
+          25}}, 0.03452010873410809]}, 
+        {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[1, 0.03452010873410809]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[2, 0.03452010873410809]}, 
+         {RGBColor[0.63647065, 0.72470575, 0.91352935], 
+          DiskBox[3, 0.03452010873410809]}, 
+         {RGBColor[1., 0.82352935, 0.55], DiskBox[4, 0.03452010873410809]}, 
+         {RGBColor[1., 0.82352935, 0.55], DiskBox[5, 0.03452010873410809]}, 
+         {RGBColor[0.55, 0.8182351, 0.5994118], 
+          DiskBox[6, 0.03452010873410809]}, 
+         {RGBColor[0.55, 0.8182351, 0.5994118], 
+          DiskBox[7, 0.03452010873410809]}, 
+         {RGBColor[0.8053417, 0.6954265000000001, 0.8784239500000001], 
+          DiskBox[8, 0.03452010873410809]}, 
+         {RGBColor[0.55, 0.81470575, 0.8676469], 
+          DiskBox[9, 0.03452010873410809]}, 
+         {RGBColor[0.932725, 0.742375, 0.6093325], 
+          DiskBox[10, 0.03452010873410809]}, 
+         {RGBColor[0.77496805, 0.67864375, 0.89882965], 
+          DiskBox[11, 0.03452010873410809]}, 
+         {RGBColor[0.77496805, 0.67864375, 0.89882965], 
+          DiskBox[12, 0.03452010873410809]}, 
+         {RGBColor[0.6062063326437813, 0.8335, 0.7619646675442784], 
+          DiskBox[13, 0.03452010873410809]}, 
+         {RGBColor[
+          0.9207770278456882, 0.6826351392284409, 0.6368128359549172], 
+          DiskBox[14, 0.03452010873410809]}, 
+         {RGBColor[0.7395686114767829, 0.6995088331139304, 0.955], 
+          DiskBox[15, 0.03452010873410809]}, 
+         {RGBColor[0.875796249294775, 0.844949583254975, 0.55], 
+          DiskBox[16, 0.03452010873410809]}, 
+         {RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], 
+          DiskBox[17, 0.03452010873410809]}, 
+         {RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], 
+          DiskBox[18, 0.03452010873410809]}, 
+         {RGBColor[0.853586489106202, 0.6634, 0.7527515552212277], 
+          DiskBox[19, 0.03452010873410809]}, 
+         {RGBColor[
+          0.6066190282218077, 0.7882047774225539, 0.9014428338661691], 
+          DiskBox[20, 0.03452010873410809]}, 
+         {RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], 
+          DiskBox[21, 0.03452010873410809]}, 
+         {RGBColor[0.93721050009403, 0.76480250047015, 0.5980316497461191], 
+          DiskBox[22, 0.03452010873410809]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[23, 0.03452010873410809]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[24, 0.03452010873410809]}, 
+         {RGBColor[0.9057646, 0.6405292, 0.55], 
+          DiskBox[25, 0.03452010873410809]}}}]],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->Medium,
+  PlotLabel->FormBox[
+    RowBox[{"{", 
+      RowBox[{"1", ",", "2", ",", "3"}], "}"}], TraditionalForm]]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"115da169-cf32-4a35-abe1-6a5a0b8a6371"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["HorizontalEdgesDensity", "ExampleSubsection",ExpressionUUID->"ccf59efd-a972-4b99-8356-3522aa4a448a"],
+
+Cell[TextData[{
+ "With fibers of 3 vertices, density ",
+ StyleBox["d", "TI"],
+ " gives every vertex ",
+ StyleBox["d", "TI"],
+ " neighbours over each base neighbour:"
+}], "ExampleText",ExpressionUUID->"05149b36-0ae2-490b-8b50-cd5c37f297ea"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", "\n", "  ", 
+  RowBox[{
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"fib", " ", "=", " ", 
+       RowBox[{"RandomArcheFibration", "[",
+        RowBox[{
+         RowBox[{"GridGraph", "[", 
+          RowBox[{"{", 
+           RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+         RowBox[{"\"\<VerticalVertices\>\"", " ", "->", " ", "3"}], ",", " ", 
+         
+         RowBox[{"\"\<HorizontalEdgesDensity\>\"", " ", "->", " ", "d"}], ",",
+          "\n", "      ", 
+         RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",",
+      "\n", "    ", 
+     RowBox[{"Union", " ", "@", " ", 
+      RowBox[{"Catenate", "[", 
+       RowBox[{"Values", " ", "/@", " ", 
+        RowBox[{"Values", " ", "@", " ", 
+         RowBox[{"ArcheEdgeLiftMultiplicity", "[", "fib", "]"}]}]}],
+       "]"}]}]}], "]"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"d", ",", " ", "3"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"73f342cf-10e8-4756-9bf9-c64db83eb698"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", "1", "}"}], ",", 
+   RowBox[{"{", "2", "}"}], ",", 
+   RowBox[{"{", "3", "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"49e75cf1-6b37-40d7-88a6-23692ab6ceb7"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["IsomorphicFibers", "ExampleSubsection",ExpressionUUID->"f60bd196-a21e-4e3f-b820-be13fb7801e5"],
+
+Cell["One random fiber graph, copied to every fiber:", "ExampleText",ExpressionUUID->"23d26b1a-77c9-4e28-abb9-1bd3f68013fd"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"fib", " ", "=", " ", 
+     RowBox[{"RandomArcheFibration", "[",
+      RowBox[{
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+       RowBox[{"\"\<VerticalVertices\>\"", " ", "->", " ", "3"}], ",", " ", 
+       RowBox[{"\"\<VerticalEdges\>\"", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "3"}], "}"}]}], ",", "\n", "    ", 
+       RowBox[{"\"\<IsomorphicFibers\>\"", " ", "->", " ", "True"}], ",", " ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"ArcheIsomorphicFibersQ", "[", "fib", "]"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"2915dc08-b068-479e-af58-a888ae615d97"],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"8bd70c9d-c01f-439b-b81a-350dfa211642"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["RandomSeeding", "ExampleSubsection",ExpressionUUID->"de78e244-c672-4c44-b311-45dad79843c0"],
+
+Cell[TextData[{
+ "A fixed seed gives the same draw whatever ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SeedRandom"]], "paclet:ref/SeedRandom"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "98b3764b-1074-4001-852d-70c4b4d9df98"],
+ " has set:"
+}], "ExampleText",ExpressionUUID->"6756fdf5-bdf4-40d2-9752-8c2ca89f67a6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"SameQ", " ", "@@", " ", 
+  RowBox[{"Table", "[", "\n", "  ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"SeedRandom", "[", "k", "]"}], ";", " ", 
+     RowBox[{"RandomArcheFibration", "[",
+      RowBox[{
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+       RowBox[{"\"\<VerticalVertices\>\"", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "3"}], "}"}]}], ",", " ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "7"}]}], "]"}]}], ",", "\n", 
+    "  ", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", " ", "3"}], "}"}]}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"03cbeea4-7893-4b5d-b048-263713e01b85"],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"218c8499-bacc-4cd5-86ec-736fbe84a09a"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell["\<\
+Density 0 would leave base edges without a lift, and a radius other than 1 is \
+not supported. Both calls stay unevaluated:\
+\>", "ExampleText",ExpressionUUID->"999442ca-8c8e-47d6-b4eb-1f63fb995667"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Head", " ", "@", " ", 
+    RowBox[{"RandomArcheFibration", "[",
+     RowBox[{
+      RowBox[{"GridGraph", "[", 
+       RowBox[{"{", 
+        RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+      RowBox[{"\"\<HorizontalEdgesDensity\>\"", " ", "->", " ", "0"}]}], 
+     "]"}]}], ",", "\n", " ", 
+   RowBox[{"Head", " ", "@", " ", 
+    RowBox[{"RandomArcheFibration", "[",
+     RowBox[{
+      RowBox[{"GridGraph", "[", 
+       RowBox[{"{", 
+        RowBox[{"4", ",", " ", "4"}], "}"}], "]"}], ",", " ", 
+      RowBox[{"\"\<HorizontalEdgesRadius\>\"", " ", "->", " ", "2"}]}], 
+     "]"}]}]}], "}"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"cb2b9e4a-1a28-417c-bdab-76212d089242"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"RandomArcheFibration", ",", "RandomArcheFibration"}],
+  "}"}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"454fa03d-2d49-485b-b2dd-c3824480f7e6"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["ArcheGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["ArcheGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["ArcheGeometry/ref/RandomArcheFibration", \
+"Categorization",
+ CellLabel->"URI",ExpressionUUID->"d5a082e4-369c-408f-a86f-ea3cb307fe15"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "RandomArcheFibration", "context" ->
+    "ArcheGeometry`",
+    "keywords" -> {"random fibration", "random fibered graph", "fiber"}, 
+    "summary" -> "", "paclet" -> "ArcheGeometry", "uri" ->
+    "ArcheGeometry/ref/RandomArcheFibration", "type" ->
+    "Symbol", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)

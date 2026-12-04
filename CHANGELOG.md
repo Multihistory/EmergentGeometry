@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The Emergent Geometry paclet is named `ArcheGeometry` and loads with `` Needs["ArcheGeometry`"] ``.
+- The renamed public symbols use `Arche`. See [the migration table](MIGRATION.md) for all 181 spelling changes.
+
 ## 2.13.0 (2026-11-08)
 
 - Add fundamental causal-order, chain, worldline, light-cone and foliation constructions from InfraCausality, with one InfraCausality guide.

@@ -1,0 +1,1454 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["CochainCup", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"1170f2e1-834e-4d64-b5f9-4f59f4d811d5"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["CochainCup"]], 
+     "paclet:ArcheGeometry/ref/CochainCup",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["g", "TI"], ",", " ", 
+    StyleBox["\[Alpha]", "TR"], ",", " ", 
+    StyleBox["\[Beta]", "TR"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "13c5d7ca-e2d3-42fc-b206-fb359d2b0185"],
+ "\[LineSeparator]",
+ "gives the cup product ",
+ StyleBox["\[Alpha] \:222a \[Beta]", "TI"],
+ " of the alternating cochains ",
+ StyleBox["\[Alpha]", "TI"],
+ " and ",
+ StyleBox["\[Beta]", "TI"],
+ " on the clique complex of ",
+ StyleBox["g", "TI"],
+ ".",
+ "\n"
+}], "Usage",ExpressionUUID->"a2bebf51-9f7d-4209-82de-26979ec880ce"],
+
+Cell[TextData[{
+ "For ",
+ StyleBox["\[Alpha]", "TI"],
+ " of degree ",
+ StyleBox["p", "TI"],
+ " and ",
+ StyleBox["\[Beta]", "TI"],
+ " of degree ",
+ StyleBox["q", "TI"],
+ ", with ",
+ StyleBox["n", "TI"],
+ " = ",
+ StyleBox["p", "TI"],
+ " + ",
+ StyleBox["q", "TI"],
+ ", the cup product is the Alexander\[Dash]Whitney product averaged over the \
+orderings of each clique, ",
+ StyleBox["(\[Alpha] \:222a \[Beta])(v\:2080, \[Ellipsis], v\:2099) = (1/(n + \
+1)!) \[CapitalSigma] sgn(\[Sigma]) \[Alpha](\[Sigma]\:2080, \[Ellipsis], \
+\[Sigma]\:209a) \[Beta](\[Sigma]\:209a, \[Ellipsis], \[Sigma]\:2099)", "TI"],
+ ", the sum over the orderings ",
+ StyleBox["\[Sigma]", "TI"],
+ " of ",
+ StyleBox["{v\:2080, \[Ellipsis], v\:2099}", "TI"],
+ "."
+}], "Notes",ExpressionUUID->"fd9c6c0f-dc48-465e-ae6f-59be710be16e"],
+
+Cell["\<\
+The product is again alternating and needs no order of the vertices.\
+\>", "Notes",ExpressionUUID->"db51b894-730a-4cbc-b658-a9f415ede449"],
+
+Cell[BoxData[GridBox[{
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "227045af-a4dd-4d8e-9086-bef3e709edde"], Cell["Property", "TableText",
+     FontWeight->Bold,ExpressionUUID->"59e540c0-e60a-4432-89af-2c621c2784ce"],
+     Cell["Statement", "TableText",
+     FontWeight->Bold,ExpressionUUID->"6e64dc4e-e749-4696-8c6f-d77b7388e8e7"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "6a4eda77-3b94-4d72-bc1b-453df99f6698"], Cell[
+    "unit", "TableText",ExpressionUUID->
+     "ec547121-22ea-452a-8345-3780737efa6c"], Cell[
+    "the constant 0-cochain 1", "TableText",ExpressionUUID->
+     "29ff36a4-ba80-4959-8f10-501f6cf99f24"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "f1045ae4-9632-4e2e-b65b-6cb0d3f1d582"], Cell[
+    "graded-commutative", "TableText",ExpressionUUID->
+     "5aca4664-b2a6-4068-8817-30338a9558d6"], Cell[TextData[{
+     StyleBox["\[Beta] \:222a \[Alpha] = \[Alpha] \:222a \[Beta]", "TI"],
+     ", with a minus sign when ",
+     StyleBox["p", "TI"],
+     " and ",
+     StyleBox["q", "TI"],
+     " are both odd"
+    }], "TableText",ExpressionUUID->"9b270af7-6af2-4c6c-ab76-e01fe39f4f06"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "50209986-355f-4841-84f1-e3636a448b34"], Cell[
+    "Leibniz rule", "TableText",ExpressionUUID->
+     "c37d7cc8-47e1-4eb8-81fb-16ef479e90dc"], Cell[TextData[StyleBox[
+    "\[Delta](\[Alpha] \:222a \[Beta]) = \[Delta]\[Alpha] \:222a \[Beta] + (\
+\[Minus]1)\:1d56 \[Alpha] \:222a \[Delta]\[Beta]", "TI"]], "TableText",
+     ExpressionUUID->"461e9286-1b90-42e1-bc69-e503d56fe19f"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "505f9a8c-a6f7-40ed-aeb3-ee1e82f34496"], Cell[
+    "not associative", "TableText",ExpressionUUID->
+     "c895cb40-4b64-4a8f-813f-76dd600d1e75"], Cell[TextData[{
+     StyleBox[
+     "((f \:222a h) \:222a \[Beta] \[Minus] f \:222a (h \:222a \[Beta]))(u, \
+v) = (f(v) \[Minus] f(u))(h(v) \[Minus] h(u)) \[Beta](u, v)/4", "TI"],
+     " for 0-cochains ",
+     StyleBox["f", "TI"],
+     ", ",
+     StyleBox["h", "TI"]
+    }], "TableText",ExpressionUUID->"ea7b833c-9f4b-4752-9614-21202b4869f5"]}
+  }]], "2ColumnTableMod",ExpressionUUID->"0066531f-d059-4611-b1df-\
+bbccea5f0eb1"],
+
+Cell[TextData[{
+ "The cup with a 0-cochain ",
+ StyleBox["f", "TI"],
+ " multiplies by the mean of ",
+ StyleBox["f", "TI"],
+ " over each clique. On cohomology the product agrees with ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OrderedCochainCup"]], 
+    "paclet:ArcheGeometry/ref/OrderedCochainCup",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "cb03e112-91fa-45e1-b447-137ae35746d1"],
+ ", the associative Alexander\[Dash]Whitney product."
+}], "Notes",ExpressionUUID->"56828d6d-b9ae-4873-a24c-3aa88831b413"],
+
+Cell[TextData[{
+ "On the square mesh, ",
+ StyleBox["\[Delta]x \:222a \[Delta]y", "TI"],
+ " for the coordinates ",
+ StyleBox["x", "TI"],
+ ", ",
+ StyleBox["y", "TI"],
+ " is the signed area of each triangle. On the square grid there are no \
+triangles, and the cup of two 1-cochains is 0."
+}], "Notes",ExpressionUUID->"840493d8-2df6-407c-84b2-2c39ae05005f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OrderedCochainCup"]], 
+    "paclet:ArcheGeometry/ref/OrderedCochainCup",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "af7b7404-a7db-404a-86a9-c2ea6773f4d1"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainCupOne"]], 
+    "paclet:ArcheGeometry/ref/CochainCupOne",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "5bddd13b-c976-4d00-806d-bc57eb7b59b1"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Coboundary"]], 
+    "paclet:ArcheGeometry/ref/Coboundary",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "5d5bfd84-caca-49a4-9f20-d34e33057110"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainValue"]], 
+    "paclet:ArcheGeometry/ref/CochainValue",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "8f6b64c2-fb52-40b3-ab22-7712665d6280"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FormWedge"]], 
+    "paclet:ArcheGeometry/ref/FormWedge",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "a870dab6-28b8-4673-b714-351f075452e1"]
+}], "SeeAlso",ExpressionUUID->"f9c9bbb3-b303-493a-8fd5-b6f7e9bdef48"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["Experimental",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:ArcheGeometry/guide/Experimental"]], \
+"InlineFormula",ExpressionUUID->"c8be9e6e-2dbf-4f51-b8dc-5ca930c0f0c6"]], \
+"MoreAbout",ExpressionUUID->"8a9cc31a-82e7-4665-bbb0-7381b6c388b6"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[{
+ RowBox[{"Needs", "[", "\"\<ArcheGeometry`\>\"", "]"}], "\n",
+ RowBox[{"Needs", "[", "\"\<WolframInstitute`DiscreteGeometry`\>\"", 
+  "]"}]}], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["\<\
+The cup of the coboundaries of the distances from the centre and from a \
+vertex at distance 4, on the square mesh. It is \[PlusMinus]1/2 on 95 of the \
+154 triangles: blue where it is positive on the counterclockwise order of the \
+corners, red where it is negative, one sign on each side of the line through \
+the two vertices:\
+\>", "ExampleText",ExpressionUUID->"92add451-0446-41cc-bd10-9b619197f276"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareMeshGraph\>\"", ",", " ", "\"\<Small\>\"", ",", " ", 
+       
+       RowBox[{"\"\<KeepCoordinates\>\"", " ", "->", " ", "True"}]}], "]"}]}],
+     "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"c", " ", "=", " ", 
+     RowBox[{"First", " ", "@", " ", 
+      RowBox[{"GraphCenter", "[", "g", "]"}]}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"b", " ", "=", " ", 
+     RowBox[{"RandomArchePoint", "[",
+      RowBox[{"g", ",", " ", 
+       RowBox[{"ArcheShell", "[",
+        RowBox[{"c", ",", " ", "4"}], "]"}], ",", " ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"pos", " ", "=", " ", 
+     RowBox[{"AssociationThread", "[", 
+      RowBox[{
+       RowBox[{"VertexList", "[", "g", "]"}], ",", " ", 
+       RowBox[{"GraphEmbedding", "[", "g", "]"}]}], "]"}]}], "}"}], ",", "\n",
+    "  ", 
+   RowBox[{"{", 
+    RowBox[{"cup", " ", "=", " ", 
+     RowBox[{"CochainCup", "[", 
+      RowBox[{"g", ",", " ", 
+       RowBox[{"Coboundary", "[", 
+        RowBox[{"g", ",", " ", 
+         RowBox[{"AssociationThread", "[", 
+          RowBox[{
+           RowBox[{"List", " ", "/@", " ", 
+            RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+           RowBox[{"GraphDistance", "[", 
+            RowBox[{"g", ",", " ", "c"}], "]"}]}], "]"}]}], "]"}], ",", "\n", 
+       "     ", 
+       RowBox[{"Coboundary", "[", 
+        RowBox[{"g", ",", " ", 
+         RowBox[{"AssociationThread", "[", 
+          RowBox[{
+           RowBox[{"List", " ", "/@", " ", 
+            RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+           RowBox[{"GraphDistance", "[", 
+            RowBox[{"g", ",", " ", "b"}], "]"}]}], "]"}]}], "]"}]}], "]"}]}], 
+    "}"}], ",", "\n", "  ", 
+   RowBox[{"Show", "[", 
+    RowBox[{
+     RowBox[{"Graphics", "[", 
+      RowBox[{"KeyValueMap", "[", "\n", "      ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"t", ",", " ", "a"}], "}"}], " ", "|->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"a", " ", 
+               RowBox[{"Det", "[", 
+                RowBox[{"Differences", "[", 
+                 RowBox[{"pos", " ", "/@", " ", "t"}], "]"}], "]"}]}], " ", ">",
+               " ", "0"}], ",", " ", "StandardBlue", ",", " ", 
+             "StandardRed"}], "]"}], ",", " ", 
+           RowBox[{"Polygon", "[", 
+            RowBox[{"pos", " ", "/@", " ", "t"}], "]"}]}], "}"}]}], ",", " ", 
+        "cup"}], "]"}], "]"}], ",", "\n", "    ", 
+     RowBox[{"ArcheSubstrateHighlight", "[",
+      RowBox[{"g", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"c", ",", " ", "b"}], "}"}]}], "]"}], ",", " ", 
+     RowBox[{"PlotLabel", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Union", " ", "@", " ", 
+         RowBox[{"Values", "[", "cup", "]"}]}], ",", " ", 
+        RowBox[{"Length", "[", "cup", "]"}]}], "}"}]}]}], "]"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"c0faeb23-d265-41ec-992d-5aefe12ea4b3"],
+
+Cell[BoxData[
+ GraphicsBox[{{
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.5, 0.5}, {0.5925370889912468, 0.5416924045808867}, {
+      0.6264170223792741, 0.4663100248962213}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.5, 0.5}, {0.509071124828663, 0.603406586335653}, {0.375, 
+      0.5630665273490358}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.5, 0.5}, {0.375, 0.5630665273490358}, {0.4143863466891396,
+       0.48572121748609365`}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.5, 0.5}, {0.5910161908931734, 0.3916298120993035}, {
+      0.6264170223792741, 0.4663100248962213}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0., 0.5}, {0.125, 0.564562730811496}, {0.08310930272839324, 
+      0.4923796634692115}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.619816555875303, 0.7928305974548031}, {0.5625, 
+      0.897914222832417}, {0.6875, 0.9265914039206313}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.619816555875303, 0.7928305974548031}, {0.5625, 
+      0.897914222832417}, {0.5307538378480862, 0.8124255599272344}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.619816555875303, 0.7928305974548031}, {0.5307538378480862,
+       0.8124255599272344}, {0.5385325263938194, 0.7029416717129543}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.25, 0.5}, {0.375, 0.5630665273490358}, {
+      0.32770099415422477`, 0.6425993721432285}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.25, 0.5}, {0.32770099415422477`, 0.6425993721432285}, {
+      0.2082611694520754, 0.5724770967338803}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.25, 0.5}, {0.2082611694520754, 0.5724770967338803}, {
+      0.16909063680677022`, 0.49663896970423316`}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.875, 0.0625}, {1., 0.125}, {0.9100041314755609, 
+      0.14874173704887808`}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.875, 0.0625}, {0.9100041314755609, 
+      0.14874173704887808`}, {0.7888943181022349, 0.07846136379553026}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7593877397466621, 0.7239424146062738}, {
+      0.8442894145599392, 0.738427977846998}, {0.855884107448596, 
+      0.5980713372224216}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7593877397466621, 0.7239424146062738}, {
+      0.8442894145599392, 0.738427977846998}, {0.7591870013880176, 
+      0.8621240027760353}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7593877397466621, 0.7239424146062738}, {0.855884107448596,
+       0.5980713372224216}, {0.7841625987431715, 0.5372453678758338}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7593877397466621, 0.7239424146062738}, {
+      0.6912856357686197, 0.5651464862740007}, {0.6265223814748496, 
+      0.6373290572487538}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7593877397466621, 0.7239424146062738}, {
+      0.6912856357686197, 0.5651464862740007}, {0.7841625987431715, 
+      0.5372453678758338}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7593877397466621, 0.7239424146062738}, {
+      0.7591870013880176, 0.8621240027760353}, {0.7066649980803339, 
+      0.7929567634221363}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7593877397466621, 0.7239424146062738}, {
+      0.6265223814748496, 0.6373290572487538}, {0.7066649980803339, 
+      0.7929567634221363}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8442894145599392, 0.738427977846998}, {0.855884107448596, 
+      0.5980713372224216}, {0.9137477977898716, 0.6875}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8442894145599392, 0.738427977846998}, {0.8894894241651671,
+       0.8117429494434447}, {0.7591870013880176, 0.8621240027760353}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8442894145599392, 0.738427977846998}, {0.8894894241651671,
+       0.8117429494434447}, {0.9137477977898716, 0.6875}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.5, 1.}, {0.5625, 0.897914222832417}, {
+      0.46203028877044716`, 0.8865847977205673}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.875, 0.9375}, {0.7591870013880176, 0.8621240027760353}, {
+      0.75, 1.}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.5625, 0.897914222832417}, {0.625, 1.}, {0.6875, 
+      0.9265914039206313}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.5625, 0.897914222832417}, {0.46203028877044716`, 
+      0.8865847977205673}, {0.5307538378480862, 0.8124255599272344}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.855884107448596, 0.5980713372224216}, {0.8563884261132182,
+       0.4666514953807256}, {0.7841625987431715, 0.5372453678758338}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.855884107448596, 0.5980713372224216}, {0.8563884261132182,
+       0.4666514953807256}, {0.9179540893621774, 0.5274236854342553}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.855884107448596, 0.5980713372224216}, {1., 0.625}, {
+      0.9137477977898716, 0.6875}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.855884107448596, 0.5980713372224216}, {1., 0.625}, {
+      0.9179540893621774, 0.5274236854342553}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{1., 0.5}, {0.9533488826940743, 0.375}, {0.9179540893621774, 
+      0.5274236854342553}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.5925370889912468, 0.5416924045808867}, {
+      0.6912856357686197, 0.5651464862740007}, {0.6265223814748496, 
+      0.6373290572487538}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.5925370889912468, 0.5416924045808867}, {
+      0.6912856357686197, 0.5651464862740007}, {0.6264170223792741, 
+      0.4663100248962213}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.6912856357686197, 0.5651464862740007}, {
+      0.7089893031881089, 0.469798791917268}, {0.7841625987431715, 
+      0.5372453678758338}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.6912856357686197, 0.5651464862740007}, {
+      0.7089893031881089, 0.469798791917268}, {0.6264170223792741, 
+      0.4663100248962213}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8894894241651671, 0.8117429494434447}, {1., 0.75}, {
+      0.9137477977898716, 0.6875}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7591870013880176, 0.8621240027760353}, {0.75, 1.}, {
+      0.6875, 0.9265914039206313}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7591870013880176, 0.8621240027760353}, {0.6875, 
+      0.9265914039206313}, {0.7066649980803339, 0.7929567634221363}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7089893031881089, 0.469798791917268}, {0.8563884261132182,
+       0.4666514953807256}, {0.7841625987431715, 0.5372453678758338}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7089893031881089, 0.469798791917268}, {0.8563884261132182,
+       0.4666514953807256}, {0.7452031667398558, 0.3693045039079774}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7089893031881089, 0.469798791917268}, {0.7452031667398558,
+       0.3693045039079774}, {0.5910161908931734, 0.3916298120993035}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7089893031881089, 0.469798791917268}, {0.5910161908931734,
+       0.3916298120993035}, {0.6264170223792741, 0.4663100248962213}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8563884261132182, 0.4666514953807256}, {
+      0.9533488826940743, 0.375}, {0.8519291344004152, 0.3648196780745676}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8563884261132182, 0.4666514953807256}, {
+      0.9533488826940743, 0.375}, {0.9179540893621774, 0.5274236854342553}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8563884261132182, 0.4666514953807256}, {
+      0.8519291344004152, 0.3648196780745676}, {0.7452031667398558, 
+      0.3693045039079774}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{1., 0.25}, {0.9533488826940743, 0.375}, {0.9259768421924501,
+       0.29357920283768446`}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{1., 0.25}, {0.8668914509952279, 0.23122945256680777`}, {
+      0.9100041314755609, 0.14874173704887808`}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.9533488826940743, 0.375}, {0.8519291344004152, 
+      0.3648196780745676}, {0.9259768421924501, 0.29357920283768446`}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8519291344004152, 0.3648196780745676}, {
+      0.8668914509952279, 0.23122945256680777`}, {0.7801057120492868, 
+      0.27740413388575114`}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8519291344004152, 0.3648196780745676}, {
+      0.7801057120492868, 0.27740413388575114`}, {0.7452031667398558, 
+      0.3693045039079774}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.46203028877044716`, 0.8865847977205673}, {
+      0.4506954937285657, 0.7687587323171141}, {0.5307538378480862, 
+      0.8124255599272344}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.46203028877044716`, 0.8865847977205673}, {
+      0.4506954937285657, 0.7687587323171141}, {0.37188265328446146`, 
+      0.8405006415206683}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.46203028877044716`, 0.8865847977205673}, {
+      0.37188265328446146`, 0.8405006415206683}, {0.3125, 
+      0.9214413929142283}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.4506954937285657, 0.7687587323171141}, {
+      0.5307538378480862, 0.8124255599272344}, {0.5385325263938194, 
+      0.7029416717129543}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.4506954937285657, 0.7687587323171141}, {
+      0.5385325263938194, 0.7029416717129543}, {0.4176964074549014, 
+      0.6641283047664733}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.4506954937285657, 0.7687587323171141}, {
+      0.4176964074549014, 0.6641283047664733}, {0.3594213729237753, 
+      0.7400264551435534}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.4506954937285657, 0.7687587323171141}, {
+      0.3594213729237753, 0.7400264551435534}, {0.37188265328446146`, 
+      0.8405006415206683}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.5385325263938194, 0.7029416717129543}, {0.509071124828663,
+       0.603406586335653}, {0.4176964074549014, 0.6641283047664733}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.509071124828663, 0.603406586335653}, {0.375, 
+      0.5630665273490358}, {0.4176964074549014, 0.6641283047664733}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.375, 0.5630665273490358}, {0.4176964074549014, 
+      0.6641283047664733}, {0.32770099415422477`, 0.6425993721432285}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.375, 0.5630665273490358}, {0.35143727125036234`, 
+      0.4259634132701189}, {0.4143863466891396, 0.48572121748609365`}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.4176964074549014, 0.6641283047664733}, {
+      0.3594213729237753, 0.7400264551435534}, {0.32770099415422477`, 
+      0.6425993721432285}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.3594213729237753, 0.7400264551435534}, {
+      0.23559730214762717`, 0.6515200937401413}, {0.32770099415422477`, 
+      0.6425993721432285}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.3594213729237753, 0.7400264551435534}, {
+      0.23559730214762717`, 0.6515200937401413}, {0.28023073797415216`, 
+      0.7974858527112049}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.3594213729237753, 0.7400264551435534}, {
+      0.37188265328446146`, 0.8405006415206683}, {0.28023073797415216`, 
+      0.7974858527112049}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.23559730214762717`, 0.6515200937401413}, {
+      0.11418869284425245`, 0.6921238036804598}, {0.1987870372189089, 
+      0.7432671968826776}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.23559730214762717`, 0.6515200937401413}, {
+      0.1987870372189089, 0.7432671968826776}, {0.28023073797415216`, 
+      0.7974858527112049}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.10162437591255216`, 0.8125}, {0., 0.75}, {
+      0.11418869284425245`, 0.6921238036804598}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.10162437591255216`, 0.8125}, {0.11418869284425245`, 
+      0.6921238036804598}, {0.1987870372189089, 0.7432671968826776}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.10162437591255216`, 0.8125}, {0.1987870372189089, 
+      0.7432671968826776}, {0.21792610128505344`, 0.8729237164110826}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.10162437591255216`, 0.8125}, {0., 0.875}, {
+      0.09096383036827173, 0.9090361696317283}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.10162437591255216`, 0.8125}, {0.21792610128505344`, 
+      0.8729237164110826}, {0.09096383036827173, 0.9090361696317283}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.37188265328446146`, 0.8405006415206683}, {
+      0.28023073797415216`, 0.7974858527112049}, {0.3125, 
+      0.9214413929142283}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.125, 0.564562730811496}, {0.2082611694520754, 
+      0.5724770967338803}, {0.16909063680677022`, 0.49663896970423316`}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.125, 0.564562730811496}, {0.16909063680677022`, 
+      0.49663896970423316`}, {0.08310930272839324, 0.4923796634692115}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.1987870372189089, 0.7432671968826776}, {
+      0.28023073797415216`, 0.7974858527112049}, {0.21792610128505344`, 
+      0.8729237164110826}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.28023073797415216`, 0.7974858527112049}, {
+      0.21792610128505344`, 0.8729237164110826}, {0.3125, 
+      0.9214413929142283}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.25, 1.}, {0.21792610128505344`, 0.8729237164110826}, {
+      0.3125, 0.9214413929142283}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8668914509952279, 0.23122945256680777`}, {
+      0.7801057120492868, 0.27740413388575114`}, {0.7326879942809978, 
+      0.1456164287705165}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8668914509952279, 0.23122945256680777`}, {
+      0.7326879942809978, 0.1456164287705165}, {0.7888943181022349, 
+      0.07846136379553026}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.8668914509952279, 0.23122945256680777`}, {
+      0.9100041314755609, 0.14874173704887808`}, {0.7888943181022349, 
+      0.07846136379553026}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7801057120492868, 0.27740413388575114`}, {
+      0.6819722977575093, 0.2832091901936055}, {0.7452031667398558, 
+      0.3693045039079774}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7801057120492868, 0.27740413388575114`}, {
+      0.6819722977575093, 0.2832091901936055}, {0.7326879942809978, 
+      0.1456164287705165}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.6819722977575093, 0.2832091901936055}, {
+      0.7452031667398558, 0.3693045039079774}, {0.5910161908931734, 
+      0.3916298120993035}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.75, 0.}, {0.6657342177892344, 0.08250331442118201}, {
+      0.7888943181022349, 0.07846136379553026}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.375, 0.302611339970957}, {0.4688636811800455, 
+      0.3814440419318261}, {0.35143727125036234`, 0.4259634132701189}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.375, 0.302611339970957}, {0.35143727125036234`, 
+      0.4259634132701189}, {0.2446949519444153, 0.34164696747066825`}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.375, 0.302611339970957}, {0.2446949519444153, 
+      0.34164696747066825`}, {0.2888338546274799, 0.25198346593426785`}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.13356137865004056`, 0.13356137865004059`}, {
+      0.1946223605691653, 0.21450553905194364`}, {0.24489081458178263`, 
+      0.11308202154490293`}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.13356137865004056`, 0.13356137865004059`}, {
+      0.24489081458178263`, 0.11308202154490293`}, {0.125, 0.}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.13356137865004056`, 0.13356137865004059`}, {0.125, 0.}, {
+      0.07054564699817986, 0.07054564699817986}}]}, 
+    {RGBColor[0.93, 0.27, 0.27], 
+     PolygonBox[{{0.7326879942809978, 0.1456164287705165}, {
+      0.6657342177892344, 0.08250331442118201}, {0.7888943181022349, 
+      0.07846136379553026}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.2446949519444153, 0.34164696747066825`}, {
+      0.2888338546274799, 0.25198346593426785`}, {0.1946223605691653, 
+      0.21450553905194364`}}]}, 
+    {RGBColor[0.4, 0.6, 1], 
+     PolygonBox[{{0.2888338546274799, 0.25198346593426785`}, {
+      0.1946223605691653, 0.21450553905194364`}, {0.24489081458178263`, 
+      0.11308202154490293`}}]}}, {
+    {GrayLevel[0.62], Opacity[0.35], CapForm["Round"], Arrowheads[0.], 
+     ArrowBox[CompressedData["
+1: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
+/cH1GfUh/w82Ss6r
+      "], 0.009192388155425118]}, 
+    {GrayLevel[0.62], Opacity[0.5], EdgeForm[{GrayLevel[0], Opacity[0.65]}], 
+     {RGBColor[0.790588, 0.201176, 0.], Opacity[1.], 
+      DiskBox[{0.5, 0.5}, 0.009192388155425118]}, 
+     DiskBox[{0., 0.5}, 0.009192388155425118], 
+     DiskBox[{0.619816555875303, 0.7928305974548031}, 0.009192388155425118], 
+     DiskBox[{0.25, 0.5}, 0.009192388155425118], 
+     DiskBox[{0.875, 0.0625}, 0.009192388155425118], 
+     DiskBox[{0.7593877397466621, 0.7239424146062738}, 0.009192388155425118], 
+     DiskBox[{0.8442894145599392, 0.738427977846998}, 0.009192388155425118], 
+     DiskBox[{0.5, 1.}, 0.009192388155425118], 
+     DiskBox[{0.875, 0.9375}, 0.009192388155425118], 
+     DiskBox[{1., 0.875}, 0.009192388155425118], 
+     DiskBox[{0.5625, 0.897914222832417}, 0.009192388155425118], 
+     DiskBox[{0.855884107448596, 0.5980713372224216}, 0.009192388155425118], 
+     DiskBox[{1., 0.5}, 0.009192388155425118], 
+     DiskBox[{0.5925370889912468, 0.5416924045808867}, 0.009192388155425118], 
+     DiskBox[{0.6912856357686197, 0.5651464862740007}, 0.009192388155425118], 
+     DiskBox[{0.8894894241651671, 0.8117429494434447}, 0.009192388155425118], 
+     DiskBox[{0.7591870013880176, 0.8621240027760353}, 0.009192388155425118], 
+     DiskBox[{0.6265223814748496, 0.6373290572487538}, 0.009192388155425118], 
+     DiskBox[{0.5, 0.}, 0.009192388155425118], 
+     DiskBox[{0.7089893031881089, 0.469798791917268}, 0.009192388155425118], 
+     DiskBox[{0.8563884261132182, 0.4666514953807256}, 0.009192388155425118], 
+     DiskBox[{1., 0.25}, 0.009192388155425118], 
+     DiskBox[{1., 0.625}, 0.009192388155425118], 
+     DiskBox[{0.7841625987431715, 0.5372453678758338}, 0.009192388155425118], 
+     DiskBox[{0.9533488826940743, 0.375}, 0.009192388155425118], 
+     DiskBox[{1., 0.75}, 0.009192388155425118], 
+     DiskBox[{0.8519291344004152, 0.3648196780745676}, 0.009192388155425118], 
+     DiskBox[{0.625, 1.}, 0.009192388155425118], 
+     DiskBox[{0.75, 1.}, 0.009192388155425118], 
+     DiskBox[{0.9137477977898716, 0.6875}, 0.009192388155425118], 
+     {RGBColor[0.192157, 0.388235, 0.807843], Opacity[1.], 
+      DiskBox[{0.6875, 0.9265914039206313}, 0.009192388155425118]}, 
+     DiskBox[{0.7066649980803339, 0.7929567634221363}, 0.009192388155425118], 
+     DiskBox[{0.9179540893621774, 0.5274236854342553}, 0.009192388155425118], 
+     DiskBox[{0.46203028877044716`, 0.8865847977205673}, 
+      0.009192388155425118], 
+     DiskBox[{0.4506954937285657, 0.7687587323171141}, 0.009192388155425118], 
+     DiskBox[{0.5307538378480862, 0.8124255599272344}, 0.009192388155425118], 
+     DiskBox[{0.5385325263938194, 0.7029416717129543}, 0.009192388155425118], 
+     DiskBox[{0.509071124828663, 0.603406586335653}, 0.009192388155425118], 
+     DiskBox[{0.375, 0.5630665273490358}, 0.009192388155425118], 
+     DiskBox[{0.4176964074549014, 0.6641283047664733}, 0.009192388155425118], 
+     DiskBox[{0.3594213729237753, 0.7400264551435534}, 0.009192388155425118], 
+     DiskBox[{0.23559730214762717`, 0.6515200937401413}, 
+      0.009192388155425118], 
+     DiskBox[{0.32770099415422477`, 0.6425993721432285}, 
+      0.009192388155425118], 
+     DiskBox[{0.10162437591255216`, 0.8125}, 0.009192388155425118], 
+     DiskBox[{0.37188265328446146`, 0.8405006415206683}, 
+      0.009192388155425118], DiskBox[{0., 0.75}, 0.009192388155425118], 
+     DiskBox[{0.125, 0.564562730811496}, 0.009192388155425118], 
+     DiskBox[{0., 0.25}, 0.009192388155425118], 
+     DiskBox[{0.2082611694520754, 0.5724770967338803}, 0.009192388155425118], 
+     DiskBox[{0.11418869284425245`, 0.6921238036804598}, 
+      0.009192388155425118], 
+     DiskBox[{0.1987870372189089, 0.7432671968826776}, 0.009192388155425118], 
+     DiskBox[{0.28023073797415216`, 0.7974858527112049}, 
+      0.009192388155425118], DiskBox[{0., 0.625}, 0.009192388155425118], 
+     DiskBox[{0., 0.875}, 0.009192388155425118], 
+     DiskBox[{0.25, 1.}, 0.009192388155425118], 
+     DiskBox[{0.21792610128505344`, 0.8729237164110826}, 
+      0.009192388155425118], DiskBox[{0.375, 1.}, 0.009192388155425118], 
+     DiskBox[{0.125, 1.}, 0.009192388155425118], 
+     DiskBox[{0.09096383036827173, 0.9090361696317283}, 0.009192388155425118],
+      DiskBox[{0.3125, 0.9214413929142283}, 0.009192388155425118], 
+     DiskBox[{0.8668914509952279, 0.23122945256680777`}, 
+      0.009192388155425118], 
+     DiskBox[{0.9259768421924501, 0.29357920283768446`}, 
+      0.009192388155425118], DiskBox[{1., 0.125}, 0.009192388155425118], 
+     DiskBox[{0.7801057120492868, 0.27740413388575114`}, 
+      0.009192388155425118], 
+     DiskBox[{0.6819722977575093, 0.2832091901936055}, 0.009192388155425118], 
+     DiskBox[{0.75, 0.}, 0.009192388155425118], 
+     DiskBox[{0.7452031667398558, 0.3693045039079774}, 0.009192388155425118], 
+     DiskBox[{0.5910161908931734, 0.3916298120993035}, 0.009192388155425118], 
+     DiskBox[{0.6264170223792741, 0.4663100248962213}, 0.009192388155425118], 
+     DiskBox[{0.375, 0.302611339970957}, 0.009192388155425118], 
+     DiskBox[{0.4688636811800455, 0.3814440419318261}, 0.009192388155425118], 
+     DiskBox[{0.35143727125036234`, 0.4259634132701189}, 
+      0.009192388155425118], 
+     DiskBox[{0.5239157004367752, 0.2205986359011456}, 0.009192388155425118], 
+     DiskBox[{0.5359418864332695, 0.3145587366508691}, 0.009192388155425118], 
+     DiskBox[{0.4143863466891396, 0.48572121748609365`}, 
+      0.009192388155425118], 
+     DiskBox[{0.13356137865004056`, 0.13356137865004059`}, 
+      0.009192388155425118], 
+     DiskBox[{0.7326879942809978, 0.1456164287705165}, 0.009192388155425118], 
+     DiskBox[{0.6120327095012592, 0.22896000755505064`}, 
+      0.009192388155425118], DiskBox[{0.625, 0.}, 0.009192388155425118], 
+     DiskBox[{0.46024095971015794`, 0.15548559316880906`}, 
+      0.009192388155425118], 
+     DiskBox[{0.5786546645114427, 0.11222241249500375`}, 
+      0.009192388155425118], 
+     DiskBox[{0.6657342177892344, 0.08250331442118201}, 0.009192388155425118],
+      DiskBox[{0.9100041314755609, 0.14874173704887808`}, 
+      0.009192388155425118], 
+     DiskBox[{0.7888943181022349, 0.07846136379553026}, 0.009192388155425118],
+      DiskBox[{0.25, 0.}, 0.009192388155425118], 
+     DiskBox[{0.2446949519444153, 0.34164696747066825`}, 
+      0.009192388155425118], 
+     DiskBox[{0.2888338546274799, 0.25198346593426785`}, 
+      0.009192388155425118], 
+     DiskBox[{0.13192894678008188`, 0.42469016588274244`}, 
+      0.009192388155425118], 
+     DiskBox[{0.2167955524533892, 0.42184701590184226`}, 
+      0.009192388155425118], 
+     DiskBox[{0.16909063680677022`, 0.49663896970423316`}, 
+      0.009192388155425118], 
+     DiskBox[{0.08310930272839324, 0.4923796634692115}, 0.009192388155425118],
+      DiskBox[{0.1349788915538492, 0.31074655033758974`}, 
+      0.009192388155425118], DiskBox[{0., 0.375}, 0.009192388155425118], 
+     DiskBox[{0.09354411316286329, 0.222479779916571}, 0.009192388155425118], 
+     DiskBox[{0.1946223605691653, 0.21450553905194364`}, 
+      0.009192388155425118], 
+     DiskBox[{0.24489081458178263`, 0.11308202154490293`}, 
+      0.009192388155425118], 
+     DiskBox[{0.3668119162033292, 0.06193413709286107}, 0.009192388155425118],
+      DiskBox[{0.35432578350050986`, 0.16783305522136568`}, 
+      0.009192388155425118], 
+     DiskBox[{0.451788348729642, 0.0704980202681168}, 0.009192388155425118], 
+     DiskBox[{0., 0.125}, 0.009192388155425118], 
+     DiskBox[{0.125, 0.}, 0.009192388155425118], 
+     DiskBox[{0.07054564699817986, 0.07054564699817986}, 
+      0.009192388155425118]}}},
+  PlotLabel->FormBox[
+    RowBox[{"{", 
+      RowBox[{
+        RowBox[{"{", 
+          RowBox[{
+            RowBox[{"-", 
+              FractionBox["1", "2"]}], ",", 
+            FractionBox["1", "2"]}], "}"}], ",", "95"}], "}"}], 
+    TraditionalForm]]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"7bd9521d-a6bf-4ac0-a489-34d12e14db8a"]
+}, Open  ]],
+
+Cell[TextData[{
+ "On every triangle of the mesh, counterclockwise, ",
+ StyleBox["\[Delta]x \:222a \[Delta]y", "TI"],
+ " is the area. Its sum is the area of the mesh:"
+}], "ExampleText",ExpressionUUID->"58851ebe-4c67-443e-969f-a37200ba3b06"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareMeshGraph\>\"", ",", " ", "\"\<Small\>\"", ",", " ", 
+       
+       RowBox[{"\"\<KeepCoordinates\>\"", " ", "->", " ", "True"}]}], "]"}]}],
+     "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"pos", " ", "=", " ", 
+      RowBox[{"AssociationThread", "[", 
+       RowBox[{
+        RowBox[{"VertexList", "[", "g", "]"}], ",", " ", 
+        RowBox[{"GraphEmbedding", "[", "g", "]"}]}], "]"}]}], ",", " ", 
+     RowBox[{"triangles", " ", "=", " ", 
+      RowBox[{"FindClique", "[", 
+       RowBox[{"g", ",", " ", 
+        RowBox[{"{", "3", "}"}], ",", " ", "All"}], "]"}]}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"x", " ", "=", " ", 
+      RowBox[{"Coboundary", "[", 
+       RowBox[{"g", ",", " ", 
+        RowBox[{"AssociationThread", "[", 
+         RowBox[{
+          RowBox[{"List", " ", "/@", " ", 
+           RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+          RowBox[{
+           RowBox[{"GraphEmbedding", "[", "g", "]"}], "[", 
+           RowBox[{"[", 
+            RowBox[{"All", ",", " ", "1"}], "]"}], "]"}]}], "]"}]}], "]"}]}], 
+     ",", "\n", "   ", 
+     RowBox[{"y", " ", "=", " ", 
+      RowBox[{"Coboundary", "[", 
+       RowBox[{"g", ",", " ", 
+        RowBox[{"AssociationThread", "[", 
+         RowBox[{
+          RowBox[{"List", " ", "/@", " ", 
+           RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+          RowBox[{
+           RowBox[{"GraphEmbedding", "[", "g", "]"}], "[", 
+           RowBox[{"[", 
+            RowBox[{"All", ",", " ", "2"}], "]"}], "]"}]}], "]"}]}], 
+       "]"}]}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"counterclockwise", " ", "=", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"Det", "[", 
+           RowBox[{"Differences", "[", 
+            RowBox[{"pos", " ", "/@", " ", "#"}], "]"}], "]"}], " ", ">", " ",
+           "0"}], ",", " ", "#", ",", " ", 
+         RowBox[{"Reverse", "[", "#", "]"}]}], "]"}], " ", "&"}], " ", "/@", 
+      " ", "triangles"}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Total", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"CochainValue", "[", 
+         RowBox[{
+          RowBox[{"CochainCup", "[", 
+           RowBox[{"g", ",", " ", "x", ",", " ", "y"}], "]"}], ",", " ", 
+          "#"}], "]"}], " ", "&"}], " ", "/@", " ", "counterclockwise"}], 
+      "]"}], ",", "\n", "   ", 
+     RowBox[{"Total", "[", 
+      RowBox[{
+       RowBox[{"Area", " ", "@*", " ", "Polygon", " ", "@*", " ", 
+        RowBox[{"Map", "[", "pos", "]"}]}], " ", "/@", " ", "triangles"}], 
+      "]"}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"9d2bf9bd-0f7c-4ab9-84a8-8eb069fceb00"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0.8210130242748892`", ",", "0.8210130242748892`"}], 
+  "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"858ff749-f8b5-4c3d-ba54-4542e7ff46d5"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell[TextData[{
+ "The cup with a 0-cochain multiplies by its mean over each edge. For the \
+distance ",
+ StyleBox["f", "TI"],
+ " from the centre of the grid, ",
+ StyleBox["f \:222a \[Delta]f = \[Delta](f\.b2/2)", "TI"],
+ ":"
+}], "ExampleText",ExpressionUUID->"dde30ea5-7c90-448b-b8d6-e0554fa71df5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareGridGraph\>\"", ",", " ", "\"\<Small\>\""}], "]"}]}],
+     "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"f", " ", "=", " ", 
+     RowBox[{"AssociationThread", "[", 
+      RowBox[{
+       RowBox[{"List", " ", "/@", " ", 
+        RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+       RowBox[{"GraphDistance", "[", 
+        RowBox[{"g", ",", " ", 
+         RowBox[{"First", " ", "@", " ", 
+          RowBox[{"GraphCenter", "[", "g", "]"}]}]}], "]"}]}], "]"}]}], "}"}],
+    ",", "\n", "  ", 
+   RowBox[{
+    RowBox[{"CochainCup", "[", 
+     RowBox[{"g", ",", " ", "f", ",", " ", 
+      RowBox[{"Coboundary", "[", 
+       RowBox[{"g", ",", " ", "f"}], "]"}]}], "]"}], " ", "==", " ", 
+    RowBox[{"Coboundary", "[", 
+     RowBox[{"g", ",", " ", 
+      RowBox[{
+       RowBox[{"f", "^", "2"}], " ", "/", " ", "2"}]}], "]"}]}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"3bf69dcd-3655-4f83-8ddf-de86f2ee17df"],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"2fe42875-1c1c-423b-9c0d-bda98c20d46f"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The cup is not associative. For the same ",
+ StyleBox["f", "TI"],
+ ", ",
+ StyleBox["(f \:222a f) \:222a \[Delta]f \[Minus] f \:222a (f \:222a \
+\[Delta]f) = (\[Delta]f)\.b3/4", "TI"],
+ ", \[PlusMinus]1/4 on every edge:"
+}], "ExampleText",ExpressionUUID->"f6fef1aa-7e52-4699-98f8-76c7f1932fb5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareGridGraph\>\"", ",", " ", "\"\<Small\>\""}], "]"}]}],
+     "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"f", " ", "=", " ", 
+     RowBox[{"AssociationThread", "[", 
+      RowBox[{
+       RowBox[{"List", " ", "/@", " ", 
+        RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+       RowBox[{"GraphDistance", "[", 
+        RowBox[{"g", ",", " ", 
+         RowBox[{"First", " ", "@", " ", 
+          RowBox[{"GraphCenter", "[", "g", "]"}]}]}], "]"}]}], "]"}]}], "}"}],
+    ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"df", " ", "=", " ", 
+     RowBox[{"Coboundary", "[", 
+      RowBox[{"g", ",", " ", "f"}], "]"}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"associator", " ", "=", " ", 
+     RowBox[{"Merge", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"CochainCup", "[", 
+          RowBox[{"g", ",", " ", 
+           RowBox[{"CochainCup", "[", 
+            RowBox[{"g", ",", " ", "f", ",", " ", "f"}], "]"}], ",", " ", 
+           "df"}], "]"}], ",", " ", 
+         RowBox[{"-", 
+          RowBox[{"CochainCup", "[", 
+           RowBox[{"g", ",", " ", "f", ",", " ", 
+            RowBox[{"CochainCup", "[", 
+             RowBox[{"g", ",", " ", "f", ",", " ", "df"}], "]"}]}], "]"}]}]}],
+         "}"}], ",", "\n", "     ", "Total"}], "]"}]}], "}"}], ",", "\n", 
+   "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Union", "[", 
+      RowBox[{"Values", "[", "associator", "]"}], "]"}], ",", " ", 
+     RowBox[{"associator", " ", "==", " ", 
+      RowBox[{
+       RowBox[{"df", "^", "3"}], " ", "/", " ", "4"}]}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"e13f0fd7-5fb9-44bb-a67d-d663227775c2"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", 
+      FractionBox["1", "4"]}], ",", 
+     FractionBox["1", "4"]}], "}"}], ",", "True"}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"e3e3d335-57c2-4c67-9b86-1a35d117b042"]
+}, Open  ]],
+
+Cell["\<\
+The cup is graded-commutative and has the unit 1. Two 1-cochains on the mesh:\
+\
+\>", "ExampleText",ExpressionUUID->"38e8729e-d60c-4619-8d6c-c1a841fa428d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"ArcheSubstrate", "[",
+      RowBox[{"\"\<SquareMeshGraph\>\"", ",", " ", "\"\<Small\>\"", ",", " ", 
+       
+       RowBox[{"\"\<KeepCoordinates\>\"", " ", "->", " ", "True"}]}], "]"}]}],
+     "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"x", " ", "=", " ", 
+      RowBox[{"Coboundary", "[", 
+       RowBox[{"g", ",", " ", 
+        RowBox[{"AssociationThread", "[", 
+         RowBox[{
+          RowBox[{"List", " ", "/@", " ", 
+           RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+          RowBox[{
+           RowBox[{"GraphEmbedding", "[", "g", "]"}], "[", 
+           RowBox[{"[", 
+            RowBox[{"All", ",", " ", "1"}], "]"}], "]"}]}], "]"}]}], "]"}]}], 
+     ",", "\n", "   ", 
+     RowBox[{"y", " ", "=", " ", 
+      RowBox[{"Coboundary", "[", 
+       RowBox[{"g", ",", " ", 
+        RowBox[{"AssociationThread", "[", 
+         RowBox[{
+          RowBox[{"List", " ", "/@", " ", 
+           RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", 
+          RowBox[{
+           RowBox[{"GraphEmbedding", "[", "g", "]"}], "[", 
+           RowBox[{"[", 
+            RowBox[{"All", ",", " ", "2"}], "]"}], "]"}]}], "]"}]}], 
+       "]"}]}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"one", " ", "=", " ", 
+     RowBox[{"AssociationThread", "[", 
+      RowBox[{
+       RowBox[{"List", " ", "/@", " ", 
+        RowBox[{"VertexList", "[", "g", "]"}]}], ",", " ", "1"}], "]"}]}], 
+    "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"CochainCup", "[", 
+       RowBox[{"g", ",", " ", "y", ",", " ", "x"}], "]"}], " ", "==", " ", 
+      RowBox[{"-", 
+       RowBox[{"CochainCup", "[", 
+        RowBox[{"g", ",", " ", "x", ",", " ", "y"}], "]"}]}]}], ",", " ", 
+     RowBox[{
+      RowBox[{"CochainCup", "[", 
+       RowBox[{"g", ",", " ", "one", ",", " ", "x"}], "]"}], " ", "==", " ", 
+      "x"}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[3]:= ",ExpressionUUID->"05890187-fee7-4195-b952-9a46a3a974ff"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output",
+ CellLabel->"Out[3]= ",ExpressionUUID->"49c1dc37-e704-4455-9719-a2d4ec80a14e"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The coboundary satisfies the Leibniz rule. For random 1-cochains ",
+ StyleBox["\[Alpha]", "TI"],
+ ", ",
+ StyleBox["\[Beta]", "TI"],
+ " on the complete graph on six vertices, ",
+ StyleBox["\[Delta](\[Alpha] \:222a \[Beta]) = \[Delta]\[Alpha] \:222a \
+\[Beta] \[Minus] \[Alpha] \:222a \[Delta]\[Beta]", "TI"],
+ ":"
+}], "ExampleText",ExpressionUUID->"4c2e9791-c1d1-479c-8874-b495dc74cb21"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"CompleteGraph", "[", "6", "]"}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"a", " ", "=", " ", 
+      RowBox[{"AssociationThread", "[", 
+       RowBox[{
+        RowBox[{"Subsets", "[", 
+         RowBox[{
+          RowBox[{"Range", "[", "6", "]"}], ",", " ", 
+          RowBox[{"{", "2", "}"}]}], "]"}], ",", " ", 
+        RowBox[{"BlockRandom", "[", 
+         RowBox[{
+          RowBox[{"RandomInteger", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "4"}], ",", " ", "4"}], "}"}], ",", " ", "15"}], 
+           "]"}], ",", " ", 
+          RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "]"}]}], 
+     ",", "\n", "   ", 
+     RowBox[{"b", " ", "=", " ", 
+      RowBox[{"AssociationThread", "[", 
+       RowBox[{
+        RowBox[{"Subsets", "[", 
+         RowBox[{
+          RowBox[{"Range", "[", "6", "]"}], ",", " ", 
+          RowBox[{"{", "2", "}"}]}], "]"}], ",", " ", 
+        RowBox[{"BlockRandom", "[", 
+         RowBox[{
+          RowBox[{"RandomInteger", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "4"}], ",", " ", "4"}], "}"}], ",", " ", "15"}], 
+           "]"}], ",", " ", 
+          RowBox[{"RandomSeeding", " ", "->", " ", "2"}]}], "]"}]}], 
+       "]"}]}]}], "}"}], ",", "\n", "  ", 
+   RowBox[{
+    RowBox[{"Coboundary", "[", 
+     RowBox[{"g", ",", " ", 
+      RowBox[{"CochainCup", "[", 
+       RowBox[{"g", ",", " ", "a", ",", " ", "b"}], "]"}]}], "]"}], " ", "==",
+     "\n", "    ", 
+    RowBox[{"DeleteCases", "[", 
+     RowBox[{
+      RowBox[{"Merge", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"CochainCup", "[", 
+           RowBox[{"g", ",", " ", 
+            RowBox[{"Coboundary", "[", 
+             RowBox[{"g", ",", " ", "a"}], "]"}], ",", " ", "b"}], "]"}], ",",
+           " ", 
+          RowBox[{"-", 
+           RowBox[{"CochainCup", "[", 
+            RowBox[{"g", ",", " ", "a", ",", " ", 
+             RowBox[{"Coboundary", "[", 
+              RowBox[{"g", ",", " ", "b"}], "]"}]}], "]"}]}]}], "}"}], ",", 
+        " ", "Total"}], "]"}], ",", " ", "0"}], "]"}]}]}], "]"}]], "Input",
+ CellLabel->"In[4]:= ",ExpressionUUID->"70611b53-6149-4dfe-8ac4-a302fb747751"],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[4]= ",ExpressionUUID->"fcf7d12c-7a9a-43c6-9aab-b09a467590f5"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["ArcheGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["ArcheGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["ArcheGeometry/ref/CochainCup", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"d089a6cb-d147-4ae5-bb55-3e8b3636536b"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "CochainCup", "context" -> "ArcheGeometry`",
+    "keywords" -> {
+     "cup product", "alternating cochain", "Alexander-Whitney", 
+      "antisymmetrisation", "clique complex", "graded-commutative", 
+      "associator", "area"}, "summary" -> "", "paclet" -> 
+    "ArcheGeometry", "uri" ->
+    "ArcheGeometry/ref/CochainCup", "type" -> "Symbol",
+    "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
