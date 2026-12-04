@@ -6,10 +6,10 @@ $pacletDir = DirectoryName[$InputFileName];
    WolframInstitute`DiscreteGeometry` not at all, and loading it here would only
    let a pre-split copy shadow the symbols that moved in. *)
 
-PacletDirectoryLoad[$pacletDir <> "/InfraGeometry"];
-Needs["WolframInstitute`InfraGeometry`"];
+PacletDirectoryLoad[$pacletDir <> "/ArcheGeometry"];
+Needs["ArcheGeometry`"];
 
-$testFiles = FileNames["*.wlt", FileNameJoin[{$pacletDir, "InfraGeometry", "Tests"}], Infinity];
+$testFiles = FileNames["*.wlt", FileNameJoin[{$pacletDir, "ArcheGeometry", "Tests"}], Infinity];
 
 Print["Running ", Length[$testFiles], " test files..."];
 Print[""];

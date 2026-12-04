@@ -1,0 +1,1302 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["BranchingSequenceTree", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"dc0d44a6-1b93-49d1-94b8-a10e38cdcfb4"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["BranchingSequenceTree"]], 
+     "paclet:ArcheGeometry/ref/BranchingSequenceTree",
+     "ArcheGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{"{", 
+    RowBox[{
+     StyleBox["b\:2081", "TI"], ",", " ", "\[Ellipsis]", ",", " ", 
+     StyleBox["b\:2099", "TI"]}], "}"}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "86178b44-3531-4b7c-83b4-160f508c3d11"],
+ "\[LineSeparator]",
+ "gives the spherically symmetric rooted tree in which every vertex at depth ",
+ StyleBox["l", "TI"],
+ " has ",
+ StyleBox["b\:2097\:208a\:2081", "TI"],
+ " children.",
+ "\n"
+}], "Usage",ExpressionUUID->"33b3af7f-b2cd-4690-ab73-bcd47795f319"],
+
+Cell[TextData[{
+ "The shell at depth ",
+ StyleBox["k", "TI"],
+ " has ",
+ StyleBox["|S\:2096| = b\:2081 b\:2082 \[CenterEllipsis] b\:2096", "TI"],
+ " vertices, so the shell sizes are ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FoldList"]], "paclet:ref/FoldList"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "f2771acb-0532-4953-b751-2411f6b12e78"],
+ "[Times",
+ ", 1, ",
+ StyleBox["b", "TI"],
+ "]. The tree has ",
+ StyleBox["n", "TI"],
+ " + 1 levels."
+}], "Notes",ExpressionUUID->"5530f476-183f-416c-86c6-3125622d3908"],
+
+Cell[TextData[{
+ "All vertices of a shell look alike: the sequence ",
+ StyleBox["b", "TI"],
+ " is the growth profile of the balls about the root, and any profile can be \
+realized."
+}], "Notes",ExpressionUUID->"37b30168-9dc2-4dc2-81f2-1a2ccf9a80e9"],
+
+Cell[TextData[{
+ "A vertex is a pair {",
+ StyleBox["l", "TI"],
+ ", ",
+ StyleBox["p", "TI"],
+ "}, its depth and its position in the shell; the root is {0, 1}. The \
+children of {",
+ StyleBox["l", "TI"],
+ ", ",
+ StyleBox["p", "TI"],
+ "} are {",
+ StyleBox["l", "TI"],
+ " + 1, (",
+ StyleBox["p", "TI"],
+ " \[Minus] 1)",
+ StyleBox["c", "TI"],
+ " + 1}, \[Ellipsis], {",
+ StyleBox["l", "TI"],
+ " + 1, ",
+ StyleBox["p c", "TI"],
+ "}, with ",
+ StyleBox["c", "TI"],
+ " = ",
+ StyleBox["b\:2097\:208a\:2081", "TI"],
+ "."
+}], "Notes",ExpressionUUID->"c49a1259-f49a-4bd5-81dc-93b1607b854d"],
+
+Cell[TextData[{
+ "A constant sequence {",
+ StyleBox["k", "TI"],
+ ", \[Ellipsis], ",
+ StyleBox["k", "TI"],
+ "} gives the complete ",
+ StyleBox["k", "TI"],
+ "-ary tree, and {",
+ StyleBox["z", "TI"],
+ ", ",
+ StyleBox["z", "TI"],
+ " \[Minus] 1, \[Ellipsis], ",
+ StyleBox["z", "TI"],
+ " \[Minus] 1} the ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BetheGraph"]], 
+    "paclet:ArcheGeometry/ref/BetheGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "6fbf5021-56b5-4c32-9014-8d5de6903e87"],
+ " of coordination number ",
+ StyleBox["z", "TI"],
+ ". ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Graph"]], "paclet:ref/Graph"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "b9f45afa-16ad-4678-aa5b-59ab2d6b7025"],
+ " options are passed on."
+}], "Notes",ExpressionUUID->"fc069fcb-d9cc-4d41-8d53-fb5517ddeeec"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BetheGraph"]], 
+    "paclet:ArcheGeometry/ref/BetheGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "e9f23211-60e7-4dd5-8976-1f7a375ffc1c"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SierpinskiGraph"]], 
+    "paclet:ArcheGeometry/ref/SierpinskiGraph",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "b8e1dcd0-7a9f-4db1-a07b-85471e9f5394"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheShell"]],
+    "paclet:ArcheGeometry/ref/ArcheShell",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "d992aca9-a975-44f6-9cae-ba9e7cf6f227"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ArcheSubstrate"]],
+    "paclet:ArcheGeometry/ref/ArcheSubstrate",
+    "ArcheGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "1bd706d8-966b-4abb-a923-46e13011cba0"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CompleteKaryTree"]], "paclet:ref/CompleteKaryTree"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "ad6b3a5c-2602-4cc1-99f6-ba131748ebdf"]
+}], "SeeAlso",ExpressionUUID->"6ccdfd05-e7b5-4852-a36a-c9b545a49138"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["ArcheSubstrates",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:ArcheGeometry/guide/ArcheSubstrates"]], \
+"InlineFormula",ExpressionUUID->"cc908ff0-5fe2-478e-98b0-6dc115107730"]], \
+"MoreAbout",ExpressionUUID->"93080bc2-5d02-48a5-b242-207bbacc94c9"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[{
+ RowBox[{"Needs", "[", "\"\<ArcheGeometry`\>\"", "]"}], "\n",
+ RowBox[{"Needs", "[", "\"\<WolframInstitute`DiscreteGeometry`\>\"", 
+  "]"}]}], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["\<\
+The trees of three sequences, labelled with their shell sizes:\
+\>", "ExampleText",ExpressionUUID->"ff631dbf-94cc-4b2a-8e03-5b75adafdeba"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"GraphicsRow", " ", "@", " ", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"Graph", "[", 
+     RowBox[{
+      RowBox[{"BranchingSequenceTree", "[", "b", "]"}], ",", " ", 
+      RowBox[{"PlotLabel", " ", "->", " ", 
+       RowBox[{"FoldList", "[", 
+        RowBox[{"Times", ",", " ", "1", ",", " ", "b"}], "]"}]}]}], "]"}], ",",
+     "\n", "  ", 
+    RowBox[{"{", 
+     RowBox[{"b", ",", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"2", ",", " ", "2", ",", " ", "2", ",", " ", "2"}], "}"}], ",",
+         " ", 
+        RowBox[{"{", 
+         RowBox[{
+         "3", ",", " ", "1", ",", " ", "2", ",", " ", "1", ",", " ", "2"}], 
+         "}"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", " ", "1", ",", " ", "1", ",", " ", "1"}], "}"}]}], 
+       "}"}]}], "}"}]}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"79b50c9d-d3cc-41b8-a2a9-1cac19af80db"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {InsetBox[
+     FormBox[
+      GraphicsBox[
+       NamespaceBox["NetworkGraphics",
+        DynamicModuleBox[{Typeset`graph = HoldComplete[
+          
+          Graph[{{0, 1}, {1, 1}, {1, 2}, {2, 1}, {2, 2}, {2, 3}, {2, 4}, {3, 
+           1}, {3, 2}, {3, 3}, {3, 4}, {3, 5}, {3, 6}, {3, 7}, {3, 8}, {4, 
+           1}, {4, 2}, {4, 3}, {4, 4}, {4, 5}, {4, 6}, {4, 7}, {4, 8}, {4, 
+           9}, {4, 10}, {4, 11}, {4, 12}, {4, 13}, {4, 14}, {4, 15}, {4, 
+           16}}, {Null, {{1, 2}, {1, 3}, {2, 4}, {2, 5}, {3, 6}, {3, 7}, {4, 
+            8}, {4, 9}, {5, 10}, {5, 11}, {6, 12}, {6, 13}, {7, 14}, {7, 
+            15}, {8, 16}, {8, 17}, {9, 18}, {9, 19}, {10, 20}, {10, 21}, {11, 
+            22}, {11, 23}, {12, 24}, {12, 25}, {13, 26}, {13, 27}, {14, 28}, {
+            14, 29}, {15, 30}, {15, 31}}}, {
+           GraphLayout -> {"Dimension" -> 2}, 
+            PlotLabel -> {1, 2, 4, 8, 16}}]]}, 
+         TagBox[GraphicsGroupBox[GraphicsComplexBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQ/Vrf/CJPkKCDrPEE1+WVTA47de7FFGkxOKzxiXhR
+te23faXn/+IHfVJw/mow/doeov6Tvbvbsv+u6ZwOMP4mm9mLyj6IwvkOYcmu
+XrrycD6EvmQvB6Yf2T+x/yImKPEdzm+wdNK7c4LFAcbnC+a6uJ6VD873M3u5
+03GhMJwv5uzbvdpeAs6/678xRvSeDJwftI5ruv0+BTifAQ3IoonD3Anjr4b6
+G1WeyQHGh7if3QFVPTecDwlPAQdU/UJwPsS/ImjmicP5kPCVRDNfGs6HhI8c
+mn0KcD4kfhXhfAC5qpWt
+            "], {
+             {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[
+              0.], ArrowBox[{{1, 2}, {1, 3}, {2, 4}, {2, 5}, {3, 6}, {3, 7}, {
+               4, 8}, {4, 9}, {5, 10}, {5, 11}, {6, 12}, {6, 13}, {7, 14}, {7,
+                15}, {8, 16}, {8, 17}, {9, 18}, {9, 19}, {10, 20}, {10, 21}, {
+               11, 22}, {11, 23}, {12, 24}, {12, 25}, {13, 26}, {13, 27}, {14,
+                28}, {14, 29}, {15, 30}, {15, 31}}, 0.06055557791897037]}, 
+             {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+              DiskBox[1, 0.06055557791897037], 
+              DiskBox[2, 0.06055557791897037], 
+              DiskBox[3, 0.06055557791897037], 
+              DiskBox[4, 0.06055557791897037], 
+              DiskBox[5, 0.06055557791897037], 
+              DiskBox[6, 0.06055557791897037], 
+              DiskBox[7, 0.06055557791897037], 
+              DiskBox[8, 0.06055557791897037], 
+              DiskBox[9, 0.06055557791897037], 
+              DiskBox[10, 0.06055557791897037], 
+              DiskBox[11, 0.06055557791897037], 
+              DiskBox[12, 0.06055557791897037], 
+              DiskBox[13, 0.06055557791897037], 
+              DiskBox[14, 0.06055557791897037], 
+              DiskBox[15, 0.06055557791897037], 
+              DiskBox[16, 0.06055557791897037], 
+              DiskBox[17, 0.06055557791897037], 
+              DiskBox[18, 0.06055557791897037], 
+              DiskBox[19, 0.06055557791897037], 
+              DiskBox[20, 0.06055557791897037], 
+              DiskBox[21, 0.06055557791897037], 
+              DiskBox[22, 0.06055557791897037], 
+              DiskBox[23, 0.06055557791897037], 
+              DiskBox[24, 0.06055557791897037], 
+              DiskBox[25, 0.06055557791897037], 
+              DiskBox[26, 0.06055557791897037], 
+              DiskBox[27, 0.06055557791897037], 
+              DiskBox[28, 0.06055557791897037], 
+              DiskBox[29, 0.06055557791897037], 
+              DiskBox[30, 0.06055557791897037], 
+              DiskBox[31, 0.06055557791897037]}}]],
+          MouseAppearanceTag["NetworkGraphics"]],
+         AllowKernelInitialization->False]],
+       DefaultBaseStyle->"NetworkGraphics",
+       FormatType->TraditionalForm,
+       FrameTicks->None,
+       PlotLabel->FormBox[
+         RowBox[{"{", 
+           RowBox[{"1", ",", "2", ",", "4", ",", "8", ",", "16"}], "}"}], 
+         TraditionalForm]],
+      TraditionalForm], {111.40161641463716, -135.01581179462366}, {
+     Center, Center}, {207.80323282927432, 255.03162358924732},
+     BaseStyle->{Graphics3DBoxOptions -> {SphericalRegion -> False}}], 
+    InsetBox[
+     FormBox[
+      GraphicsBox[
+       NamespaceBox["NetworkGraphics",
+        DynamicModuleBox[{Typeset`graph = HoldComplete[
+          
+          Graph[{{0, 1}, {1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3, 
+           1}, {3, 2}, {3, 3}, {3, 4}, {3, 5}, {3, 6}, {4, 1}, {4, 2}, {4, 
+           3}, {4, 4}, {4, 5}, {4, 6}, {5, 1}, {5, 2}, {5, 3}, {5, 4}, {5, 
+           5}, {5, 6}, {5, 7}, {5, 8}, {5, 9}, {5, 10}, {5, 11}, {5, 12}}, {
+           Null, {{1, 2}, {1, 3}, {1, 4}, {2, 5}, {3, 6}, {4, 7}, {5, 8}, {5, 
+            9}, {6, 10}, {6, 11}, {7, 12}, {7, 13}, {8, 14}, {9, 15}, {10, 
+            16}, {11, 17}, {12, 18}, {13, 19}, {14, 20}, {14, 21}, {15, 22}, {
+            15, 23}, {16, 24}, {16, 25}, {17, 26}, {17, 27}, {18, 28}, {18, 
+            29}, {19, 30}, {19, 31}}}, {
+           GraphLayout -> {"Dimension" -> 2}, 
+            PlotLabel -> {1, 3, 3, 6, 6, 12}}]]}, 
+         TagBox[GraphicsGroupBox[GraphicsComplexBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnXdv0+bnM3kc2AVKGNwZuByurvmY1mH83t6y+NtM
+1rMsDjB5GP/yiivLyjZLwPkw9dfA9H97mHoYH6YexrcA67sCNf+LPcTeX3D+
+AkdT32Vp7A4w/jxbid4pzwTg/JxbUz9flRSD863KhaPEfaXhfJj5NmD6Cdx8
+GB9mPowPMx/Gh5kP48PMh/EZ0IAFmrgF1B0w/lWov1HlWRxgfFi4o6rnh/Mv
+Ltn+LMVYyAFVvwicD/GPOJp5UnA+JD5k4HwAJ523gg==
+            "], {
+             {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[
+              0.], ArrowBox[{{1, 2}, {1, 3}, {1, 4}, {2, 5}, {3, 6}, {4, 7}, {
+               5, 8}, {5, 9}, {6, 10}, {6, 11}, {7, 12}, {7, 13}, {8, 14}, {9,
+                15}, {10, 16}, {11, 17}, {12, 18}, {13, 19}, {14, 20}, {14, 
+               21}, {15, 22}, {15, 23}, {16, 24}, {16, 25}, {17, 26}, {17, 
+               27}, {18, 28}, {18, 29}, {19, 30}, {19, 31}}, 
+               0.05407810928134832]}, 
+             {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+              DiskBox[1, 0.05407810928134832], 
+              DiskBox[2, 0.05407810928134832], 
+              DiskBox[3, 0.05407810928134832], 
+              DiskBox[4, 0.05407810928134832], 
+              DiskBox[5, 0.05407810928134832], 
+              DiskBox[6, 0.05407810928134832], 
+              DiskBox[7, 0.05407810928134832], 
+              DiskBox[8, 0.05407810928134832], 
+              DiskBox[9, 0.05407810928134832], 
+              DiskBox[10, 0.05407810928134832], 
+              DiskBox[11, 0.05407810928134832], 
+              DiskBox[12, 0.05407810928134832], 
+              DiskBox[13, 0.05407810928134832], 
+              DiskBox[14, 0.05407810928134832], 
+              DiskBox[15, 0.05407810928134832], 
+              DiskBox[16, 0.05407810928134832], 
+              DiskBox[17, 0.05407810928134832], 
+              DiskBox[18, 0.05407810928134832], 
+              DiskBox[19, 0.05407810928134832], 
+              DiskBox[20, 0.05407810928134832], 
+              DiskBox[21, 0.05407810928134832], 
+              DiskBox[22, 0.05407810928134832], 
+              DiskBox[23, 0.05407810928134832], 
+              DiskBox[24, 0.05407810928134832], 
+              DiskBox[25, 0.05407810928134832], 
+              DiskBox[26, 0.05407810928134832], 
+              DiskBox[27, 0.05407810928134832], 
+              DiskBox[28, 0.05407810928134832], 
+              DiskBox[29, 0.05407810928134832], 
+              DiskBox[30, 0.05407810928134832], 
+              DiskBox[31, 0.05407810928134832]}}]],
+          MouseAppearanceTag["NetworkGraphics"]],
+         AllowKernelInitialization->False]],
+       DefaultBaseStyle->"NetworkGraphics",
+       FormatType->TraditionalForm,
+       FrameTicks->None,
+       PlotLabel->FormBox[
+         RowBox[{"{", 
+           RowBox[{"1", ",", "3", ",", "3", ",", "6", ",", "6", ",", "12"}], 
+           "}"}], TraditionalForm]],
+      TraditionalForm], {334.2048492439115, -135.01581179462366}, {
+     Center, Center}, {207.80323282927432, 255.03162358924732},
+     BaseStyle->{Graphics3DBoxOptions -> {SphericalRegion -> False}}], 
+    InsetBox[
+     FormBox[
+      GraphicsBox[
+       NamespaceBox["NetworkGraphics",
+        DynamicModuleBox[{Typeset`graph = HoldComplete[
+          
+          Graph[{{0, 1}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {2, 1}, {2, 2}, {2, 
+           3}, {2, 4}, {3, 1}, {3, 2}, {3, 3}, {3, 4}, {4, 1}, {4, 2}, {4, 
+           3}, {4, 4}}, {
+           Null, {{1, 2}, {1, 3}, {1, 4}, {1, 5}, {2, 6}, {3, 7}, {4, 8}, {5, 
+            9}, {6, 10}, {7, 11}, {8, 12}, {9, 13}, {10, 14}, {11, 15}, {12, 
+            16}, {13, 17}}}, {
+           GraphLayout -> {"Dimension" -> 2}, 
+            PlotLabel -> {1, 4, 4, 4, 4}}]]}, 
+         TagBox[
+          GraphicsGroupBox[
+           GraphicsComplexBox[{{1.3093073414159544`, 3.4914862437758782`}, {
+            0., 2.618614682831909}, {0.8728715609439696, 2.618614682831909}, {
+            1.7457431218879391`, 2.618614682831909}, {2.618614682831909, 
+            2.618614682831909}, {0., 1.7457431218879391`}, {
+            0.8728715609439696, 1.7457431218879391`}, {1.7457431218879391`, 
+            1.7457431218879391`}, {2.618614682831909, 1.7457431218879391`}, {
+            0., 0.8728715609439694}, {0.8728715609439696, 
+            0.8728715609439694}, {1.7457431218879391`, 0.8728715609439694}, {
+            2.618614682831909, 0.8728715609439694}, {0., 0.}, {
+            0.8728715609439696, 0.}, {1.7457431218879391`, 0.}, {
+            2.618614682831909, 0.}}, {
+             {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[
+              0.], 
+              ArrowBox[{{1, 2}, {1, 3}, {1, 4}, {1, 5}, {2, 6}, {3, 7}, {4, 
+               8}, {5, 9}, {6, 10}, {7, 11}, {8, 12}, {9, 13}, {10, 14}, {11, 
+               15}, {12, 16}, {13, 17}}, 0.03366334523729188]}, 
+             {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+              DiskBox[1, 0.03366334523729188], 
+              DiskBox[2, 0.03366334523729188], 
+              DiskBox[3, 0.03366334523729188], 
+              DiskBox[4, 0.03366334523729188], 
+              DiskBox[5, 0.03366334523729188], 
+              DiskBox[6, 0.03366334523729188], 
+              DiskBox[7, 0.03366334523729188], 
+              DiskBox[8, 0.03366334523729188], 
+              DiskBox[9, 0.03366334523729188], 
+              DiskBox[10, 0.03366334523729188], 
+              DiskBox[11, 0.03366334523729188], 
+              DiskBox[12, 0.03366334523729188], 
+              DiskBox[13, 0.03366334523729188], 
+              DiskBox[14, 0.03366334523729188], 
+              DiskBox[15, 0.03366334523729188], 
+              DiskBox[16, 0.03366334523729188], 
+              DiskBox[17, 0.03366334523729188]}}]],
+          MouseAppearanceTag["NetworkGraphics"]],
+         AllowKernelInitialization->False]],
+       DefaultBaseStyle->"NetworkGraphics",
+       FormatType->TraditionalForm,
+       FrameTicks->None,
+       PlotLabel->FormBox[
+         RowBox[{"{", 
+           RowBox[{"1", ",", "4", ",", "4", ",", "4", ",", "4"}], "}"}], 
+         TraditionalForm]],
+      TraditionalForm], {545.3032328292743, -135.01581179462366}, {
+     Center, Center}, {184.39353434145136, 255.03162358924732},
+     BaseStyle->{Graphics3DBoxOptions -> {SphericalRegion -> False}}]}, {}},
+  ImageSize->{645., 270.0316235892473},
+  Method->{"IgnoreImageSizeAutomaticLimit" -> True},
+  PlotRange->{{0, 645.}, {-270.0316235892473, 0}},
+  PlotRangePadding->Automatic]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"8e55813f-5399-4c03-8693-750b41ed97b4"]
+}, Open  ]],
+
+Cell["The shells about the root, each in its colour:", "ExampleText",ExpressionUUID->"09f87de3-a5b6-4916-bc77-12ddc4df1197"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"BranchingSequenceTree", "[", 
+      RowBox[{"{", 
+       RowBox[{
+       "3", ",", " ", "1", ",", " ", "2", ",", " ", "1", ",", " ", "2"}], 
+       "}"}], "]"}]}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"shells", " ", "=", " ", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"ArcheShell", "[",
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", " ", "1"}], "}"}], ",", " ", "k"}], "]"}], ",", 
+       " ", 
+       RowBox[{"{", 
+        RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}]}], "}"}], ",", "\n", 
+   "  ", 
+   RowBox[{"ArcheSubstrateHighlight", "[",
+    RowBox[{"g", ",", " ", "shells", ",", " ", 
+     RowBox[{"PlotLabel", " ", "->", " ", 
+      RowBox[{"ArcheMeasurement", "[",
+       RowBox[{"g", ",", " ", "shells", ",", " ", "\"\<CountingMeasure\>\""}],
+        "]"}]}], ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"16c7fc27-49a5-45d1-91a0-008e1a24c149"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{{0, 1}, {1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3, 1}, {
+      3, 2}, {3, 3}, {3, 4}, {3, 5}, {3, 6}, {4, 1}, {4, 2}, {4, 3}, {4, 4}, {
+      4, 5}, {4, 6}, {5, 1}, {5, 2}, {5, 3}, {5, 4}, {5, 5}, {5, 6}, {5, 7}, {
+      5, 8}, {5, 9}, {5, 10}, {5, 11}, {5, 12}}, {
+      Null, {{1, 2}, {1, 3}, {1, 4}, {2, 5}, {3, 6}, {4, 7}, {5, 8}, {5, 9}, {
+       6, 10}, {6, 11}, {7, 12}, {7, 13}, {8, 14}, {9, 15}, {10, 16}, {11, 
+       17}, {12, 18}, {13, 19}, {14, 20}, {14, 21}, {15, 22}, {15, 23}, {16, 
+       24}, {16, 25}, {17, 26}, {17, 27}, {18, 28}, {18, 29}, {19, 30}, {19, 
+       31}}}, {ImageSize -> Medium, PlotLabel -> {3, 3, 6, 6, 12}, 
+       VertexShapeFunction -> {{2, 2} -> (Append[{
+            RGBColor[0.192157, 0.388235, 0.807843], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 5} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 7} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {1, 2} -> (Append[{
+            RGBColor[0.790588, 0.201176, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {4, 6} -> (Append[{
+            RGBColor[0., 0.596078, 0.109804], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 2} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 12} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {3, 3} -> (Append[{
+            RGBColor[1., 0.607843, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 3} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {4, 2} -> (Append[{
+            RGBColor[0., 0.596078, 0.109804], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 11} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {3, 6} -> (Append[{
+            RGBColor[1., 0.607843, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {4, 1} -> (Append[{
+            RGBColor[0., 0.596078, 0.109804], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {2, 3} -> (Append[{
+            RGBColor[0.192157, 0.388235, 0.807843], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 9} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 8} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {3, 2} -> (Append[{
+            RGBColor[1., 0.607843, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {1, 3} -> (Append[{
+            RGBColor[0.790588, 0.201176, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {4, 3} -> (Append[{
+            RGBColor[0., 0.596078, 0.109804], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {1, 1} -> (Append[{
+            RGBColor[0.790588, 0.201176, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 4} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 1} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {4, 4} -> (Append[{
+            RGBColor[0., 0.596078, 0.109804], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {3, 5} -> (Append[{
+            RGBColor[1., 0.607843, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {4, 5} -> (Append[{
+            RGBColor[0., 0.596078, 0.109804], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 6} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {3, 4} -> (Append[{
+            RGBColor[1., 0.607843, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {2, 1} -> (Append[{
+            RGBColor[0.192157, 0.388235, 0.807843], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {5, 10} -> (Append[{
+            RGBColor[0.567426, 0.32317, 0.729831], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& ), {3, 1} -> (Append[{
+            RGBColor[1., 0.607843, 0.], 
+            Opacity[1.]}, 
+           Disk[#, 1 #3]]& )}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], 
+        LineBox[{{
+          DynamicLocation["VertexID$1", Automatic, Center], DynamicLocation[
+           "VertexID$2", Automatic, Center]}, {
+          DynamicLocation["VertexID$1", Automatic, Center], DynamicLocation[
+           "VertexID$3", Automatic, Center]}, {
+          DynamicLocation["VertexID$1", Automatic, Center], DynamicLocation[
+           "VertexID$4", Automatic, Center]}, {
+          DynamicLocation["VertexID$2", Automatic, Center], DynamicLocation[
+           "VertexID$5", Automatic, Center]}, {
+          DynamicLocation["VertexID$3", Automatic, Center], DynamicLocation[
+           "VertexID$6", Automatic, Center]}, {
+          DynamicLocation["VertexID$4", Automatic, Center], DynamicLocation[
+           "VertexID$7", Automatic, Center]}, {
+          DynamicLocation["VertexID$5", Automatic, Center], DynamicLocation[
+           "VertexID$8", Automatic, Center]}, {
+          DynamicLocation["VertexID$5", Automatic, Center], DynamicLocation[
+           "VertexID$9", Automatic, Center]}, {
+          DynamicLocation["VertexID$6", Automatic, Center], DynamicLocation[
+           "VertexID$10", Automatic, Center]}, {
+          DynamicLocation["VertexID$6", Automatic, Center], DynamicLocation[
+           "VertexID$11", Automatic, Center]}, {
+          DynamicLocation["VertexID$7", Automatic, Center], DynamicLocation[
+           "VertexID$12", Automatic, Center]}, {
+          DynamicLocation["VertexID$7", Automatic, Center], DynamicLocation[
+           "VertexID$13", Automatic, Center]}, {
+          DynamicLocation["VertexID$8", Automatic, Center], DynamicLocation[
+           "VertexID$14", Automatic, Center]}, {
+          DynamicLocation["VertexID$9", Automatic, Center], DynamicLocation[
+           "VertexID$15", Automatic, Center]}, {
+          DynamicLocation["VertexID$10", Automatic, Center], DynamicLocation[
+           "VertexID$16", Automatic, Center]}, {
+          DynamicLocation["VertexID$11", Automatic, Center], DynamicLocation[
+           "VertexID$17", Automatic, Center]}, {
+          DynamicLocation["VertexID$12", Automatic, Center], DynamicLocation[
+           "VertexID$18", Automatic, Center]}, {
+          DynamicLocation["VertexID$13", Automatic, Center], DynamicLocation[
+           "VertexID$19", Automatic, Center]}, {
+          DynamicLocation["VertexID$14", Automatic, Center], DynamicLocation[
+           "VertexID$20", Automatic, Center]}, {
+          DynamicLocation["VertexID$14", Automatic, Center], DynamicLocation[
+           "VertexID$21", Automatic, Center]}, {
+          DynamicLocation["VertexID$15", Automatic, Center], DynamicLocation[
+           "VertexID$22", Automatic, Center]}, {
+          DynamicLocation["VertexID$15", Automatic, Center], DynamicLocation[
+           "VertexID$23", Automatic, Center]}, {
+          DynamicLocation["VertexID$16", Automatic, Center], DynamicLocation[
+           "VertexID$24", Automatic, Center]}, {
+          DynamicLocation["VertexID$16", Automatic, Center], DynamicLocation[
+           "VertexID$25", Automatic, Center]}, {
+          DynamicLocation["VertexID$17", Automatic, Center], DynamicLocation[
+           "VertexID$26", Automatic, Center]}, {
+          DynamicLocation["VertexID$17", Automatic, Center], DynamicLocation[
+           "VertexID$27", Automatic, Center]}, {
+          DynamicLocation["VertexID$18", Automatic, Center], DynamicLocation[
+           "VertexID$28", Automatic, Center]}, {
+          DynamicLocation["VertexID$18", Automatic, Center], DynamicLocation[
+           "VertexID$29", Automatic, Center]}, {
+          DynamicLocation["VertexID$19", Automatic, Center], DynamicLocation[
+           "VertexID$30", Automatic, Center]}, {
+          DynamicLocation["VertexID$19", Automatic, Center], DynamicLocation[
+           "VertexID$31", Automatic, Center]}}]}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+        TagBox[
+         DiskBox[{3.5751489676438757`, 3.250135425130796}, 
+          0.05407810928134832],
+         "DynamicName",
+         BoxID -> "VertexID$1"], 
+        TagBox[
+         {RGBColor[0.790588, 0.201176, 0.], Opacity[1.], 
+          DiskBox[{0.9750406275392388, 2.600108340104637}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$2"], 
+        TagBox[
+         {RGBColor[0.790588, 0.201176, 0.], Opacity[1.], 
+          DiskBox[{3.5751489676438757`, 2.600108340104637}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$3"], 
+        TagBox[
+         {RGBColor[0.790588, 0.201176, 0.], Opacity[1.], 
+          DiskBox[{6.175257307748512, 2.600108340104637}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$4"], 
+        TagBox[
+         {RGBColor[0.192157, 0.388235, 0.807843], Opacity[1.], 
+          DiskBox[{0.9750406275392388, 1.9500812550784778`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$5"], 
+        TagBox[
+         {RGBColor[0.192157, 0.388235, 0.807843], Opacity[1.], 
+          DiskBox[{3.5751489676438757`, 1.9500812550784778`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$6"], 
+        TagBox[
+         {RGBColor[0.192157, 0.388235, 0.807843], Opacity[1.], 
+          DiskBox[{6.175257307748512, 1.9500812550784778`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$7"], 
+        TagBox[
+         {RGBColor[1., 0.607843, 0.], Opacity[1.], 
+          DiskBox[{0.32501354251307957`, 1.3000541700523185`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$8"], 
+        TagBox[
+         {RGBColor[1., 0.607843, 0.], Opacity[1.], 
+          DiskBox[{1.625067712565398, 1.3000541700523185`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$9"], 
+        TagBox[
+         {RGBColor[1., 0.607843, 0.], Opacity[1.], 
+          DiskBox[{2.9251218826177166`, 1.3000541700523185`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$10"], 
+        TagBox[
+         {RGBColor[1., 0.607843, 0.], Opacity[1.], 
+          DiskBox[{4.225176052670035, 1.3000541700523185`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$11"], 
+        TagBox[
+         {RGBColor[1., 0.607843, 0.], Opacity[1.], 
+          DiskBox[{5.525230222722353, 1.3000541700523185`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$12"], 
+        TagBox[
+         {RGBColor[1., 0.607843, 0.], Opacity[1.], 
+          DiskBox[{6.825284392774671, 1.3000541700523185`}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$13"], 
+        TagBox[
+         {RGBColor[0., 0.596078, 0.109804], Opacity[1.], 
+          DiskBox[{0.32501354251307957`, 0.6500270850261596}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$14"], 
+        TagBox[
+         {RGBColor[0., 0.596078, 0.109804], Opacity[1.], 
+          DiskBox[{1.625067712565398, 0.6500270850261596}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$15"], 
+        TagBox[
+         {RGBColor[0., 0.596078, 0.109804], Opacity[1.], 
+          DiskBox[{2.9251218826177166`, 0.6500270850261596}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$16"], 
+        TagBox[
+         {RGBColor[0., 0.596078, 0.109804], Opacity[1.], 
+          DiskBox[{4.225176052670035, 0.6500270850261596}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$17"], 
+        TagBox[
+         {RGBColor[0., 0.596078, 0.109804], Opacity[1.], 
+          DiskBox[{5.525230222722353, 0.6500270850261596}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$18"], 
+        TagBox[
+         {RGBColor[0., 0.596078, 0.109804], Opacity[1.], 
+          DiskBox[{6.825284392774671, 0.6500270850261596}, 
+           0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$19"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{0., 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$20"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{0.6500270850261591, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$21"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{1.3000541700523183`, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$22"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{1.9500812550784776`, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$23"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{2.6001083401046365`, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$24"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{3.250135425130796, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$25"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{3.9001625101569553`, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$26"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{4.550189595183114, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$27"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{5.200216680209273, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$28"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{5.850243765235433, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$29"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{6.500270850261592, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$30"], 
+        TagBox[
+         {RGBColor[0.567426, 0.32317, 0.729831], Opacity[1.], 
+          DiskBox[{7.150297935287751, 0.}, 0.05407810928134832]},
+         "DynamicName",
+         BoxID -> "VertexID$31"]}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->Medium,
+  PlotLabel->FormBox[
+    RowBox[{"{", 
+      RowBox[{"3", ",", "3", ",", "6", ",", "6", ",", "12"}], "}"}], 
+    TraditionalForm]]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"33d9c849-4a63-44db-949e-5857f4283f68"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell["The vertices are pairs of depth and position:", "ExampleText",ExpressionUUID->"d7499ef7-524f-467d-aa91-1f0540b2042d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"BranchingSequenceTree", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"2", ",", " ", "3"}], "}"}], ",", " ", 
+   RowBox[{"VertexLabels", " ", "->", " ", "Automatic"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"21b779ef-bdd3-4dfd-8b89-40ed7dbad033"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{{0, 1}, {1, 1}, {1, 2}, {2, 1}, {2, 2}, {2, 3}, {2, 4}, {2, 5}, {
+      2, 6}}, {Null, {{1, 2}, {1, 3}, {2, 4}, {2, 5}, {2, 6}, {3, 7}, {3, 
+       8}, {3, 9}}}, {VertexLabels -> {Automatic}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+        ArrowBox[{{{1.7407765595569784`, 1.3926212476455828`}, {
+         0.6963106238227914, 0.6963106238227914}}, {{1.7407765595569784`, 
+         1.3926212476455828`}, {2.7852424952911656`, 0.6963106238227914}}, {{
+         0.6963106238227914, 0.6963106238227914}, {0., 0.}}, {{
+         0.6963106238227914, 0.6963106238227914}, {0.6963106238227914, 
+         0.}}, {{0.6963106238227914, 0.6963106238227914}, {
+         1.3926212476455828`, 0.}}, {{2.7852424952911656`, 
+         0.6963106238227914}, {2.088931871468374, 0.}}, {{2.7852424952911656`,
+          0.6963106238227914}, {2.7852424952911656`, 0.}}, {{
+         2.7852424952911656`, 0.6963106238227914}, {3.481553119113957, 0.}}}, 
+         0.0335960878428935]}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[
+        0.7]}], {
+         DiskBox[{1.7407765595569784`, 1.3926212476455828`}, 
+          0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"0", ",", "1"}], "}"}], 
+          Offset[{2, 2}, {1.774372647399872, 1.4262173354884764}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.6963106238227914, 0.6963106238227914}, 
+          0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"1", ",", "1"}], "}"}], 
+          Offset[{2, 2}, {0.7299067116656849, 0.7299067116656849}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.7852424952911656`, 0.6963106238227914}, 
+          0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"1", ",", "2"}], "}"}], 
+          Offset[{2, 2}, {2.818838583134059, 0.7299067116656849}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {DiskBox[{0., 0.}, 0.0335960878428935], 
+         InsetBox[
+          RowBox[{"{", 
+           RowBox[{"2", ",", "1"}], "}"}], 
+          Offset[{2, 2}, {0.0335960878428935, 0.0335960878428935}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.6963106238227914, 0.}, 0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"2", ",", "2"}], "}"}], 
+          Offset[{2, 2}, {0.7299067116656849, 0.0335960878428935}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.3926212476455828`, 0.}, 0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"2", ",", "3"}], "}"}], 
+          Offset[{2, 2}, {1.4262173354884764, 0.0335960878428935}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.088931871468374, 0.}, 0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"2", ",", "4"}], "}"}], 
+          Offset[{2, 2}, {2.1225279593112676, 0.0335960878428935}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.7852424952911656`, 0.}, 0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"2", ",", "5"}], "}"}], 
+          Offset[{2, 2}, {2.818838583134059, 0.0335960878428935}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{3.481553119113957, 0.}, 0.0335960878428935], InsetBox[
+          RowBox[{"{", 
+           RowBox[{"2", ",", "6"}], "}"}], 
+          Offset[{2, 2}, {3.5151492069568504, 0.0335960878428935}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"7d6bd11e-47f4-40e4-bfb9-b2c6e0bac84c"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell["\<\
+A constant sequence gives the complete tree, and {3, 2, 2, 2} the Bethe \
+lattice with four shells:\
+\>", "ExampleText",ExpressionUUID->"594ec04b-1ed3-45cb-a051-f38b8a548f27"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"IsomorphicGraphQ", "[", 
+    RowBox[{
+     RowBox[{"BranchingSequenceTree", "[", 
+      RowBox[{"{", 
+       RowBox[{"2", ",", " ", "2", ",", " ", "2"}], "}"}], "]"}], ",", " ", 
+     RowBox[{"CompleteKaryTree", "[", 
+      RowBox[{"4", ",", " ", "2"}], "]"}]}], "]"}], ",", "\n", " ", 
+   RowBox[{"IsomorphicGraphQ", "[", 
+    RowBox[{
+     RowBox[{"BranchingSequenceTree", "[", 
+      RowBox[{"{", 
+       RowBox[{"3", ",", " ", "2", ",", " ", "2", ",", " ", "2"}], "}"}], 
+      "]"}], ",", " ", 
+     RowBox[{"BetheGraph", "[", 
+      RowBox[{"4", ",", " ", "3"}], "]"}]}], "]"}]}], "}"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"aa5cfb31-fda9-43b9-add1-e2a7c9a171ab"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"457d05ee-d73d-4fab-b5f4-a254e2e2134a"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The substrate ",
+ Cell[BoxData["\"\<DilutedTreeGraph\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d08f67c0-bbbf-476f-be1f-d5788ad6356c"],
+ " branches in two at the depths 0, 3, 8 and 15 and nowhere else. Its shell \
+at depth ",
+ StyleBox["k", "TI"],
+ " has ",
+ StyleBox["2\:1d50", "TI"],
+ " vertices, ",
+ StyleBox["m = \[LeftFloor]\[Sqrt]k\[RightFloor]", "TI"],
+ ", so its balls grow faster than any polynomial and slower than any \
+exponential:"
+}], "ExampleText",ExpressionUUID->"7c8d6f03-4ec6-4c49-bc44-bcbbc0a17ed7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"b", " ", "=", " ", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"IntegerQ", " ", "@", " ", 
+          RowBox[{"Sqrt", "[", "l", "]"}]}], ",", " ", "2", ",", " ", "1"}], 
+        "]"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"l", ",", " ", "16"}], "}"}]}], "]"}]}], "}"}], ",", "\n", 
+   "  ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"IsomorphicGraphQ", "[", 
+      RowBox[{
+       RowBox[{"ArcheSubstrate", "[",
+        RowBox[{"\"\<DilutedTreeGraph\>\"", ",", " ", "\"\<Small\>\"", ",", 
+         " ", "\"\<Default\>\""}], "]"}], ",", " ", 
+       RowBox[{"BranchingSequenceTree", "[", "b", "]"}]}], "]"}], ",", "\n", 
+     "   ", 
+     RowBox[{
+      RowBox[{"Rest", " ", "@", " ", 
+       RowBox[{"FoldList", "[", 
+        RowBox[{"Times", ",", " ", "1", ",", " ", "b"}], "]"}]}], " ", "==", 
+      " ", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"2", "^", 
+         RowBox[{"Floor", "[", 
+          RowBox[{"Sqrt", "[", "k", "]"}], "]"}]}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", " ", "16"}], "}"}]}], "]"}]}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"0cf4d938-6e6a-4dc4-a058-6c454a6f76ca"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"a587b3f9-adfa-4a9a-bb9e-e11cd64132b6"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["ArcheGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["ArcheGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["ArcheGeometry/ref/BranchingSequenceTree", \
+"Categorization",
+ CellLabel->"URI",ExpressionUUID->"24453b51-fa1a-4ac9-9051-fb783bf77120"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "BranchingSequenceTree", "context" -> 
+    "ArcheGeometry`",
+    "keywords" -> {
+     "spherically symmetric tree", "branching sequence", "rooted tree", 
+      "growth profile", "volume growth"}, "summary" -> "", "paclet" -> 
+    "ArcheGeometry", "uri" ->
+    "ArcheGeometry/ref/BranchingSequenceTree", "type" ->
+    "Symbol", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
