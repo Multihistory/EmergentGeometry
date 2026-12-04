@@ -183,4 +183,51 @@ VerificationTest[
   TestID -> "ProtoSubstrateCode-pair-syntax"
 ]
 
+VerificationTest[
+  With[ { scene = ProtoScene[ PathGraph[ Range[ 3 ] ], { objectPoint }, { objectPoint == ProtoPoint[ 1 ] } ] },
+    { RandomProtoSceneInstance[ scene, <| objectPoint -> 3 |> ],
+      RandomProtoSceneInstance[ scene, <| objectPoint -> 99 |> ],
+      RandomProtoSceneInstance[ scene, <| objectPoint -> 1 |>, "NextVertexFunction" -> ({} &) ][ "Parameters" ] } ],
+  { {}, {}, { objectPoint -> 1 } },
+  TestID -> "ProtoSceneObject-prebound-point-must-satisfy-construction"
+]
+
+VerificationTest[
+  With[ { scene = ProtoScene[ { objectPoint, objectEnd },
+      { { objectPoint, objectEnd } == ProtoSegment[ { 1, 2 }, { 3, 4 } ] } ] },
+    RandomProtoSceneInstance[ scene, CompleteGraph[ 4 ], All, <| objectPoint -> 1, objectEnd -> 2 |> ] ],
+  {},
+  TestID -> "ProtoSceneObject-fully-fixed-tuple-must-belong-to-family"
+]
+
+VerificationTest[
+  With[ { scene = ProtoScene[ PathGraph[ Range[ 3 ] ], { objectPoint, objectEnd },
+      { objectPoint == ProtoPoint[ 1 ] } ] },
+    { RandomProtoSceneInstance[ scene ], RandomProtoSceneInstance[ scene, "Steps" -> 99 ],
+      RandomProtoSceneInstance[ scene, <| objectEnd -> 2 |> ][ "Parameters" ] } ],
+  { {}, {}, { objectPoint -> 1, objectEnd -> 2 } },
+  TestID -> "ProtoSceneObject-full-search-requires-external-parameters"
+]
+
+VerificationTest[
+  With[ { scene = ProtoScene[ PathGraph[ Range[ 3 ] ], { objectPoint, objectEnd, objectSegment },
+      { objectPoint == ProtoPoint[ 1 ], ProtoSceneStep[ { objectEnd == ProtoPoint[ 3 ] }, "end" ],
+        objectSegment == ProtoSegment[ objectPoint, objectEnd ] } ] },
+    { scene[ "Labels" ], RandomProtoSceneInstance[ scene, "Steps" -> 1 ][ "Parameters" ],
+      RandomProtoSceneInstance[ scene ][ "Parameters" ] } ],
+  { { None, "end", None }, { objectPoint -> 1 },
+    { objectPoint -> 1, objectEnd -> 3, objectSegment -> { 1, 2, 3 } } },
+  TestID -> "ProtoSceneObject-mixed-constructions-follow-written-steps"
+]
+
+VerificationTest[
+  { MatchQ[ ProtoScene[ { objectPoint }, { objectPoint == ProtoPoint[ 1 ], objectPoint == ProtoPoint[ 2 ] } ],
+      ProtoScene[ _List, _List ] ],
+    MatchQ[ ProtoScene[ { objectPoint, objectEnd },
+      { ProtoSceneStep[ { { objectPoint, objectEnd } == ProtoSegment[ 1, 2 ] } ], objectEnd == ProtoPoint[ 3 ] } ],
+      ProtoScene[ _List, _List ] ] },
+  { True, True },
+  TestID -> "ProtoSceneObject-duplicate-and-overlapping-targets-remain-unevaluated"
+]
+
 EndTestSection[]

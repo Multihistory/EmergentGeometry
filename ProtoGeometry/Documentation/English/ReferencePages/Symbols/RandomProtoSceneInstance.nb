@@ -13,7 +13,73 @@ Cell["RandomProtoSceneInstance", "ObjectName",
  CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"80b17b41-bc4f-4012-9a08-37c0d184dd27"],
+ Cell["   ", "ModInfo",ExpressionUUID->"d79a2512-86c6-4f16-9408-894c7d327203"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomProtoSceneInstance"]],
+     "paclet:ProtoGeometry/ref/RandomProtoSceneInstance",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[",
+   StyleBox["scene", "TI"], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "1564455e-c6f0-4179-8376-4a678a2c22cb"],
+ "\[LineSeparator]",
+ "gives an instantiated ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoScene"]],
+    "paclet:ProtoGeometry/ref/ProtoScene",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "89d5011b-cc8a-4ddb-b4c3-26c2dc9a8d41"],
+ " on the substrate stored in ",
+ StyleBox["scene", "TI"],
+ ".",
+ "\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"ec98e039-a99d-484d-93f8-a540bca1b796"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomProtoSceneInstance"]],
+     "paclet:ProtoGeometry/ref/RandomProtoSceneInstance",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[",
+   RowBox[{
+    StyleBox["scene", "TI"], ",", " ",
+    StyleBox["n", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "dc3970f7-d739-4941-af7b-c985529099e2"],
+ "\[LineSeparator]",
+ "gives a list of instantiated scenes.",
+ "\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"586aea06-f0d8-450e-a7d8-4daaaa0cf6da"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["RandomProtoSceneInstance"]],
+     "paclet:ProtoGeometry/ref/RandomProtoSceneInstance",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[",
+   RowBox[{
+    StyleBox["scene", "TI"], ",", " ",
+    StyleBox["bindings", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f4f7145c-d752-4566-a1a3-cd94a47b5815"],
+ "\[LineSeparator]",
+ "fixes initial bindings; a count may precede ",
+ StyleBox["bindings", "TI"],
+ ".",
+ "\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"e807b85c-cc57-40d4-a2e2-b3014bc0793e"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -27,7 +93,7 @@ Cell[TextData[{
     StyleBox["scene", "TI"], ",", " ", 
     StyleBox["g", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "fb94cd23-fc58-42b7-9fb5-3f8452b8c3c9"],
+  "e8ee131e-655f-4a57-80c0-1a7127ac48c7"],
  "\[LineSeparator]",
  "gives a random instance of the ",
  Cell[BoxData[
@@ -38,14 +104,14 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "f5d128d7-87c9-449f-9af9-77ca05bfda75"],
+  "ce80b7f9-84cb-4122-bf74-8414ff510129"],
  " ",
  StyleBox["scene", "TI"],
  " on the graph ",
  StyleBox["g", "TI"],
  ".",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"dae0cd82-0e38-4309-b7a0-895629fa7b67"],
+ Cell["   ", "ModInfo",ExpressionUUID->"a4b8bc19-0b63-4045-9c4e-0188a818ed69"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -60,13 +126,13 @@ Cell[TextData[{
     StyleBox["g", "TI"], ",", " ", 
     StyleBox["n", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "60e5d3c4-6357-4c3e-bc4c-fa983067df58"],
+  "59538d7f-4920-4050-9b00-a5f9083696c4"],
  "\[LineSeparator]",
  "gives a list of ",
  StyleBox["n", "TI"],
  " distinct instances.",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"670debd6-c773-46d3-9f85-0861a36d588a"],
+ Cell["   ", "ModInfo",ExpressionUUID->"60be7bab-9660-46c1-8092-682da45a1190"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -81,7 +147,7 @@ Cell[TextData[{
     StyleBox["g", "TI"], ",", " ", 
     StyleBox["bindings", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "e9575ec4-21a8-4789-9acd-f320ade8246f"],
+  "b7f9f914-c1d4-4849-be3d-4be99813a8da"],
  "\[LineSeparator]",
  "and ",
  Cell[BoxData[
@@ -99,15 +165,43 @@ Cell[TextData[{
     StyleBox["n", "TI"], ",", " ", 
     StyleBox["bindings", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "40aea92a-4508-4650-9adf-e20d29a11282"],
+  "3ad7ae19-8fdc-4d9a-add7-9314012ba466"],
  " keep the objects fixed by the association ",
  StyleBox["bindings", "TI"],
  "."
-}], "Usage",ExpressionUUID->"90c61849-9ebb-4e1b-9248-ed17280ef2d7"],
+}], "Usage",ExpressionUUID->"12bca837-dc9f-433d-913a-3a9b9fc3815a"],
+
+Cell[TextData[{
+ "A substrate-bound result retains the ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoScene"]],
+    "paclet:ProtoGeometry/ref/ProtoScene",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "7ce1b186-cd6c-4b0d-8340-19c89fab8151"],
+ " head, substrate, hypotheses and construction steps. Its ",
+ Cell[BoxData["\"\<Parameters\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "555765b4-9335-4c6f-ba50-8f0b2a87434b"],
+ " property gives saved rules and its ",
+ Cell[BoxData["\"\<Graphics\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e048ac6e-705f-4393-9cee-651829098a78"],
+ " property draws the saved branch. Sampling an already instantiated scene \
+uses its saved bindings. A supplied binding association can override those \
+values. Each fixed target must still be a member of its construction. A full \
+instance requires initial values for declared objects that have no \
+construction. A partial instance can therefore be continued by passing it \
+back to this function."
+}], "Notes",ExpressionUUID->"d3f97b9b-2013-42af-9472-3428b333e07e"],
 
 Cell[TextData[{
  "An instance binds every object of the scene to a vertex, a vertex list or a \
-member of its construction, so that every assertion holds. It is an ",
+member of its construction, so that every assertion holds. With an explicit \
+graph argument it is an ",
  Cell[BoxData[
   TemplateBox[{
     Cell[
@@ -116,7 +210,7 @@ member of its construction, so that every assertion holds. It is an ",
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "282a21b0-9642-47aa-921a-2e0cba013980"],
+  "1fa6fc43-cd8e-4dd9-bd76-2f3eda2bf215"],
  " and gives the value of an object ",
  StyleBox["x", "TI"],
  " as ",
@@ -133,9 +227,9 @@ member of its construction, so that every assertion holds. It is an ",
     StyleBox["inst", "TI"], ",", " ", 
     StyleBox["x", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "3f725b92-317e-4f67-9527-d1c5dd0e94b8"],
+  "ad094304-eda8-4f26-858b-c2b4072f45b5"],
  "."
-}], "Notes",ExpressionUUID->"0f0c87d8-fa8f-48e6-a000-2a74f4f15e64"],
+}], "Notes",ExpressionUUID->"d5704f1b-9103-46ac-a560-25aebe379698"],
 
 Cell[TextData[{
  "A construction is a family, so a scene has many instances. A segment gives \
@@ -153,13 +247,13 @@ one instance per shortest path, and so the instances of \"a point at distance \
  ", with ",
  StyleBox["C(c, v)", "TI"],
  " the number of shortest paths."
-}], "Notes",ExpressionUUID->"94a015bf-4e56-4e23-abf2-d437a68d73fb"],
+}], "Notes",ExpressionUUID->"63ef0ce8-d816-4a30-83ae-442cf67d355d"],
 
 Cell["\<\
 The search binds one object at a time, checks each assertion as soon as its \
 objects are bound, and backtracks from a dead end. The draw is not uniform \
 over the instances.\
-\>", "Notes",ExpressionUUID->"54e3776c-1d9f-40fe-9932-4005ed97973a"],
+\>", "Notes",ExpressionUUID->"cca7081e-2b01-4d82-8370-46aedab65f73"],
 
 Cell[TextData[{
  "The count ",
@@ -167,90 +261,90 @@ Cell[TextData[{
  " can be ",
  Cell[BoxData["n"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "db910245-01ea-414c-938d-c79ac4677a95"],
+  "bde8a700-69dc-42cb-b9d1-1820397ef505"],
  ", ",
  Cell[BoxData[
   RowBox[{"UpTo", "[", "n", "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "17e05220-1e38-4552-97f2-f0dc6a808523"],
+  "df1631af-9e82-4085-bd4d-d5b5da29a6e7"],
  " or ",
  Cell[BoxData["All"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "a617d201-bd68-4b3a-bf3b-e6fc6736175c"],
+  "f2067444-7505-408b-9b62-a8ac23586174"],
  ". A scene with no instance gives ",
  Cell[BoxData[
   RowBox[{"{", "}"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f0c1eaca-38d7-4870-aa36-3d81969ac30a"],
+  "792afd33-39cd-4043-8c10-f04944e3c985"],
  "."
-}], "Notes",ExpressionUUID->"fbed438a-0cbf-4bd7-99bb-2b217ded631f"],
+}], "Notes",ExpressionUUID->"0f07af19-d46a-4b13-a79f-e76e00f692be"],
 
-Cell["Options:", "Notes",ExpressionUUID->"454aa366-aafa-445e-a611-81d213ae424d"],
+Cell["Options:", "Notes",ExpressionUUID->"64c420e0-4161-4675-9526-0869c721ebb4"],
 
 Cell[BoxData[GridBox[{
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "41b012d7-785a-4471-8055-a539f1f06121"], Cell["Option", "TableText",
-     FontWeight->Bold,ExpressionUUID->"e5040699-0cd1-4436-804b-143ae71ed694"],
+     "87c1aabc-25c6-4d45-9683-214cdc6ed89d"], Cell["Option", "TableText",
+     FontWeight->Bold,ExpressionUUID->"a242c998-d524-4c69-8194-8ce96c8491c7"],
      Cell["Default", "TableText",
-     FontWeight->Bold,ExpressionUUID->"3efd984c-ca10-49cc-9546-72c7997d6c7e"],
+     FontWeight->Bold,ExpressionUUID->"f56d9c1b-5504-495e-b821-cfb9edd88fcf"],
      Cell["Values", "TableText",
-     FontWeight->Bold,ExpressionUUID->"1b97b9a0-25cf-4771-96b0-8c5763afe67e"]},
+     FontWeight->Bold,ExpressionUUID->"84924c0f-fa8c-4bf8-a666-093b123c8810"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "26e295cf-d9eb-4843-a138-ecb42ebae2e1"], Cell[TextData[Cell[
+     "7e4d025a-666e-4d46-9e5c-fccbe75822cc"], Cell[TextData[Cell[
     BoxData["\"\<Steps\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "abe7779d-c51d-4d0b-aa03-c4cc46c5a984"]], "TableText",ExpressionUUID->
-     "02a3d47c-2417-46f6-9c49-3b738bde9cdb"], Cell[TextData[Cell[BoxData[
+     "2dbf68a7-0e49-4b9b-8670-0abe68cf05bd"]], "TableText",ExpressionUUID->
+     "e79cf29b-aaf3-450e-97c8-e920967e5024"], Cell[TextData[Cell[BoxData[
     "All"], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "159948c9-1692-40e5-9be3-ea0de102695a"]], "TableText",ExpressionUUID->
-     "04af9572-3627-4577-b1b7-e9e63836e7f0"], Cell[TextData[{
+     "b0a9e178-37c9-40f5-9c53-e59d77e6a149"]], "TableText",ExpressionUUID->
+     "98fdf234-cc19-4280-8f10-5f94fbdb4f9c"], Cell[TextData[{
      StyleBox["k", "TI"],
      ": bind only the objects of the first ",
      StyleBox["k", "TI"],
      " steps of the scene"
-    }], "TableText",ExpressionUUID->"b8083f1d-4f86-4541-bf1d-fd3fc5bdb09a"]},
+    }], "TableText",ExpressionUUID->"d0fed240-f043-47de-82f4-d7791a5a6e38"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "6a7f9329-39c2-4925-b26b-afa5bf1d2dba"], Cell[TextData[Cell[
+     "cf0c499c-73db-40e1-8bde-e48a08cb9bd8"], Cell[TextData[Cell[
     BoxData["\"\<NextVertexFunction\>\""], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "270123e2-b088-4743-9bff-9d23aa139e91"]], "TableText",ExpressionUUID->
-     "ab21ccb8-97ff-42e9-9083-98c79a43e97a"], Cell[TextData[Cell[BoxData[
+     "fecd6d77-4f6c-43ac-a0fe-c7145d728214"]], "TableText",ExpressionUUID->
+     "82dacce3-72cc-416d-b723-79266c22cbd8"], Cell[TextData[Cell[BoxData[
     "Automatic"], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "19c4a40e-19dc-49e6-bb84-cb34631a54c8"]], "TableText",ExpressionUUID->
-     "105365fc-6a34-4fe2-8b67-046ac31a398e"], Cell[TextData[{
+     "d59cce34-8a42-414b-a83b-04fb0d1be39e"]], "TableText",ExpressionUUID->
+     "b844a378-a2e0-4972-bf30-1ece3800b285"], Cell[TextData[{
      Cell[BoxData["Automatic"], "InlineFormula",
       FontSize->0.9 Inherited,ExpressionUUID->
-      "53c9b2f1-bda4-433e-ab2e-c23c56f968a2"],
+      "958ac9de-2aaf-47fb-9491-1ee3b4e4223f"],
      " random order; ",
      Cell[BoxData["Identity"], "InlineFormula",
       FontSize->0.9 Inherited,ExpressionUUID->
-      "3f42b5d4-6fb1-4e48-8bfe-64e61f28154c"],
+      "746e6dad-fb17-4310-89d1-a0379dd4217a"],
      " fixed order; a function of the candidate list keeps the candidates it \
 returns"
-    }], "TableText",ExpressionUUID->"5c21584f-7613-454b-ae55-9fe25f70ea87"]},
+    }], "TableText",ExpressionUUID->"4fad22a1-0897-4cb8-aedc-5c20001e1ab3"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "ddfc9ade-e380-4886-9cf6-dc2ecb39ff60"], Cell[TextData[Cell[BoxData[
+     "2166f3bf-3901-4cae-a426-d118474ace7f"], Cell[TextData[Cell[BoxData[
      TemplateBox[{
        Cell[
         TextData["RandomSeeding"]], "paclet:ref/RandomSeeding"},
       "RefLink",
       BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-     "08a4f645-7a70-48ea-9755-14e9a4afefaa"]], "TableText",ExpressionUUID->
-     "61144fcd-8718-4acc-b878-73db88e740a1"], Cell[TextData[Cell[BoxData[
+     "626bd1d3-5839-4232-8cb1-4b4aa834223b"]], "TableText",ExpressionUUID->
+     "d3c1beb1-6c2a-446f-b2d4-b777de9ad816"], Cell[TextData[Cell[BoxData[
     "Automatic"], "InlineFormula",
      FontSize->0.9 Inherited,ExpressionUUID->
-     "7f086aa4-017d-4668-b9a2-547963b5b320"]], "TableText",ExpressionUUID->
-     "31f60575-84d6-4c6d-9a37-2418b56409ba"], Cell[TextData[{
+     "03ee839d-9fc9-4865-b87d-4e78e416fb93"]], "TableText",ExpressionUUID->
+     "2997a4b7-a613-4338-b6c0-b9c21e52db33"], Cell[TextData[{
      "an integer or a string for a reproducible search; ",
      Cell[BoxData["Inherited"], "InlineFormula",
       FontSize->0.9 Inherited,ExpressionUUID->
-      "200a47fa-1bf3-49a4-b08c-97d94c4df00c"],
+      "d8068f32-0cd2-4610-8ad6-a4972fe89a3e"],
      " to search from the current random state"
-    }], "TableText",ExpressionUUID->"3d4c2d09-5a2b-40b1-8437-be9db86ee699"]}
-  }]], "3ColumnTableMod",ExpressionUUID->"0ea061f5-209c-47f8-aef3-\
-af62cf134746"],
+    }], "TableText",ExpressionUUID->"17f5c230-d641-4917-8228-064a17e88566"]}
+  }]], "3ColumnTableMod",ExpressionUUID->"20152e9d-ee2b-449d-a47a-\
+dc4cd80d954d"],
 
 Cell[TextData[{
  "With a pruning function such as ",
@@ -260,13 +354,13 @@ Cell[TextData[{
     RowBox[{"#", ",", " ", 
      RowBox[{"UpTo", "[", "2", "]"}]}], "]"}], " ", "&"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "115f68af-818f-4043-902e-399598db844e"],
+  "0c24b622-bc1b-47fe-8e94-63b231f74468"],
  ", ",
  Cell[BoxData["All"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "361d1e78-2721-4cd0-8b03-4d1085303a2b"],
+  "d1b4e58b-9553-475e-822b-d90883e13de4"],
  " gives every instance of the pruned search only."
-}], "Notes",ExpressionUUID->"0693ec3a-82d4-436a-a0fa-293d5903ef76"]
+}], "Notes",ExpressionUUID->"26880b7b-8965-4b0f-9aae-d78705809f27"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -295,7 +389,7 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "e3aa7ad5-7960-4751-b234-7ffbac5d1777"],
+  "a9272deb-ca4e-42e9-931c-f98faf0dc0e5"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -305,7 +399,7 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "59f8abcb-2ec8-42eb-a94e-137e54109e0d"],
+  "a18ef7f1-c721-4c98-88dc-f9ab7c6c590d"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -315,7 +409,7 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "2f939684-7c6f-4c27-a21f-f6d2844a39e2"],
+  "adb049b6-36a0-42c2-ae48-a5ed3f7a8db3"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -325,8 +419,8 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "080a82e3-0c56-46e2-be65-da3c171101ff"]
-}], "SeeAlso",ExpressionUUID->"53afa561-b928-431d-853f-1c380bd740ba"]
+  "7290b7bf-6a46-4fc5-aaa8-596d1022a53a"]
+}], "SeeAlso",ExpressionUUID->"d08bedde-6c67-4479-a7ae-3b4f8e4cef3f"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -353,8 +447,8 @@ Cell[TextData[Cell[BoxData[
   BaseStyle->"Link",
   ButtonData->
    "paclet:ProtoGeometry/guide/EuclideanProtoGeometry"]], \
-"InlineFormula",ExpressionUUID->"5abe63b9-12c7-4143-a58f-b6b51aa4d369"]], \
-"MoreAbout",ExpressionUUID->"3afff726-8cf5-49d8-aaf6-99cf215965c1"]
+"InlineFormula",ExpressionUUID->"79b1ea8b-0d6d-4e45-ae68-abefba610f1e"]], \
+"MoreAbout",ExpressionUUID->"aa0c5430-893b-4cb4-9ace-e44b43cacd5d"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -413,10 +507,207 @@ Cell[BoxData[
   $Line = 0; Null]], "PrimaryExamplesSection",
  CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
 
+Cell["Draw one scene directly:", "ExampleText",ExpressionUUID->"b4c24f39-7e21-4afc-a65f-b2338b02cc8a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"RandomProtoSceneInstance", "[", "\n", "  ",
+  RowBox[{
+   RowBox[{"ProtoScene", "[", "\n", "    ",
+    RowBox[{
+     RowBox[{"PathGraph", "[", " ",
+      RowBox[{"Range", "[", " ", "5", " ", "]"}], " ", "]"}], ",", "\n",
+     "    ",
+     RowBox[{"{",
+      RowBox[{"a", ",", " ", "b", ",", " ", "segment"}], "}"}], ",", "\n",
+     "    ",
+     RowBox[{"{", "\n", "      ",
+      RowBox[{
+       RowBox[{"a", " ", "==", " ",
+        RowBox[{"ProtoPoint", "[", " ", "1", " ", "]"}]}], ",", "\n",
+       "      ",
+       RowBox[{"b", " ", "==", " ",
+        RowBox[{"ProtoPoint", "[", " ", "5", " ", "]"}]}], ",", "\n",
+       "      ",
+       RowBox[{"segment", " ", "==", " ",
+        RowBox[{"ProtoSegment", "[", " ",
+         RowBox[{"a", ",", " ", "b"}], " ", "]"}]}]}], "\n", "    ", "}"}]}],
+    "\n", "  ", "]"}], ",", "\n", "  ",
+   RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "\n", "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"8c0297ef-fef5-46ef-b652-21147ef64f85"],
+
+Cell[BoxData[
+ InterpretationBox[
+  GraphicsBox[
+   NamespaceBox["NetworkGraphics",
+    DynamicModuleBox[{Typeset`graph = HoldComplete[
+      Graph[{1, 2, 3, 4, 5}, {Null, {{1, 2}, {2, 3}, {3, 4}, {4, 5}}}, {
+       EdgeShapeFunction -> {
+         UndirectedEdge[2, 3] -> ({}& ), UndirectedEdge[1, 2] -> ({
+            JoinForm["Round"],
+            CapForm["Round"],
+            If[
+             And[
+              MatchQ[
+               Part[{{
+                  UndirectedEdge[1, 2],
+                  UndirectedEdge[2, 3],
+                  UndirectedEdge[3, 4],
+                  UndirectedEdge[4, 5]}, {{0., 7.347880794884119*^-16}, {1.,
+                 6.123233995736766*^-16}, {2., 4.898587196589413*^-16}, {3.,
+                 2.4492935982947064`*^-16}, {4., 0.}}, True, None}, 4],
+               Blank[Arrowheads]],
+              Part[{{
+                 UndirectedEdge[1, 2],
+                 UndirectedEdge[2, 3],
+                 UndirectedEdge[3, 4],
+                 UndirectedEdge[4, 5]}, {{0., 7.347880794884119*^-16}, {1.,
+                6.123233995736766*^-16}, {2., 4.898587196589413*^-16}, {3.,
+                2.4492935982947064`*^-16}, {4., 0.}}, True, None}, 3]],
+             Apply[Sequence, {
+               Part[{{
+                  UndirectedEdge[1, 2],
+                  UndirectedEdge[2, 3],
+                  UndirectedEdge[3, 4],
+                  UndirectedEdge[4, 5]}, {{0., 7.347880794884119*^-16}, {1.,
+                 6.123233995736766*^-16}, {2., 4.898587196589413*^-16}, {3.,
+                 2.4492935982947064`*^-16}, {4., 0.}}, True, None}, 4],
+               Arrow[
+                Part[{{
+                   UndirectedEdge[1, 2],
+                   UndirectedEdge[2, 3],
+                   UndirectedEdge[3, 4],
+                   UndirectedEdge[4, 5]}, {{0., 7.347880794884119*^-16}, {1.,
+                  6.123233995736766*^-16}, {2., 4.898587196589413*^-16}, {3.,
+                  2.4492935982947064`*^-16}, {4., 0.}}, True, None}, 2]]}],
+             Line[
+              Part[{{
+                 UndirectedEdge[1, 2],
+                 UndirectedEdge[2, 3],
+                 UndirectedEdge[3, 4],
+                 UndirectedEdge[4, 5]}, {{0., 7.347880794884119*^-16}, {1.,
+                6.123233995736766*^-16}, {2., 4.898587196589413*^-16}, {3.,
+                2.4492935982947064`*^-16}, {4., 0.}}, True, None}, 2]]]}& ),
+          UndirectedEdge[4, 5] -> ({}& ), UndirectedEdge[3, 4] -> ({}& )},
+        EdgeStyle -> {UndirectedEdge[2, 3] -> Directive[
+            RGBColor[1., 0.607843, 0.],
+            Opacity[1],
+            AbsoluteThickness[1.]], UndirectedEdge[1, 2] -> Directive[
+            RGBColor[1., 0.607843, 0.],
+            Opacity[1],
+            AbsoluteThickness[1.]], UndirectedEdge[3, 4] -> Directive[
+            RGBColor[1., 0.607843, 0.],
+            Opacity[1],
+            AbsoluteThickness[1.]], UndirectedEdge[4, 5] -> Directive[
+            RGBColor[1., 0.607843, 0.],
+            Opacity[1],
+            AbsoluteThickness[1.]]}, GraphHighlight -> {1, 3, 4, 2, 5},
+        GraphHighlightStyle -> {5 -> {VertexStyle -> {
+              Directive[
+               RGBColor[1., 0.607843, 0.],
+               Opacity[1]]}}, 1 -> {VertexStyle -> {
+              Directive[
+               RGBColor[1., 0.607843, 0.],
+               Opacity[1]]}}, 4 -> {VertexStyle -> {
+              Directive[
+               RGBColor[1., 0.607843, 0.],
+               Opacity[1]]}}, 3 -> {VertexStyle -> {
+              Directive[
+               RGBColor[1., 0.607843, 0.],
+               Opacity[1]]}}, 2 -> {VertexStyle -> {
+              Directive[
+               RGBColor[1., 0.607843, 0.],
+               Opacity[1]]}}}}]]},
+     TagBox[GraphicsGroupBox[{
+        {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"],
+         {RGBColor[1., 0.607843, 0.], AbsoluteThickness[1.], Opacity[1],
+          {CapForm["Round"], JoinForm["Round"],
+           LineBox[{{0., 7.347880794884119*^-16}, {1.,
+            6.123233995736766*^-16}, {2., 4.898587196589413*^-16}, {3.,
+            2.4492935982947064`*^-16}, {4., 0.}}]}},
+         {RGBColor[1., 0.607843, 0.], AbsoluteThickness[1.], Opacity[1]},
+         {RGBColor[1., 0.607843, 0.], AbsoluteThickness[1.], Opacity[1]},
+         {RGBColor[1., 0.607843, 0.], AbsoluteThickness[1.], Opacity[1]}},
+        {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}],
+         TagBox[
+          {RGBColor[1., 0.607843, 0.], Opacity[1],
+           DiskBox[{0., 7.347880794884119*^-16}, 0.03700564971751412]},
+          "DynamicName",
+          BoxID -> "VertexID$1"],
+         TagBox[
+          {RGBColor[1., 0.607843, 0.], Opacity[1],
+           DiskBox[{1., 6.123233995736766*^-16}, 0.03700564971751412]},
+          "DynamicName",
+          BoxID -> "VertexID$2"],
+         TagBox[
+          {RGBColor[1., 0.607843, 0.], Opacity[1],
+           DiskBox[{2., 4.898587196589413*^-16}, 0.03700564971751412]},
+          "DynamicName",
+          BoxID -> "VertexID$3"],
+         TagBox[
+          {RGBColor[1., 0.607843, 0.], Opacity[1],
+           DiskBox[{3., 2.4492935982947064`*^-16}, 0.03700564971751412]},
+          "DynamicName",
+          BoxID -> "VertexID$4"],
+         TagBox[
+          {RGBColor[1., 0.607843, 0.], Opacity[1],
+           DiskBox[{4., 0.}, 0.03700564971751412]},
+          "DynamicName",
+          BoxID -> "VertexID$5"]}}],
+      MouseAppearanceTag["NetworkGraphics"]],
+     AllowKernelInitialization->False]],
+   DefaultBaseStyle->"NetworkGraphics",
+   FormatType->TraditionalForm,
+   FrameTicks->None],
+  ProtoGeometry`ProtoScene[<|
+   "Objects" -> {
+     ProtoGeometry`DifferentialForms`PackagePrivate`a,
+      ProtoGeometry`Coordinatization`PackagePrivate`b,
+      ProtoGeometry`ProtoInfiniteLine`PackagePrivate`segment}\
+, "Hypotheses" -> {
+     ProtoGeometry`DifferentialForms`PackagePrivate`a ==
+      ProtoGeometry`ProtoPoint[1],
+      ProtoGeometry`Coordinatization`PackagePrivate`b ==
+      ProtoGeometry`ProtoPoint[5],
+      ProtoGeometry`ProtoInfiniteLine`PackagePrivate`segment ==
+      ProtoGeometry`ProtoSegment[
+       ProtoGeometry`DifferentialForms`PackagePrivate`a,
+        ProtoGeometry`Coordinatization`PackagePrivate`b]},
+    "Constructions" -> <|
+     ProtoGeometry`DifferentialForms`PackagePrivate`a ->
+      ProtoGeometry`ProtoPoint[1],
+      ProtoGeometry`Coordinatization`PackagePrivate`b ->
+      ProtoGeometry`ProtoPoint[5],
+      ProtoGeometry`ProtoInfiniteLine`PackagePrivate`segment ->
+      ProtoGeometry`ProtoSegment[
+       ProtoGeometry`DifferentialForms`PackagePrivate`a,
+        ProtoGeometry`Coordinatization`PackagePrivate`b]|>,
+    "Assertions" -> {}, "DependencyGraph" ->
+    Graph[{ProtoGeometry`DifferentialForms`PackagePrivate`a,
+       ProtoGeometry`Coordinatization`PackagePrivate`b,
+       ProtoGeometry`ProtoInfiniteLine`PackagePrivate`\
+segment}, {{{1, 3}, {2, 3}}, Null}],
+    "Steps" -> {{
+      ProtoGeometry`DifferentialForms`PackagePrivate`a,
+       ProtoGeometry`Coordinatization`PackagePrivate`b}, {
+      ProtoGeometry`ProtoInfiniteLine`PackagePrivate`segment}\
+}, "Labels" -> {None, None}, "ManualSteps" -> False, "Substrate" ->
+    Graph[{1, 2, 3, 4, 5}, {Null, {{1, 2}, {2, 3}, {3, 4}, {4, 5}}}],
+    "Bindings" -> <|
+     ProtoGeometry`DifferentialForms`PackagePrivate`a -> 1,
+      ProtoGeometry`Coordinatization`PackagePrivate`b -> 5,
+      ProtoGeometry`ProtoInfiniteLine`PackagePrivate`segment -> \
+{1, 2, 3, 4, 5}|>|>]]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"1a02d015-8fd3-4903-b042-a2930824e97e"]
+}, Open  ]],
+
+Cell["The following examples use the explicit-graph API.", "ExampleText",ExpressionUUID->"f1133334-8bb3-41ab-ba03-2611b4a5d610"],
+
 Cell["\<\
 A point at distance 3 from the centre and the segment to it, one instance on \
 the square grid and on the square mesh:\
-\>", "ExampleText",ExpressionUUID->"1445ca30-ccc5-4e48-a44a-c29185391127"],
+\>", "ExampleText",ExpressionUUID->"dc601b69-19b0-459d-97ea-9bf72b4fbf7b"],
 
 Cell[CellGroupData[{
 
@@ -480,7 +771,7 @@ Cell[BoxData[
        RowBox[{"\"\<SquareGridGraph\>\"", ",", 
         " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]}]], "Input",\
 
- CellLabel->"In[1]:= ",ExpressionUUID->"6328702a-e168-488d-8009-13f231a4c1fb"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"baf9630a-ff58-460a-9b41-4ca471ae5f68"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -2122,13 +2413,13 @@ K0F0RFSdXj+zDJP4N/eeeMI=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-319.52160000000003`, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"a238341e-1eb1-48aa-bea1-46c0bd703155"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"1a1725ca-9e58-4bf1-a855-443b8cbd4e4a"]
 }, Open  ]],
 
 Cell["\<\
 All instances on the grid: one per vertex at distance 3 and shortest path to \
 it. The segments of all of them drawn together:\
-\>", "ExampleText",ExpressionUUID->"4cc8d8cc-2347-4043-9176-e0ac7b832a28"],
+\>", "ExampleText",ExpressionUUID->"eb70eb6d-6228-4b4f-9dcc-0c963244510b"],
 
 Cell[CellGroupData[{
 
@@ -2185,7 +2476,7 @@ Cell[BoxData[
       RowBox[{"Length", "[", "instances", "]"}]}], ",", "\n", "    ", 
      RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
   "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"c8c04a86-e019-4e6d-9da0-01fb77ff4699"],
+ CellLabel->"In[3]:= ",ExpressionUUID->"3b37b616-46fa-45f6-9cc8-ab8071707047"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -3273,13 +3564,13 @@ v/rvTHbP7LU9cm7mpC+1o6v/jnvuXtlje+Ocfrk8AR3NT+Y=
   FrameTicks->None,
   ImageSize->Medium,
   PlotLabel->FormBox["28", TraditionalForm]]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"c87c9734-40af-41c6-86e9-27282ebcf11b"]
+ CellLabel->"Out[3]= ",ExpressionUUID->"2805d600-68b7-4487-b426-194f9625d418"]
 }, Open  ]],
 
 Cell["\<\
 The number of instances is the total number of shortest paths from the centre \
 to the vertices at distance 3:\
-\>", "ExampleText",ExpressionUUID->"10973a3c-975f-4e63-b455-5c03daf8ebd4"],
+\>", "ExampleText",ExpressionUUID->"11d24876-8d9a-4c85-95b4-c75fbd535567"],
 
 Cell[CellGroupData[{
 
@@ -3342,7 +3633,7 @@ Cell[BoxData[
      RowBox[{"{", 
       RowBox[{"\"\<SquareGridGraph\>\"", ",", 
        " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]], "Input",
- CellLabel->"In[3]:= ",ExpressionUUID->"a9a21dee-4298-469a-a573-ebeb374d4f01"],
+ CellLabel->"In[4]:= ",ExpressionUUID->"e72f10d1-546b-4bbf-98cb-38912c6b1970"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -3351,7 +3642,7 @@ Cell[BoxData[
     RowBox[{"28", ",", "28"}], "}"}], ",", 
    RowBox[{"{", 
     RowBox[{"48", ",", "48"}], "}"}]}], "}"}]], "Output",
- CellLabel->"Out[3]= ",ExpressionUUID->"e8bf47d8-e5d1-4042-844a-cd8f74e1d034"]
+ CellLabel->"Out[4]= ",ExpressionUUID->"c5830b10-fdfe-4b1d-a71a-2c9fde73e33b"]
 }, Open  ]]
 }, Open  ]],
 
@@ -3384,7 +3675,7 @@ Cell[BoxData[
 Cell["\<\
 Fixing the second point leaves only the segment to choose, one instance per \
 shortest path:\
-\>", "ExampleText",ExpressionUUID->"a29d1098-a7b0-4c09-8a46-ab0da09bc6c2"],
+\>", "ExampleText",ExpressionUUID->"55e39cf5-10cb-4eb9-9b36-7b96aa4dbbbc"],
 
 Cell[CellGroupData[{
 
@@ -3449,7 +3740,7 @@ Cell[BoxData[
           RowBox[{"<|", 
            RowBox[{"pB", " ", "->", " ", "b"}], "|>"}]}], "]"}]}], "}"}]}], 
      "]"}]}]}], "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"7fd7c79a-406e-4d2e-bcf0-cf6f40fab664"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"ff21234c-a3e5-4ceb-80bb-3d0cf6de4c1e"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -6012,7 +6303,7 @@ v/rvTHbP7LU9cm7mpC+1o6v/jnvuXtlje+Ocfrk8AR3NT+Y=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 645.}, {-214.6816, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"4b217f64-c647-4711-ace2-c5c656c8da05"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"ad0237a5-d25b-4173-9b19-08276b6459f2"]
 }, Open  ]]
 }, Open  ]],
 
@@ -6034,16 +6325,16 @@ Cell[BoxData[
 
 Cell[CellGroupData[{
 
-Cell["Steps", "ExampleSubsection",ExpressionUUID->"8f2bbe82-af52-4aca-abb1-546ee9c0f25a"],
+Cell["Steps", "ExampleSubsection",ExpressionUUID->"8f790ebb-1eb1-4ddd-a21c-0826e9d1365d"],
 
 Cell[TextData[{
  "The scene has two steps, the points and then the segment. ",
  Cell[BoxData[
   RowBox[{"\"\<Steps\>\"", " ", "->", " ", "1"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "59a9fdfc-1953-4f21-82cf-6bdfa6b2f115"],
+  "8c06b3e4-4374-4920-aab9-f322fdd4425e"],
  " binds the points only, and gives the circle of radius 3:"
-}], "ExampleText",ExpressionUUID->"6727c31e-ed78-474b-9bc9-a2bd818fd1e6"],
+}], "ExampleText",ExpressionUUID->"22f1af40-9ff4-41ed-9c91-be521d991e16"],
 
 Cell[CellGroupData[{
 
@@ -6100,7 +6391,7 @@ Cell[BoxData[
       RowBox[{"scene", "[", "\"\<Steps\>\"", "]"}]}], ",", " ", 
      RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
   "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"0bb883e0-2739-4029-b7f6-c39f5682977d"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"dc5a563c-fcee-41be-bc21-b9308fab3f71"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -6192,7 +6483,7 @@ xt2N58meq3ueo5/PRvx8di/Hy8K5Lq7X2+1yW/wF9ZZppA==
            Opacity[0.4], 
            AbsoluteThickness[1.]]}, GraphLayout -> {"Dimension" -> 2}, 
        ImageSize -> Medium, 
-       PlotLabel -> {{MTNB$sicsfvska8tu`pA, MTNB$sicsfvska8tu`pB}, {
+       PlotLabel -> {{MTNB$1d12w7nb3ifcj`pA, MTNB$1d12w7nb3ifcj`pB}, {
          ProtoGeometry`ProtoShell`PackagePrivate`ab}},
        VertexCoordinates -> CompressedData["
 1:eJx1UwlQU1cU/dJgSyGKo8SFEWEQaq1ahCq1oIel4AIYywQ1tohbZajgBuNQ
@@ -7355,13 +7646,13 @@ K0F0RFSdXj+zDJP4N/eeeMI=
         RowBox[{"{", 
           RowBox[{"pA", ",", "pB"}], "}"}], ",", 
         RowBox[{"{", "ab", "}"}]}], "}"}], TraditionalForm]]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"4941044d-712c-40fe-b7a2-e628db4643cf"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"b141bebf-8f3b-45d5-b197-1855e6212c72"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["NextVertexFunction", "ExampleSubsection",ExpressionUUID->"8250981b-bddc-4bcd-8b86-51ce06498de6"],
+Cell["NextVertexFunction", "ExampleSubsection",ExpressionUUID->"24dc2a43-9790-4a21-a77e-7e91ec07b48a"],
 
 Cell[TextData[{
  "Keeping at most ",
@@ -7369,7 +7660,7 @@ Cell[TextData[{
  " candidates at each construction prunes the search. The number of instances \
 found, out of 28; with 2 candidates for the second point none is at distance \
 3:"
-}], "ExampleText",ExpressionUUID->"372688a6-fa16-4a30-b8de-4112d6c68cb3"],
+}], "ExampleText",ExpressionUUID->"d53e84c4-694e-49b8-ac52-4b9c451fbc7b"],
 
 Cell[CellGroupData[{
 
@@ -7427,7 +7718,7 @@ Cell[BoxData[
        RowBox[{"{", 
         RowBox[{"2", ",", " ", "10", ",", " ", "50", ",", " ", "96"}], 
         "}"}]}], "}"}]}], "]"}]}], "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"81daa432-03e7-4442-9322-5565d5ca5e43"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"8f028ba7-969b-478c-8139-616d75400690"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -7436,7 +7727,7 @@ Cell[BoxData[
    RowBox[{"10", "\[Rule]", "3"}], ",", 
    RowBox[{"50", "\[Rule]", "18"}], ",", 
    RowBox[{"96", "\[Rule]", "28"}]}], "}"}]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"7828ad9f-0008-462a-ada7-fa7bc0b9daa4"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"94561a8a-88ea-4449-8df7-a0fc5f0a0880"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -7469,9 +7760,9 @@ Cell[TextData[{
  Cell[BoxData[
   RowBox[{"{", "}"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "cce31799-066f-4932-bdcc-61a379efeee4"],
+  "6557c8bb-b000-4e17-bed8-da915fdab453"],
  ". No vertex is at distance 20 from the centre:"
-}], "ExampleText",ExpressionUUID->"d26a85d0-504a-4391-bf94-f1b40bebc546"],
+}], "ExampleText",ExpressionUUID->"d59d6b21-1913-41df-addf-662bbc813d0c"],
 
 Cell[CellGroupData[{
 
@@ -7505,11 +7796,11 @@ Cell[BoxData[
         "}"}]}], "]"}]}], "}"}], ",", "\n", "  ", 
    RowBox[{"RandomProtoSceneInstance", "[",
     RowBox[{"scene", ",", " ", "g"}], "]"}]}], "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"07a75313-e817-4510-931c-bd3de0f10c77"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"e3b0cb42-36ef-42b1-b7dd-04e47bfca25a"],
 
 Cell[BoxData[
  RowBox[{"{", "}"}]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"37e4faae-9729-4a59-b281-48501d7a5864"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"e16b14d3-79cf-432a-b35f-06782adcbf60"]
 }, Open  ]]
 }, Open  ]],
 
@@ -7578,7 +7869,7 @@ Cell["ProtoGeometry`", "Categorization",
 
 Cell["ProtoGeometry/ref/RandomProtoSceneInstance", \
 "Categorization",
- CellLabel->"URI",ExpressionUUID->"54839c9f-9ec1-4eae-9ede-ef154b0a258c"]
+ CellLabel->"URI",ExpressionUUID->"ca17505f-b3fa-49c2-a347-baabae460115"]
 }, Closed]],
 
 Cell["Keywords", "KeywordsSection",

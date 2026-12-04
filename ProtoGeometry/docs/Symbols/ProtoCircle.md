@@ -28,12 +28,18 @@ A circle need not be unique. On the square grid, away from the rim, the band {*r
 
 | Property | Value |
 |---|---|
-| `"Graph"` | a list of DAGs; each runs from a vertex *x* to a copy `{x, 3/2}` of it, and its paths are the circles through *x* opened at *x* |
+| `"Graph"` | one directed path per shortest separating cycle, up to rotation and reversal, ending at a distinct copy of its first vertex |
 | `"Cardinality"` | the number of circles |
 | `"Length"` | their common length; `{}` when there is none |
 | `"VertexDensity"` | the number of circles through each vertex |
+| `"EdgeDensity"` | the number of traversals of each directed edge in the orientations used by the carrier |
+| `"Faithful"` | `True` for a valid center and band |
 
-The circles of the band of *p* that pass through *p* are the closed arc <code>[ProtoArc]()[*c*, {*p*}]</code>. [ProtoCircleThrough]() asks for circles through several given points.
+The usual closing copy has label `{x, 3/2}`. If the substrate already has that vertex, the carrier wraps the label again until the copy is distinct.
+
+The search examines cycles in order of length and retains every separating cycle at the first successful length. Measurements and sampling use that same family. The search can take exponential time, and even a single sample currently requires finding the family.
+
+[ProtoCircleThrough]() minimizes the cycle length after prescribing vertices that the cycle must contain. Filtering an existing circle family by incidence keeps its original minimum length.
 
 In an [ProtoScene](), <code>[ProtoCircle]()[*c*, *r*]</code> is the circle about the point *c*.
 
@@ -99,7 +105,7 @@ On the square grid the bands {*r*, *r* + 1} and {*r*, *r* + 2}: one circle and *
 ```wl
 With[{g = ProtoSubstrate["SquareGridGraph", "Medium", "KeepCoordinates" -> True]}, {c = First @ GraphCenter[g]},
   Table[{ProtoMeasurement[g, ProtoCircle[c, {r, r + 1}], "Cardinality"], ProtoMeasurement[g, ProtoCircle[c, {r, r + 2}], "Cardinality"],
-    16^(r - 1), ProtoMeasurement[g, ProtoCircle[c, {r, r + 2}], "Length"]}, {r, 1, 5}]]
+    16^(r - 1), ProtoMeasurement[g, ProtoCircle[c, {r, r + 2}], "Length"]}, {r, 1, 3}]]
 ```
 
 Every circle separates: without it, the vertices still joined to *c* lie within distance 3, inside the band {3, 4}:
@@ -110,7 +116,7 @@ With[{g = ProtoSubstrate["SquareMeshGraph", "Small", "KeepCoordinates" -> True]}
     {circle, RandomProtoCircle[g, ProtoCircle[c, {3, 4}], All]}]]
 ```
 
-The members of the closed arc through *p* are the circles through *p*:
+On this square mesh, compare the closed arc through *p* with the circles in the band that pass through *p*:
 
 ```wl
 With[{g = ProtoSubstrate["SquareMeshGraph", "Small", "KeepCoordinates" -> True]}, {c = First @ GraphCenter[g]},

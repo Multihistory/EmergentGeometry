@@ -1,15 +1,28 @@
 #!/usr/bin/env wolframscript
 
-$pacletDir = DirectoryName[$InputFileName];
+$pacletDir = DirectoryName[ExpandFileName[$InputFileName]];
 
 (* No sister paclet is loaded: since the PacletSplit this paclet depends on
    WolframInstitute`DiscreteGeometry` not at all, and loading it here would only
    let a pre-split copy shadow the symbols that moved in. *)
 
-PacletDirectoryLoad[$pacletDir <> "/ProtoGeometry"];
-Needs["ProtoGeometry`"];
+$sourceDir = FileNameJoin[{$pacletDir, "ProtoGeometry"}];
+PacletDirectoryLoad[$sourceDir];
+$context = "ProtoGeometry`";
+$entryPoint = FindFile[$context];
+Print["Resolved kernel source: ", $entryPoint];
 
-$testFiles = FileNames["*.wlt", FileNameJoin[{$pacletDir, "ProtoGeometry", "Tests"}], Infinity];
+If[$entryPoint =!= FileNameJoin[{$sourceDir, "Kernel", "ProtoGeometry.wl"}],
+    Print["Test run requires the checkout's kernel source."];
+    Exit[1]
+];
+Needs[$context];
+
+$testFiles = FileNames["*.wlt", FileNameJoin[{$sourceDir, "Tests"}], Infinity];
+If[$testFiles === {},
+    Print["No test files found."];
+    Exit[1]
+];
 
 Print["Running ", Length[$testFiles], " test files..."];
 Print[""];
@@ -23,6 +36,11 @@ Scan[
     Function[testFile,
         Print["Running: ", FileNameTake[testFile]];
         With[{report = TestReport[testFile]},
+            If[Head[report] =!= TestReportObject || Length[report["TestResults"]] == 0,
+                Print["  No test results."];
+                $totalErrored++;
+                Return[]
+            ];
             With[{
                 passed = Length[report["TestsSucceededIndices"]],
                 failed = Length[report["TestsFailedIndices"]],

@@ -516,3 +516,21 @@ VerificationTest[
 ]
 
 EndTestSection[]
+
+VerificationTest[
+  With[{g = CycleGraph[4], obj = ProtoInfiniteLine[1, 2]},
+    {Sort[RandomProtoInfiniteLine[g, obj, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> 17]],
+     RandomProtoInfiniteLine[g, obj, 3, "NextVertexFunction" -> RandomChoice]}],
+  {{{1, 2, 3}, {4, 1, 2}}, {}},
+  TestID -> "RandomProtoInfiniteLine-samples-both-cycle-atoms-without-retries"
+]
+
+VerificationTest[
+  With[{g = Graph[{1, 2, 3}, {1 <-> 2}], obj = ProtoInfiniteLine[1, 2]},
+    With[{atoms = ProtoMeasurement[g, obj, "Graph"]},
+      {Length[atoms], VertexList /@ atoms, AllTrue[atoms, AcyclicGraphQ],
+       RandomProtoInfiniteLine[g, obj, All], ProtoMeasurement[g, ProtoInfiniteLine[1, 3], "Graph"],
+       RandomProtoInfiniteLine[g, ProtoInfiniteLine[3], All]}]],
+  {1, {{1, 2}}, True, {{1, 2}}, {}, {{3}}},
+  TestID -> "ProtoInfiniteLine-atoms-stay-in-the-anchor-component"
+]

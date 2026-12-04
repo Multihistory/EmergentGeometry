@@ -11,13 +11,13 @@ RelatedGuides: [EuclideanProtoGeometry]
 
 ## Usage
 
-<code>[FindProtoEquidistantSet]()[*g*, {*p1*, …, *pn*}]</code> gives the sorted list of the vertices at equal distance from all the points *pᵢ*.
+<code>[FindProtoEquidistantSet]()[*g*, {*p1*, …, *pn*}]</code> gives the sorted list of the vertices at equal finite distance from all the points *pᵢ*.
 
 <code>[FindProtoEquidistantSet]()[*g*, {*p1*, …, *pn*}, {*lo*, *hi*}]</code> gives the vertices *v* with *lo ≤ d(pᵢ, v) − d(pᵢ₊₁, v) ≤ hi* for each *i*.
 
 ## Details & Options
 
-The equidistant set is *E(p₁, …, pₙ) = {v : d(p₁, v) = … = d(pₙ, v)}*, the intersection of the bisectors of consecutive points. For two points it is their bisector. For three points it is the set of the circumcentres: the centres of the circles through all three.
+The equidistant set is *E(p₁, …, pₙ) = {v : d(p₁, v) = … = d(pₙ, v) < ∞}*. For a single point it is the set of vertices reachable from that point. For two points it is their bisector. For three points its vertices are metric circumcentres. A separating [ProtoCircle]() through the points also requires an admissible cycle.
 
 In the plane three points not on a line have one circumcentre. On a graph there can be none or several, at different radii.
 

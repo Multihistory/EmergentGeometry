@@ -95,14 +95,14 @@ VerificationTest[
 
 (* ===== faithfulness ===== *)
 
-(* segments, rays and lines carry a theorem; circles and arcs need (W), and this band of the circle is cut by its seam into pieces *)
+(* Circle families have exact carriers; an open arc has its own faithfulness contract. *)
 VerificationTest[
   Replace[
     With[{g = GridGraph[{5, 5}]},
     ProtoMeasurement[g, #, "Faithful"] & /@
       {ProtoSegment[1, 25], ProtoHalfLine[1, 2], ProtoInfiniteLine[1, 2], ProtoCircle[13, 3], ProtoArc[13, {3, 11}]}],
     HoldPattern[ ProtoMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {True, True, True, Missing[ "NotCertified" ], Missing[ "NotCertified" ]},
+  {True, True, True, True, Missing[ "NotCertified" ]},
   TestID -> "ProtoMeasurement-Faithful-per-head"
 ]
 
@@ -674,6 +674,27 @@ VerificationTest[
     { Keys @ readings, readings[ "CountingMeasure" ], readings[ "RiemannianMeasure" ], VertexList @ readings[ "Subgraph" ] } ],
   { { "VertexDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" }, 4, 1, { 1, 2, 4, 5 } },
   TestID -> "ProtoMeasurement-density-All-is-the-set-readings"
+]
+
+VerificationTest[
+  With[ { g = PathGraph[ { 1, 2 } ], density = <| 1 -> -1, 2 -> 0 |> },
+    { ProtoMeasurement[ g, density, "VertexDensity" ],
+      ProtoMeasurement[ g, density, "CountingMeasure" ],
+      ProtoMeasurement[ g, density, "RiemannianMeasure" ],
+      VertexList @ ProtoMeasurement[ g, density, "Subgraph" ],
+      ProtoDistance[ g, density, 2 ],
+      ProtoGeometricTest[ g, ProtoGeometricAssertion[ { 2, density }, "Member" ] ],
+      ProtoMeasurement[ g, ProtoUnion[ density, <| 1 -> 1 |> ], "CountingMeasure" ] } ],
+  { <| 1 -> -1, 2 -> 0 |>, 1, 0, { 1 }, 1, False, 0 },
+  TestID -> "ProtoMeasurement-nonzero-support-agrees-with-distance-and-membership"
+]
+
+VerificationTest[
+  With[ { p = { 1, 10 }, q = { 2, 20 } },
+    { g = PathGraph[ { p, q } ], carrier = Graph[ { p, q }, { DirectedEdge[ p, q ] } ] },
+    ProtoMeasurement[ g, carrier, "VertexDensity" ] ],
+  <| { 1, 10 } -> 1, { 2, 20 } -> 1 |>,
+  TestID -> "ProtoMeasurement-preserves-position-shaped-substrate-labels"
 ]
 
 EndTestSection[]

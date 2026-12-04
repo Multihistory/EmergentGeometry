@@ -203,8 +203,15 @@ VerificationTest[
 ]
 
 VerificationTest[
-  With[ { graph = Graph[ { { p, ProtoHalfLine[ 1, 2 ] }, { 3, 4 } }, { UndirectedEdge[ { p, ProtoHalfLine[ 1, 2 ] }, { 3, 4 } ] } ], scene = ProtoScene[ { p, q }, { q == ProtoPoint[ { 3, 4 } ], ProtoGeometricAssertion[ { q, { p, ProtoHalfLine[ 1, 2 ] } }, "Distinct" ] } ] }, Length @ RandomProtoSceneInstance[ scene, graph, All ] ],
-  1,
+  With[ { literal = { p, ProtoHalfLine[ 1, 2 ] }, other = { 3, 4 } },
+    With[ { graph = Graph[ { literal, other }, { UndirectedEdge[ literal, other ] } ],
+        scene = ProtoScene[ { p, q }, {
+          ProtoSceneStep[ { q == ProtoPoint[] } ],
+          ProtoSceneStep[ { p == ProtoPoint[ other ] } ],
+          ProtoGeometricAssertion[ { q, literal }, "Distinct" ] } ] },
+      { ProtoSceneInstance[ #, q ] & /@ RandomProtoSceneInstance[ scene, graph, All, "Steps" -> 1 ],
+        ProtoSceneInstance[ #, { p, q } ] & /@ RandomProtoSceneInstance[ scene, graph, All ] } ] ],
+  { { { 3, 4 } }, { { { 3, 4 }, { 3, 4 } } } },
   TestID -> "synthetic-t6-assertion-label-interior-not-dependency"
 ]
 
@@ -215,8 +222,11 @@ VerificationTest[
 ]
 
 VerificationTest[
-  With[ { scene = ProtoScene[ { p, q }, { { p, q } == ProtoSegment[ { 1, 2 }, { 3, 4 } ] } ] }, { ( instance |-> ProtoSceneInstance[ instance, { p, q } ] ) /@ RandomProtoSceneInstance[ scene, CompleteGraph[ 4 ], All, <| p -> 1 |> ], ProtoSceneInstance[ RandomProtoSceneInstance[ scene, CompleteGraph[ 4 ], <| p -> 4, q -> 4 |> ], { p, q } ] } ],
-  { { { 1, 3 }, { 1, 4 } }, { 4, 4 } },
+  With[ { scene = ProtoScene[ { p, q }, { { p, q } == ProtoSegment[ { 1, 2 }, { 3, 4 } ] } ],
+      graph = CompleteGraph[ 4 ] },
+    { ProtoSceneInstance[ #, { p, q } ] & /@ RandomProtoSceneInstance[ scene, graph, All, <| p -> 1 |> ],
+      RandomProtoSceneInstance[ scene, graph, <| p -> 4, q -> 4 |> ] } ],
+  { { { 1, 3 }, { 1, 4 } }, {} },
   TestID -> "synthetic-t6-fixed-partial-tuple"
 ]
 

@@ -353,3 +353,47 @@ VerificationTest[
 ]
 
 EndTestSection[]
+
+VerificationTest[
+  With[{g = PathGraph[Range[5]], obj = ProtoSegment[1, {2, 4}, 5]},
+    {RandomProtoSegment[g, obj, All], RandomProtoSegment[g, obj],
+     Values @ ProtoMeasurement[g, obj, {"Graph", "Cardinality", "Length", "VertexDensity", "EdgeDensity"}],
+     ProtoMemberQ[g, obj, {1, 2, 5}]}],
+  {{}, {}, {{}, 0, {}, <||>, <||>}, False},
+  TestID -> "ProtoSegment-interior-regions-have-no-independent-join"
+]
+
+VerificationTest[
+  With[{g = PathGraph[Range[5]], obj = ProtoSegment[{1, 2}, 3, {4, 5}]},
+    With[{members = RandomProtoSegment[g, obj, All]},
+      {members, ProtoMeasurement[g, obj, "Length"], AllTrue[members, ProtoMemberQ[g, obj, #] &],
+       ProtoMeasurement[g, obj, "VertexDensity"] === KeySort[Counts[Catenate[members]]]}]],
+  {{{2, 3, 4}}, 2, True, True},
+  TestID -> "ProtoSegment-regional-ends-share-a-concrete-interior-vertex"
+]
+
+VerificationTest[
+  With[{g = PathGraph[{{1, 2}, {2, 4}, {3, 5}}], obj = ProtoSegment[{1, 2}, {2, 4}, {3, 5}]},
+    RandomProtoSegment[g, obj, All]],
+  {{{1, 2}, {2, 4}, {3, 5}}},
+  TestID -> "ProtoSegment-list-valued-vertex-is-a-valid-interior-waypoint"
+]
+
+VerificationTest[
+  With[{g = PathGraph[Range[4]], obj = ProtoSegment[{1, 4}, {2, 3}]},
+    {Sort[RandomProtoSegment[g, obj, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> 17]],
+     RandomProtoSegment[g, obj, 3, "NextVertexFunction" -> RandomChoice],
+     Sort[RandomProtoSegment[g, obj, UpTo[3], "NextVertexFunction" -> RandomChoice]]}],
+  {{{1, 2}, {4, 3}}, {}, {{1, 2}, {4, 3}}},
+  TestID -> "RandomProtoSegment-samples-all-regional-sources-without-retries"
+]
+
+VerificationTest[
+  With[{g = CycleGraph[4], obj = ProtoSegment[1, 3, 1]},
+    With[{expected = Sort[RandomProtoSegment[g, obj, All]]},
+      {Length[expected], And @@ Table[
+         Sort[RandomProtoSegment[g, obj, 4, "NextVertexFunction" -> mode, RandomSeeding -> 8]] === expected,
+         {mode, {Automatic, RandomChoice}}]}]],
+  {4, True},
+  TestID -> "RandomProtoSegment-covers-every-pair-of-polyline-pieces-once"
+]
