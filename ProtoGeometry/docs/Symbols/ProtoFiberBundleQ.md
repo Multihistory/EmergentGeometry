@@ -1,0 +1,87 @@
+---
+Template: Symbol
+Name: ProtoFiberBundleQ
+Context: ProtoGeometry`
+ContextPath: [WolframInstitute`DiscreteGeometry`]
+Paclet: ProtoGeometry
+URI: ProtoGeometry/ref/ProtoFiberBundleQ
+Keywords: [fiber bundle, graph bundle, Cartesian graph bundle, isomorphic fibers, covering, twist, predicate]
+SeeAlso: [ProtoFiberedGraph, ProtoIsomorphicFibersQ, ProtoUniqueEdgeLiftingQ, ProtoCoveringQ, ProtoTrivialMonodromyQ, ProtoHolonomy, ProtoFibers]
+RelatedGuides: [ProtoFiberBundles]
+RelatedTutorials: [ProtoBundles]
+---
+
+## Usage
+
+<code>[ProtoFiberBundleQ]()[*fib*]</code> gives `True` if *fib* is a fiber bundle: its fibers are copies of one graph, and over every base edge the transverse edges match the two fibers by a graph isomorphism.
+
+## Details & Options
+
+The conditions are:
+
+| Condition | Test |
+|---|---|
+| all fibers isomorphic to one graph *F* | [ProtoIsomorphicFibersQ]() |
+| at every vertex over *p*, exactly one lift of each base edge *pq* | [ProtoUniqueEdgeLiftingQ]() |
+| the matching *F(p) → F(q)* maps the edges of *F(p)* onto the edges of *F(q)* | |
+
+Over each base edge the bundle is then a product: the part over *pq* is the Cartesian product of the edge with *F*.
+
+The product need not be global. Composing the matchings around a base cycle gives a permutation of a fiber, the holonomy, which [ProtoHolonomy]() computes; it can be nontrivial. The prism and the Moebius ladder are both bundles over a cycle with fiber an edge.
+
+A bundle with fibers without edges is a covering ([ProtoCoveringQ]()). A covering whose base components carry different numbers of sheets is not a bundle, since its fibers are not all isomorphic.
+
+The empty fibered graph is a bundle. A list of objects gives `True` when every member is a bundle; the empty list gives `False`.
+
+## Basic Examples
+
+The prism and the Moebius ladder over the cycle of length 8. Both are bundles with an edge as fiber. They differ only by a twist over one base edge, which [ProtoHolonomy]() detects:
+
+```wl
+GraphicsRow @ Table[
+  With[{fib = ProtoFiberedSubstrate[name, "Small"]},
+    ProtoFiberedGraphHighlight[fib, PlotLabel -> ProtoFiberBundleQ[fib]]],
+  {name, {"CycleProductBundle", "MoebiusLadderCover"}}]
+```
+
+A random double covering of the square grid, drawn over the grid. Where two edges cross, the sheets are exchanged:
+
+```wl
+With[{g = ProtoSubstrate["SquareGridGraph", "Small", "KeepCoordinates" -> True]},
+  {fib = RandomProtoFiberedGraph[g, "VerticalVertexCount" -> {2}, Properties -> {"FiberBundle"},
+    RandomSeeding -> 1]},
+  ProtoFiberedGraphHighlight[fib, "BaseVertexCoordinates" -> GraphEmbedding[g],
+    PlotLabel -> ProtoFiberBundleQ[fib], ImageSize -> Medium]]
+```
+
+## Scope
+
+The products and the coverings of the catalogue are bundles, the branched fibrations are not:
+
+```wl
+Table[name -> ProtoFiberBundleQ @ ProtoFiberedSubstrate[name, "Small"],
+  {name, Join @@ Lookup[ProtoFiberedSubstrate[], {"Trivial", "Covering", "NonBundle"}]}]
+```
+
+## Properties and Relations
+
+Isomorphic fibers and unique lifting are not enough. Here the fiber is a path *a − b − c*, and the matching sends *a, b, c* to *a, c, b*, which breaks the edge *ab*:
+
+```wl
+With[{fib = ProtoFiberedGraph[Graph[{
+    {"p", "a"} <-> {"p", "b"}, {"p", "b"} <-> {"p", "c"}, {"q", "a"} <-> {"q", "b"}, {"q", "b"} <-> {"q", "c"},
+    {"p", "a"} <-> {"q", "a"}, {"p", "b"} <-> {"q", "c"}, {"p", "c"} <-> {"q", "b"}}], First]},
+  ProtoFiberedGraphHighlight[fib, ImageSize -> Medium,
+    PlotLabel -> {ProtoIsomorphicFibersQ[fib], ProtoUniqueEdgeLiftingQ[fib], ProtoFiberBundleQ[fib]}]]
+```
+
+## Possible Issues
+
+The displacement bundles are fibrations but not bundles. Over the grid the fibers differ in size; over the triangular torus they agree, but a base edge has several lifts at a vertex:
+
+```wl
+Table[
+  With[{fib = ProtoFiberedSubstrate[name, "Small"]},
+    name -> {ProtoEqualFiberSizesQ[fib], ProtoUniqueEdgeLiftingQ[fib], ProtoFiberBundleQ[fib]}],
+  {name, {"GridDisplacementBundle", "TriangularTorusDisplacementBundle"}}]
+```

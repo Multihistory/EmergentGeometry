@@ -6,13 +6,13 @@ $pacletDir = DirectoryName[ExpandFileName[$InputFileName]];
    WolframInstitute`DiscreteGeometry` not at all, and loading it here would only
    let a pre-split copy shadow the symbols that moved in. *)
 
-$sourceDir = FileNameJoin[{$pacletDir, "ArcheGeometry"}];
+$sourceDir = FileNameJoin[{$pacletDir, "ProtoGeometry"}];
 PacletDirectoryLoad[$sourceDir];
-$context = "ArcheGeometry`";
+$context = "ProtoGeometry`";
 $entryPoint = FindFile[$context];
 Print["Resolved kernel source: ", $entryPoint];
 
-If[$entryPoint =!= FileNameJoin[{$sourceDir, "Kernel", "ArcheGeometry.wl"}],
+If[$entryPoint =!= FileNameJoin[{$sourceDir, "Kernel", "ProtoGeometry.wl"}],
     Print["Test run requires the checkout's kernel source."];
     Exit[1]
 ];
