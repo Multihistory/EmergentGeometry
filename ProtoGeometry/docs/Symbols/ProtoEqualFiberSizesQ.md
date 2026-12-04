@@ -1,0 +1,66 @@
+---
+Template: Symbol
+Name: ProtoEqualFiberSizesQ
+Context: ProtoGeometry`
+ContextPath: [WolframInstitute`DiscreteGeometry`]
+Paclet: ProtoGeometry
+URI: ProtoGeometry/ref/ProtoEqualFiberSizesQ
+Keywords: [fiber size, cardinality, equal fibers, predicate]
+SeeAlso: [ProtoFibers, ProtoIsomorphicFibersQ, ProtoUniqueEdgeLiftingQ, ProtoCoveringQ, ProtoFiberBundleQ, ProtoFiberedGraphQ]
+RelatedGuides: [ProtoFiberBundles]
+RelatedTutorials: [ProtoBundles]
+---
+
+## Usage
+
+<code>[ProtoEqualFiberSizesQ]()[*fib*]</code> gives `True` if all fibers of *fib* have the same number of vertices.
+
+## Details & Options
+
+The condition is *|F(p)| = |F(q)|* for all base vertices *p*, *q*, also when they lie in different components of the base.
+
+Only sizes are compared. Fibers of equal size can have different edges; [ProtoIsomorphicFibersQ]() compares the fibers as graphs.
+
+Unique edge lifting matches the fibers over the two ends of every base edge, so it gives equal sizes on each connected component of the base, not across components.
+
+For <code>[ProtoDisplacementBundle]()[*g*, *r*]</code> the fiber over *p* is the sphere of radius *r* about *p*. The sizes are equal when all spheres of radius *r* have the same size, as on the square torus; on the square grid they are not.
+
+The empty fibered graph has equal fiber sizes. A list of objects gives `True` when every member does; the empty list gives `False`.
+
+## Basic Examples
+
+The fiber sizes of the displacement bundle at *r* = 3, drawn on the base. They vary on the square grid and are all 12 on the square torus:
+
+```wl
+GraphicsRow @ Table[
+  With[{g = ProtoSubstrate[name, "Small", "KeepCoordinates" -> True]}, {fib = ProtoDisplacementBundle[g, 3]},
+    ProtoSubstrateHighlight[g, {VertexCount /@ ProtoFibers[fib]}, PlotLabel -> ProtoEqualFiberSizesQ[fib]]],
+  {name, {"SquareGridGraph", "SquareTorusGraph"}}]
+```
+
+Two fibers of three vertices, one with an edge and one without. The sizes are equal, the fibers are not isomorphic:
+
+```wl
+With[{fib = ProtoFiberedGraph[Graph[Range[6], {1 <-> 2, 3 <-> 4}],
+    <|1 -> "p", 2 -> "p", 3 -> "p", 4 -> "q", 5 -> "q", 6 -> "q"|>]},
+  ProtoFiberedGraphHighlight[fib, PlotLabel -> {ProtoEqualFiberSizesQ[fib], ProtoIsomorphicFibersQ[fib]},
+    ImageSize -> Medium]]
+```
+
+## Scope
+
+The entries of the catalogue with equal fiber sizes: the products, the coverings, and the tangent and displacement bundles of the homogeneous bases:
+
+```wl
+Select[ProtoFiberedSubstrate[All], ProtoEqualFiberSizesQ @ ProtoFiberedSubstrate[#, "Small"] &]
+```
+
+## Properties and Relations
+
+A covering with two sheets over the square and one sheet over the triangle. Each component has equal sizes, the whole does not:
+
+```wl
+With[{fib = ProtoFiberedGraph[GraphDisjointUnion[CycleGraph[8], CycleGraph[3]],
+    v |-> If[v <= 8, Mod[v, 4, 1], v]]},
+  {VertexCount /@ ProtoFibers[fib], ProtoCoveringQ[fib], ProtoEqualFiberSizesQ[fib]}]
+```

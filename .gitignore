@@ -3,4 +3,4 @@
 *.nb.bak
 
 # Paclet build artifacts
-ArcheGeometry/build/
+ProtoGeometry/build/

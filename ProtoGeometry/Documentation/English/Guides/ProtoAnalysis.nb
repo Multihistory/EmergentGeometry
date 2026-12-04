@@ -1,0 +1,1373 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Proto Analysis", "GuideTitle",
+ CellID->942062912,ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3"],
+
+Cell[TextData[StyleBox["Reviewed by Pavel Hajek on 26 October 2026.", "TI"]], \
+"GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "The main component of ProtoAnalysis is ",
+ StyleBox["Proto Calculus",
+  FontWeight->"Bold"],
+ ", which develops integration and differentiation of functions on the \
+vertices of directed acyclic graphs. It is a ",
+ StyleBox["mesoscale theory",
+  FontWeight->"Bold"],
+ ". A function corresponds to labels on vertices. We can imagine these labels \
+as aggregations on a more elementary unlabeled graph, for example by counting \
+the number of elements in the fibers of some observer-induced fibration. ",
+ StyleBox["Proto Integration",
+  FontWeight->"Bold"],
+ " takes several forms of aggregation along the natural direction from \
+sources to sinks. ",
+ StyleBox["ProtoDerivative",
+  FontWeight->"Bold"],
+ " is an operation on labeled directed graphs chosen such that, together with \
+the corresponding integration, it satisfies the ",
+ StyleBox["fundamental theorem of calculus",
+  FontWeight->"Bold"],
+ ". That is, differentiation is a left inverse of integration. \
+Interestingly, some derivatives are non-local."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "A directed graph can be seen as a fibered graph over a path graph, where \
+the fibration map is given by the graph distance to sources. The \
+decomposition into horizontal and vertical components gives a decomposition \
+into ",
+ StyleBox["transverse and radial subgraphs",
+  FontWeight->"Bold"],
+ ". We can consider various notions of blow-ups, either in the radial or \
+transverse directions. These can be parametrized by a group parameter and \
+induce an action on functions on the graph, giving a ",
+ StyleBox["renormalization flow",
+  FontWeight->"Bold"],
+ ". We then ask about the ",
+ StyleBox["renormalizability of Proto Calculus",
+  FontWeight->"Bold"],
+ "."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "We have several methods of ",
+ StyleBox["coordinatization",
+  FontWeight->"Bold"],
+ ", meaning assigning tuples of labels to graph vertices. One example is the \
+shortest-path projection onto a collection of orthogonal paths, as in ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OrthogonalCoordinates"]], 
+    "paclet:ProtoGeometry/ref/OrthogonalCoordinates",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "da06f74f-9f71-484c-ab4f-0aa71a1fca24"],
+ ". This makes the graph fibered over a coordinate grid. A linear order on \
+the individual coordinate components then defines directed acyclic graphs \
+through the points. We can use these to define ",
+ StyleBox["partial derivatives",
+  FontWeight->"Bold"],
+ ", leading to ",
+ StyleBox["multivariate calculus",
+  FontWeight->"Bold"],
+ ". We study the validity of ",
+ StyleBox["Stokes' and Green's theorems",
+  FontWeight->"Bold"],
+ "."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
+
+Cell[TextData[{
+ "We also consider various versions of ",
+ StyleBox["differential forms",
+  FontWeight->"Bold"],
+ " on a graph and study their relations to cochains on the Rips complex. ",
+ StyleBox["Tangent and cotangent graphs",
+  FontWeight->"Bold"],
+ ", connections, and ",
+ StyleBox["covariant derivatives",
+  FontWeight->"Bold"],
+ " are also parts of ProtoAnalysis."
+}], "GuideAbstract",
+ CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "GuideFunctionsSection",
+ CellID->1866139230,ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774"],
+
+Cell[CellGroupData[{
+
+Cell["Proto Calculus: aggregation and differentiation", \
+"GuideFunctionsSubsection",ExpressionUUID->"cc7a7a84-72d3-4f42-bbe9-\
+d254dd090058"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoAntiderivative"]],
+    "paclet:ProtoGeometry/ref/ProtoAntiderivative",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3abf21ae-626a-4e16-a0b8-a6c70b9c1456"],
+ " \[LongDash] ",
+ "the accumulation of a vertex function over the past through the \
+incidence-algebra kernel of a method"
+}], "GuideText",ExpressionUUID->"995e4de0-0aac-41db-81e0-2ace38c234bc"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoDerivative"]],
+    "paclet:ProtoGeometry/ref/ProtoDerivative",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "da36afb5-b714-45d2-8394-cc249bf1e5fe"],
+ " \[LongDash] ",
+ "the inverse of the corresponding antiderivative, including the nonlocal M\
+\[ODoubleDot]bius derivative"
+}], "GuideText",ExpressionUUID->"9ae0a7b8-d7cb-44c4-99a1-b1258a8c6417"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoIntegral"]],
+    "paclet:ProtoGeometry/ref/ProtoIntegral",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4855e718-714c-47df-b511-1770c78da336"],
+ " \[LongDash] ",
+ "the integral over a region or along a family of walks, with one value per \
+member"
+}], "GuideText",ExpressionUUID->"762c7ecd-7b8e-4055-b681-6a55a68f4a47"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoDifferential"]],
+    "paclet:ProtoGeometry/ref/ProtoDifferential",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "68aea346-14e5-4418-9f48-22a7b572b2a6"],
+ " \[LongDash] ",
+ "the 1-form ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["d", "TI"], 
+   StyleBox["f", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["u", "TI"], "\[Rule]", 
+    StyleBox["v", "TI"]}], 
+   StyleBox[")",
+    SpanMaxSize->1], "=", 
+   StyleBox["f", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   StyleBox["v", "TI"], 
+   StyleBox[")",
+    SpanMaxSize->1], "-", 
+   StyleBox["f", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   StyleBox["u", "TI"], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ed02c594-651c-4d85-9139-93f811200133"],
+ " of a function ",
+ Cell[BoxData[
+  StyleBox["f", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9ec6d838-3d03-48c7-8541-6ce616dc8541"]
+}], "GuideText",ExpressionUUID->"a10a9c46-1ae4-4267-a4c5-3cf8ffcae4f2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCodifferential"]],
+    "paclet:ProtoGeometry/ref/ProtoCodifferential",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ec41b488-3b6b-4c98-adf9-4187e76bc6c4"],
+ " \[LongDash] ",
+ "the 0-form ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["\[Delta]", "TI"], 
+   StyleBox["\[Omega]", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   StyleBox["v", "TI"], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "13476d15-c2d1-4bde-ba3c-eb4201bba2f1"],
+ ", the incoming minus the outgoing values of a 1-form ",
+ Cell[BoxData[
+  StyleBox["\[Omega]", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "298efed0-4780-4cdd-85be-0afdd59e15cc"]
+}], "GuideText",ExpressionUUID->"84f06fbd-fac5-4f40-b4f4-7fd3cbb69a2f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoMeasurement"]],
+    "paclet:ProtoGeometry/ref/ProtoMeasurement",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d41a5725-b73e-457f-9533-593897ec0763"],
+ " \[LongDash] ",
+ "the readings \"Function\", \"Kernel\", \"Value\", \"ValueDensity\", \
+\"Mean\", \"Cardinality\" and \"Flux\" where defined"
+}], "GuideText",ExpressionUUID->"4ea239e4-c744-4e73-a39a-47c2a4d5a3fb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SprayGraph"]], 
+    "paclet:ProtoGeometry/ref/SprayGraph",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1bb7b003-61fa-4a94-b760-c5e5bab74f6b"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["TransitiveReductionGraph", FontSlant -> "Italic"]]], 
+    "paclet:ref/TransitiveReductionGraph"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1d223b3d-fe94-4071-9bac-e2ea707dda49"],
+ " (WL)",
+ " \[LongDash] ",
+ "the order seen from an origin and the links of a partial order"
+}], "GuideText",ExpressionUUID->"d85c67c5-4447-4ba7-99c2-17843ee14a1e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Coordinatizations", "GuideFunctionsSubsection",ExpressionUUID->"61a3449b-8953-4540-bd05-1f6a094018ce"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindProtoOrthogonalAxes"]],
+    "paclet:ProtoGeometry/ref/FindProtoOrthogonalAxes",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b33e5825-5352-4760-a064-929c1fc825e4"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindProtoOrthogonalRays"]],
+    "paclet:ProtoGeometry/ref/FindProtoOrthogonalRays",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "877cecd1-f0f8-4a78-ae2e-8a9b90445d1d"],
+ " \[LongDash] ",
+ "mutually perpendicular axes or rays through a centre"
+}], "GuideText",ExpressionUUID->"603055b4-135f-4ea5-9a7c-fea96b703687"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindProtoSpanningAxes"]],
+    "paclet:ProtoGeometry/ref/FindProtoSpanningAxes",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c4d62660-aebc-4a77-8074-e1d28b1e9c17"],
+ " \[LongDash] ",
+ "well-separated longest shortest paths across a graph"
+}], "GuideText",ExpressionUUID->"86573d82-a9a6-4385-8bbb-d5a4baac7128"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OrthogonalCoordinates"]], 
+    "paclet:ProtoGeometry/ref/OrthogonalCoordinates",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1d25335a-f35a-4e10-af27-70d359387aaa"],
+ " \[LongDash] ",
+ "the signed positions of the shortest-path projections onto chosen axes"
+}], "GuideText",ExpressionUUID->"a37c6692-d09a-4b29-889b-b96cba67d4a7"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RadarCoordinates"]], 
+    "paclet:ProtoGeometry/ref/RadarCoordinates",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e4c00f3c-9c96-4d94-ad04-d0f3e945775b"],
+ " \[LongDash] ",
+ "the distances from each vertex to a chosen set of vertices"
+}], "GuideText",ExpressionUUID->"8c0147fa-d1d1-468e-ae33-487926b9ac32"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindResolvingSet"]], 
+    "paclet:ProtoGeometry/ref/FindResolvingSet",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "cbf5b430-797b-485f-ae52-d6d5705f5759"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MetricDimension"]], 
+    "paclet:ProtoGeometry/ref/MetricDimension",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1acc8dbb-1f88-44c4-bffd-04223be9e1b3"],
+ " \[LongDash] ",
+ "resolving sets and the minimum number of distance coordinates that \
+distinguish all vertices"
+}], "GuideText",ExpressionUUID->"ad00ae93-82bc-4df0-8690-dec31d530af1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ResistanceCoordinates"]], 
+    "paclet:ProtoGeometry/ref/ResistanceCoordinates",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "395fe8c7-ef02-4ba0-abd4-0e6aeec042a7"],
+ " \[LongDash] ",
+ "spectral coordinates whose squared distances are effective resistances"
+}], "GuideText",ExpressionUUID->"bed83c9b-3ed0-480e-8cf7-349ed2098a1f"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ResolvingSetQ"]], 
+   "paclet:ProtoGeometry/ref/ResolvingSetQ",
+   "ProtoGeometry Package Symbol"},
+  "PackageLink",
+  BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+ TaggingRules->{
+  "PageType" -> 
+   "Function"},ExpressionUUID->"5a4056f3-d6f6-43e2-937f-556c0276b889"]], \
+"GuideText",ExpressionUUID->"589282d6-5b00-47c8-a95c-87ac79312cf2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Multivariate calculus", "GuideFunctionsSubsection",ExpressionUUID->"149d260c-1073-4762-8304-f01ab24ec4e5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["GradientDisplacement"]], 
+    "paclet:ProtoGeometry/ref/GradientDisplacement",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a1795020-b3e6-4121-90d6-1ef0b3e7faea"],
+ " \[LongDash] ",
+ "the steepest-ascent displacement of a function on the vertices"
+}], "GuideText",ExpressionUUID->"5c16e769-cfe9-41f2-a07d-335461535d84"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["PolarDisplacements"]], 
+    "paclet:ProtoGeometry/ref/PolarDisplacements",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "9c6c0b8e-fdbb-44a6-a6b8-933c37483372"],
+ " \[LongDash] ",
+ "the radial and angular displacements about a centre"
+}], "GuideText",ExpressionUUID->"2bd5143f-09d7-48ed-94ff-4d3c1c57f2f2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TranslationDisplacement"]], 
+    "paclet:ProtoGeometry/ref/TranslationDisplacement",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "812943f7-9f89-41e7-b2ac-e743f4444dce"],
+ " \[LongDash] ",
+ "the translation by a vector of the graph embedding"
+}], "GuideText",ExpressionUUID->"81eccd09-22e2-44d3-b3be-ee8a054a7182"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCovariantDerivative"]],
+    "paclet:ProtoGeometry/ref/ProtoCovariantDerivative",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e0f7db8d-8749-4f02-bc37-21bee14bc57c"],
+ " \[LongDash] ",
+ "the change of a vector field along a walk using the displacement-bundle \
+model"
+}], "GuideText",ExpressionUUID->"32e74769-07c5-4c9e-8bee-57fc405c645e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Tangent spaces and vector fields", "GuideFunctionsSubsection",ExpressionUUID->"5fdcd7b3-8ca7-452d-a361-b2d5843870d2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoTangentBundle"]],
+    "paclet:ProtoGeometry/ref/ProtoTangentBundle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c45ddc41-580f-48e7-b999-c695c4b416e6"],
+ " \[LongDash] ",
+ "the tangent spaces at scale ",
+ Cell[BoxData[
+  StyleBox["r", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "6b4ca167-48fa-4130-82cb-f088e4f336bc"],
+ ", the rays of length ",
+ Cell[BoxData[
+  StyleBox["r", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "b921a39c-7cd9-4489-bcc4-9dd36d4fc57d"],
+ " over each vertex"
+}], "GuideText",ExpressionUUID->"6c2ab0b2-bbcc-4d81-a8ad-3a729b6f1d13"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoDisplacementBundle"]],
+    "paclet:ProtoGeometry/ref/ProtoDisplacementBundle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "0eab075f-15e4-4722-907c-7ab971367a6c"],
+ " \[LongDash] ",
+ "the displacements of scale ",
+ Cell[BoxData[
+  StyleBox["r", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ab18ac87-45b4-4f6f-b965-e7e9148237c7"],
+ ", the pairs of vertices at distance ",
+ Cell[BoxData[
+  StyleBox["r", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "225e96a9-3884-452c-9fea-ff461394a458"]
+}], "GuideText",ExpressionUUID->"e8d6df37-12ec-41c4-8841-20047be0f665"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCotangentBundle"]],
+    "paclet:ProtoGeometry/ref/ProtoCotangentBundle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a364e889-f7f6-4367-9d78-220c89b049c4"],
+ " \[LongDash] ",
+ "the cotangent model on reversed rays"
+}], "GuideText",ExpressionUUID->"ab61f0f6-8058-43af-8e45-ac4c6d3cffb1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoRays"]],
+    "paclet:ProtoGeometry/ref/ProtoRays",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "7e265cd6-c0cd-4b04-8d25-34479640725c"],
+ " \[LongDash] ",
+ "the rays of a given length from a vertex"
+}], "GuideText",ExpressionUUID->"ea98ef89-0c10-4efc-b9a2-90314fea9b04"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoSection"]],
+    "paclet:ProtoGeometry/ref/ProtoSection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2d3bc664-8f2c-4f6d-9458-96c4090a032a"],
+ " \[LongDash] ",
+ "a section of a tangent or displacement bundle representing a vector field \
+on its domain"
+}], "GuideText",ExpressionUUID->"17a29ffa-9d9c-4d73-bf9f-ea21e3a483d9"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoBundleMorphism"]],
+    "paclet:ProtoGeometry/ref/ProtoBundleMorphism",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a90c1ef5-704f-4606-b8b5-08f177c7eb02"],
+ " \[LongDash] ",
+ "the natural maps between ray and displacement models"
+}], "GuideText",ExpressionUUID->"57ec101d-3149-4ad7-9ec5-c95d085d9043"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Displacement algebra", "GuideFunctionsSubsection",ExpressionUUID->"62c8aac1-9fa5-4fe1-90c4-bbc9c3fa53c4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementCompose"]], 
+    "paclet:ProtoGeometry/ref/DisplacementCompose",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "0c9329db-cddc-44f6-bf74-8a91fdc4984f"],
+ " \[LongDash] ",
+ "the composition of displacements as flows"
+}], "GuideText",ExpressionUUID->"f578a162-5e52-47ee-affa-098f615a2ea2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementScale"]], 
+    "paclet:ProtoGeometry/ref/DisplacementScale",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "0b10e920-9d47-4329-b5a0-b5f2d5893131"],
+ " \[LongDash] ",
+ "a displacement scaled by ",
+ Cell[BoxData[
+  StyleBox["t", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0e4317c2-15ed-499d-84bb-6201a9428316"],
+ " along the shortest paths to its images"
+}], "GuideText",ExpressionUUID->"a3eadc21-1122-4b32-ae53-6a7e02540286"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementNegative"]], 
+    "paclet:ProtoGeometry/ref/DisplacementNegative",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "5aca4f6f-737e-47a0-8c40-60b30014bb7b"],
+ " \[LongDash] ",
+ "the metric negative, each step reflected through its base point"
+}], "GuideText",ExpressionUUID->"180eca22-5269-4f24-b9fc-e3f272510850"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementInverse"]], 
+    "paclet:ProtoGeometry/ref/DisplacementInverse",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "499f8d67-b6dc-48b7-8516-cc30389dab89"],
+ " \[LongDash] ",
+ "the reversed relation"
+}], "GuideText",ExpressionUUID->"8989bc05-ae5a-4778-a44d-f562cd66e330"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementSum"]], 
+    "paclet:ProtoGeometry/ref/DisplacementSum",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b4c6cef9-789e-4fde-ad79-836c587348f6"],
+ " \[LongDash] ",
+ "the bisector of the two orders of composition"
+}], "GuideText",ExpressionUUID->"f864e863-8f7f-4355-85e6-3e55695e41e0"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementCommutator"]], 
+    "paclet:ProtoGeometry/ref/DisplacementCommutator",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "6924b8bc-12a6-4de6-b44b-2d452de4f7b8"],
+ " \[LongDash] ",
+ "the commutator loop of two displacements"
+}], "GuideText",ExpressionUUID->"3a5eb81b-57e0-4110-a13b-69df922ce93d"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementBracket"]], 
+    "paclet:ProtoGeometry/ref/DisplacementBracket",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b2f7ae41-555e-4ef8-871f-85f7509be0b5"],
+ " \[LongDash] ",
+ "the scale-dependent bracket, the commutator by metric negatives"
+}], "GuideText",ExpressionUUID->"c8e65760-f23b-4de9-9b59-0f2c39a30014"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementMagnitude"]], 
+    "paclet:ProtoGeometry/ref/DisplacementMagnitude",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d2fa183f-b112-4f32-b172-808fc93fd28e"],
+ " \[LongDash] ",
+ "the largest step of a displacement"
+}], "GuideText",ExpressionUUID->"0458ffb3-d59a-4a78-b0ad-7a85e819e958"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementReduce"]], 
+    "paclet:ProtoGeometry/ref/DisplacementReduce",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "9e04c169-55a1-4cfd-9622-8e7595c6dcac"],
+ " \[LongDash] ",
+ "each value set contracted to its metric centre"
+}], "GuideText",ExpressionUUID->"af2a218b-2e65-45a2-9b01-da4862c4219b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Killing displacements", "GuideFunctionsSubsection",ExpressionUUID->"d83d8693-e228-4ea8-8ef8-4b092ca409b0"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FindKillingDisplacement"]], 
+    "paclet:ProtoGeometry/ref/FindKillingDisplacement",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fa14e186-5e30-47c2-9a7c-5a989c3b278b"],
+ " \[LongDash] ",
+ "the nontrivial automorphism of least magnitude, as a displacement"
+}], "GuideText",ExpressionUUID->"253fe940-f549-46b0-a489-3494fe208bc3"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["KillingDisplacementMagnitude"]], 
+    "paclet:ProtoGeometry/ref/KillingDisplacementMagnitude",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "bf260a2e-0651-4e37-be77-42504cdf23f1"],
+ " \[LongDash] ",
+ "the least magnitude of a nonidentity automorphism"
+}], "GuideText",ExpressionUUID->"4ed59017-11d4-47d0-b366-2c6d7b509bed"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData[
+      StyleBox["GraphAutomorphismGroup", FontSlant -> "Italic"]]], 
+    "paclet:ref/GraphAutomorphismGroup"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "db6fb880-ef06-4cea-8351-8f6423fa958f"],
+ " (WL)",
+ " \[LongDash] ",
+ "the automorphism group of the substrate"
+}], "GuideText",ExpressionUUID->"64de153a-44df-41c0-aee1-af3f482771cb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementSingleValuedQ"]], 
+    "paclet:ProtoGeometry/ref/DisplacementSingleValuedQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "791dadf0-e8a5-46bc-b27a-f638df87917a"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementBijectionQ"]], 
+    "paclet:ProtoGeometry/ref/DisplacementBijectionQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "81606bd3-669c-4c5b-9091-5fa82396837f"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementIsomorphismQ"]], 
+    "paclet:ProtoGeometry/ref/DisplacementIsomorphismQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c97bdd22-f29c-4a7a-b1c7-b2e078c41a6e"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ContinuousDisplacementQ"]], 
+    "paclet:ProtoGeometry/ref/ContinuousDisplacementQ",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a23e0b8a-823b-450a-9a8c-4cc85ed67e02"]
+}], "GuideText",ExpressionUUID->"d990e23d-ef99-406e-a11f-2e1dbdc6e8ee"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Sampling and visualization", "GuideFunctionsSubsection",ExpressionUUID->"8c297afe-bd7b-48fd-8c54-798393eca187"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RandomDisplacement"]], 
+    "paclet:ProtoGeometry/ref/RandomDisplacement",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "fc315848-9f51-4235-ae1b-deb0163524e8"],
+ " \[LongDash] ",
+ "a random continuous displacement of magnitude at most ",
+ Cell[BoxData[
+  StyleBox["r", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "be32e96e-3749-4297-9e55-f8edb69f0b42"]
+}], "GuideText",ExpressionUUID->"9aa4398e-c65e-4c63-927f-9b2f4025d388"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DisplacementPlot"]], 
+    "paclet:ProtoGeometry/ref/DisplacementPlot",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "de3fe163-721f-4fef-98bd-a0e5dccfb7a9"],
+ " \[LongDash] ",
+ "a displacement drawn as bent arcs over the graph"
+}], "GuideText",ExpressionUUID->"641814a7-0af4-49fc-938f-d59e1d671359"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoSubstrateHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoSubstrateHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1bfa3dc8-4a3a-4b9d-a507-64322e22d65d"],
+ " \[LongDash] ",
+ "highlight vertex functions, regions and walks on the substrate"
+}], "GuideText",ExpressionUUID->"ed56138e-f7ef-4989-8843-55c1410f2691"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4283a225-962f-4114-83a2-70ed8c69b092"],
+ " \[LongDash] ",
+ "highlight vector fields and fibers in their bundle models"
+}], "GuideText",ExpressionUUID->"e1ef8aff-b0a7-4ee9-b7c7-a2c36ae8848e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Differential forms", "GuideFunctionsSubsection",ExpressionUUID->"904ba992-f195-433d-be95-9f9e9f2aa8af"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ZeroForm"]], 
+    "paclet:ProtoGeometry/ref/ZeroForm",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "48f6567b-73a7-4d78-a59c-db549faa5343"],
+ " \[LongDash] ",
+ "a vertex function as a 0-form"
+}], "GuideText",ExpressionUUID->"f2f2eaa3-ed5d-471e-aaea-7a37fbd57eba"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FormValue"]], 
+    "paclet:ProtoGeometry/ref/FormValue",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1a3e5bde-46e7-4998-8b0a-e25642797738"],
+ " \[LongDash] ",
+ "the value of a form at a vertex on a tuple of its neighbours"
+}], "GuideText",ExpressionUUID->"e6a0bdbb-a7d3-414d-8e33-b5bdd445c101"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FormDifferential"]], 
+    "paclet:ProtoGeometry/ref/FormDifferential",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d621ff0a-3777-4541-81b6-e4479d5e033c"],
+ " \[LongDash] ",
+ "the differential of a 0-form or 1-form"
+}], "GuideText",ExpressionUUID->"3302ebf6-aef8-448b-8420-e756a17686e1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FormWedge"]], 
+    "paclet:ProtoGeometry/ref/FormWedge",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a4935930-0037-40ce-bbc3-02a976a2adbe"],
+ " \[LongDash] ",
+ "the wedge product of forms"
+}], "GuideText",ExpressionUUID->"61f1a295-21ef-451b-9082-5142a44cdaa1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCanonicalOneForm"]],
+    "paclet:ProtoGeometry/ref/ProtoCanonicalOneForm",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3ad06b7c-37cd-4c40-869a-2eaedbf34af1"],
+ " \[LongDash] ",
+ "the pairing of a vector with a covector at a scale"
+}], "GuideText",ExpressionUUID->"453a68d4-8c64-4152-94d8-c9203d6bf736"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FormDegree"]], 
+    "paclet:ProtoGeometry/ref/FormDegree",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c6a428f2-228c-4ce9-8c96-59566afaf19f"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["NaiveDifferential"]], 
+    "paclet:ProtoGeometry/ref/NaiveDifferential",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3e716de1-5b5c-48b6-819e-abd91decaad5"]
+}], "GuideText",ExpressionUUID->"c811497b-448a-4add-a8a1-380072152ef5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Cochains and integration of forms", "GuideFunctionsSubsection",ExpressionUUID->"225acc37-7629-4dbf-aa78-7ef4412ddbaa"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainValue"]], 
+    "paclet:ProtoGeometry/ref/CochainValue",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "758e5f52-7f4b-4b7b-bda0-a2e626b7a5a4"],
+ " \[LongDash] ",
+ "the value of an alternating cochain on a vertex tuple"
+}], "GuideText",ExpressionUUID->"183d74c9-1a17-4066-bc71-1485a2fa8115"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Coboundary"]], 
+    "paclet:ProtoGeometry/ref/Coboundary",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "013b63d9-c4f2-438b-8cd9-01ba1b987b83"],
+ " \[LongDash] ",
+ "the coboundary of a cochain"
+}], "GuideText",ExpressionUUID->"f73aba57-74ee-4dbe-af8c-abab45c3a6e1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainCup"]], 
+    "paclet:ProtoGeometry/ref/CochainCup",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e0fe90aa-da4a-4325-8587-847515566561"],
+ " \[LongDash] ",
+ "the cup product of alternating cochains"
+}], "GuideText",ExpressionUUID->"ff1e7a2b-edaf-49e1-aae8-9f17ab54dea9"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OrderedCochainCup"]], 
+    "paclet:ProtoGeometry/ref/OrderedCochainCup",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d510efa1-e5e4-4a5f-b069-a2e27e83eb4c"],
+ " \[LongDash] ",
+ "the Alexander-Whitney cup product of ordered cochains"
+}], "GuideText",ExpressionUUID->"e915cb9a-1d19-41a0-abfe-bdfab183798d"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainCupOne"]], 
+    "paclet:ProtoGeometry/ref/CochainCupOne",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e2480718-faba-480f-94d1-28eba69b99fb"],
+ " \[LongDash] ",
+ "the Steenrod cup-1 product of ordered cochains"
+}], "GuideText",ExpressionUUID->"6ab5296e-125e-400e-87f0-85507383e848"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["RestrictionMap"]], 
+    "paclet:ProtoGeometry/ref/RestrictionMap",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "086edba9-011e-4d26-9858-8e317ce44a89"],
+ " \[LongDash] ",
+ "the form read from an alternating cochain"
+}], "GuideText",ExpressionUUID->"7666ec45-114c-44de-9012-0e1c429ee213"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IntegrationMap"]], 
+    "paclet:ProtoGeometry/ref/IntegrationMap",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "38b318fa-3b6c-4896-ac06-0c89094c877c"],
+ " \[LongDash] ",
+ "the cochain averaged from a form over each clique"
+}], "GuideText",ExpressionUUID->"7dc18c38-a6ce-4023-a337-3d14861f37c1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CochainDegree"]], 
+    "paclet:ProtoGeometry/ref/CochainDegree",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3b968da0-e6cb-4491-8a80-692a9f7f7b8e"],
+ ", ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OrderedCochainValue"]], 
+    "paclet:ProtoGeometry/ref/OrderedCochainValue",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "01e5bb08-1e0d-4860-b789-2769b973a4a4"]
+}], "GuideText",ExpressionUUID->"4db52a6e-0173-4219-a726-bbb16871bd60"]
+}, Open  ]]
+}, Open  ]],
+
+Cell["Tech Notes", "GuideTutorialsSection",
+ CellID->415694126,ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "GuideMoreAboutSection",
+ CellChangeTimes->{{3.8430423939366693`*^9, 3.843042395176153*^9}},
+ CellID->23220180,ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["EuclideanProtoGeometry"]],
+   "paclet:ProtoGeometry/guide/EuclideanProtoGeometry"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"3feefc4c-b11b-4edb-8229-6d9820f08a9f"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["RiemannianProtoGeometry"]],
+   "paclet:ProtoGeometry/guide/RiemannianProtoGeometry"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"5331a63c-2de5-467b-ae7e-c8d238a43720"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoTopology"]],
+   "paclet:ProtoGeometry/guide/ProtoTopology"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"adb69aa3-390f-4aff-a0d8-284d9c8850b6"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoFiberBundles"]],
+   "paclet:ProtoGeometry/guide/ProtoFiberBundles"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"62de36ba-c5dc-4386-98b6-e266f88a05be"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["ProtoSubstrates"]],
+   "paclet:ProtoGeometry/guide/ProtoSubstrates"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"ee8f0067-ec02-4cdf-81a0-6474fd6fb025"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["Experimental"]], 
+   "paclet:ProtoGeometry/guide/Experimental"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"c4c533a5-83e1-45a5-a9bb-20b75300f362"]], \
+"GuideMoreAbout",
+ CellID->1567025153,ExpressionUUID->"e0ff5a6e-1488-40e3-9571-e445309cac69"]
+}, Open  ]],
+
+Cell["Related Links", "GuideRelatedLinksSection",
+ CellID->415694148,ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049"],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"8042be5c-0c76-46b3-86b4-3979f9a7592e"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"33838997-9c86-4f7e-a86c-465a8baa0509"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "f4a6f470-53c8-4e44-a786-272e7e70dce6"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b"],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475"],
+
+Cell["ProtoGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c"],
+
+Cell["ProtoGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e"],
+
+Cell["ProtoGeometry/guide/ProtoAnalysis", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"a18473b6-471c-4e76-86bb-04cb0db4d76e"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead"],
+
+Cell["Proto Calculus", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["aggregation", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["integral", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["differential", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["codifferential", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["antiderivative", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["derivative", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["Moebius function", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["incidence algebra", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["directed acyclic graph", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["value density", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["coordinatization", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["multivariate calculus", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["tangent space", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["tangent bundle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["displacement", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["vector field", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["flow", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["commutator", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["Killing", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["differential form", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["cochain", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"],
+
+Cell["tautological 1-form", "Keywords",
+ CellID->1251852827,ExpressionUUID->"90374130-df8e-4799-aaa2-c8b32eecdde9"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "ProtoAnalysis", "context" -> "ProtoGeometry`",
+     "keywords" -> {
+     "Proto Calculus", "aggregation", "integral", "differential",
+      "codifferential", "antiderivative", "derivative", "Moebius function", 
+      "incidence algebra", "directed acyclic graph", "value density", 
+      "coordinatization", "multivariate calculus", "tangent space", 
+      "tangent bundle", "displacement", "vector field", "flow", "commutator", 
+      "Killing", "differential form", "cochain", "tautological 1-form"}, 
+    "summary" -> "", "paclet" -> "ProtoGeometry", "uri" ->
+    "ProtoGeometry/guide/ProtoAnalysis", "type" -> "Guide",
+    "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"4f3dd705-9635-4464-b348-9b4dec79eac8"
+]
+(* End of Notebook Content *)

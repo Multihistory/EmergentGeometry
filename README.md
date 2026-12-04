@@ -2,14 +2,14 @@
 
 # Emergent Geometry
 
-ArcheGeometry is the Wolfram Language paclet for this project.
+ProtoGeometry is the Wolfram Language paclet for this project.
 It contains experimental code and a developing language for geometry emerging as an effective description of large graphs at a large observer scale.
 The work grew out of research at the Wolfram Institute under the direction of [Stephen Wolfram](https://writings.stephenwolfram.com/).
-The name draws on the Greek *archē*, meaning beginning or origin.
+The name draws on the Greek *prōtos*, meaning first.
 We start with elementary constructions on graphs and ask which features of familiar geometry emerge as the scale grows.
 For the history of this direction, see [Wolfram Institute Involvement](https://p135246.github.io/math/software/2026/11/15/wolfram-involvement.html).
 
-![The emergent triangle: three colored ArcheSegment families on Small, Medium, and Large square tessellation substrates, with interior corners and automatic graph layouts.](assets/emergent-triangle.png)
+![The emergent triangle: three colored ProtoSegment families on Small, Medium, and Large square tessellation substrates, with interior corners and automatic graph layouts.](assets/emergent-triangle.png)
 
 Our goal is to demonstrate how **Euclidean, Riemannian, and symplectic geometry** emerge in limits of graphs. We view a graph as a webbing of paths and seek the essence of geometry in this webbing. An essential element is an observer who determines properties of the observed geometry.
 
@@ -32,9 +32,9 @@ The Riemannian direction studies the graph substrate itself. Riemann described c
 ## Causal geometry
 
 The causal geometry module provides chains, antichains, causal intervals, worldlines, longest chains, light cones, and causal-height slices on directed acyclic graphs.
-See the [causal geometry guide](ArcheGeometry/docs/Guides/ArcheCausality.md) or its [Wolfram notebook](ArcheGeometry/Documentation/English/Guides/ArcheCausality.nb).
+See the [causal geometry guide](ProtoGeometry/docs/Guides/ProtoCausality.md) or its [Wolfram notebook](ProtoGeometry/Documentation/English/Guides/ProtoCausality.nb).
 These constructions come from [an earlier Wolfram Institute package](MIGRATION.md#source-credit), which still holds the specialized observer and physical models.
-See the [Spatial Coordinatization tutorial](ArcheGeometry/Documentation/English/Tutorials/SpatialCoordinatization.nb) for spatial reconstruction, frame coordinates, coordinate fibers and inter-slice maps.
+See the [Spatial Coordinatization tutorial](ProtoGeometry/Documentation/English/Tutorials/SpatialCoordinatization.nb) for spatial reconstruction, frame coordinates, coordinate fibers and inter-slice maps.
 
 ## 🌀 Symplectic geometry
 
@@ -63,12 +63,12 @@ The central question is which graph constructions and observables converge to th
 Load the paclet from the repository root in Wolfram Language:
 
 ```wolfram
-PacletDirectoryLoad[FileNameJoin[{Directory[], "ArcheGeometry"}]]
-Needs["ArcheGeometry`"]
+PacletDirectoryLoad[FileNameJoin[{Directory[], "ProtoGeometry"}]]
+Needs["ProtoGeometry`"]
 ```
 
-The [source documentation](ArcheGeometry/docs/) is available in this repository.
-The [online documentation index](https://www.wolframcloud.com/obj/hajek_pavel/ArcheGeometry/Documentation/index.html) is the publication target for the assembled Wolfram Cloud docs.
+The [source documentation](ProtoGeometry/docs/) is available in this repository.
+The [online documentation index](https://www.wolframcloud.com/obj/hajek_pavel/ProtoGeometry/Documentation/index.html) is the publication target for the assembled Wolfram Cloud docs.
 For existing notebooks, see the [migration table](MIGRATION.md).
 
 ## 🙏 Funding

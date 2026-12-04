@@ -1,0 +1,1489 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["ProtoFiberedGraphViewer", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"91a173c5-3cf9-48b5-a702-e647a9828653"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ProtoFiberedGraphViewer"]],
+     "paclet:ProtoGeometry/ref/ProtoFiberedGraphViewer",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   StyleBox["fib", "TI"], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c23eaa73-a5cc-4d27-9665-a195bbdfb890"],
+ "\[LineSeparator]",
+ "shows the total graph of ",
+ StyleBox["fib", "TI"],
+ " next to its base, and highlights the fiber over a vertex under the \
+mouse.",
+ "\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"0afb3e9e-d983-44ac-be2b-5373d3d03db0"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["ProtoFiberedGraphViewer"]],
+     "paclet:ProtoGeometry/ref/ProtoFiberedGraphViewer",
+     "ProtoGeometry Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["fib", "TI"], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      StyleBox["obj1", "TI"], ",", " ", 
+      StyleBox["obj2", "TI"], ",", " ", "\[Ellipsis]"}], "}"}]}], "]"}]], 
+  "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0635e1aa-087a-4425-985f-c96854415520"],
+ "\[LineSeparator]",
+ "shows the objects as ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "b5c3f2b5-1f15-4cc2-a060-7dd1481e6e4b"],
+ " does and inspects them by hovering."
+}], "Usage",ExpressionUUID->"7ed86045-ab06-42aa-ac9a-4daad9f01f84"],
+
+Cell[TextData[{
+ "The total graph is on the left, drawn by ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "274d0097-c269-4357-aa27-f64abc97d2cf"],
+ "; the base is on the right, in the plane."
+}], "Notes",ExpressionUUID->"83b62408-9417-4d97-a760-9733704f1cda"],
+
+Cell["Hovering:", "Notes",ExpressionUUID->"fbbf3572-c51d-46bd-95cd-0af75eb8b6a2"],
+
+Cell[BoxData[GridBox[{
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "9f78a2be-fe64-4aa3-a1d6-cbe3b0760db9"], Cell[
+    "Under the mouse", "TableText",
+     FontWeight->Bold,ExpressionUUID->"22ab3ea9-69a4-4fea-9211-222503d2da74"],
+     Cell["Highlighted", "TableText",
+     FontWeight->Bold,ExpressionUUID->"6ad4ba8f-9884-4099-bb77-11734a492104"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "85ef0cee-6e50-484b-bdd3-3b723fb06034"], Cell[
+    "a total vertex or a base vertex", "TableText",ExpressionUUID->
+     "541f179c-a24b-43ed-9e70-4a03aede9658"], Cell[
+    "its fiber, and the values of the sections in it", "TableText",
+     ExpressionUUID->"3d7edb0f-f959-4713-91c8-e10245e521d4"]},
+   {Cell["      ", "ModInfo",ExpressionUUID->
+     "32b8de40-42c6-42f3-8826-e1506cf4125b"], Cell[
+    "a base edge", "TableText",ExpressionUUID->
+     "6cce2c7e-bfec-48b8-b1db-72f6294d80b0"], Cell[
+    "the section values and connection edges over it", "TableText",
+     ExpressionUUID->"bc67b3ae-fe61-4252-937f-a1e431738225"]}
+  }]], "2ColumnTableMod",ExpressionUUID->"9165829a-6aea-4278-b7be-\
+a37fe2b0837a"],
+
+Cell[TextData[{
+ "The viewer takes the objects, the styles and the options of ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "8c15ae94-bf4a-4677-a72e-3c788d623644"],
+ ", including ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Method"]], "paclet:ref/Method"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "7d99c679-e95d-4fe0-9424-69b1c94d09ad"],
+ ", ",
+ Cell[BoxData["\"\<BaseGraphLayout\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4f3f9036-9c70-467a-ae74-774f51b4526c"],
+ ", ",
+ Cell[BoxData["\"\<BaseVertexCoordinates\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "db19e8ae-9c30-4465-8abe-92d7cf70d3dd"],
+ " and ",
+ Cell[BoxData["\"\<FiberRadius\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "373e2e7d-1b41-47f2-85c2-9cdbf2eddddc"],
+ ". The layout is fixed when the viewer is made; hovering changes only the \
+highlights. Hovering needs the notebook front end."
+}], "Notes",ExpressionUUID->"8d27c54c-4fe7-4247-9753-1a36aeda822f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraphHighlight"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraphHighlight",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "2bccbff5-a274-487d-adfb-542f4decf66a"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiberedGraph"]],
+    "paclet:ProtoGeometry/ref/ProtoFiberedGraph",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "3b851318-b61d-4e01-883f-3d165723d4a8"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoSection"]],
+    "paclet:ProtoGeometry/ref/ProtoSection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "781ff37e-c313-4455-a440-2cbcf37702b2"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoConnection"]],
+    "paclet:ProtoGeometry/ref/ProtoConnection",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "9d3a5c8a-3cfa-4c7c-8511-02fe8ab08348"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoFiber"]],
+    "paclet:ProtoGeometry/ref/ProtoFiber",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "6db32869-1b8d-4f06-91e6-6af63eaa20e5"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoBaseSpace"]],
+    "paclet:ProtoGeometry/ref/ProtoBaseSpace",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "7d365370-8a53-4bd9-93fb-c012230f8cac"]
+}], "SeeAlso",ExpressionUUID->"7bbdaf60-0df3-4ffe-b6f6-f737bec9372f"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["ProtoFiberBundles",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:ProtoGeometry/guide/ProtoFiberBundles"]], \
+"InlineFormula",ExpressionUUID->"af651248-af26-417e-830b-54a7648c349e"]], \
+"MoreAbout",ExpressionUUID->"8745dc16-b922-4d67-9ee0-31f0b275b4d4"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[{
+ RowBox[{"Needs", "[", "\"\<ProtoGeometry`\>\"", "]"}], "\n",
+ RowBox[{"Needs", "[", "\"\<WolframInstitute`DiscreteGeometry`\>\"", 
+  "]"}]}], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["The 3 \[Times] 3 grid covered three times, with its connection:", \
+"ExampleText",ExpressionUUID->"025bdd3f-3968-4303-a2ab-b83a458571e2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"fib", " ", "=", " ", 
+     RowBox[{"RandomProtoFiberedGraph", "[",
+      RowBox[{
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"3", ",", " ", "3"}], "}"}], "]"}], ",", " ", 
+       RowBox[{"\"\<VerticalVertexCount\>\"", " ", "->", " ", 
+        RowBox[{"{", "3", "}"}]}], ",", " ", 
+       RowBox[{"Properties", " ", "->", " ", 
+        RowBox[{"{", "\"\<Covering\>\"", "}"}]}], ",", "\n", "    ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "2"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"ProtoFiberedGraphViewer", "[",
+    RowBox[{"fib", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"RandomProtoConnection", "[",
+       RowBox[{"fib", ",", " ", 
+        RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}], "}"}]}], 
+    "]"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"3237bbed-04b5-4408-a132-ffae337cd329"],
+
+Cell[BoxData[
+ DynamicModuleBox[{
+  ProtoGeometry`ProtoFiberedGraphViewer`PackagePrivate`\
+hovered$$ = {}}, 
+  TagBox[GridBox[{
+     {
+      TemplateBox[{
+        TagBox[
+         DynamicBox[
+          ToBoxes[
+           
+           With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`selectedVertices$ = 
+             Which[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ === {}, {}, 
+               First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Vertex", {
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]}, True, 
+               Apply[List, 
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]]]}, {
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`overlays$ = 
+             If[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ === {}, {}, 
+               Join[
+                If[
+                First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Vertex", {
+                  Style[
+                   ProtoGeometry`ProtoFiber[
+                    ProtoGeometry`ProtoFiberedGraph[
+                    
+                    Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3,
+                     1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 
+                    2}, {5, 3}, {6, 1}, {6, 2}, {6, 3}, {7, 1}, {7, 2}, {7, 
+                    3}, {8, 1}, {8, 2}, {8, 3}, {9, 1}, {9, 2}, {9, 3}}, {
+                    Null, {{1, 6}, {2, 5}, {3, 4}, {1, 10}, {2, 12}, {3, 
+                    11}, {4, 9}, {5, 7}, {6, 8}, {4, 15}, {5, 13}, {6, 14}, {
+                    7, 18}, {8, 17}, {9, 16}, {10, 15}, {11, 14}, {12, 13}, {
+                    10, 20}, {11, 19}, {12, 21}, {13, 18}, {14, 16}, {15, 
+                    17}, {13, 23}, {14, 24}, {15, 22}, {16, 26}, {17, 27}, {
+                    18, 25}, {19, 23}, {20, 22}, {21, 24}, {22, 25}, {23, 
+                    27}, {24, 26}}}, {
+                    GraphLayout -> {"Dimension" -> 2}, 
+                    VertexCoordinates -> CompressedData["
+1:eJxTTMoPSmViYGCQBmIQXWiccXqrwWX70idHt0Y7/LVnuNWjyNXSaz9h9eHC
+DVOYHC6m+muWRlzcD5NfeCa6aqrLJXtPne8P1l17Zc8ABRc5bOfFhHyFye+H
+yVsaT5WUTLhq73xaJsRX/vD+Ayanf8rcWWHPn/qdJ0/kmr3QGZdtykHn9sPk
+Qx7sP1A+64t9dmjkLH/uf/Y6bzWSgjg/2HOn8KZo/WJy4PiizB714RlcXoxx
+lajJ4y/2h6OVlCIyX9u/4xXezhf0wb5vwSW7jXO/2veY/thwqfE5XP5+f/9M
+B92v9qcNI8/zShzdv33ODyvpOR+g/Kv2csGHd7wWfQGXd13L8zTGnMmhmoN7
+8sWzf+2T0puyp9z9bz/ZNi0h+zaTg1XJa558n9/2MHmJa4ovLGczORQbzM/L
+ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
+7t2/t7dSNtaMweFqdaDpnJAb9kEaMXem3P5tD5MHAJF7yV4=
+                    "], 
+                    VertexStyle -> {{3, 2} -> 
+                    RGBColor[1., 0.82352935, 0.55], {6, 1} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {5, 1} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {2, 
+                    1} -> RGBColor[0.63647065, 0.72470575, 0.91352935], {7, 
+                    2} -> RGBColor[0.932725, 0.742375, 0.6093325], {6, 2} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {9, 3} -> 
+                    RGBColor[
+                    0.6062063326437813, 0.8335, 0.7619646675442784], {4, 1} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {3, 1} -> 
+                    RGBColor[1., 0.82352935, 0.55], {6, 3} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {4, 2} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {1, 1} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {1, 3} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {5, 3} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {9, 
+                    1} -> RGBColor[
+                    0.6062063326437813, 0.8335, 0.7619646675442784], {3, 3} -> 
+                    RGBColor[1., 0.82352935, 0.55], {5, 2} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {8, 
+                    3} -> RGBColor[0.77496805, 0.67864375, 0.89882965], {1, 
+                    2} -> RGBColor[0.9057646, 0.6405292, 0.55], {7, 1} -> 
+                    RGBColor[0.932725, 0.742375, 0.6093325], {7, 3} -> 
+                    RGBColor[0.932725, 0.742375, 0.6093325], {9, 2} -> 
+                    RGBColor[
+                    0.6062063326437813, 0.8335, 0.7619646675442784], {2, 2} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {2, 3} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {8, 2} -> 
+                    RGBColor[0.77496805, 0.67864375, 0.89882965], {8, 1} -> 
+                    RGBColor[0.77496805, 0.67864375, 0.89882965], {4, 3} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118]}}], <|{1, 1} -> 
+                    1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 2, {2, 2} -> 
+                    2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 3, {3, 3} -> 
+                    3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 4, {5, 1} -> 
+                    5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 6, {6, 2} -> 
+                    6, {6, 3} -> 6, {7, 1} -> 7, {7, 2} -> 7, {7, 3} -> 
+                    7, {8, 1} -> 8, {8, 2} -> 8, {8, 3} -> 8, {9, 1} -> 
+                    9, {9, 2} -> 9, {9, 3} -> 9|>], 
+                    Last[
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]], StandardYellow, 
+                   Opacity[0.7]]}, {}], 
+                Map[Style[
+                  ProtoGeometry`ProtoSection[
+                   
+                   KeyTake[#, 
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`selectedVertices$]], StandardOrange, 
+                  AbsolutePointSize[10]]& , {}], 
+                If[
+                First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Edge", 
+                 Map[
+                  Function[
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`edges$, 
+                   Style[
+                    ProtoGeometry`ProtoConnection[
+                    Select[
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`edges$, Sort[
+                    
+                    Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
+                    2, {2, 2} -> 2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 
+                    3, {3, 3} -> 3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 
+                    4, {5, 1} -> 5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 
+                    6, {6, 2} -> 6, {6, 3} -> 6, {7, 1} -> 7, {7, 2} -> 
+                    7, {7, 3} -> 7, {8, 1} -> 8, {8, 2} -> 8, {8, 3} -> 
+                    8, {9, 1} -> 9, {9, 2} -> 9, {9, 3} -> 9|>, 
+                    Map[Key, 
+                    Apply[List, #]]]] === 
+                    Sort[ProtoGeometry`\
+ProtoFiberedGraphViewer`PackagePrivate`selectedVertices$]& ]], StandardPurple,
+                    AbsoluteThickness[4]]], {{
+                    UndirectedEdge[{1, 1}, {2, 3}], 
+                    UndirectedEdge[{1, 2}, {2, 2}], 
+                    UndirectedEdge[{1, 3}, {2, 1}], 
+                    UndirectedEdge[{1, 1}, {4, 1}], 
+                    UndirectedEdge[{1, 2}, {4, 3}], 
+                    UndirectedEdge[{1, 3}, {4, 2}], 
+                    UndirectedEdge[{2, 1}, {3, 3}], 
+                    UndirectedEdge[{2, 2}, {3, 1}], 
+                    UndirectedEdge[{2, 3}, {3, 2}], 
+                    UndirectedEdge[{2, 1}, {5, 3}], 
+                    UndirectedEdge[{2, 2}, {5, 1}], 
+                    UndirectedEdge[{2, 3}, {5, 2}], 
+                    UndirectedEdge[{3, 1}, {6, 3}], 
+                    UndirectedEdge[{3, 2}, {6, 2}], 
+                    UndirectedEdge[{3, 3}, {6, 1}], 
+                    UndirectedEdge[{4, 1}, {5, 3}], 
+                    UndirectedEdge[{4, 2}, {5, 2}], 
+                    UndirectedEdge[{4, 3}, {5, 1}], 
+                    UndirectedEdge[{4, 1}, {7, 2}], 
+                    UndirectedEdge[{4, 2}, {7, 1}], 
+                    UndirectedEdge[{4, 3}, {7, 3}], 
+                    UndirectedEdge[{5, 1}, {6, 3}], 
+                    UndirectedEdge[{5, 2}, {6, 1}], 
+                    UndirectedEdge[{5, 3}, {6, 2}], 
+                    UndirectedEdge[{5, 1}, {8, 2}], 
+                    UndirectedEdge[{5, 2}, {8, 3}], 
+                    UndirectedEdge[{5, 3}, {8, 1}], 
+                    UndirectedEdge[{6, 1}, {9, 2}], 
+                    UndirectedEdge[{6, 2}, {9, 3}], 
+                    UndirectedEdge[{6, 3}, {9, 1}], 
+                    UndirectedEdge[{7, 1}, {8, 2}], 
+                    UndirectedEdge[{7, 2}, {8, 1}], 
+                    UndirectedEdge[{7, 3}, {8, 3}], 
+                    UndirectedEdge[{8, 1}, {9, 1}], 
+                    UndirectedEdge[{8, 2}, {9, 3}], 
+                    UndirectedEdge[{8, 3}, {9, 2}]}}], {}]]]}, {
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$ = 
+             ProtoGeometry`ProtoFiberedGraphHighlight[
+               ProtoGeometry`ProtoFiberedGraph[
+                
+                Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3, 
+                 1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 2}, {
+                 5, 3}, {6, 1}, {6, 2}, {6, 3}, {7, 1}, {7, 2}, {7, 3}, {8, 
+                 1}, {8, 2}, {8, 3}, {9, 1}, {9, 2}, {9, 3}}, {
+                 Null, {{1, 6}, {2, 5}, {3, 4}, {1, 10}, {2, 12}, {3, 11}, {4,
+                   9}, {5, 7}, {6, 8}, {4, 15}, {5, 13}, {6, 14}, {7, 18}, {8,
+                   17}, {9, 16}, {10, 15}, {11, 14}, {12, 13}, {10, 20}, {11, 
+                  19}, {12, 21}, {13, 18}, {14, 16}, {15, 17}, {13, 23}, {14, 
+                  24}, {15, 22}, {16, 26}, {17, 27}, {18, 25}, {19, 23}, {20, 
+                  22}, {21, 24}, {22, 25}, {23, 27}, {24, 26}}}, {
+                 GraphLayout -> {"Dimension" -> 2}, 
+                  VertexCoordinates -> CompressedData["
+1:eJxTTMoPSmViYGCQBmIQXWiccXqrwWX70idHt0Y7/LVnuNWjyNXSaz9h9eHC
+DVOYHC6m+muWRlzcD5NfeCa6aqrLJXtPne8P1l17Zc8ABRc5bOfFhHyFye+H
+yVsaT5WUTLhq73xaJsRX/vD+Ayanf8rcWWHPn/qdJ0/kmr3QGZdtykHn9sPk
+Qx7sP1A+64t9dmjkLH/uf/Y6bzWSgjg/2HOn8KZo/WJy4PiizB714RlcXoxx
+lajJ4y/2h6OVlCIyX9u/4xXezhf0wb5vwSW7jXO/2veY/thwqfE5XP5+f/9M
+B92v9qcNI8/zShzdv33ODyvpOR+g/Kv2csGHd7wWfQGXd13L8zTGnMmhmoN7
+8sWzf+2T0puyp9z9bz/ZNi0h+zaTg1XJa558n9/2MHmJa4ovLGczORQbzM/L
+ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
+7t2/t7dSNtaMweFqdaDpnJAb9kEaMXem3P5tD5MHAJF7yV4=
+                   "], 
+                  VertexStyle -> {{3, 2} -> 
+                    RGBColor[1., 0.82352935, 0.55], {6, 1} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {5, 1} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {2, 
+                    1} -> RGBColor[0.63647065, 0.72470575, 0.91352935], {7, 
+                    2} -> RGBColor[0.932725, 0.742375, 0.6093325], {6, 2} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {9, 3} -> 
+                    RGBColor[
+                    0.6062063326437813, 0.8335, 0.7619646675442784], {4, 1} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {3, 1} -> 
+                    RGBColor[1., 0.82352935, 0.55], {6, 3} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {4, 2} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {1, 1} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {1, 3} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {5, 3} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {9, 
+                    1} -> RGBColor[
+                    0.6062063326437813, 0.8335, 0.7619646675442784], {3, 3} -> 
+                    RGBColor[1., 0.82352935, 0.55], {5, 2} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {8, 
+                    3} -> RGBColor[0.77496805, 0.67864375, 0.89882965], {1, 
+                    2} -> RGBColor[0.9057646, 0.6405292, 0.55], {7, 1} -> 
+                    RGBColor[0.932725, 0.742375, 0.6093325], {7, 3} -> 
+                    RGBColor[0.932725, 0.742375, 0.6093325], {9, 2} -> 
+                    RGBColor[
+                    0.6062063326437813, 0.8335, 0.7619646675442784], {2, 2} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {2, 3} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {8, 2} -> 
+                    RGBColor[0.77496805, 0.67864375, 0.89882965], {8, 1} -> 
+                    RGBColor[0.77496805, 0.67864375, 0.89882965], {4, 3} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118]}}], <|{1, 1} -> 
+                 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 2, {2, 2} -> 
+                 2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 3, {3, 3} -> 
+                 3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 4, {5, 1} -> 
+                 5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 6, {6, 2} -> 
+                 6, {6, 3} -> 6, {7, 1} -> 7, {7, 2} -> 7, {7, 3} -> 
+                 7, {8, 1} -> 8, {8, 2} -> 8, {8, 3} -> 8, {9, 1} -> 
+                 9, {9, 2} -> 9, {9, 3} -> 9|>], 
+               Join[{
+                 ProtoGeometry`ProtoConnection[{
+                   UndirectedEdge[{1, 1}, {2, 3}], 
+                   UndirectedEdge[{1, 2}, {2, 2}], 
+                   UndirectedEdge[{1, 3}, {2, 1}], 
+                   UndirectedEdge[{1, 1}, {4, 1}], 
+                   UndirectedEdge[{1, 2}, {4, 3}], 
+                   UndirectedEdge[{1, 3}, {4, 2}], 
+                   UndirectedEdge[{2, 1}, {3, 3}], 
+                   UndirectedEdge[{2, 2}, {3, 1}], 
+                   UndirectedEdge[{2, 3}, {3, 2}], 
+                   UndirectedEdge[{2, 1}, {5, 3}], 
+                   UndirectedEdge[{2, 2}, {5, 1}], 
+                   UndirectedEdge[{2, 3}, {5, 2}], 
+                   UndirectedEdge[{3, 1}, {6, 3}], 
+                   UndirectedEdge[{3, 2}, {6, 2}], 
+                   UndirectedEdge[{3, 3}, {6, 1}], 
+                   UndirectedEdge[{4, 1}, {5, 3}], 
+                   UndirectedEdge[{4, 2}, {5, 2}], 
+                   UndirectedEdge[{4, 3}, {5, 1}], 
+                   UndirectedEdge[{4, 1}, {7, 2}], 
+                   UndirectedEdge[{4, 2}, {7, 1}], 
+                   UndirectedEdge[{4, 3}, {7, 3}], 
+                   UndirectedEdge[{5, 1}, {6, 3}], 
+                   UndirectedEdge[{5, 2}, {6, 1}], 
+                   UndirectedEdge[{5, 3}, {6, 2}], 
+                   UndirectedEdge[{5, 1}, {8, 2}], 
+                   UndirectedEdge[{5, 2}, {8, 3}], 
+                   UndirectedEdge[{5, 3}, {8, 1}], 
+                   UndirectedEdge[{6, 1}, {9, 2}], 
+                   UndirectedEdge[{6, 2}, {9, 3}], 
+                   UndirectedEdge[{6, 3}, {9, 1}], 
+                   UndirectedEdge[{7, 1}, {8, 2}], 
+                   UndirectedEdge[{7, 2}, {8, 1}], 
+                   UndirectedEdge[{7, 3}, {8, 3}], 
+                   UndirectedEdge[{8, 1}, {9, 1}], 
+                   UndirectedEdge[{8, 2}, {9, 3}], 
+                   UndirectedEdge[{8, 3}, {9, 2}]}]}, 
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`overlays$], Method -> "HighlightFiber", 
+               "BaseVertexCoordinates" -> <|
+                1 -> {0.014412001751776593`, 1.993009029669945}, 
+                 2 -> {0., 1.0035030037213555`}, 
+                 3 -> {0.048554330341724405`, 0.015403804944799981`}, 
+                 4 -> {1.0022758325929528`, 2.0425580302905724`}, 
+                 5 -> {1.0200335646958325`, 1.021405976212242}, 
+                 6 -> {1.0381119063911635`, 0.}, 
+                 7 -> {1.9915966224275157`, 2.0275452619852503`}, 
+                 8 -> {2.0403580131929306`, 1.0399689124132265`}, 
+                 9 -> {2.026544790527366, 0.05057105978008336}|>, 
+               VertexCoordinates -> CompressedData["
+1:eJxTTMoPSmViYGCQBmIQXWiccXqrwWX70idHt0Y7/LVnuNWjyNXSaz9h9eHC
+DVOYHC6m+muWRlzcD5NfeCa6aqrLJXtPne8P1l17Zc8ABRc5bOfFhHyFye+H
+yVsaT5WUTLhq73xaJsRX/vD+Ayanf8rcWWHPn/qdJ0/kmr3QGZdtykHn9sPk
+Qx7sP1A+64t9dmjkLH/uf/Y6bzWSgjg/2HOn8KZo/WJy4PiizB714RlcXoxx
+lajJ4y/2h6OVlCIyX9u/4xXezhf0wb5vwSW7jXO/2veY/thwqfE5XP5+f/9M
+B92v9qcNI8/zShzdv33ODyvpOR+g/Kv2csGHd7wWfQGXd13L8zTGnMmhmoN7
+8sWzf+2T0puyp9z9bz/ZNi0h+zaTg1XJa558n9/2MHmJa4ovLGczORQbzM/L
+ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
+7t2/t7dSNtaMweFqdaDpnJAb9kEaMXem3P5tD5MHAJF7yV4=
+                "]]}, {
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`shapes$ = Replace[
+               ReplaceAll[VertexShapeFunction, 
+                Options[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$, VertexShapeFunction]], {
+               Pattern[
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`rules, 
+                  Blank[List]] :> <|
+                  Cases[
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`rules, 
+                   Blank[Rule]]|>, Blank[] -> <||>}], 
+             ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`defaultShape$ = Replace[
+               OptionValue[
+               ProtoGeometry`ProtoFiberedGraphViewer, {},
+                VertexShapeFunction], {
+               Pattern[
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, 
+                  Blank[Function]] :> 
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, 
+                Pattern[
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, 
+                  Except[
+                   Alternatives[Automatic, None, Inherited], 
+                   Blank[Symbol]]] :> 
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, Blank[] :> If[Length[
+                    First[CompressedData["
+1:eJxTTMoPSmViYGCQBmIQXWiccXqrwWX70idHt0Y7/LVnuNWjyNXSaz9h9eHC
+DVOYHC6m+muWRlzcD5NfeCa6aqrLJXtPne8P1l17Zc8ABRc5bOfFhHyFye+H
+yVsaT5WUTLhq73xaJsRX/vD+Ayanf8rcWWHPn/qdJ0/kmr3QGZdtykHn9sPk
+Qx7sP1A+64t9dmjkLH/uf/Y6bzWSgjg/2HOn8KZo/WJy4PiizB714RlcXoxx
+lajJ4y/2h6OVlCIyX9u/4xXezhf0wb5vwSW7jXO/2veY/thwqfE5XP5+f/9M
+B92v9qcNI8/zShzdv33ODyvpOR+g/Kv2csGHd7wWfQGXd13L8zTGnMmhmoN7
+8sWzf+2T0puyp9z9bz/ZNi0h+zaTg1XJa558n9/2MHmJa4ovLGczORQbzM/L
+ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
+7t2/t7dSNtaMweFqdaDpnJAb9kEaMXem3P5tD5MHAJF7yV4=
+                    "], {0, 0}]] === 3, Sphere[#, 
+                   Max[
+                    Flatten[{#3}]]]& , Disk[#, #3]& ]}]}, 
+            Graph[
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$, VertexShapeFunction -> Map[
+               Function[
+               ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex$, 
+                
+                With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`shape = 
+                  Lookup[ProtoGeometry`\
+ProtoFiberedGraphViewer`PackagePrivate`shapes$,
+                    Key[
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex$], 
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`defaultShape$], 
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex = 
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex$}, 
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex -> (Annotation[
+                   
+                   ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`shape[
+                    SlotSequence[1]], {
+                   "TotalVertex", 
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex}, "Mouse"]& )]], 
+               VertexList[
+               ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$]]]], StandardForm], 
+          TrackedSymbols :> {
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$}], 
+         EventHandlerTag[{
+          "MouseMoved" :> 
+           With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$ = MouseAnnotation[]}, 
+             If[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$, {"TotalVertex", 
+                Blank[]}], 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {"Vertex", 
+                
+                Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
+                  2, {2, 2} -> 2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 
+                  3, {3, 3} -> 3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 
+                  4, {5, 1} -> 5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 
+                  6, {6, 2} -> 6, {6, 3} -> 6, {7, 1} -> 7, {7, 2} -> 
+                  7, {7, 3} -> 7, {8, 1} -> 8, {8, 2} -> 8, {8, 3} -> 
+                  8, {9, 1} -> 9, {9, 2} -> 9, {9, 3} -> 9|>, 
+                 Key[
+                  Last[
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$]]]}]], 
+           "MouseExited" :> (
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
+           "Preemptive", PassEventsUp -> True}]], 
+        TemplateBox[{20}, "Spacer1"], 
+        TagBox[
+         DynamicBox[
+          ToBoxes[
+           Graph[
+            
+            Graph[{1, 2, 3, 4, 5, 6, 7, 8, 9}, {
+             Null, {{1, 2}, {1, 4}, {2, 3}, {2, 5}, {3, 6}, {4, 5}, {4, 7}, {
+              5, 6}, {5, 8}, {6, 9}, {7, 8}, {8, 9}}}], VertexCoordinates -> 
+            Normal[<|1 -> {0.014412001751776593`, 1.993009029669945}, 
+               2 -> {0., 1.0035030037213555`}, 
+               3 -> {0.048554330341724405`, 0.015403804944799981`}, 
+               4 -> {1.0022758325929528`, 2.0425580302905724`}, 
+               5 -> {1.0200335646958325`, 1.021405976212242}, 
+               6 -> {1.0381119063911635`, 0.}, 
+               7 -> {1.9915966224275157`, 2.0275452619852503`}, 
+               8 -> {2.0403580131929306`, 1.0399689124132265`}, 
+               9 -> {2.026544790527366, 0.05057105978008336}|>], VertexStyle -> 
+            If[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$, {"Vertex", 
+                Blank[]}], {
+              Last[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] -> StandardYellow}, {}], EdgeStyle -> If[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$, {"Edge", 
+                Blank[]}], {
+              Last[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] -> StandardPurple}, {}], 
+            VertexShapeFunction -> (Annotation[
+              Disk[#, #3], {"BaseVertex", #2}, "Mouse"]& ), 
+            EdgeShapeFunction -> (Annotation[
+              Line[#], {"BaseEdge", #2}, "Mouse"]& ), 
+            Apply[Sequence, 
+             FilterRules[
+              Flatten[{}], {
+              ImageSize, Background, BaseStyle, LabelStyle, VertexLabels, 
+               EdgeLabels, PlotLabel}]]], StandardForm], 
+          TrackedSymbols :> {
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$}], 
+         EventHandlerTag[{
+          "MouseMoved" :> 
+           With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$ = MouseAnnotation[]}, 
+             Which[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$, {"BaseVertex", 
+                Blank[]}], 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {"Vertex", 
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$]}, 
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$, {"BaseEdge", 
+                Blank[]}], 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {"Edge", 
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$]}, True, 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {}]], 
+           "MouseExited" :> (
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
+           "Preemptive", PassEventsUp -> True}]]},
+       "RowDefault"]},
+     {
+      DynamicBox[ToBoxes[
+        Which[
+        ProtoGeometry`ProtoFiberedGraphViewer`PackagePrivate`\
+hovered$$ === {}, 
+         "Hover a vertex to inspect its fiber, or a base edge to inspect \
+section and connection edges.", 
+         First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Vertex", 
+         Row[{"Fiber over ", 
+           Last[
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]}], True, 
+         Row[{"Lifts over ", 
+           Last[
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]}]], StandardForm],
+       TrackedSymbols:>{
+        ProtoGeometry`ProtoFiberedGraphViewer`PackagePrivate`\
+hovered$$}]}
+    },
+    DefaultBaseStyle->"Column",
+    GridBoxAlignment->{"Columns" -> {{Left}}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+   "Column"],
+  DynamicModuleValues:>{}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"dbed3336-1e48-4918-a845-207f77c87dfe"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell["\<\
+A continuous section and a connection over the hexagon, with the fibers drawn \
+upright:\
+\>", "ExampleText",ExpressionUUID->"d567a447-312e-42f4-9067-35506cce554d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"fib", " ", "=", " ", 
+     RowBox[{"RandomProtoFiberedGraph", "[",
+      RowBox[{
+       RowBox[{"CycleGraph", "[", "6", "]"}], ",", " ", 
+       RowBox[{"\"\<VerticalVertexCount\>\"", " ", "->", " ", 
+        RowBox[{"{", "3", "}"}]}], ",", " ", 
+       RowBox[{"Properties", " ", "->", " ", 
+        RowBox[{"{", "\"\<Fibration\>\"", "}"}]}], ",", "\n", "    ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "3"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"section", " ", "=", " ", 
+     RowBox[{"RandomProtoSection", "[",
+      RowBox[{"fib", ",", " ", 
+       RowBox[{"Properties", " ", "->", " ", 
+        RowBox[{"{", "\"\<Continuous\>\"", "}"}]}], ",", " ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"conn", " ", "=", " ", 
+     RowBox[{"RandomProtoConnection", "[",
+      RowBox[{"fib", ",", " ", 
+       RowBox[{"RandomSeeding", " ", "->", " ", "1"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"ProtoFiberedGraphViewer", "[",
+    RowBox[{"fib", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"section", ",", " ", "conn"}], "}"}], ",", " ", 
+     RowBox[{"Method", " ", "->", " ", "\"\<3DFiber\>\""}]}], "]"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"7b35a9a5-11be-409f-9115-e461d3a096d9"],
+
+Cell[BoxData[
+ DynamicModuleBox[{
+  ProtoGeometry`ProtoFiberedGraphViewer`PackagePrivate`\
+hovered$$ = {}}, 
+  TagBox[GridBox[{
+     {
+      TemplateBox[{
+        TagBox[
+         DynamicBox[
+          ToBoxes[
+           
+           With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`selectedVertices$ = 
+             Which[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ === {}, {}, 
+               First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Vertex", {
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]}, True, 
+               Apply[List, 
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]]]}, {
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`overlays$ = 
+             If[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ === {}, {}, 
+               Join[
+                If[
+                First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Vertex", {
+                  Style[
+                   ProtoGeometry`ProtoFiber[
+                    ProtoGeometry`ProtoFiberedGraph[
+                    
+                    Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3,
+                     1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 
+                    2}, {5, 3}, {6, 1}, {6, 2}, {6, 3}}, {
+                    Null, {{2, 5}, {1, 4}, {3, 5}, {1, 5}, {1, 6}, {2, 6}, {1,
+                     17}, {3, 18}, {1, 16}, {2, 16}, {4, 8}, {6, 8}, {5, 9}, {
+                    6, 7}, {7, 10}, {9, 11}, {9, 10}, {7, 12}, {8, 12}, {8, 
+                    10}, {8, 11}, {9, 12}, {7, 11}, {12, 13}, {11, 15}, {10, 
+                    14}, {13, 18}, {15, 18}, {13, 17}, {14, 16}, {14, 17}, {
+                    15, 16}, {14, 18}, {13, 16}}}, {
+                    GraphLayout -> {"Dimension" -> 3}, 
+                    VertexCoordinates -> CompressedData["
+1:eJxTTMoPSmViYGAQAmJmIFY0nuC6vPLRfu3jhTLHC+/Y//oPAvft1/pEvKja
+9nr/K4u+x0AEFX9vLwNW/wlDvTRY/JJ9P0i1xTu4OFfXPB/LylU2INUyxz/C
+zRGFqN+Prh5izid7ATTzV0HcY38HzT1yEPdjqIe6074GbO/D/Wj+sg8AG3Nj
+P8wcaDhgqJeH+ssSrP4DXPzfC6vismm7bWTB9r6BmyMI9Re6ehloOOegmb8C
+Gs4GaO6RgoYzunoArw4WYw==
+                    "], 
+                    VertexStyle -> {{4, 2} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {4, 1} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {1, 1} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {1, 2} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {3, 2} -> 
+                    RGBColor[1., 0.82352935, 0.55], {2, 2} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {6, 2} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {5, 3} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {2, 
+                    1} -> RGBColor[0.63647065, 0.72470575, 0.91352935], {6, 
+                    1} -> RGBColor[0.55, 0.81470575, 0.8676469], {2, 3} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {6, 3} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {5, 2} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {3, 
+                    1} -> RGBColor[1., 0.82352935, 0.55], {3, 3} -> 
+                    RGBColor[1., 0.82352935, 0.55], {4, 3} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {1, 3} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {5, 1} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001]}}], <|{
+                    1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 2, {2, 2} -> 
+                    2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 3, {3, 3} -> 
+                    3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 4, {5, 1} -> 
+                    5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 6, {6, 2} -> 
+                    6, {6, 3} -> 6|>], 
+                    Last[
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]], StandardYellow, 
+                   Opacity[0.7]]}, {}], 
+                Map[Style[
+                  ProtoGeometry`ProtoSection[
+                   
+                   KeyTake[#, 
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`selectedVertices$]], StandardOrange, 
+                  AbsolutePointSize[10]]& , {<|
+                  1 -> {1, 2}, 2 -> {2, 2}, 3 -> {3, 3}, 4 -> {4, 2}, 
+                   5 -> {5, 3}, 6 -> {6, 1}|>}], 
+                If[
+                First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Edge", 
+                 Map[
+                  Function[
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`edges$, 
+                   Style[
+                    ProtoGeometry`ProtoConnection[
+                    Select[
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`edges$, Sort[
+                    
+                    Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
+                    2, {2, 2} -> 2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 
+                    3, {3, 3} -> 3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 
+                    4, {5, 1} -> 5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 
+                    6, {6, 2} -> 6, {6, 3} -> 6|>, 
+                    Map[Key, 
+                    Apply[List, #]]]] === 
+                    Sort[ProtoGeometry`\
+ProtoFiberedGraphViewer`PackagePrivate`selectedVertices$]& ]], StandardPurple,
+                    AbsoluteThickness[4]]], {{
+                    UndirectedEdge[{1, 1}, {2, 1}], 
+                    UndirectedEdge[{1, 2}, {2, 3}], 
+                    UndirectedEdge[{1, 3}, {2, 2}], 
+                    UndirectedEdge[{1, 1}, {6, 2}], 
+                    UndirectedEdge[{1, 2}, {6, 1}], 
+                    UndirectedEdge[{1, 3}, {6, 3}], 
+                    UndirectedEdge[{2, 1}, {3, 2}], 
+                    UndirectedEdge[{2, 2}, {3, 3}], 
+                    UndirectedEdge[{2, 3}, {3, 1}], 
+                    UndirectedEdge[{3, 1}, {4, 2}], 
+                    UndirectedEdge[{3, 2}, {4, 1}], 
+                    UndirectedEdge[{3, 3}, {4, 3}], 
+                    UndirectedEdge[{4, 1}, {5, 2}], 
+                    UndirectedEdge[{4, 2}, {5, 3}], 
+                    UndirectedEdge[{4, 3}, {5, 1}], 
+                    UndirectedEdge[{5, 1}, {6, 2}], 
+                    UndirectedEdge[{5, 2}, {6, 3}], 
+                    UndirectedEdge[{5, 3}, {6, 1}]}}], {}]]]}, {
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$ = 
+             ProtoGeometry`ProtoFiberedGraphHighlight[
+               ProtoGeometry`ProtoFiberedGraph[
+                
+                Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3, 
+                 1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 2}, {
+                 5, 3}, {6, 1}, {6, 2}, {6, 3}}, {
+                 Null, {{2, 5}, {1, 4}, {3, 5}, {1, 5}, {1, 6}, {2, 6}, {1, 
+                  17}, {3, 18}, {1, 16}, {2, 16}, {4, 8}, {6, 8}, {5, 9}, {6, 
+                  7}, {7, 10}, {9, 11}, {9, 10}, {7, 12}, {8, 12}, {8, 10}, {
+                  8, 11}, {9, 12}, {7, 11}, {12, 13}, {11, 15}, {10, 14}, {13,
+                   18}, {15, 18}, {13, 17}, {14, 16}, {14, 17}, {15, 16}, {14,
+                   18}, {13, 16}}}, {
+                 GraphLayout -> {"Dimension" -> 3}, 
+                  VertexCoordinates -> CompressedData["
+1:eJxTTMoPSmViYGAQAmJmIFY0nuC6vPLRfu3jhTLHC+/Y//oPAvft1/pEvKja
+9nr/K4u+x0AEFX9vLwNW/wlDvTRY/JJ9P0i1xTu4OFfXPB/LylU2INUyxz/C
+zRGFqN+Prh5izid7ATTzV0HcY38HzT1yEPdjqIe6074GbO/D/Wj+sg8AG3Nj
+P8wcaDhgqJeH+ssSrP4DXPzfC6vismm7bWTB9r6BmyMI9Re6ehloOOegmb8C
+Gs4GaO6RgoYzunoArw4WYw==
+                   "], 
+                  VertexStyle -> {{4, 2} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {4, 1} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {1, 1} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {1, 2} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {3, 2} -> 
+                    RGBColor[1., 0.82352935, 0.55], {2, 2} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {6, 2} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {5, 3} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {2, 
+                    1} -> RGBColor[0.63647065, 0.72470575, 0.91352935], {6, 
+                    1} -> RGBColor[0.55, 0.81470575, 0.8676469], {2, 3} -> 
+                    RGBColor[0.63647065, 0.72470575, 0.91352935], {6, 3} -> 
+                    RGBColor[0.55, 0.81470575, 0.8676469], {5, 2} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001], {3, 
+                    1} -> RGBColor[1., 0.82352935, 0.55], {3, 3} -> 
+                    RGBColor[1., 0.82352935, 0.55], {4, 3} -> 
+                    RGBColor[0.55, 0.8182351, 0.5994118], {1, 3} -> 
+                    RGBColor[0.9057646, 0.6405292, 0.55], {5, 1} -> 
+                    RGBColor[
+                    0.8053417, 0.6954265000000001, 0.8784239500000001]}}], <|{
+                  1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 2, {2, 2} -> 
+                 2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 3, {3, 3} -> 
+                 3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 4, {5, 1} -> 
+                 5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 6, {6, 2} -> 
+                 6, {6, 3} -> 6|>], 
+               Join[{
+                 
+                 ProtoGeometry`ProtoSection[<|
+                  1 -> {1, 2}, 2 -> {2, 2}, 3 -> {3, 3}, 4 -> {4, 2}, 
+                   5 -> {5, 3}, 6 -> {6, 1}|>], 
+                 ProtoGeometry`ProtoConnection[{
+                   UndirectedEdge[{1, 1}, {2, 1}], 
+                   UndirectedEdge[{1, 2}, {2, 3}], 
+                   UndirectedEdge[{1, 3}, {2, 2}], 
+                   UndirectedEdge[{1, 1}, {6, 2}], 
+                   UndirectedEdge[{1, 2}, {6, 1}], 
+                   UndirectedEdge[{1, 3}, {6, 3}], 
+                   UndirectedEdge[{2, 1}, {3, 2}], 
+                   UndirectedEdge[{2, 2}, {3, 3}], 
+                   UndirectedEdge[{2, 3}, {3, 1}], 
+                   UndirectedEdge[{3, 1}, {4, 2}], 
+                   UndirectedEdge[{3, 2}, {4, 1}], 
+                   UndirectedEdge[{3, 3}, {4, 3}], 
+                   UndirectedEdge[{4, 1}, {5, 2}], 
+                   UndirectedEdge[{4, 2}, {5, 3}], 
+                   UndirectedEdge[{4, 3}, {5, 1}], 
+                   UndirectedEdge[{5, 1}, {6, 2}], 
+                   UndirectedEdge[{5, 2}, {6, 3}], 
+                   UndirectedEdge[{5, 3}, {6, 1}]}]}, 
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`overlays$], Method -> "HighlightFiber", 
+               "BaseVertexCoordinates" -> <|
+                1 -> {-0.8660254037844389, 0.5000000000000008}, 
+                 2 -> {1.8369701987210297`*^-16, 1.}, 
+                 3 -> {0.8660254037844386, 0.4999999999999993}, 
+                 4 -> {0.8660254037844389, -0.5000000000000012}, 
+                 5 -> {3.8285686989269494`*^-16, -1.}, 
+                 6 -> {-0.8660254037844384, -0.4999999999999994}|>, 
+               VertexCoordinates -> CompressedData["
+1:eJxTTMoPSmViYGAQAmJmIFY0nuC6vPLRfu3jhTLHC+/Y//oPAvft1/pEvKja
+9nr/K4u+x0AEFX9vLwNW/wlDvTRY/JJ9P0i1xTu4OFfXPB/LylU2INUyxz/C
+zRGFqN+Prh5izid7ATTzV0HcY38HzT1yEPdjqIe6074GbO/D/Wj+sg8AG3Nj
+P8wcaDhgqJeH+ssSrP4DXPzfC6vismm7bWTB9r6BmyMI9Re6ehloOOegmb8C
+Gs4GaO6RgoYzunoArw4WYw==
+                "], Method -> "3DFiber"]}, {
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`shapes$ = Replace[
+               ReplaceAll[VertexShapeFunction, 
+                Options[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$, VertexShapeFunction]], {
+               Pattern[
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`rules, 
+                  Blank[List]] :> <|
+                  Cases[
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`rules, 
+                   Blank[Rule]]|>, Blank[] -> <||>}], 
+             ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`defaultShape$ = Replace[
+               OptionValue[
+               ProtoGeometry`ProtoFiberedGraphViewer, {
+                Method -> "3DFiber"}, VertexShapeFunction], {
+               Pattern[
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, 
+                  Blank[Function]] :> 
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, 
+                Pattern[
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, 
+                  Except[
+                   Alternatives[Automatic, None, Inherited], 
+                   Blank[Symbol]]] :> 
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`function, Blank[] :> If[Length[
+                    First[CompressedData["
+1:eJxTTMoPSmViYGAQAmJmIFY0nuC6vPLRfu3jhTLHC+/Y//oPAvft1/pEvKja
+9nr/K4u+x0AEFX9vLwNW/wlDvTRY/JJ9P0i1xTu4OFfXPB/LylU2INUyxz/C
+zRGFqN+Prh5izid7ATTzV0HcY38HzT1yEPdjqIe6074GbO/D/Wj+sg8AG3Nj
+P8wcaDhgqJeH+ssSrP4DXPzfC6vismm7bWTB9r6BmyMI9Re6ehloOOegmb8C
+Gs4GaO6RgoYzunoArw4WYw==
+                    "], {0, 0}]] === 3, Sphere[#, 
+                   Max[
+                    Flatten[{#3}]]]& , Disk[#, #3]& ]}]}, 
+            Graph[
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$, VertexShapeFunction -> Map[
+               Function[
+               ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex$, 
+                
+                With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`shape = 
+                  Lookup[ProtoGeometry`\
+ProtoFiberedGraphViewer`PackagePrivate`shapes$,
+                    Key[
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex$], 
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`defaultShape$], 
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex = 
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex$}, 
+                 ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex -> (Annotation[
+                   
+                   ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`shape[
+                    SlotSequence[1]], {
+                   "TotalVertex", 
+                    ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`vertex}, "Mouse"]& )]], 
+               VertexList[
+               ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`highlighted$]]]], StandardForm], 
+          TrackedSymbols :> {
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$}], 
+         EventHandlerTag[{
+          "MouseMoved" :> 
+           With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$ = MouseAnnotation[]}, 
+             If[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$, {"TotalVertex", 
+                Blank[]}], 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {"Vertex", 
+                
+                Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
+                  2, {2, 2} -> 2, {2, 3} -> 2, {3, 1} -> 3, {3, 2} -> 
+                  3, {3, 3} -> 3, {4, 1} -> 4, {4, 2} -> 4, {4, 3} -> 
+                  4, {5, 1} -> 5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 
+                  6, {6, 2} -> 6, {6, 3} -> 6|>, 
+                 Key[
+                  Last[
+                  ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$]]]}]], 
+           "MouseExited" :> (
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
+           "Preemptive", PassEventsUp -> True}]], 
+        TemplateBox[{20}, "Spacer1"], 
+        TagBox[
+         DynamicBox[
+          ToBoxes[
+           Graph[
+            
+            Graph[{1, 2, 3, 4, 5, 6}, {
+             Null, {{1, 2}, {1, 6}, {2, 3}, {3, 4}, {4, 5}, {5, 6}}}], 
+            VertexCoordinates -> 
+            Normal[<|1 -> {-0.8660254037844389, 0.5000000000000008}, 
+               2 -> {1.8369701987210297`*^-16, 1.}, 
+               3 -> {0.8660254037844386, 0.4999999999999993}, 
+               4 -> {0.8660254037844389, -0.5000000000000012}, 
+               5 -> {3.8285686989269494`*^-16, -1.}, 
+               6 -> {-0.8660254037844384, -0.4999999999999994}|>], 
+            VertexStyle -> If[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$, {"Vertex", 
+                Blank[]}], {
+              Last[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] -> StandardYellow}, {}], EdgeStyle -> If[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$, {"Edge", 
+                Blank[]}], {
+              Last[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] -> StandardPurple}, {}], 
+            VertexShapeFunction -> (Annotation[
+              Disk[#, #3], {"BaseVertex", #2}, "Mouse"]& ), 
+            EdgeShapeFunction -> (Annotation[
+              Line[#], {"BaseEdge", #2}, "Mouse"]& ), 
+            Apply[Sequence, 
+             FilterRules[
+              Flatten[{Method -> "3DFiber"}], {
+              ImageSize, Background, BaseStyle, LabelStyle, VertexLabels, 
+               EdgeLabels, PlotLabel}]]], StandardForm], 
+          TrackedSymbols :> {
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$}], 
+         EventHandlerTag[{
+          "MouseMoved" :> 
+           With[{ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$ = MouseAnnotation[]}, 
+             Which[
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$, {"BaseVertex", 
+                Blank[]}], 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {"Vertex", 
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$]}, 
+              MatchQ[
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$, {"BaseEdge", 
+                Blank[]}], 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {"Edge", 
+                Last[
+                ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`annotation$]}, True, 
+              ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {}]], 
+           "MouseExited" :> (
+            ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
+           "Preemptive", PassEventsUp -> True}]]},
+       "RowDefault"]},
+     {
+      DynamicBox[ToBoxes[
+        Which[
+        ProtoGeometry`ProtoFiberedGraphViewer`PackagePrivate`\
+hovered$$ === {}, 
+         "Hover a vertex to inspect its fiber, or a base edge to inspect \
+section and connection edges.", 
+         First[ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$] === "Vertex", 
+         Row[{"Fiber over ", 
+           Last[
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]}], True, 
+         Row[{"Lifts over ", 
+           Last[
+           ProtoGeometry`ProtoFiberedGraphViewer`\
+PackagePrivate`hovered$$]}]], StandardForm],
+       TrackedSymbols:>{
+        ProtoGeometry`ProtoFiberedGraphViewer`PackagePrivate`\
+hovered$$}]}
+    },
+    DefaultBaseStyle->"Column",
+    GridBoxAlignment->{"Columns" -> {{Left}}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+   "Column"],
+  DynamicModuleValues:>{}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"53ff9a2b-c13b-4037-a82c-c6c24a0baf4d"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["ProtoGeometry", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["ProtoGeometry`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["ProtoGeometry/ref/ProtoFiberedGraphViewer", \
+"Categorization",
+ CellLabel->"URI",ExpressionUUID->"80ed88a3-4eeb-4a05-a883-5245e026e772"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "ProtoFiberedGraphViewer", "context" ->
+    "ProtoGeometry`",
+    "keywords" -> {
+     "fibered graph", "viewer", "hover", "fiber", "section", "connection", 
+      "lift"}, "summary" -> "", "paclet" -> "ProtoGeometry",
+    "uri" -> "ProtoGeometry/ref/ProtoFiberedGraphViewer",
+    "type" -> "Symbol", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
