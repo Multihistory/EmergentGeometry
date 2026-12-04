@@ -11,7 +11,7 @@ VerificationTest[
         Table[ With[ { r = Max[ GraphDistance[ g, c, # ] & /@ s ] },
             Select[ VertexList @ g, GraphDistance[ g, c, # ] <= r & ] ], { c, VertexList @ g } ] ] ],
   True,
-  TestID -> "InfraBallHull-equals-intersection-of-enclosing-balls"
+  TestID -> "ArcheBallHull-equals-intersection-of-enclosing-balls"
 ]
 
 VerificationTest[
@@ -24,7 +24,7 @@ VerificationTest[
             SubsetQ[ #, s ] & ] ],
       { r, 0, 3 } ] ],
   { True, True, True, True },
-  TestID -> "InfraBallHull-radius-equals-intersection-of-small-balls"
+  TestID -> "ArcheBallHull-radius-equals-intersection-of-small-balls"
 ]
 
 VerificationTest[
@@ -32,7 +32,7 @@ VerificationTest[
     ArcheMeasurement[ g, ArcheBallHull[ { 1, 6, 22 } ], "VertexDensity" ] ===
       ArcheMeasurement[ g, ArcheBallHull[ { 1, 6, 22 }, Infinity ], "VertexDensity" ] ],
   True,
-  TestID -> "InfraBallHull-omitted-radius-is-infinity"
+  TestID -> "ArcheBallHull-omitted-radius-is-infinity"
 ]
 
 (* the radius grammar of ArcheBall: r the balls of radius at most r, {r} exactly r, {r, s} between r and s *)
@@ -46,7 +46,7 @@ VerificationTest[
     { Table[ Keys @ ArcheMeasurement[ g, ArcheBallHull[ s, { r } ], "VertexDensity" ] === hull @ { r, r }, { r, 0, 3 } ],
       Table[ Keys @ ArcheMeasurement[ g, ArcheBallHull[ s, { r, t } ], "VertexDensity" ] === hull @ { r, t }, { r, 0, 3 }, { t, r, 3 } ] } ],
   { { True, True, True, True }, { { True, True, True, True }, { True, True, True }, { True, True }, { True } } },
-  TestID -> "InfraBallHull-exact-and-band-equal-intersection-of-balls"
+  TestID -> "ArcheBallHull-exact-and-band-equal-intersection-of-balls"
 ]
 
 VerificationTest[
@@ -57,7 +57,7 @@ VerificationTest[
           ArcheMeasurement[ g, ArcheBallHull[ s, { r, r } ], "VertexDensity" ] ],
       { r, 0, 9 } ] ],
   True,
-  TestID -> "InfraBallHull-radius-forms-are-bands"
+  TestID -> "ArcheBallHull-radius-forms-are-bands"
 ]
 
 (* where the readings differ: on the 7x7 grid the two points 2 and 6 of the bottom row at distance 4 have the half-diamond, the ball of radius 2
@@ -73,14 +73,14 @@ VerificationTest[
       Length @ ArcheMeasurement[ g, ArcheBallHull[ { 2, 6 }, # ], "VertexDensity" ] & /@ Range[ 0, 12 ],
       Length @ ArcheMeasurement[ g, ArcheBallHull[ { 2, 6 }, { # } ], "VertexDensity" ] & /@ Range[ 0, 12 ] } ],
   { True, True, { 49, 49, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9 }, { 49, 49, 9, 9, 9, 9, 14, 21, 28, 35, 41, 45, 49 } },
-  TestID -> "InfraBallHull-square-grid-exact-radius-grows"
+  TestID -> "ArcheBallHull-square-grid-exact-radius-grows"
 ]
 
 VerificationTest[
   With[ { g = CycleGraph[ 8 ] },
     Keys @ ArcheMeasurement[ g, ArcheBallHull[ { 1 }, # ], "VertexDensity" ] & /@ { 4, { 4 }, { 0, 4 }, { 1, 4 }, { 4, 6 } } ],
   { { 1 }, Range[ 8 ], { 1 }, { 1 }, Range[ 8 ] },
-  TestID -> "InfraBallHull-cycle-exact-radius-is-everything"
+  TestID -> "ArcheBallHull-cycle-exact-radius-is-everything"
 ]
 
 (* a ball of radius past the diameter of its component is the component, not the graph *)
@@ -88,7 +88,7 @@ VerificationTest[
 VerificationTest[
   Keys @ ArcheMeasurement[ Graph[ { 1 <-> 2, 2 <-> 3, 4 <-> 5 } ], ArcheBallHull[ { 1 }, # ], "VertexDensity" ] & /@ { { 1 }, { 5 }, { 2, 9 } },
   { { 1, 2 }, { 1, 2, 3 }, { 1, 2, 3 } },
-  TestID -> "InfraBallHull-exact-radius-stays-in-the-component"
+  TestID -> "ArcheBallHull-exact-radius-stays-in-the-component"
 ]
 
 (* a closure: the hull contains S and is its own hull; a set is ball-convex iff it is its own hull *)
@@ -98,7 +98,7 @@ VerificationTest[
     { h = Keys @ ArcheMeasurement[ g, ArcheBallHull[ s ], "VertexDensity" ] },
     { SubsetQ[ h, s ], Keys @ ArcheMeasurement[ g, ArcheBallHull[ h ], "VertexDensity" ] === h } ],
   { True, True },
-  TestID -> "InfraBallHull-extensive-idempotent"
+  TestID -> "ArcheBallHull-extensive-idempotent"
 ]
 
 VerificationTest[
@@ -107,13 +107,13 @@ VerificationTest[
     { Keys @ ArcheMeasurement[ g, ArcheBallHull[ { 13 } ], "VertexDensity" ],
       Keys @ ArcheMeasurement[ g, ArcheBallHull[ ball ], "VertexDensity" ] === ball } ],
   { { 13 }, True },
-  TestID -> "InfraBallHull-point-and-ball-are-their-own-hull"
+  TestID -> "ArcheBallHull-point-and-ball-are-their-own-hull"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ PathGraph @ Range[ 5 ], ArcheBallHull[ { 1, 5 } ], "VertexDensity" ],
   { 1, 2, 3, 4, 5 },
-  TestID -> "InfraBallHull-path-endpoints-fill"
+  TestID -> "ArcheBallHull-path-endpoints-fill"
 ]
 
 (* the radius filtration: fewer balls at a smaller radius, so the hull shrinks as r grows; below the least radius of a ball
@@ -123,7 +123,7 @@ VerificationTest[
   With[ { g = PathGraph @ Range[ 10 ] },
     Keys @ ArcheMeasurement[ g, ArcheBallHull[ { 3, 7 }, # ], "VertexDensity" ] & /@ { 0, 1, 2, 5, Infinity } ],
   { Range[ 10 ], Range[ 10 ], Range[ 3, 7 ], Range[ 3, 7 ], Range[ 3, 7 ] },
-  TestID -> "InfraBallHull-path-radius-below-half-distance-is-everything"
+  TestID -> "ArcheBallHull-path-radius-below-half-distance-is-everything"
 ]
 
 VerificationTest[
@@ -131,7 +131,7 @@ VerificationTest[
     { hulls = Keys @ ArcheMeasurement[ g, ArcheBallHull[ s, # ], "VertexDensity" ] & /@ Range[ 0, 10 ] },
     And @@ ( SubsetQ @@@ Partition[ hulls, 2, 1 ] ) && Last @ hulls === Keys @ ArcheMeasurement[ g, ArcheBallHull[ s ], "VertexDensity" ] ],
   True,
-  TestID -> "InfraBallHull-decreasing-in-the-radius"
+  TestID -> "ArcheBallHull-decreasing-in-the-radius"
 ]
 
 (* geometry: on the square grid the ball hull of two points of a row at distance 4 is the diamond, the ball of radius 2 at
@@ -146,7 +146,7 @@ VerificationTest[
         Keys @ ArcheMeasurement[ g, ArcheBall[ { 3, 3 }, 2 ], "VertexDensity" ],
       Length @ ArcheMeasurement[ g, ArcheBallHull[ { { 3, 1 }, { 3, 5 } }, 1 ], "VertexDensity" ] } ],
   { True, 49 },
-  TestID -> "InfraBallHull-square-grid-diamond"
+  TestID -> "ArcheBallHull-square-grid-diamond"
 ]
 
 VerificationTest[
@@ -157,7 +157,7 @@ VerificationTest[
       Keys @ ArcheMeasurement[ g, ArcheBallHull[ s, 3 ], "VertexDensity" ] === Sort @ Select[ VertexList @ g, Total[ # ] <= 3 & ],
       Keys @ ArcheMeasurement[ g, ArcheBallHull[ s ], "VertexDensity" ] === Sort @ Select[ VertexList @ g, Total[ # ] <= 3 & ] } ],
   { True, True, True, True },
-  TestID -> "InfraBallHull-triangular-lattice-radius-filtration"
+  TestID -> "ArcheBallHull-triangular-lattice-radius-filtration"
 ]
 
 (* S is read as ArcheTube reads its core: a vertex, a vertex list, a density, a subgraph, or a Euclidean head through its support *)
@@ -173,7 +173,7 @@ VerificationTest[
       Keys @ ArcheMeasurement[ g, ArcheBallHull[ 7 ], "VertexDensity" ],
       ArcheMeasurement[ g, ArcheBallHull[ { } ], "VertexDensity" ] } ],
   { True, True, { 7 }, <| |> },
-  TestID -> "InfraBallHull-seed-forms"
+  TestID -> "ArcheBallHull-seed-forms"
 ]
 
 (* the readings of a region head: one member, faithful, the induced edges, the two measures *)
@@ -190,13 +190,13 @@ VerificationTest[
       Keys @ ArcheMeasurement[ g, hull, All ] } ],
   { 1, True, True, True, True, True,
     { "Faithful", "Cardinality", "VertexDensity", "EdgeDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" } },
-  TestID -> "InfraBallHull-readings"
+  TestID -> "ArcheBallHull-readings"
 ]
 
 VerificationTest[
   GraphQ @ ArcheSubstrateHighlight[ GridGraph[ { 6, 4 } ], { ArcheBallHull[ { 1, 6, 22 }, 4 ], { 1, 6, 22 } } ],
   True,
-  TestID -> "InfraBallHull-highlight"
+  TestID -> "ArcheBallHull-highlight"
 ]
 
 EndTestSection[]

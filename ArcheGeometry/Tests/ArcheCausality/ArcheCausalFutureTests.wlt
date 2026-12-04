@@ -45,47 +45,47 @@ $randomPointsQ = { g, head } |-> With[ { support = Keys @ ArcheMeasurement[ g, h
   Length @ points == Min[ 3, Length @ support ] && DuplicateFreeQ @ points && SubsetQ[ support, points ] &&
     ArcheMeasurement[ g, head, "Cardinality" ] == 1 ];
 
-VerificationTest[ $upSetQ[ $twoSource ], True, TestID -> "InfraCausalFuture-TwoSource-up-set-containing-v" ]
+VerificationTest[ $upSetQ[ $twoSource ], True, TestID -> "ArcheCausalFuture-TwoSource-up-set-containing-v" ]
 
-VerificationTest[ $upSetQ[ $diamond ], True, TestID -> "InfraCausalFuture-Diamond-up-set-containing-v" ]
+VerificationTest[ $upSetQ[ $diamond ], True, TestID -> "ArcheCausalFuture-Diamond-up-set-containing-v" ]
 
-VerificationTest[ $upSetQ[ $cylinder ], True, TestID -> "InfraCausalFuture-Cylinder-up-set-containing-v" ]
+VerificationTest[ $upSetQ[ $cylinder ], True, TestID -> "ArcheCausalFuture-Cylinder-up-set-containing-v" ]
 
-VerificationTest[ $downSetQ[ $twoSource ], True, TestID -> "InfraCausalPast-TwoSource-down-set-containing-v" ]
+VerificationTest[ $downSetQ[ $twoSource ], True, TestID -> "ArcheCausalPast-TwoSource-down-set-containing-v" ]
 
-VerificationTest[ $downSetQ[ $diamond ], True, TestID -> "InfraCausalPast-Diamond-down-set-containing-v" ]
+VerificationTest[ $downSetQ[ $diamond ], True, TestID -> "ArcheCausalPast-Diamond-down-set-containing-v" ]
 
-VerificationTest[ $downSetQ[ $cylinder ], True, TestID -> "InfraCausalPast-Cylinder-down-set-containing-v" ]
+VerificationTest[ $downSetQ[ $cylinder ], True, TestID -> "ArcheCausalPast-Cylinder-down-set-containing-v" ]
 
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ VertexList @ g, v |-> ArcheCausalFutureQ[ g, Keys @ ArcheMeasurement[ g, ArcheCausalFuture[ v ], "VertexDensity" ] ] ] ],
   True,
-  TestID -> "InfraCausalFutureQ-All-accepts-sampled-futures"
+  TestID -> "ArcheCausalFutureQ-All-accepts-sampled-futures"
 ]
 
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ VertexList @ g, v |-> ArcheCausalPastQ[ g, Keys @ ArcheMeasurement[ g, ArcheCausalPast[ v ], "VertexDensity" ] ] ] ],
   True,
-  TestID -> "InfraCausalPastQ-All-accepts-sampled-pasts"
+  TestID -> "ArcheCausalPastQ-All-accepts-sampled-pasts"
 ]
 
-VerificationTest[ ArcheCausalFutureQ[ $twoSource, { 1, 2 } ], False, TestID -> "InfraCausalFutureQ-TwoSource-two-sources-rejected" ]
+VerificationTest[ ArcheCausalFutureQ[ $twoSource, { 1, 2 } ], False, TestID -> "ArcheCausalFutureQ-TwoSource-two-sources-rejected" ]
 
-VerificationTest[ ArcheCausalPastQ[ $twoSource, { 1, 2 } ], False, TestID -> "InfraCausalPastQ-TwoSource-two-sources-rejected" ]
+VerificationTest[ ArcheCausalPastQ[ $twoSource, { 1, 2 } ], False, TestID -> "ArcheCausalPastQ-TwoSource-two-sources-rejected" ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ $twoSource, ArcheCausalFuture[ { 1, 2 } ], "VertexDensity" ] === Union[ VertexOutComponent[ $twoSource, { 1 } ], VertexOutComponent[ $twoSource, { 2 } ] ],
   True,
-  TestID -> "InfraCausalFuture-TwoSource-set-anchor-is-union"
+  TestID -> "ArcheCausalFuture-TwoSource-set-anchor-is-union"
 ]
 
-VerificationTest[ $futureCutQ[ $twoSource ], True, TestID -> "InfraCausalFuture-TwoSource-proper-time-cut" ]
+VerificationTest[ $futureCutQ[ $twoSource ], True, TestID -> "ArcheCausalFuture-TwoSource-proper-time-cut" ]
 
-VerificationTest[ $futureCutQ[ $diamond ], True, TestID -> "InfraCausalFuture-Diamond-proper-time-cut" ]
+VerificationTest[ $futureCutQ[ $diamond ], True, TestID -> "ArcheCausalFuture-Diamond-proper-time-cut" ]
 
-VerificationTest[ $futureCutQ[ $cylinder ], True, TestID -> "InfraCausalFuture-Cylinder-proper-time-cut" ]
+VerificationTest[ $futureCutQ[ $cylinder ], True, TestID -> "ArcheCausalFuture-Cylinder-proper-time-cut" ]
 
-VerificationTest[ $pastCutQ[ $diamond ], True, TestID -> "InfraCausalPast-Diamond-proper-time-cut" ]
+VerificationTest[ $pastCutQ[ $diamond ], True, TestID -> "ArcheCausalPast-Diamond-proper-time-cut" ]
 
 VerificationTest[
   AllTrue[ VertexList @ $diamond, v |->
@@ -93,39 +93,39 @@ VerificationTest[
       AllTrue[ Keys @ ArcheMeasurement[ $diamond, ArcheCausalFuture[ v, t ], "VertexDensity" ],
         e |-> CausalHeight[ ArcheMeasurement[ $diamond, ArcheCausalFuture[ v ], "Subgraph" ] ][ e ] <= t ] ] ],
   True,
-  TestID -> "InfraCausalFuture-Diamond-cut-causal-height-bounded"
+  TestID -> "ArcheCausalFuture-Diamond-cut-causal-height-bounded"
 ]
 
 VerificationTest[
   AllTrue[ Tuples[ { Range[ 0, 3 ], Range[ 0, 3 ] } ], v |-> Length @ Keys @ ArcheMeasurement[ $diamond, ArcheCausalFuture[ v ], "VertexDensity" ] == ( 4 - First @ v ) ( 4 - Last @ v ) ],
   True,
-  TestID -> "InfraCausalFuture-Diamond-volume-is-rectangle"
+  TestID -> "ArcheCausalFuture-Diamond-volume-is-rectangle"
 ]
 
-VerificationTest[ $subgraphQ[ $twoSource ], True, TestID -> "InfraCausalFuture-TwoSource-subgraph-and-counting-measure" ]
+VerificationTest[ $subgraphQ[ $twoSource ], True, TestID -> "ArcheCausalFuture-TwoSource-subgraph-and-counting-measure" ]
 
-VerificationTest[ $subgraphQ[ $diamond ], True, TestID -> "InfraCausalFuture-Diamond-subgraph-and-counting-measure" ]
+VerificationTest[ $subgraphQ[ $diamond ], True, TestID -> "ArcheCausalFuture-Diamond-subgraph-and-counting-measure" ]
 
-VerificationTest[ $subgraphQ[ $cylinder ], True, TestID -> "InfraCausalFuture-Cylinder-subgraph-and-counting-measure" ]
+VerificationTest[ $subgraphQ[ $cylinder ], True, TestID -> "ArcheCausalFuture-Cylinder-subgraph-and-counting-measure" ]
 
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ VertexList @ g, v |->
     ArcheMemberQ[ g, ArcheCausalFuture[ v ], Reverse @ Keys @ ArcheMeasurement[ g, ArcheCausalFuture[ v ], "VertexDensity" ] ] &&
       ! ArcheMemberQ[ g, ArcheCausalFuture[ v ], Most @ Keys @ ArcheMeasurement[ g, ArcheCausalFuture[ v ], "VertexDensity" ] ] ] ],
   True,
-  TestID -> "InfraCausalFuture-All-member-is-the-support"
+  TestID -> "ArcheCausalFuture-All-member-is-the-support"
 ]
 
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ VertexList @ g, v |-> $randomPointsQ[ g, ArcheCausalFuture[ v ] ] ] ],
   True,
-  TestID -> "InfraCausalFuture-All-random-points-are-distinct-events-of-the-support"
+  TestID -> "ArcheCausalFuture-All-random-points-are-distinct-events-of-the-support"
 ]
 
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ VertexList @ g, v |-> $randomPointsQ[ g, ArcheCausalPast[ v ] ] ] ],
   True,
-  TestID -> "InfraCausalPast-All-random-points-are-distinct-events-of-the-support"
+  TestID -> "ArcheCausalPast-All-random-points-are-distinct-events-of-the-support"
 ]
 
 VerificationTest[
@@ -134,7 +134,7 @@ VerificationTest[
       reading[ "CountingMeasure" ] == Total @ reading[ "VertexDensity" ] &&
         Sort @ Keys @ reading[ "EdgeDensity" ] === Sort @ EdgeList @ reading[ "Subgraph" ] ] ],
   True,
-  TestID -> "InfraCausalFuture-Diamond-readings-agree"
+  TestID -> "ArcheCausalFuture-Diamond-readings-agree"
 ]
 
 EndTestSection[]

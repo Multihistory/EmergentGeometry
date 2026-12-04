@@ -3,7 +3,7 @@ BeginTestSection[ "ArcheSceneRandomSeeding" ]
 VerificationTest[
   RandomSeeding /. Options[ RandomArcheSceneInstance ],
   Automatic,
-  TestID -> "RandomInfraSceneInstance-standard-RandomSeeding-default"
+  TestID -> "RandomArcheSceneInstance-standard-RandomSeeding-default"
 ]
 
 VerificationTest[
@@ -12,7 +12,7 @@ VerificationTest[
       BlockRandom[ RandomArcheSceneInstance[ scene, graph, 3, RandomSeeding -> seed ], RandomSeeding -> 17 ] ===
         BlockRandom[ RandomArcheSceneInstance[ scene, graph, 3, RandomSeeding -> seed ], RandomSeeding -> 29 ] ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-explicit-integer-string-seeds-ignore-ambient-state"
+  TestID -> "RandomArcheSceneInstance-explicit-integer-string-seeds-ignore-ambient-state"
 ]
 
 VerificationTest[
@@ -22,7 +22,7 @@ VerificationTest[
       RandomArcheSceneInstance[ scene, graph, 3, RandomSeeding -> state ] &&
       Head @ RandomArcheSceneInstance[ scene, graph, RandomSeeding -> state ] === ArcheSceneInstance ],
   True,
-  TestID -> "RandomInfraSceneInstance-saved-RandomGeneratorState-reproducible"
+  TestID -> "RandomArcheSceneInstance-saved-RandomGeneratorState-reproducible"
 ]
 
 VerificationTest[
@@ -33,7 +33,7 @@ VerificationTest[
         RandomArcheSceneInstance[ scene, graph, 3, RandomSeeding -> seed ]; $RandomGeneratorState,
         RandomSeeding -> 17 ] === BlockRandom[ $RandomGeneratorState, RandomSeeding -> 17 ] ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-all-seeding-settings-preserve-outer-state"
+  TestID -> "RandomArcheSceneInstance-all-seeding-settings-preserve-outer-state"
 ]
 
 VerificationTest[
@@ -44,7 +44,7 @@ VerificationTest[
           first === RandomArcheSceneInstance[ scene, graph, 3, RandomSeeding -> $RandomGeneratorState ] ],
       RandomSeeding -> 41 ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-Inherited-is-a-restored-snapshot"
+  TestID -> "RandomArcheSceneInstance-Inherited-is-a-restored-snapshot"
 ]
 
 VerificationTest[
@@ -56,7 +56,7 @@ VerificationTest[
       RandomInteger[ 1000000, 7 ];
       RandomArcheSceneInstance[ scene, graph, 3, RandomSeeding -> $RandomGeneratorState ], RandomSeeding -> 41 ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-Inherited-uses-current-advanced-state"
+  TestID -> "RandomArcheSceneInstance-Inherited-uses-current-advanced-state"
 ]
 
 VerificationTest[
@@ -66,7 +66,7 @@ VerificationTest[
         ArcheSceneInstance[ RandomArcheSceneInstance[ scene, graph, "NextVertexFunction" -> Identity,
           RandomSeeding -> seed ], p ] === 1 ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-All-and-Identity-ignore-seeding"
+  TestID -> "RandomArcheSceneInstance-All-and-Identity-ignore-seeding"
 ]
 
 VerificationTest[
@@ -77,7 +77,7 @@ VerificationTest[
       Head[ First[ observed ] ] === ArcheSceneInstance &&
         Last[ observed ] === { BlockRandom[ Table[ RandomSample[ Range[ 5 ] ], 3 ], RandomSeeding -> 41 ] } ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-callbacks-share-one-stream-across-constructions"
+  TestID -> "RandomArcheSceneInstance-callbacks-share-one-stream-across-constructions"
 ]
 
 VerificationTest[
@@ -88,7 +88,7 @@ VerificationTest[
       Head[ First[ observed ] ] === ArcheSceneInstance &&
         Last[ observed ] === { BlockRandom[ Table[ RandomArchePoint[ graph, ArchePoint[], RandomSeeding -> None ], 3 ], RandomSeeding -> 41 ] } ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-nested-named-samplers-use-scene-stream"
+  TestID -> "RandomArcheSceneInstance-nested-named-samplers-use-scene-stream"
 ]
 
 VerificationTest[
@@ -99,7 +99,7 @@ VerificationTest[
         instances === RandomArcheSceneInstance[ scene, graph, All,
           "NextVertexFunction" -> ( RandomSample[ #, UpTo[ 2 ] ] & ), RandomSeeding -> 41 ] ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-stochastic-pruning-All-seed-reproducible"
+  TestID -> "RandomArcheSceneInstance-stochastic-pruning-All-seed-reproducible"
 ]
 
 VerificationTest[
@@ -108,7 +108,7 @@ VerificationTest[
         "NextVertexFunction" -> ( candidates |-> ( Sow[ "Visited" ]; candidates ) ), RandomSeeding -> 41 ] ] },
       observed === { { }, { } } ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-rejected-root-never-visits-stochastic-callback"
+  TestID -> "RandomArcheSceneInstance-rejected-root-never-visits-stochastic-callback"
 ]
 
 VerificationTest[
@@ -118,7 +118,7 @@ VerificationTest[
       BlockRandom[ RandomArcheSceneInstance[ scene, graph, RandomSeeding -> Inherited ]; $RandomGeneratorState,
         RandomSeeding -> 17 ] === BlockRandom[ $RandomGeneratorState, RandomSeeding -> 17 ] } ],
   { RandomArcheSceneInstance, True },
-  TestID -> "RandomInfraSceneInstance-unsupported-call-unevaluated-preserves-state"
+  TestID -> "RandomArcheSceneInstance-unsupported-call-unevaluated-preserves-state"
 ]
 
 VerificationTest[
@@ -130,7 +130,7 @@ VerificationTest[
       Length[ First[ observed ] ] === 3 &&
         Last[ observed ] === { { BlockRandom[ RandomInteger[ 1000000 ], RandomSeeding -> 41 ] } } ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-delayed-next-function-evaluated-once-in-scene-stream"
+  TestID -> "RandomArcheSceneInstance-delayed-next-function-evaluated-once-in-scene-stream"
 ]
 
 VerificationTest[
@@ -140,7 +140,7 @@ VerificationTest[
         "NextVertexFunction" :> ( RandomInteger[ 1000000 ]; Identity ), RandomSeeding -> 41 ]; $RandomGeneratorState,
       RandomSeeding -> 17 ] === BlockRandom[ $RandomGeneratorState, RandomSeeding -> 17 ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-delayed-next-function-preserves-outer-state"
+  TestID -> "RandomArcheSceneInstance-delayed-next-function-preserves-outer-state"
 ]
 
 EndTestSection[]

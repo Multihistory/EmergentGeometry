@@ -330,7 +330,7 @@ VerificationTest[
 	With[ { graph = PathGraph[ Range[ 7 ] ] },
 		RandomBallCover[ graph, 1, ArcheBall[ 4, 2 ], All ] === FindBallCover[ graph, 1, { 2, 3, 4, 5, 6 }, All ] ],
 	True,
-	TestID -> "RandomBallCover-direct-InfraBall-target"
+	TestID -> "RandomBallCover-direct-ArcheBall-target"
 ]
 
 VerificationTest[

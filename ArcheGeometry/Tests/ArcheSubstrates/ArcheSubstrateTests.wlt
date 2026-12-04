@@ -7,13 +7,13 @@ BeginTestSection["ArcheSubstrate"]
 VerificationTest[
     ArcheSubstrateStyle[],
     <|"Default" -> {"Default", "Small", "Medium", "Large"}, "Custom" -> {}|>,
-    TestID -> "InfraSubstrateStyle-association"
+    TestID -> "ArcheSubstrateStyle-association"
 ]
 
 VerificationTest[
     ArcheSubstrateStyle[All],
     {"Default", "Small", "Medium", "Large"},
-    TestID -> "InfraSubstrateStyle-names"
+    TestID -> "ArcheSubstrateStyle-names"
 ]
 
 (* a style is one dot: at a fixed image size the same style renders the same on-screen radius
@@ -31,7 +31,7 @@ VerificationTest[
       {radii = radius /@ {CycleGraph[6], GridGraph[{12, 12}], KaryTree[40], PetersenGraph[]}},
       Max[radii] / Min[radii] < 1.5],
     True,
-    TestID -> "InfraSubstrateStyle-one-dot-per-graph"
+    TestID -> "ArcheSubstrateStyle-one-dot-per-graph"
 ]
 
 (* ===================== ArcheSubstrate ===================== *)
@@ -43,7 +43,7 @@ VerificationTest[
        Head @ ArcheSubstrateCode["Plane", "Medium"], Head @ ArcheFiberedSubstrate["Plane", "Small"]},
       All],
     {ArcheSubstrate, ArcheSubstrate, ArcheSubstrateCode, ArcheFiberedSubstrate},
-    TestID -> "InfraSubstrate-unknown-name-unevaluated"
+    TestID -> "ArcheSubstrate-unknown-name-unevaluated"
 ]
 
 VerificationTest[
@@ -51,7 +51,7 @@ VerificationTest[
      ArcheSubstrateCode["Plane", "Medium"], ArcheFiberedSubstrate["Plane", "Small"]},
     {ArcheSubstrate["Plane", "Medium"], ArcheSubstrate["Plane"],
      ArcheSubstrateCode["Plane", "Medium"], ArcheFiberedSubstrate["Plane", "Small"]},
-    TestID -> "InfraSubstrate-unknown-name-no-message"
+    TestID -> "ArcheSubstrate-unknown-name-no-message"
 ]
 
 (* the wm substrates load SetReplace on first use, whose PackageScope`style$ warns ::shdw
@@ -59,7 +59,7 @@ VerificationTest[
 VerificationTest[
     Quiet[AllTrue[ArcheSubstrate[All], GraphQ @ ArcheSubstrate[#, "Small"] &], General::shdw],
     True,
-    TestID -> "InfraSubstrate-roster-still-graphs"
+    TestID -> "ArcheSubstrate-roster-still-graphs"
 ]
 
 (* the grid substrate is the grid with its rim contour removed: no edge joins two rim
@@ -72,7 +72,7 @@ VerificationTest[
        VertexCount @ int,
        IsomorphicGraphQ[int, BoundarylessGraph[GridGraph[{9, 9}]]]}],
     {True, True, 77, True},
-    TestID -> "InfraSubstrate-grid-exact"
+    TestID -> "ArcheSubstrate-grid-exact"
 ]
 
 (* the strip of a tiling patch deletes exactly the edges joining two degree-deficient
@@ -84,7 +84,7 @@ VerificationTest[
        Select[EdgeList @ int, SubsetQ[rim, List @@ #] &] === {},
        ConnectedGraphQ @ int}],
     {True, True, True},
-    TestID -> "InfraSubstrate-interior-tiling-strip"
+    TestID -> "ArcheSubstrate-interior-tiling-strip"
 ]
 
 (* a substrate is bare combinatorics by default; "KeepCoordinates" -> True draws the grid
@@ -93,14 +93,14 @@ VerificationTest[
     {Options[ArcheSubstrate["SquareGridGraph", {9, 9}], VertexCoordinates] === {VertexCoordinates -> Automatic},
      SubsetQ[Tuples[Range @ 9, {2}], Round /@ GraphEmbedding @ ArcheSubstrate["SquareGridGraph", {9, 9}, "KeepCoordinates" -> True]]},
     {True, True},
-    TestID -> "InfraSubstrate-bare-coordinates"
+    TestID -> "ArcheSubstrate-bare-coordinates"
 ]
 
 (* a boundaryless or intrinsic-boundary substrate keeps every vertex *)
 VerificationTest[
     {VertexCount @ ArcheSubstrate["BinaryTreeGraph", 63], VertexCount @ ArcheSubstrate["CompleteGraph", "Small"]},
     {63, 10},
-    TestID -> "InfraSubstrate-boundaryless-full"
+    TestID -> "ArcheSubstrate-boundaryless-full"
 ]
 
 (* the mesh patch is connected and pendant-free, and its kept coordinates lie in the unit square *)
@@ -109,7 +109,7 @@ VerificationTest[
       {ConnectedGraphQ @ g, Min @ VertexDegree @ g >= 2,
        AllTrue[GraphEmbedding @ g, 0 <= Min @ # && Max @ # <= 1 &]}],
     {True, True, True},
-    TestID -> "InfraSubstrate-plane-mesh"
+    TestID -> "ArcheSubstrate-plane-mesh"
 ]
 
 (* the square torus is the 4-regular Cayley graph of Z_m x Z_n *)
@@ -117,7 +117,7 @@ VerificationTest[
     With[{g = ArcheSubstrate["SquareTorusGraph", {8, 6}]},
       {VertexCount @ g, Union @ VertexDegree @ g, GraphDiameter @ g}],
     {48, {4}, 7},
-    TestID -> "InfraSubstrate-torus-square"
+    TestID -> "ArcheSubstrate-torus-square"
 ]
 
 (* diluted tree: branch 2 exactly at depths Ceiling[k^(1/alpha)], so the shell at depth r has 2^#{branch depths <= r} vertices *)
@@ -126,7 +126,7 @@ VerificationTest[
       {shells = Values @ KeySort @ Counts @ GraphDistance[g, {0, 1}]},
       shells === Table[2^Length @ Select[Union @ Select[Ceiling[Range[20]^2], LessEqualThan @ 20], LessEqualThan @ r], {r, 0, 20}]],
     True,
-    TestID -> "InfraSubstrate-diluted-growth"
+    TestID -> "ArcheSubstrate-diluted-growth"
 ]
 
 (* a registry universe is named by its wm number and its size is a generation count, so the size
@@ -135,7 +135,7 @@ VerificationTest[
     With[{named = ArcheSubstrate["wm6655", "Small"], raw = ArcheSubstrate["wm6655", 7]},
       {VertexList @ named === VertexList @ raw, EdgeList @ named === EdgeList @ raw, ConnectedGraphQ @ named}],
     {True, True, True},
-    TestID -> "InfraSubstrate-registry-universe"
+    TestID -> "ArcheSubstrate-registry-universe"
 ]
 
 (* every patch substrate is a connected graph at every named size *)
@@ -143,14 +143,14 @@ VerificationTest[
     AllTrue[{"SquareMeshGraph", "TriangularTilingGraph", "SquareTilingGraph", "HexagonalTilingGraph"},
       ConnectedGraphQ @ ArcheSubstrate[#, "Small"] &],
     True,
-    TestID -> "InfraSubstrate-patches-connected"
+    TestID -> "ArcheSubstrate-patches-connected"
 ]
 
 (* the interior of a tiling patch carries the valence the tiling prescribes *)
 VerificationTest[
     Max @ VertexDegree @ ArcheSubstrate[#, "Small"] & /@ {"TriangularTilingGraph", "SquareTilingGraph", "HexagonalTilingGraph"},
     {6, 4, 3},
-    TestID -> "InfraSubstrate-tiling-valence"
+    TestID -> "ArcheSubstrate-tiling-valence"
 ]
 
 (* the three named sizes are increasing *)
@@ -159,7 +159,7 @@ VerificationTest[
              "SquareTorusGraph", "BinaryTreeGraph", "SierpinskiTriangleGraph", "MengerCarpetGraph", "MengerSpongeGraph", "UniformLengthSphereGraph"},
       name |-> OrderedQ[VertexCount /@ Map[ArcheSubstrate[name, #] &, {"Small", "Medium", "Large"}]]],
     True,
-    TestID -> "InfraSubstrate-sizes-increase"
+    TestID -> "ArcheSubstrate-sizes-increase"
 ]
 
 (* the sphere mesh honours its size: the {"Area" -> m} + PrecisionGoal spec form is the one
@@ -170,7 +170,7 @@ VerificationTest[
       {VertexCount[small] < VertexCount[medium],
        Max[Abs[Norm /@ GraphEmbedding[small] - 1]] < 1.*^-6}],
     {True, True},
-    TestID -> "InfraSubstrate-sphere-mesh-sizes"
+    TestID -> "ArcheSubstrate-sphere-mesh-sizes"
 ]
 
 (* "Inflate" inflates any substrate: the base survives as the induced subgraph, two new vertices
@@ -187,7 +187,7 @@ VerificationTest[
        AllTrue[GraphEmbedding @ inf, VectorQ[#, NumericQ] &],
        EdgeList @ inf === EdgeList @ (SeedRandom[2]; ArcheSubstrate["CubicGridGraph", "Small", "Inflate" -> 2, "KeepCoordinates" -> True])}],
     {True, True, True, {3}, True, True},
-    TestID -> "InfraSubstrate-inflate-any-substrate"
+    TestID -> "ArcheSubstrate-inflate-any-substrate"
 ]
 
 (* "Inflate" -> k is InflateGraph[g, k], k a number or a {min, max} range, and "Inflate" -> {k, opts}
@@ -204,7 +204,7 @@ VerificationTest[
        EdgeCount @ apart - EdgeCount @ base === 3 VertexCount @ base,
        Cases[EdgeList @ apart, UndirectedEdge[InflatedVertex[a_, _], InflatedVertex[b_, _]] /; a =!= b] === {}}],
     {{2}, {1, 3}, {1, 3}, {1}, True, True},
-    TestID -> "InfraSubstrate-inflate-option-forms"
+    TestID -> "ArcheSubstrate-inflate-option-forms"
 ]
 
 (* the three named sizes draw three distinct dots, and inflating does not merge any two of
@@ -216,7 +216,7 @@ VerificationTest[
        DuplicateFreeQ[dot /@ {{"Small", "Inflate" -> 2}, {"Medium", "Inflate" -> 2}, {"Large", "Inflate" -> 2}}],
        dot[{"Small"}] === dot[{"Small", "Inflate" -> 2}]}],
     {True, True, True},
-    TestID -> "InfraSubstrate-sizes-keep-distinct-dots"
+    TestID -> "ArcheSubstrate-sizes-keep-distinct-dots"
 ]
 
 (* a random substrate is seeded from outside, like any other draw: the same SeedRandom recovers
@@ -228,7 +228,7 @@ VerificationTest[
       {draw[1] === draw[1], draw[1] =!= draw[77],
        SeedRandom[5]; ArcheSubstrate["UniformLengthSphereGraph", "Small"] =!= ArcheSubstrate["UniformLengthSphereGraph", "Small"]}],
     {True, True, True},
-    TestID -> "InfraSubstrate-seeded-from-outside"
+    TestID -> "ArcheSubstrate-seeded-from-outside"
 ]
 
 (* the emitted code is the code that runs, without the backdrop style: it is held, so seeding
@@ -251,7 +251,7 @@ VerificationTest[
        Cases[roster, s_Symbol /; StringEndsQ[SymbolName @ Unevaluated @ s, "$"], Infinity, Heads -> True],
        Cases[roster, HoldPattern[ReplaceAll[_, _]], Infinity]}],
     {True, {HoldForm}, {}, {}, {}},
-    TestID -> "InfraSubstrateCode-round-trips"
+    TestID -> "ArcheSubstrateCode-round-trips"
 ]
 
 (* the styles are named by size and the option list splices into any graph construction; the
@@ -264,7 +264,7 @@ VerificationTest[
      Sort[First /@ ArcheSubstrateStyle["Large"]],
      Options[Graph[GridGraph[{5, 5}], Sequence @@ ArcheSubstrateStyle["Small"]], EdgeStyle][[1, 2]] =!= Automatic},
     {True, True, {}, {EdgeStyle, VertexSize, VertexStyle}, True},
-    TestID -> "InfraSubstrateStyle-palette"
+    TestID -> "ArcheSubstrateStyle-palette"
 ]
 
 (* the roster is classified by what a substrate models; the flat list carries every name *)
@@ -275,7 +275,7 @@ VerificationTest[
        SubsetQ[names, {"SquareMeshGraph", "SquareTilingGraph", "SquareTorusGraph", "wm6655", "UniformLengthSphereGraph",
          "MengerCarpetGraph", "MengerSpongeGraph"}]}],
     {{"OpenManifold", "ClosedManifold", "Fractal", "Exotic", "WolframModel"}, True, True},
-    TestID -> "InfraSubstrate-roster"
+    TestID -> "ArcheSubstrate-roster"
 ]
 
 (* the roster construction is deterministic given the random state: two fresh (unmemoized)
@@ -286,7 +286,7 @@ VerificationTest[
        g2 = (SeedRandom[seed]; ArcheSubstrate["SquareMeshGraph", 0.013])},
       {VertexList @ g1 === VertexList @ g2, EdgeList @ g1 === EdgeList @ g2}],
     {True, True},
-    TestID -> "InfraSubstrate-seeded-generation"
+    TestID -> "ArcheSubstrate-seeded-generation"
 ]
 
 (* lattice rim trim: the boundary is the degree-deficient rim; its contour edges go,
@@ -308,7 +308,7 @@ VerificationTest[
    Sort @ EdgeList @ ArcheSubstrate["DilutedTreeGraph", 10] === Sort @ EdgeList @ ArcheSubstrate["DilutedTreeGraph", {1/2, 10}],
    VertexCount @ ReleaseHold @ ArcheSubstrateCode["SquareGridGraph", 5]},
   {21, True, True, True, 21},
-  TestID -> "InfraSubstrate-scalar-raw-size"
+  TestID -> "ArcheSubstrate-scalar-raw-size"
 ]
 
 EndTestSection[]

@@ -31,7 +31,7 @@ Cell[TextData[{
   FontSize->0.9 Inherited,ExpressionUUID->
   "c25388cc-3578-4c73-9e28-1ac5db39765a"],
  "\[LineSeparator]",
- "gives a random geodesic at infra-scale ",
+ "gives a random geodesic at scale ",
  StyleBox["s", "TI"],
  " that extends ",
  StyleBox["germ", "TI"],
@@ -141,7 +141,7 @@ Cell[TextData[{
 }], "Usage",ExpressionUUID->"18989995-9a48-4279-999d-9a7049d323f1"],
 
 Cell[TextData[{
- "A walk is a geodesic at infra-scale ",
+ "A walk is a geodesic at scale ",
  StyleBox["s", "TI"],
  " when every ",
  StyleBox["s", "TI"],
@@ -540,7 +540,7 @@ Cell[BoxData[
  CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
 
 Cell["\<\
-A geodesic at infra-scale 4 of 12 edges from the centre, on the square grid \
+A geodesic at scale 4 of 12 edges from the centre, on the square grid \
 and on the square mesh:\
 \>", "ExampleText",ExpressionUUID->"790847ee-6c36-4a72-9053-201c61ff1098"],
 
@@ -17923,7 +17923,7 @@ TaggingRules->{
    "title" -> "RandomArcheGeodesic", "context" ->
     "ArcheGeometry`",
     "keywords" -> {
-     "geodesic", "infra-scale", "locally shortest", "walk", 
+     "geodesic", "scale", "locally shortest", "walk",
       "Riemannian geodesic"}, "summary" -> "", "paclet" -> 
     "ArcheGeometry", "uri" ->
     "ArcheGeometry/ref/RandomArcheGeodesic", "type" ->

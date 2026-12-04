@@ -9,38 +9,38 @@ SeparatesQ    = ArcheGeometry`PackageScope`SeparatesQ;
 VerificationTest[
   ArcheWalkQ[PathGraph[Range[5]], {1, 2, 3, 4, 5}],
   True,
-  TestID -> "InfraWalkQ-simple-path"
+  TestID -> "ArcheWalkQ-simple-path"
 ]
 
 VerificationTest[
   ArcheWalkQ[PathGraph[Range[5]], {1, 3}],
   False,
-  TestID -> "InfraWalkQ-non-edge"
+  TestID -> "ArcheWalkQ-non-edge"
 ]
 
 (* revisits are allowed -- ArcheWalkQ is adjacency-only, no DuplicateFreeQ clause *)
 VerificationTest[
   ArcheWalkQ[CycleGraph[5], {1, 2, 3, 4, 5, 1}],
   True,
-  TestID -> "InfraWalkQ-vertex-repeat-allowed"
+  TestID -> "ArcheWalkQ-vertex-repeat-allowed"
 ]
 
 VerificationTest[
   ArcheWalkQ[GridGraph[{3, 3}], {1, 2, 5, 4}],
   True,
-  TestID -> "InfraWalkQ-non-geodesic-simple"
+  TestID -> "ArcheWalkQ-non-geodesic-simple"
 ]
 
 VerificationTest[
   ArcheSegmentQ[GridGraph[{3, 3}], {1, 2, 5, 4}],
   False,
-  TestID -> "InfraWalkQ-non-geodesic-InfraSegmentQ-false"
+  TestID -> "ArcheWalkQ-non-geodesic-ArcheSegmentQ-false"
 ]
 
 VerificationTest[
   ArcheWalkQ[PathGraph[Range[5]], {3}],
   False,
-  TestID -> "InfraWalkQ-single-vertex"
+  TestID -> "ArcheWalkQ-single-vertex"
 ]
 
 (* ===== ArcheSegmentQ ===== *)
@@ -48,31 +48,31 @@ VerificationTest[
 VerificationTest[
   ArcheSegmentQ[PathGraph[Range[5]], {1, 2, 3}],
   True,
-  TestID -> "InfraSegmentQ-valid-geodesic"
+  TestID -> "ArcheSegmentQ-valid-geodesic"
 ]
 
 VerificationTest[
   ArcheSegmentQ[PathGraph[Range[5]], {1, 3, 5}],
   False,
-  TestID -> "InfraSegmentQ-non-adjacent-vertices"
+  TestID -> "ArcheSegmentQ-non-adjacent-vertices"
 ]
 
 VerificationTest[
   ArcheSegmentQ[GridGraph[{3, 3}], {1, 4, 7}],
   True,
-  TestID -> "InfraSegmentQ-GridGraph-geodesic"
+  TestID -> "ArcheSegmentQ-GridGraph-geodesic"
 ]
 
 VerificationTest[
   ArcheSegmentQ[GridGraph[{3, 3}], {1, 4, 5, 2, 3}],
   False,
-  TestID -> "InfraSegmentQ-not-shortest-path"
+  TestID -> "ArcheSegmentQ-not-shortest-path"
 ]
 
 VerificationTest[
   ArcheSegmentQ[PathGraph[Range[5]], {3}],
   False,
-  TestID -> "InfraSegmentQ-single-vertex"
+  TestID -> "ArcheSegmentQ-single-vertex"
 ]
 
 (* ===== ArcheInfiniteLineQ ===== *)
@@ -80,13 +80,13 @@ VerificationTest[
 VerificationTest[
   ArcheInfiniteLineQ[PathGraph[Range[5]], {1, 2, 3, 4, 5}],
   True,
-  TestID -> "InfraInfiniteLineQ-maximal-geodesic"
+  TestID -> "ArcheInfiniteLineQ-maximal-geodesic"
 ]
 
 VerificationTest[
   ArcheInfiniteLineQ[PathGraph[Range[5]], {2, 3, 4}],
   False,
-  TestID -> "InfraInfiniteLineQ-extendable-segment"
+  TestID -> "ArcheInfiniteLineQ-extendable-segment"
 ]
 
 (* ===== ArcheShellQ ===== *)
@@ -96,7 +96,7 @@ VerificationTest[
     ArcheShellQ[g, {2, 5, 10, 9, 8, 7}]
   ],
   True,
-  TestID -> "InfraShellQ-valid-shell"
+  TestID -> "ArcheShellQ-valid-shell"
 ]
 
 VerificationTest[
@@ -104,7 +104,7 @@ VerificationTest[
     ArcheShellQ[g, {1, 4}]
   ],
   False,
-  TestID -> "InfraShellQ-non-symmetric-pair-not-shell"
+  TestID -> "ArcheShellQ-non-symmetric-pair-not-shell"
 ]
 
 (* ===== FindArcheShellCenter (per-radius estimates, two methods) ===== *)
@@ -113,20 +113,20 @@ VerificationTest[
 VerificationTest[
   FindArcheShellCenter[PathGraph[Range[7]], {1, 7}],
   {{<| 4 -> 1 |>, 3}},
-  TestID -> "FindInfraShellCenter-path-even-exact-midpoint"
+  TestID -> "FindArcheShellCenter-path-even-exact-midpoint"
 ]
 
 VerificationTest[
   FindArcheShellCenter[CycleGraph[8], {1, 5}],
   {{<| 3 -> 1, 7 -> 1 |>, 2}},
-  TestID -> "FindInfraShellCenter-cycle-two-antipodal-midpoints"
+  TestID -> "FindArcheShellCenter-cycle-two-antipodal-midpoints"
 ]
 
 VerificationTest[
   MatchQ[FindArcheShellCenter[PetersenGraph[], {2, 5, 10, 9, 8, 7}],
     {{_Association ? (AllTrue[Values @ #, IntegerQ] &), _Integer} ..}],
   True,
-  TestID -> "FindInfraShellCenter-returns-estimate-list"
+  TestID -> "FindArcheShellCenter-returns-estimate-list"
 ]
 
 VerificationTest[
@@ -134,21 +134,21 @@ VerificationTest[
     MemberQ[Keys @ FindArcheShellCenter[g, shell][[1, 1]], 13]
   ],
   True,
-  TestID -> "FindInfraShellCenter-blob-contains-true-center"
+  TestID -> "FindArcheShellCenter-blob-contains-true-center"
 ]
 
 (* odd chord d(1,6)=5: Even parity drops it (no estimates) ... *)
 VerificationTest[
   FindArcheShellCenter[PathGraph[Range[6]], {1, 6}, Method -> {"MaximalChordsBisectors", "Parity" -> "Even"}],
   {},
-  TestID -> "FindInfraShellCenter-Even-drops-odd-chords"
+  TestID -> "FindArcheShellCenter-Even-drops-odd-chords"
 ]
 
 (* ... Odd parity keeps it, the effective point splits across radii 2 and 3 *)
 VerificationTest[
   FindArcheShellCenter[PathGraph[Range[6]], {1, 6}, Method -> {"MaximalChordsBisectors", "Parity" -> "Odd"}],
   {{<| 3 -> 1 |>, 2}, {<| 4 -> 1 |>, 3}},
-  TestID -> "FindInfraShellCenter-Odd-splits-density-by-radius"
+  TestID -> "FindArcheShellCenter-Odd-splits-density-by-radius"
 ]
 
 (* "Diameter" keeps only the globally longest chord {1,10} (odd, splits
@@ -159,7 +159,7 @@ VerificationTest[
     FindArcheShellCenter[PathGraph[Range[10]], {1, 4, 10}, Method -> {"MaximalChordsBisectors", "Maximality" -> "PerVertex"}] },
   { {{<| 5 -> 1 |>, 4}, {<| 6 -> 1 |>, 5}},
     {{<| 7 -> 1 |>, 3}, {<| 5 -> 1 |>, 4}, {<| 6 -> 1 |>, 5}} },
-  TestID -> "FindInfraShellCenter-Maximality-Diameter-vs-PerVertex"
+  TestID -> "FindArcheShellCenter-Maximality-Diameter-vs-PerVertex"
 ]
 
 (* EquidistantPoints recovers the exact center / radius the bisector
@@ -168,13 +168,13 @@ VerificationTest[
 VerificationTest[
   FindArcheShellCenter[PetersenGraph[], {2, 5, 10, 9, 8, 7}, Method -> "EquidistantPoints"],
   {{<| 1 -> 1 |>, 2}},
-  TestID -> "FindInfraShellCenter-EquidistantPoints-Petersen-true-center"
+  TestID -> "FindArcheShellCenter-EquidistantPoints-Petersen-true-center"
 ]
 
 VerificationTest[
   FindArcheShellCenter[CycleGraph[8], {1, 5}, Method -> "EquidistantPoints"],
   {{<| 3 -> 1, 7 -> 1 |>, 2}},
-  TestID -> "FindInfraShellCenter-EquidistantPoints-cycle-two-centers"
+  TestID -> "FindArcheShellCenter-EquidistantPoints-cycle-two-centers"
 ]
 
 VerificationTest[
@@ -183,7 +183,7 @@ VerificationTest[
       FindArcheShellCenter[g, Select[VertexList[g], GraphDistance[g, 13, #] == 2 &]]
   ],
   True,
-  TestID -> "FindInfraShellCenter-accepts-InfraShell-wrapper"
+  TestID -> "FindArcheShellCenter-accepts-ArcheShell-wrapper"
 ]
 
 (* within the radius-2 estimate, the heaviest support vertex is the true center 13 *)
@@ -194,7 +194,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "FindInfraShellCenter-heaviest-support-is-true-center"
+  TestID -> "FindArcheShellCenter-heaviest-support-is-true-center"
 ]
 
 (* ===== ArcheCircleQ ===== *)
@@ -204,7 +204,7 @@ VerificationTest[
     ArcheCircleQ[g, {2, 5, 10, 9, 8, 7}]
   ],
   True,
-  TestID -> "InfraCircleQ-valid-cycle"
+  TestID -> "ArcheCircleQ-valid-cycle"
 ]
 
 VerificationTest[
@@ -212,7 +212,7 @@ VerificationTest[
     ArcheCircleQ[g, {2, 5, 10, 9, 8, 7, 2}]
   ],
   True,
-  TestID -> "InfraCircleQ-accepts-closed-input"
+  TestID -> "ArcheCircleQ-accepts-closed-input"
 ]
 
 VerificationTest[
@@ -220,7 +220,7 @@ VerificationTest[
     ArcheCircleQ[g, {1, 2, 3}]
   ],
   False,
-  TestID -> "InfraCircleQ-no-wrap-around-edge"
+  TestID -> "ArcheCircleQ-no-wrap-around-edge"
 ]
 
 VerificationTest[
@@ -228,7 +228,7 @@ VerificationTest[
     ArcheCircleQ[g, {1, 2}]
   ],
   False,
-  TestID -> "InfraCircleQ-too-short"
+  TestID -> "ArcheCircleQ-too-short"
 ]
 
 (* ===== ArcheParallelQ ===== *)
@@ -238,7 +238,7 @@ VerificationTest[
     ArcheParallelQ[g, {1, 2, 3, 4}, {13, 14, 15, 16}]
   ],
   True,
-  TestID -> "InfraParallelQ-GridGraph-parallel-rows"
+  TestID -> "ArcheParallelQ-GridGraph-parallel-rows"
 ]
 
 VerificationTest[
@@ -246,7 +246,7 @@ VerificationTest[
     ArcheParallelQ[g, {1, 2, 3, 4}, {1, 5, 9, 13}]
   ],
   False,
-  TestID -> "InfraParallelQ-GridGraph-intersecting"
+  TestID -> "ArcheParallelQ-GridGraph-intersecting"
 ]
 
 VerificationTest[
@@ -254,7 +254,7 @@ VerificationTest[
     ArcheParallelQ[d, {1, 2, 3, 4}, {13, 14, 15, 16}]
   ],
   True,
-  TestID -> "InfraParallelQ-matrix-form"
+  TestID -> "ArcheParallelQ-matrix-form"
 ]
 
 (* ===== ArchePerpendicularQ ===== *)
@@ -263,7 +263,7 @@ VerificationTest[
 VerificationTest[
   ArchePerpendicularQ[PathGraph[Range[5]], {1, 2, 3}, {4, 5}],
   False,
-  TestID -> "InfraPerpendicularQ-disjoint-False"
+  TestID -> "ArchePerpendicularQ-disjoint-False"
 ]
 
 (* CycleGraph[5] line {1, 2, 3, 4} meets line {5, 1, 2} in the edge {1, 2}:
@@ -272,7 +272,7 @@ VerificationTest[
   ArchePerpendicularQ[CycleGraph[5], {1, 2, 3, 4}, {5, 1, 2},
                       Method -> {"Projection", "Equality" -> "Overlap"}],
   False,
-  TestID -> "InfraPerpendicularQ-Projection-Overlap-shared-edge-False"
+  TestID -> "ArchePerpendicularQ-Projection-Overlap-shared-edge-False"
 ]
 
 (* the middle row and column of the 5 x 5 grid meet in the centre only, and
@@ -280,13 +280,13 @@ VerificationTest[
 VerificationTest[
   ArchePerpendicularQ[GridGraph[{5, 5}], {11, 12, 13, 14, 15}, {3, 8, 13, 18, 23}],
   True,
-  TestID -> "InfraPerpendicularQ-Projection-grid-cross"
+  TestID -> "ArchePerpendicularQ-Projection-grid-cross"
 ]
 
 VerificationTest[
   ArchePerpendicularQ[CycleGraph[5], {1, 2, 3, 4}, {5, 1, 2}],
   False,
-  TestID -> "InfraPerpendicularQ-Projection-Subset-cycle-False"
+  TestID -> "ArchePerpendicularQ-Projection-Subset-cycle-False"
 ]
 
 (* GridGraph: by 4-fold symmetry of the lattice at any interior vertex, the
@@ -297,7 +297,7 @@ VerificationTest[
   ArchePerpendicularQ[GridGraph[{5, 5}], {11, 12, 13, 14, 15}, {3, 8, 13, 18, 23},
                       Method -> "Alexandrov"],
   True,
-  TestID -> "InfraPerpendicularQ-Alexandrov-symmetric-True"
+  TestID -> "ArchePerpendicularQ-Alexandrov-symmetric-True"
 ]
 
 (* Asymmetric: a "+" cross with an extra diagonal edge 1<->3 collapses the
@@ -307,7 +307,7 @@ VerificationTest[
   ArchePerpendicularQ[Graph[{0 <-> 1, 0 <-> 2, 0 <-> 3, 0 <-> 4, 1 <-> 3}],
                       {1, 0, 2}, {3, 0, 4}, Method -> {"Alexandrov", "Tolerance" -> 0.5}],
   False,
-  TestID -> "InfraPerpendicularQ-Alexandrov-asymmetric-False"
+  TestID -> "ArchePerpendicularQ-Alexandrov-asymmetric-False"
 ]
 
 (* When the common vertex sits at an endpoint of either line, one half is
@@ -316,7 +316,7 @@ VerificationTest[
 VerificationTest[
   ArchePerpendicularQ[CycleGraph[5], {1, 2, 3, 4}, {5, 1, 2}, Method -> "Alexandrov"],
   False,
-  TestID -> "InfraPerpendicularQ-Alexandrov-empty-half-False"
+  TestID -> "ArchePerpendicularQ-Alexandrov-empty-half-False"
 ]
 
 (* Coordinate method (ZeroTest -> "Mean" default): GridGraph by 4-fold
@@ -326,7 +326,7 @@ VerificationTest[
   ArchePerpendicularQ[GridGraph[{5, 5}], {11, 12, 13, 14, 15}, {3, 8, 13, 18, 23},
                       Method -> "Coordinate"],
   True,
-  TestID -> "InfraPerpendicularQ-Coordinate-Mean-balanced-True"
+  TestID -> "ArchePerpendicularQ-Coordinate-Mean-balanced-True"
 ]
 
 (* Coordinate Mean on the "+"-cross with diagonal edge 1<->3: vertex 3
@@ -336,7 +336,7 @@ VerificationTest[
   ArchePerpendicularQ[Graph[{0 <-> 1, 0 <-> 2, 0 <-> 3, 0 <-> 4, 1 <-> 3}],
                       {1, 0, 2}, {3, 0, 4}, Method -> "Coordinate"],
   False,
-  TestID -> "InfraPerpendicularQ-Coordinate-Mean-skewed-False"
+  TestID -> "ArchePerpendicularQ-Coordinate-Mean-skewed-False"
 ]
 
 (* Coordinate ZeroTest -> "Contains": the same "+"-cross has signed coords
@@ -348,7 +348,7 @@ VerificationTest[
                       {1, 0, 2}, {3, 0, 4},
                       Method -> {"Coordinate", "ZeroTest" -> "Contains"}],
   True,
-  TestID -> "InfraPerpendicularQ-Coordinate-Contains-True"
+  TestID -> "ArchePerpendicularQ-Coordinate-Contains-True"
 ]
 
 (* Coordinate with the nested ZeroTest spec {"Mean", "Tolerance" -> 0.3}
@@ -359,7 +359,7 @@ VerificationTest[
                       {1, 0, 2}, {3, 0, 4},
                       Method -> {"Coordinate", "ZeroTest" -> {"Mean", "Tolerance" -> 0.3}}],
   True,
-  TestID -> "InfraPerpendicularQ-Coordinate-Mean-nested-tolerance-True"
+  TestID -> "ArchePerpendicularQ-Coordinate-Mean-nested-tolerance-True"
 ]
 
 (* Radius -> k localises to the k-neighborhood of the common vertex; with
@@ -370,20 +370,20 @@ VerificationTest[
   ArchePerpendicularQ[CycleGraph[5], {1, 2, 3, 4}, {5, 1, 2},
                       Method -> {"Projection", "Equality" -> "Overlap"}, "Radius" -> 1],
   False,
-  TestID -> "InfraPerpendicularQ-Projection-radius-1-tightens"
+  TestID -> "ArchePerpendicularQ-Projection-radius-1-tightens"
 ]
 
 VerificationTest[
   ArchePerpendicularQ[GridGraph[{5, 5}], geodesicGraph @ {11, 12, 13, 14, 15}, geodesicGraph @ {3, 8, 13, 18, 23}],
   True,
-  TestID -> "InfraPerpendicularQ-walk-graph-input"
+  TestID -> "ArchePerpendicularQ-walk-graph-input"
 ]
 
 (* Empty intersection still False even with Method override. *)
 VerificationTest[
   ArchePerpendicularQ[PathGraph[Range[6]], {1, 2}, {5, 6}, Method -> "Alexandrov"],
   False,
-  TestID -> "InfraPerpendicularQ-empty-intersection-False"
+  TestID -> "ArchePerpendicularQ-empty-intersection-False"
 ]
 
 (* ===== SeparatesQ, the internal test behind the "Separating" property ===== *)
@@ -419,31 +419,31 @@ VerificationTest[
 VerificationTest[
   UniqueArcheSegmentQ[PathGraph[Range[5]], 1, 5],
   True,
-  TestID -> "UniqueInfraSegmentQ-PathGraph-pair-true"
+  TestID -> "UniqueArcheSegmentQ-PathGraph-pair-true"
 ]
 
 VerificationTest[
   UniqueArcheSegmentQ[CycleGraph[4], 1, 3],
   False,
-  TestID -> "UniqueInfraSegmentQ-CycleGraph4-antipodes-false"
+  TestID -> "UniqueArcheSegmentQ-CycleGraph4-antipodes-false"
 ]
 
 VerificationTest[
   UniqueArcheSegmentQ[PathGraph[Range[5]]],
   True,
-  TestID -> "UniqueInfraSegmentQ-PathGraph-whole-true"
+  TestID -> "UniqueArcheSegmentQ-PathGraph-whole-true"
 ]
 
 VerificationTest[
   UniqueArcheSegmentQ[CycleGraph[4]],
   False,
-  TestID -> "UniqueInfraSegmentQ-CycleGraph4-whole-false"
+  TestID -> "UniqueArcheSegmentQ-CycleGraph4-whole-false"
 ]
 
 VerificationTest[
   UniqueArcheSegmentQ[CompleteGraph[5]],
   True,
-  TestID -> "UniqueInfraSegmentQ-CompleteGraph-whole-true"
+  TestID -> "UniqueArcheSegmentQ-CompleteGraph-whole-true"
 ]
 
 (* ===== ArchePlaneQ ===== *)
@@ -453,7 +453,7 @@ VerificationTest[
   With[{g = GridGraph[{5, 5}]},
     ArchePlaneQ[g, FindArcheBisectingHyperplane[g, 11, 15], 11, 15]],
   True,
-  TestID -> "InfraPlaneQ-roundtrip-grid-bisector"
+  TestID -> "ArchePlaneQ-roundtrip-grid-bisector"
 ]
 
 (* Every vertex of a bisector is equidistant from the two foci. *)
@@ -462,7 +462,7 @@ VerificationTest[
     AllTrue[FindArcheBisectingHyperplane[g, 11, 15],
       GraphDistance[g, 11, #] == GraphDistance[g, 15, #] &]],
   True,
-  TestID -> "InfraPlaneQ-bisector-is-equidistant"
+  TestID -> "ArchePlaneQ-bisector-is-equidistant"
 ]
 
 (* Dropping a vertex breaks separation, so the remainder is not a hyperplane. *)
@@ -470,21 +470,21 @@ VerificationTest[
   With[{g = GridGraph[{5, 5}]},
     ArchePlaneQ[g, Rest @ FindArcheBisectingHyperplane[g, 11, 15], 11, 15]],
   False,
-  TestID -> "InfraPlaneQ-punctured-bisector-false"
+  TestID -> "ArchePlaneQ-punctured-bisector-false"
 ]
 
 (* A set containing a focus never separates it from anything. *)
 VerificationTest[
   ArchePlaneQ[GridGraph[{5, 5}], {11, 13}, 11, 15],
   False,
-  TestID -> "InfraPlaneQ-set-containing-focus-false"
+  TestID -> "ArchePlaneQ-set-containing-focus-false"
 ]
 
 (* On an odd path the strict bisector is empty and cannot separate. *)
 VerificationTest[
   ArchePlaneQ[PathGraph[Range[5]], {3}, 1, 5],
   True,
-  TestID -> "InfraPlaneQ-path-midvertex-separates"
+  TestID -> "ArchePlaneQ-path-midvertex-separates"
 ]
 
 (* On a 4-cycle the two off-diagonal vertices are equidistant from the antipodal
@@ -494,7 +494,7 @@ VerificationTest[
   {ArchePlaneQ[CycleGraph[4], {2, 4}, 1, 3],
    ArchePlaneQ[CycleGraph[4], {2, 4}, 1, 3, 1]},
   {True, True},
-  TestID -> "InfraPlaneQ-cycle4-antipodal-band"
+  TestID -> "ArchePlaneQ-cycle4-antipodal-band"
 ]
 
 (* The window widens the slab: a vertex one step off the bisector is rejected
@@ -503,7 +503,7 @@ VerificationTest[
   With[{g = PathGraph[Range[5]]},
     {ArchePlaneQ[g, {2}, 1, 5], ArchePlaneQ[g, {2}, 1, 5, 3]}],
   {False, True},
-  TestID -> "InfraPlaneQ-window-widens-slab"
+  TestID -> "ArchePlaneQ-window-widens-slab"
 ]
 
 (* The graph-free three-argument form is the inert scene assertion: it must
@@ -511,7 +511,7 @@ VerificationTest[
 VerificationTest[
   MatchQ[ArchePlaneQ[{3, 8, 13}, 11, 15], _ArchePlaneQ],
   True,
-  TestID -> "InfraPlaneQ-scene-form-stays-inert"
+  TestID -> "ArchePlaneQ-scene-form-stays-inert"
 ]
 
 (* ===== ArcheHalfLineQ ===== *)
@@ -521,7 +521,7 @@ VerificationTest[
   With[{g = GridGraph[{5, 5}]},
     AllTrue[RandomArcheHalfLine[g, 1, 13, All], ArcheHalfLineQ[g, #] &]],
   True,
-  TestID -> "InfraHalfLineQ-RandomInfraHalfLine-roundtrip-grid"
+  TestID -> "ArcheHalfLineQ-RandomArcheHalfLine-roundtrip-grid"
 ]
 
 (* Truncating a ray leaves its far end extensible, so it is no longer a ray. *)
@@ -529,7 +529,7 @@ VerificationTest[
   With[{g = GridGraph[{5, 5}]},
     ArcheHalfLineQ[g, Most @ First @ RandomArcheHalfLine[g, 1, 13, All]]],
   False,
-  TestID -> "InfraHalfLineQ-truncated-far-end-false"
+  TestID -> "ArcheHalfLineQ-truncated-far-end-false"
 ]
 
 (* On a path the whole graph is a ray from either end; a proper initial segment
@@ -538,7 +538,7 @@ VerificationTest[
   With[{g = PathGraph[Range[5]]},
     {ArcheHalfLineQ[g, {1, 2, 3, 4, 5}], ArcheHalfLineQ[g, {1, 2, 3}]}],
   {True, False},
-  TestID -> "InfraHalfLineQ-path-whole-vs-initial-segment"
+  TestID -> "ArcheHalfLineQ-path-whole-vs-initial-segment"
 ]
 
 (* Inextensibility is required only at the far end: a ray may start anywhere.
@@ -546,20 +546,20 @@ VerificationTest[
 VerificationTest[
   ArcheHalfLineQ[PathGraph[Range[5]], {3, 4, 5}],
   True,
-  TestID -> "InfraHalfLineQ-origin-need-not-be-peripheral"
+  TestID -> "ArcheHalfLineQ-origin-need-not-be-peripheral"
 ]
 
 (* A closed walk round a cycle is not a geodesic, hence not a ray. *)
 VerificationTest[
   ArcheHalfLineQ[CycleGraph[6], {1, 2, 3, 4, 5, 6}],
   False,
-  TestID -> "InfraHalfLineQ-cycle-not-geodesic-false"
+  TestID -> "ArcheHalfLineQ-cycle-not-geodesic-false"
 ]
 
 VerificationTest[
   ArcheHalfLineQ[PathGraph[Range[5]], {1}],
   False,
-  TestID -> "InfraHalfLineQ-singleton-false"
+  TestID -> "ArcheHalfLineQ-singleton-false"
 ]
 
 (* ===== Predicates accept the shapes their constructors return ===== *)
@@ -622,7 +622,7 @@ VerificationTest[
     {ArcheParallelQ[g, geodesicGraph @ l, m], ArcheParallelQ[g, l, geodesicGraph @ m],
      ArcheParallelQ[g, geodesicGraph @ l, geodesicGraph @ m], ArcheParallelQ[g, l, m]}],
   ConstantArray[True, 4],
-  TestID -> "InfraParallelQ-mixed-graph-and-list"
+  TestID -> "ArcheParallelQ-mixed-graph-and-list"
 ]
 
 (* a set is a sorted List, and the density over it says the same thing, so the

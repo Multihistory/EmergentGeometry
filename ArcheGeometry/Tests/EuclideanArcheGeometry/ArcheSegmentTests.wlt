@@ -5,7 +5,7 @@ BeginTestSection["ArcheSegment"]
 VerificationTest[
   {ArcheSegment[1, 9], ArcheSegment[1, 9, 3]},
   {ArcheSegment[1, 9], ArcheSegment[1, 9, 3]},
-  TestID -> "InfraSegment-head-is-inert"
+  TestID -> "ArcheSegment-head-is-inert"
 ]
 
 (* ===== the graph is the interval DAG and its chains are the geodesics ===== *)
@@ -18,7 +18,7 @@ VerificationTest[
      AllTrue[EdgeList[dag], GraphDistance[g, 2, Last[#]] == GraphDistance[g, 2, First[#]] + 1 &],
      AcyclicGraphQ[dag]}],
   {True, True, True},
-  TestID -> "InfraSegment-graph-is-the-interval-DAG"
+  TestID -> "ArcheSegment-graph-is-the-interval-DAG"
 ]
 
 (* a DAG with a unique source and a unique sink *)
@@ -26,7 +26,7 @@ VerificationTest[
   With[{g = GridGraph[{4, 4}]}, {dag = ArcheMeasurement[g, ArcheSegment[2, 15], "Graph"]},
     {Pick[VertexList[dag], VertexInDegree[dag], 0], Pick[VertexList[dag], VertexOutDegree[dag], 0]}],
   {{2}, {15}},
-  TestID -> "InfraSegment-graph-has-one-source-and-one-sink"
+  TestID -> "ArcheSegment-graph-has-one-source-and-one-sink"
 ]
 
 (* the members are exactly the geodesics, on graphs with very different interval shapes *)
@@ -37,7 +37,7 @@ VerificationTest[
     Apply[{g, p, q} |->
       Sort[RandomArcheSegment[ g, ArcheSegment[p, q], All ]] === Sort[FindPath[g, p, q, {GraphDistance[g, p, q]}, All]]]],
   True,
-  TestID -> "InfraSegment-members-are-the-geodesics"
+  TestID -> "ArcheSegment-members-are-the-geodesics"
 ]
 
 (* a segment draw is random by default and reproducible after resetting the random state *)
@@ -47,7 +47,7 @@ VerificationTest[
       {draws === BlockRandom[Table[RandomArcheSegment[g, 1, 9, RandomSeeding -> None ], {10}], RandomSeeding -> 1],
        Length[DeleteDuplicates[draws]] > 1, ArcheSegmentQ[g, First[draws]]}]],
   {True, True, True},
-  TestID -> "RandomInfraSegment-default-draw-is-random-and-seeded"
+  TestID -> "RandomArcheSegment-default-draw-is-random-and-seeded"
 ]
 
 (* every vertex and every arrow of the DAG lies on a member *)
@@ -55,7 +55,7 @@ VerificationTest[
   With[{g = GridGraph[{4, 4}]}, {obj = ArcheSegment[1, 16]},
     {Min[ArcheMeasurement[g, obj, "VertexDensity"]] > 0, Min[ArcheMeasurement[g, obj, "EdgeDensity"]] > 0}],
   {True, True},
-  TestID -> "InfraSegment-every-vertex-and-arrow-lies-on-a-member"
+  TestID -> "ArcheSegment-every-vertex-and-arrow-lies-on-a-member"
 ]
 
 (* the family size is the occupation of the endpoints: the 3x3 grid centre lies on 4 of the 6 geodesics,
@@ -65,7 +65,7 @@ VerificationTest[
    Max @ ArcheMeasurement[PathGraph[Range[5]], ArcheSegment[1, 5], "VertexDensity"],
    Max @ ArcheMeasurement[CycleGraph[6], ArcheSegment[1, 4], "VertexDensity"]},
   {{6, 4}, 1, 2},
-  TestID -> "InfraSegment-vertex-density-counts"
+  TestID -> "ArcheSegment-vertex-density-counts"
 ]
 
 (* every arrow of a unique geodesic carries 1, and the arrows out of the source carry the whole family *)
@@ -73,7 +73,7 @@ VerificationTest[
   {Values @ ArcheMeasurement[PathGraph[Range[5]], ArcheSegment[1, 5], "EdgeDensity"],
    Total @ KeySelect[ArcheMeasurement[GridGraph[{3, 3}], ArcheSegment[1, 9], "EdgeDensity"], First[#] === 1 &]},
   {{1, 1, 1, 1}, 6},
-  TestID -> "InfraSegment-edge-density-conserves-the-family"
+  TestID -> "ArcheSegment-edge-density-conserves-the-family"
 ]
 
 (* list-valued vertex labels: the arrow occupation finds every arrow *)
@@ -82,14 +82,14 @@ VerificationTest[
     {d = ArcheMeasurement[g, ArcheSegment[{1, 1}, {3, 3}], "EdgeDensity"]},
     {FreeQ[d, _Missing], Length[d], Total @ KeySelect[d, First[#] === {1, 1} &]}],
   {True, 12, 6},
-  TestID -> "InfraSegment-edge-density-list-valued-labels"
+  TestID -> "ArcheSegment-edge-density-list-valued-labels"
 ]
 
 (* endpoints in different components: the graph is empty *)
 VerificationTest[
   VertexCount @ ArcheMeasurement[Graph[{1, 2, 3}, {1 <-> 2}], ArcheSegment[1, 3], "Graph"],
   0,
-  TestID -> "InfraSegment-disconnected-endpoints-empty-graph"
+  TestID -> "ArcheSegment-disconnected-endpoints-empty-graph"
 ]
 
 (* ===== the polyline ===== *)
@@ -99,7 +99,7 @@ VerificationTest[
   With[{g = GridGraph[{3, 3}]}, {gs = ArcheMeasurement[g, ArcheSegment[1, 9, 3], "Graph"]},
     {Head /@ gs, Length[gs], Sort[VertexList[Last[gs]]]}],
   {{Graph, Graph}, 2, {3, 6, 9}},
-  TestID -> "InfraSegment-polyline-graph-is-a-list-of-pieces"
+  TestID -> "ArcheSegment-polyline-graph-is-a-list-of-pieces"
 ]
 
 (* a member concatenates one chain per piece, so the pieces are factors *)
@@ -111,7 +111,7 @@ VerificationTest[
      ArcheMeasurement[g, obj, "Length"] === GraphDistance[g, 1, 5] + GraphDistance[g, 5, 9],
      AllTrue[Replace[ obj, { token_ArchePoint :> RandomArchePoint[ g, token, All ], token_ArcheSegment :> RandomArcheSegment[ g, token, All ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All ], token_ArcheCircle :> RandomArcheCircle[ g, token, All ], token_ArcheArc :> RandomArcheArc[ g, token, All ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All ], token_ArchePlane :> RandomArchePlane[ g, token, All ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ], Length[#] === ArcheMeasurement[g, obj, "Length"] + 1 &]}],
   {True, True, True, True},
-  TestID -> "InfraSegment-polyline-members-concatenate-the-pieces"
+  TestID -> "ArcheSegment-polyline-members-concatenate-the-pieces"
 ]
 
 (* the union of the pieces is not faithful, which is why the graph stays a List: the polyline
@@ -120,7 +120,7 @@ VerificationTest[
   With[{g = GridGraph[{3, 3}]},
     {RandomArcheSegment[ g, ArcheSegment[1, 2, 1], All ], ArcheMeasurement[g, ArcheSegment[1, 2, 1], "Cardinality"]}],
   {{{1, 2, 1}}, 1},
-  TestID -> "InfraSegment-polyline-may-retrace-a-side"
+  TestID -> "ArcheSegment-polyline-may-retrace-a-side"
 ]
 
 (* membership on a polyline cuts the path at the knots *)
@@ -129,7 +129,7 @@ VerificationTest[
     {AllTrue[Replace[ obj, { token_ArchePoint :> RandomArchePoint[ g, token, All ], token_ArcheSegment :> RandomArcheSegment[ g, token, All ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All ], token_ArcheCircle :> RandomArcheCircle[ g, token, All ], token_ArcheArc :> RandomArcheArc[ g, token, All ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All ], token_ArchePlane :> RandomArchePlane[ g, token, All ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ], ArcheMemberQ[g, obj, #] &],
      ArcheMemberQ[g, obj, {1, 2, 3, 6, 9}]}],
   {True, False},
-  TestID -> "InfraSegment-polyline-membership"
+  TestID -> "ArcheSegment-polyline-membership"
 ]
 
 (* the density of a polyline counts its members: a vertex of one piece lies on every member of the
@@ -142,14 +142,14 @@ VerificationTest[
        KeySort @ Counts @ Catenate[DirectedEdge @@@ Partition[#, 2, 1] & /@ members],
      ArcheMeasurement[g, obj, "VertexDensity"][16] === ArcheMeasurement[g, obj, "Cardinality"]}],
   {True, True, True},
-  TestID -> "InfraSegment-polyline-density-counts-members"
+  TestID -> "ArcheSegment-polyline-density-counts-members"
 ]
 
 (* a retraced side is visited twice at the vertex it returns to *)
 VerificationTest[
   With[{g = GridGraph[{3, 3}]}, ArcheMeasurement[g, ArcheSegment[1, 2, 1], "VertexDensity"]],
   <|1 -> 2, 2 -> 1|>,
-  TestID -> "InfraSegment-polyline-density-on-a-retraced-side"
+  TestID -> "ArcheSegment-polyline-density-on-a-retraced-side"
 ]
 
 (* ===== the closed polyline: a polygon ===== *)
@@ -164,7 +164,7 @@ VerificationTest[
      Length[members], AllTrue[members, First[#] === 1 && Last[#] === 1 && Length[#] === 9 &],
      AllTrue[members, SubsetQ[#, {1, 3, 9}] &], AllTrue[members, ArcheMemberQ[g, obj, #] &]}],
   {3, 6, 8, 6, True, True, True},
-  TestID -> "InfraSegment-closed-polyline-is-the-polygon"
+  TestID -> "ArcheSegment-closed-polyline-is-the-polygon"
 ]
 
 (* the density of a closed polyline counts its members as for an open one, so the corner it
@@ -177,7 +177,7 @@ VerificationTest[
      ArcheMeasurement[g, obj, "VertexDensity"][1] === 2 ArcheMeasurement[g, obj, "Cardinality"],
      ArcheMeasurement[g, obj, "CountingMeasure"]}],
   {True, True, True, 9},
-  TestID -> "InfraSegment-closed-polyline-density-counts-the-return"
+  TestID -> "ArcheSegment-closed-polyline-density-counts-the-return"
 ]
 
 (* a count-less closed-polyline draw is random, reproducible by seed, and remains a member *)
@@ -188,7 +188,7 @@ VerificationTest[
        Length[DeleteDuplicates[draws]] > 1, AllTrue[draws, ArcheMemberQ[g, obj, #] &],
        Length[Replace[ obj, { token_ArchePoint :> RandomArchePoint[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheSegment :> RandomArcheSegment[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheCircle :> RandomArcheCircle[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheArc :> RandomArcheArc[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, UpTo[1], RandomSeeding -> None ], token_ArchePlane :> RandomArchePlane[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, UpTo[1], RandomSeeding -> None ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ]] === 1}]],
   {True, True, True, True},
-  TestID -> "InfraSegment-closed-polyline-random-draw"
+  TestID -> "ArcheSegment-closed-polyline-random-draw"
 ]
 
 VerificationTest[
@@ -200,7 +200,7 @@ VerificationTest[
     {RandomArcheSegment[ g3, ArcheSegment[1, 2, 1], "NextVertexFunction" -> Identity, RandomSeeding -> None ],
      w8 === First[upTo], ArcheMemberQ[g8, obj8, w8], ArcheMemberQ[g20, obj20, w20]}],
   {{1, 2, 1}, True, True, True},
-  TestID -> "InfraSegment-closed-polyline-witness-fallback-and-scale"
+  TestID -> "ArcheSegment-closed-polyline-witness-fallback-and-scale"
 ]
 
 (* a bounded count reads the first members of the product of the sides: the 4x4 grid square
@@ -213,7 +213,7 @@ VerificationTest[
      AllTrue[BlockRandom[Replace[ obj, { token_ArchePoint :> RandomArchePoint[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheSegment :> RandomArcheSegment[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheCircle :> RandomArcheCircle[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheArc :> RandomArcheArc[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArchePlane :> RandomArchePlane[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheBall :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheShell :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheSphere :> RandomArcheSphere[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheTube :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheCylinder :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheCone :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheSolidOfRevolution :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheBallHull :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheConvexHull :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheQuadric :> If[ 5 === All, { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, Take[ { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, 5 ] ], token_ArcheWalk :> RandomArcheWalk[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, 5, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ],
        RandomSeeding -> 1], ArcheMemberQ[g, obj, #] &]}],
   {160000, 50, True, True, True},
-  TestID -> "InfraSegment-closed-polyline-bounded-count"
+  TestID -> "ArcheSegment-closed-polyline-bounded-count"
 ]
 
 (* the segment from a point back to itself is no polygon: the one-vertex walk *)
@@ -221,7 +221,7 @@ VerificationTest[
   With[{g = GridGraph[{3, 3}]},
     {RandomArcheSegment[ g, ArcheSegment[5, 5], All ], ArcheMeasurement[g, ArcheSegment[5, 5], "VertexDensity"]}],
   {{{5}}, <|5 -> 1|>},
-  TestID -> "InfraSegment-point-to-itself-is-not-a-polygon"
+  TestID -> "ArcheSegment-point-to-itself-is-not-a-polygon"
 ]
 
 (* ===== RandomArcheSegment: the independent search ===== *)
@@ -233,7 +233,7 @@ VerificationTest[
     Apply[{g, p, q} |->
       Sort[RandomArcheSegment[g, p, q, All]] === Sort[RandomArcheSegment[ g, ArcheSegment[p, q], All ]]]],
   True,
-  TestID -> "RandomInfraSegment-agrees-with-the-graph"
+  TestID -> "RandomArcheSegment-agrees-with-the-graph"
 ]
 
 (* the count contract: one geodesic, a List under a count, the class under All *)
@@ -243,14 +243,14 @@ VerificationTest[
      Length[RandomArcheSegment[g, 1, 4, 2]], Length[RandomArcheSegment[g, 1, 4, UpTo[9]]],
      RandomArcheSegment[g, 1, 4, 5]}],
   {True, 2, 2, { }},
-  TestID -> "RandomInfraSegment-count-contract"
+  TestID -> "RandomArcheSegment-count-contract"
 ]
 
 (* unreachable endpoints have no geodesic *)
 VerificationTest[
   With[{g = Graph[{1, 2}, {}]}, {RandomArcheSegment[g, 1, 2], RandomArcheSegment[g, 1, 2, All]}],
   {{}, {}},
-  TestID -> "RandomInfraSegment-disconnected-endpoints"
+  TestID -> "RandomArcheSegment-disconnected-endpoints"
 ]
 
 (* ===== the predicates ===== *)
@@ -261,14 +261,14 @@ VerificationTest[
      ArcheWalkQ[g, {1, 2, 5, 4, 7, 8, 9}], ArcheWalkQ[g, {1, 3}],
      UniqueArcheSegmentQ[g, 1, 3], UniqueArcheSegmentQ[g, 1, 9]}],
   {True, False, True, False, True, False},
-  TestID -> "InfraSegment-predicates-on-vertex-lists"
+  TestID -> "ArcheSegment-predicates-on-vertex-lists"
 ]
 
 (* the segment from a point to itself is the one-vertex walk *)
 VerificationTest[
   RandomArcheSegment[GridGraph[{3, 3}], 5, 5, All],
   {{5}},
-  TestID -> "RandomInfraSegment-same-point"
+  TestID -> "RandomArcheSegment-same-point"
 ]
 
 VerificationTest[

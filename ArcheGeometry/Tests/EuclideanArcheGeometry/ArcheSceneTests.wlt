@@ -9,7 +9,7 @@ archeSpread        = ArcheGeometry`PackageScope`archeSpread;
 VerificationTest[
   Head @ ArcheScene[{p, q}, {p == ArchePoint[], q == ArchePoint[]}],
   ArcheScene,
-  TestID -> "InfraScene-construction"
+  TestID -> "ArcheScene-construction"
 ]
 
 (* ===== RandomArcheSceneInstance ===== *)
@@ -22,7 +22,7 @@ VerificationTest[
     MatchQ[RandomArcheSceneInstance[ scene, g, All ], {__ArcheSceneInstance}]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-returns-list-of-instances"
+  TestID -> "RandomArcheSceneInstance-returns-list-of-instances"
 ]
 
 VerificationTest[
@@ -33,7 +33,7 @@ VerificationTest[
     Length[RandomArcheSceneInstance[ scene, g, All ]] >= 1
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-nonempty"
+  TestID -> "RandomArcheSceneInstance-nonempty"
 ]
 
 VerificationTest[
@@ -48,7 +48,7 @@ VerificationTest[
     AllTrue[RandomArcheSceneInstance[ scene, g, All ], MatchQ[ArcheSceneInstance[_Association]]]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-instances-wrap-associations"
+  TestID -> "RandomArcheSceneInstance-instances-wrap-associations"
 ]
 
 VerificationTest[
@@ -59,7 +59,7 @@ VerificationTest[
     Length[RandomArcheSceneInstance[ scene, g, All ]] == 5
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-no-pruning-all-branches"
+  TestID -> "RandomArcheSceneInstance-no-pruning-all-branches"
 ]
 
 VerificationTest[
@@ -70,7 +70,7 @@ VerificationTest[
     Length[RandomArcheSceneInstance[ scene, g, All, "NextVertexFunction" -> (Take[#, UpTo[1]] &) ]] >= 1
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-pruning-at-least-one-survives"
+  TestID -> "RandomArcheSceneInstance-pruning-at-least-one-survives"
 ]
 
 (* ===== Fixed Vertex ===== *)
@@ -85,7 +85,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-fixed-vertex"
+  TestID -> "RandomArcheSceneInstance-fixed-vertex"
 ]
 
 (* ===== ArcheDistance Assertion ===== *)
@@ -104,7 +104,7 @@ VerificationTest[
       inst |-> GraphDistance[g, inst[[1]][p], inst[[1]][q]] >= 3]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-InfraDistance-assertion"
+  TestID -> "RandomArcheSceneInstance-ArcheDistance-assertion"
 ]
 
 (* ===== ArcheSegmentQ Assertion ===== *)
@@ -123,7 +123,7 @@ VerificationTest[
       inst |-> ArcheSegmentQ[g, inst[[1]][s]]]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-InfraSegmentQ-assertion"
+  TestID -> "RandomArcheSceneInstance-ArcheSegmentQ-assertion"
 ]
 
 (* ===== ArcheShell with ArcheShell ===== *)
@@ -142,7 +142,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-InfraShell-InfraShell"
+  TestID -> "RandomArcheSceneInstance-ArcheShell-ArcheShell"
 ]
 
 (* ===== ArchePlane with FindArcheBisectingHyperplane ===== *)
@@ -162,7 +162,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-InfraPlane-FindInfraBisectingHyperplane"
+  TestID -> "RandomArcheSceneInstance-ArchePlane-FindArcheBisectingHyperplane"
 ]
 
 (* ArchePlane[p1, p2, {lo, hi}] threads the window through to FindArcheBisectingHyperplane.
@@ -180,7 +180,7 @@ VerificationTest[
     Sort @ DeleteDuplicates[#[[1]][h] & /@ RandomArcheSceneInstance[ scene, g, All ]]
   ],
   {{3}, {4}},
-  TestID -> "RandomInfraSceneInstance-InfraPlane-window"
+  TestID -> "RandomArcheSceneInstance-ArchePlane-window"
 ]
 
 (* ===== ArcheCircle ===== *)
@@ -199,7 +199,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-InfraCircle"
+  TestID -> "RandomArcheSceneInstance-ArcheCircle"
 ]
 
 (* ===== the closed polyline: the polygon token ===== *)
@@ -211,7 +211,7 @@ VerificationTest[
     {instances = RandomArcheSceneInstance[ scene, g, All, <|a -> 1, b -> 3, c -> 9|> ]},
     {Length[instances], AllTrue[instances, inst |-> ArcheMemberQ[g, ArcheSegment[1, 3, 9, 1], inst[[1]][t]]]}],
   {6, True},
-  TestID -> "RandomInfraSceneInstance-closed-polyline-is-the-polygon-token"
+  TestID -> "RandomArcheSceneInstance-closed-polyline-is-the-polygon-token"
 ]
 
 (* ===== ArcheSceneStep ===== *)
@@ -229,7 +229,7 @@ VerificationTest[
     scene["Labels"] === {"pick points", "draw segment"}
   ],
   True,
-  TestID -> "InfraSceneStep-scene-construction"
+  TestID -> "ArcheSceneStep-scene-construction"
 ]
 
 VerificationTest[
@@ -243,7 +243,7 @@ VerificationTest[
     AllTrue[RandomArcheSceneInstance[ scene, g, All ], MatchQ[ArcheSceneInstance[_Association]]]
   ],
   True,
-  TestID -> "InfraSceneStep-RandomInfraSceneInstance"
+  TestID -> "ArcheSceneStep-RandomArcheSceneInstance"
 ]
 
 VerificationTest[
@@ -260,7 +260,7 @@ VerificationTest[
     Length[RandomArcheSceneInstance[ sceneManual, g, All ]] == Length[RandomArcheSceneInstance[ sceneAuto, g, All ]]
   ],
   True,
-  TestID -> "InfraSceneStep-same-results-as-auto"
+  TestID -> "ArcheSceneStep-same-results-as-auto"
 ]
 
 VerificationTest[
@@ -276,7 +276,7 @@ VerificationTest[
       inst |-> GraphDistance[g, inst[[1]][a], inst[[1]][b]] >= 3]
   ],
   True,
-  TestID -> "InfraSceneStep-global-assertion"
+  TestID -> "ArcheSceneStep-global-assertion"
 ]
 
 (* ===== Initial Bindings ===== *)
@@ -292,7 +292,7 @@ VerificationTest[
       inst |-> inst[[1]][p] == 1]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-initial-bindings-fix-point"
+  TestID -> "RandomArcheSceneInstance-initial-bindings-fix-point"
 ]
 
 VerificationTest[
@@ -306,7 +306,7 @@ VerificationTest[
     Length[RandomArcheSceneInstance[ scene, g, All ]]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-initial-bindings-reduce-branches"
+  TestID -> "RandomArcheSceneInstance-initial-bindings-reduce-branches"
 ]
 
 VerificationTest[
@@ -322,7 +322,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-initial-bindings-both-fixed"
+  TestID -> "RandomArcheSceneInstance-initial-bindings-both-fixed"
 ]
 
 VerificationTest[
@@ -343,7 +343,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-fix-and-advance"
+  TestID -> "RandomArcheSceneInstance-fix-and-advance"
 ]
 
 
@@ -361,7 +361,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSceneInstance-accessor-wrapped-single-symbol"
+  TestID -> "ArcheSceneInstance-accessor-wrapped-single-symbol"
 ]
 
 VerificationTest[
@@ -376,7 +376,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSceneInstance-accessor-wrapped-symbol-list"
+  TestID -> "ArcheSceneInstance-accessor-wrapped-symbol-list"
 ]
 
 VerificationTest[
@@ -391,7 +391,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSceneInstance-accessor-bare-association-single-symbol"
+  TestID -> "ArcheSceneInstance-accessor-bare-association-single-symbol"
 ]
 
 VerificationTest[
@@ -406,7 +406,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSceneInstance-accessor-bare-association-symbol-list"
+  TestID -> "ArcheSceneInstance-accessor-bare-association-symbol-list"
 ]
 
 (* ===== ArcheDistance top-level form ===== *)
@@ -415,23 +415,23 @@ VerificationTest[
 VerificationTest[
   ArcheDistance[GridGraph[{3, 3}], 1, 9],
   4,
-  TestID -> "InfraDistance-bare-bare"
+  TestID -> "ArcheDistance-bare-bare"
 ]
 
 (* Bare vertex paired with a singleton multiset. *)
 VerificationTest[
   ArcheDistance[GridGraph[{3, 3}], <| 1 -> 1 |>, 9],
   4,
-  TestID -> "InfraDistance-bare-multiset-singleton"
+  TestID -> "ArcheDistance-bare-multiset-singleton"
 ]
 
-(* Two multi-vertex InfraPoints: default aggregation is Min over the
+(* Two points with multiple representatives: default aggregation is Min over the
    cross-product of realisations.  d(1,9)=4, d(1,7)=2, d(3,9)=2, d(3,7)=4
    -> Min = 2. *)
 VerificationTest[
   ArcheDistance[GridGraph[{3, 3}], <| 1 -> 1, 3 -> 1 |>, <| 7 -> 1, 9 -> 1 |>],
   2,
-  TestID -> "InfraDistance-InfraPoint-Min-default"
+  TestID -> "ArcheDistance-ArchePoint-Min-default"
 ]
 
 (* Same arguments under "Aggregation" -> Max gives the diameter, 4. *)
@@ -439,7 +439,7 @@ VerificationTest[
   ArcheDistance[GridGraph[{3, 3}], <| 1 -> 1, 3 -> 1 |>, <| 7 -> 1, 9 -> 1 |>,
     "Aggregation" -> Max],
   4,
-  TestID -> "InfraDistance-InfraPoint-Max"
+  TestID -> "ArcheDistance-ArchePoint-Max"
 ]
 
 (* Mean over the four pair distances = 3. *)
@@ -447,7 +447,7 @@ VerificationTest[
   ArcheDistance[GridGraph[{3, 3}], <| 1 -> 1, 3 -> 1 |>, <| 7 -> 1, 9 -> 1 |>,
     "Aggregation" -> Mean],
   3,
-  TestID -> "InfraDistance-InfraPoint-Mean"
+  TestID -> "ArcheDistance-ArchePoint-Mean"
 ]
 
 (* a walk graph's vertex set is what the distance is taken over.  Segment
@@ -456,14 +456,14 @@ VerificationTest[
 VerificationTest[
   ArcheDistance[GridGraph[{3, 3}], geodesicGraph @ {1, 2, 3}, 9],
   2,
-  TestID -> "InfraDistance-walk-graph"
+  TestID -> "ArcheDistance-walk-graph"
 ]
 
 (* a set: the distance from vertex 1 is the min over its vertices. *)
 VerificationTest[
   ArcheDistance[GridGraph[{3, 3}], {2, 4, 6, 8}, 1],
   1,
-  TestID -> "InfraDistance-set"
+  TestID -> "ArcheDistance-set"
 ]
 
 (* RandomArchePoint returns bare vertices; ArcheDistance accepts one directly,
@@ -473,7 +473,7 @@ VerificationTest[
     ArcheDistance[g, fp, 9] === GraphDistance[g, fp, 9]
   ],
   True,
-  TestID -> "InfraDistance-RandomInfraPoint-no-extraction"
+  TestID -> "ArcheDistance-RandomArchePoint-no-extraction"
 ]
 
 (* a polyline is its List of legs.  On PathGraph[Range[7]] the polyline
@@ -482,7 +482,7 @@ VerificationTest[
 VerificationTest[
   ArcheDistance[ PathGraph @ Range @ 7, geodesicGraph /@ { { 1, 2, 3 }, { 3, 4, 5 } }, 7 ],
   2,
-  TestID -> "InfraDistance-polyline-legs"
+  TestID -> "ArcheDistance-polyline-legs"
 ]
 
 (* a cycle graph reads through its closed walk.  On CycleGraph[6] the closed
@@ -491,7 +491,7 @@ VerificationTest[
 VerificationTest[
   ArcheDistance[ CycleGraph[ 6 ], geodesicCycleGraph @ { 2, 3, 4, 2 }, 1 ],
   1,
-  TestID -> "InfraDistance-cycle-graph"
+  TestID -> "ArcheDistance-cycle-graph"
 ]
 
 (* a set against a density.  On PathGraph[Range[5]] the set {2,3,4} is at
@@ -499,7 +499,7 @@ VerificationTest[
 VerificationTest[
   ArcheDistance[ PathGraph @ Range @ 5, { 2, 3, 4 }, <| 1 -> 1 |> ],
   1,
-  TestID -> "InfraDistance-set-against-a-density"
+  TestID -> "ArcheDistance-set-against-a-density"
 ]
 
 (* two multisets.  On PathGraph[Range[5]]
@@ -509,28 +509,28 @@ VerificationTest[
     <| 2 -> 1, 3 -> 1 |>,
     <| 4 -> 1, 5 -> 1 |> ],
   1,
-  TestID -> "InfraDistance-multiset-multiset"
+  TestID -> "ArcheDistance-multiset-multiset"
 ]
 
 VerificationTest[
   With[ { g = PathGraph @ Range @ 5 },
     Table[ ArcheDistance[ g, x, 3, "Aggregation" -> agg ], { x, { { }, <| 2 -> 0 |> } }, { agg, { Min, Max, Mean } } ] ],
   { { Infinity, Infinity, Infinity }, { Infinity, Infinity, Infinity } },
-  TestID -> "InfraDistance-empty-support-is-Infinity-under-every-aggregation"
+  TestID -> "ArcheDistance-empty-support-is-Infinity-under-every-aggregation"
 ]
 
 VerificationTest[
   With[ { g = PathGraph @ Range @ 5 },
     Head /@ { ArcheIntersection[ g, { 2, 3 }, { 3, 9 } ], ArcheUnion[ g, { 2, 3 }, <| 9 -> 1 |> ], ArcheIntersection[ g, { 2 }, <| 9 -> 1 |> ] } ],
   { ArcheIntersection, ArcheUnion, ArcheIntersection },
-  TestID -> "InfraIntersection-InfraUnion-missing-vertex-stays-unevaluated"
+  TestID -> "ArcheIntersection-ArcheUnion-missing-vertex-stays-unevaluated"
 ]
 
 VerificationTest[
   With[ { g = PathGraph @ Range @ 5 },
     { ArcheIntersection[ g, { 2, 3, 4 }, <| 3 -> 2, 4 -> 1, 5 -> 1 |> ], ArcheUnion[ g, { 1, 2 }, { 2, 4 } ] } ],
   { { 3, 4 }, { 1, 2, 4 } },
-  TestID -> "InfraIntersection-InfraUnion-vertex-sets"
+  TestID -> "ArcheIntersection-ArcheUnion-vertex-sets"
 ]
 
 (* Symmetry: ArcheDistance[g, p, q] == ArcheDistance[g, q, p] for any two
@@ -543,7 +543,7 @@ VerificationTest[
       { Min, Max, Mean } ]
   ],
   True,
-  TestID -> "InfraDistance-symmetry-Min-Max-Mean"
+  TestID -> "ArcheDistance-symmetry-Min-Max-Mean"
 ]
 
 
@@ -557,7 +557,7 @@ VerificationTest[
     geodesicGraph @ { 1, 2, 3, 4 },
     geodesicGraph @ { 1, 5, 6, 3, 7 } ],
   { 1, 3 },
-  TestID -> "InfraIntersection-two-walks-vertex-set"
+  TestID -> "ArcheIntersection-two-walks-vertex-set"
 ]
 
 VerificationTest[
@@ -565,7 +565,7 @@ VerificationTest[
     geodesicGraph /@ { { 1, 2, 3 }, { 1, 4, 3 } },
     geodesicGraph @ { 3, 5, 6 } ],
   { 3 },
-  TestID -> "InfraIntersection-bundle-union-then-intersect"
+  TestID -> "ArcheIntersection-bundle-union-then-intersect"
 ]
 
 VerificationTest[
@@ -574,7 +574,7 @@ VerificationTest[
     geodesicGraph @ { 2, 3, 4 },
     { 3, 4, 5 } ],
   { 3 },
-  TestID -> "InfraIntersection-variadic-mixed-shapes"
+  TestID -> "ArcheIntersection-variadic-mixed-shapes"
 ]
 
 VerificationTest[
@@ -582,14 +582,14 @@ VerificationTest[
     <| 1 -> 1, 2 -> 1 |>,
     geodesicGraph @ { 3, 4 } ],
   { 1, 2, 3, 4 },
-  TestID -> "InfraUnion-mixed-shapes"
+  TestID -> "ArcheUnion-mixed-shapes"
 ]
 
 (* Symbolic args stay inert so ArcheScene hypotheses are not perturbed. *)
 VerificationTest[
   Head @ ArcheIntersection[ s1, s2 ],
   ArcheIntersection,
-  TestID -> "InfraIntersection-symbolic-args-inert"
+  TestID -> "ArcheIntersection-symbolic-args-inert"
 ]
 
 (* A scene constructor is not a realisation: ArcheCircle[c, r] names a circle
@@ -598,7 +598,7 @@ VerificationTest[
 VerificationTest[
   Head @ ArcheIntersection[ ArcheCircle[ ctr1, 2 ], ArcheCircle[ ctr2, 2 ] ],
   ArcheIntersection,
-  TestID -> "InfraIntersection-scene-constructor-args-inert"
+  TestID -> "ArcheIntersection-scene-constructor-args-inert"
 ]
 
 
@@ -617,7 +617,7 @@ VerificationTest[
       #[[ 1 ]][ ec ] & /@ RandomArcheSceneInstance[ scene, g, All, <| ea -> 1, eb -> 7 |> ] ]
   ],
   { 5, 9, 10 },
-  TestID -> "RandomInfraSceneInstance-EuclidI1-apexes"
+  TestID -> "RandomArcheSceneInstance-EuclidI1-apexes"
 ]
 
 (* Each apex is equidistant from both foci, at exactly the base length. *)
@@ -634,7 +634,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-EuclidI1-equilateral"
+  TestID -> "RandomArcheSceneInstance-EuclidI1-equilateral"
 ]
 
 (* The scene agrees with the intersection of the two circles' representatives taken by hand. *)
@@ -651,7 +651,7 @@ VerificationTest[
       Union @@ RandomArcheCircle[ g, ArcheCircle[ 7, GraphDistance[ g, 1, 7 ] ], All ] ]
   ],
   True,
-  TestID -> "RandomInfraSceneInstance-EuclidI1-agrees-with-the-circles"
+  TestID -> "RandomArcheSceneInstance-EuclidI1-agrees-with-the-circles"
 ]
 
 
@@ -662,7 +662,7 @@ VerificationTest[
 VerificationTest[
   MatchQ[ ArcheScene[ { ua, uc }, { ArchePointQ[ ua ], uc == ArchePoint[ ] } ], ArcheScene[ _List, _List ] ],
   True,
-  TestID -> "InfraScene-unknown-assertion-head-refused"
+  TestID -> "ArcheScene-unknown-assertion-head-refused"
 ]
 
 (* A real predicate outside the scene table is refused on the same grounds. *)
@@ -670,7 +670,7 @@ VerificationTest[
   MatchQ[ ArcheScene[ { ua, us }, {
     ArcheSceneStep[ { ua == ArchePoint[ ] } ], ArcheGeodesicQ[ us ] } ], ArcheScene[ _List, _List ] ],
   True,
-  TestID -> "InfraScene-unknown-assertion-head-refused-manual-steps"
+  TestID -> "ArcheScene-unknown-assertion-head-refused-manual-steps"
 ]
 
 (* Heads in the table are untouched by the guard. *)
@@ -679,7 +679,7 @@ VerificationTest[
     ka == ArchePoint[ ], kb == ArchePoint[ ], ks == ArcheSegment[ ka, kb ],
     ArcheSegmentQ[ ks ], ArcheDistance[ ka, kb ] >= 3 } ],
   ArcheScene,
-  TestID -> "InfraScene-known-assertion-heads-accepted"
+  TestID -> "ArcheScene-known-assertion-heads-accepted"
 ]
 
 (* A known head at an arity the table has no rule for misses its rewrite and
@@ -688,7 +688,7 @@ VerificationTest[
   MatchQ[ ArcheScene[ { ya, yb, ys }, {
     ys == ArcheSegment[ ya, yb ], ArcheSegmentQ[ ys, 2 ] } ], ArcheScene[ _List, _List ] ],
   True,
-  TestID -> "InfraScene-known-head-wrong-arity-refused"
+  TestID -> "ArcheScene-known-head-wrong-arity-refused"
 ]
 
 
@@ -710,11 +710,11 @@ VerificationTest[
   (* InflatedVertex is not a scene token: it is the inert label InflateGraph stamps on the
      copies it makes.  It arrived with ExampleGraphs.wl in the paclet split (T2a).  Nor is
      ArcheSection and ArcheConnection, the inert maps read by the section and connection functions
-     (InfraFibrations T2), nor ArcheTangentBundle, ArcheCotangentBundle and ArcheDisplacementBundle,
-     the fibration constructions read by ArcheTotalSpace and ArcheProjection (InfraFibrations T3).
+     (fibration work, T2), nor ArcheTangentBundle, ArcheCotangentBundle and ArcheDisplacementBundle,
+     the fibration constructions read by ArcheTotalSpace and ArcheProjection (fibration work, T3).
      ArcheFiberedGraph left the list in T3: its one-argument form converts a construction.  The hull heads ArcheBallHull and
      ArcheConvexHull joined it with APISurfaceCleanup T4, region heads read like ArcheBall, and ArcheSolidOfRevolution replaced
-     InfraRevolution in T5; ArcheQuadric replaced the elliptic-shell token in T6.
+     the former revolution token in T5; ArcheQuadric replaced the elliptic-shell token in T6.
      ArcheDeformation and ArcheForwardDeformation are inert walk families read by ArcheMeasurement;
      ArcheHomotopy is an inert relation request read by FindArcheHomotopy. *)
   { "ArcheArc", "ArcheBall", "ArcheBallHull", "ArcheCircle", "ArcheCircleThrough", "ArcheCone", "ArcheConnection", "ArcheConvexHull",
@@ -723,7 +723,7 @@ VerificationTest[
     "ArcheIntersectQ", "ArcheMidpoint", "ArchePerpendicularBisector", "ArchePlane", "ArchePoint",
     "ArcheQuadric", "ArcheRegionNearest", "ArcheRegularPolygon", "ArcheSceneStep", "ArcheSection", "ArcheSegment",
     "ArcheShell", "ArcheSolidOfRevolution", "ArcheSphere", "ArcheTangentBundle", "ArcheTube", "ArcheWalk", "InflatedVertex" },
-  TestID -> "InfraScene-valueless-exports-are-scene-tokens"
+  TestID -> "ArcheScene-valueless-exports-are-scene-tokens"
 ]
 
 (* And each is a live token, not a leftover: the assertion head is
@@ -732,7 +732,7 @@ VerificationTest[
 VerificationTest[
   Head @ ArcheScene[ { ta, tb }, { ArcheIntersectQ[ ta, tb ] } ],
   ArcheScene,
-  TestID -> "InfraScene-token-InfraIntersectQ-is-an-assertion-head"
+  TestID -> "ArcheScene-token-ArcheIntersectQ-is-an-assertion-head"
 ]
 
 VerificationTest[
@@ -741,7 +741,7 @@ VerificationTest[
         SubsetQ[ vs, { 1, 2, 3, 4 } ] && SubsetQ[ VertexList @ g, vs ] ] ) /@
       RandomArcheSceneInstance[ ArcheScene[ { tr }, { tr == ArcheSolidOfRevolution[ { 1, 2, 3, 4 }, 1 ] } ], g, All ] ],
   True,
-  TestID -> "InfraScene-token-InfraSolidOfRevolution-is-a-constructor"
+  TestID -> "ArcheScene-token-ArcheSolidOfRevolution-is-a-constructor"
 ]
 
 (* ArcheMemberQ is a decidable assertion: the solid's one member passes as itself and fails against another solid *)
@@ -750,7 +750,7 @@ VerificationTest[
     Length @ RandomArcheSceneInstance[ ArcheScene[ { s }, { s == ArcheCylinder[ { 1, 2, 3 }, 1 ], ArcheMemberQ[ #, s ] } ], g, All ] & /@
       { ArcheCylinder[ { 1, 2, 3 }, 1 ], ArcheTube[ { 1, 2, 3 }, 1 ] } ],
   { 1, 0 },
-  TestID -> "InfraScene-InfraMemberQ-is-an-assertion"
+  TestID -> "ArcheScene-ArcheMemberQ-is-an-assertion"
 ]
 
 VerificationTest[
@@ -759,7 +759,7 @@ VerificationTest[
       ArcheSceneStep[ { sb == ArchePoint[ ] } ] } ] },
     scene[ "ManualSteps" ] === True && scene[ "Steps" ] === { { sa }, { sb } } ],
   True,
-  TestID -> "InfraScene-token-InfraSceneStep-carries-a-step"
+  TestID -> "ArcheScene-token-ArcheSceneStep-carries-a-step"
 ]
 
 (* Every scene assertion delegates to a named predicate.  ArchePlaneQ was the
@@ -775,7 +775,7 @@ VerificationTest[
           ! MemberQ[ Names[ "ArcheGeometry`*" ],
             SymbolName[ # ] ] & ] } ],
   { { }, { } },
-  TestID -> "InfraScene-assertion-rules-delegate-to-named-predicates"
+  TestID -> "ArcheScene-assertion-rules-delegate-to-named-predicates"
 ]
 
 
@@ -790,7 +790,7 @@ VerificationTest[
     Sort @ ArcheIntersection[ g, Keys @ ArcheMeasurement[ g, ArcheBall[c, 1], "VertexDensity" ], Keys @ ArcheMeasurement[ g, ArcheBall[c, 2], "VertexDensity" ] ] ===
       Sort @ Keys @ ArcheMeasurement[ g, ArcheBall[c, 1], "VertexDensity" ]],
   True,
-  TestID -> "InfraIntersection-on-a-list-labelled-substrate"
+  TestID -> "ArcheIntersection-on-a-list-labelled-substrate"
 ]
 
 (* the same through the scene engine: the intersection of two balls about one
@@ -803,7 +803,7 @@ VerificationTest[
     AllTrue[instances, VertexQ[g, ArcheSceneInstance[#, p]] &] &&
       Sort[ArcheSceneInstance[#, p] & /@ instances] === Sort @ Keys @ ArcheMeasurement[ g, ArcheBall[c, 1], "VertexDensity" ]],
   True,
-  TestID -> "InfraScene-intersection-binds-substrate-vertices"
+  TestID -> "ArcheScene-intersection-binds-substrate-vertices"
 ]
 
 
@@ -815,7 +815,7 @@ VerificationTest[
     Sort[ArcheSceneInstance[#, m] & /@ RandomArcheSceneInstance[ scene, g, All ]] ===
       Union[Keys @ ArcheMeasurement[ g, ArcheBall[7, 1], "VertexDensity" ], Keys @ ArcheMeasurement[ g, ArcheBall[9, 1], "VertexDensity" ]]],
   True,
-  TestID -> "InfraScene-union-token-binds-every-vertex-of-either"
+  TestID -> "ArcheScene-union-token-binds-every-vertex-of-either"
 ]
 
 (* the meet is contained in the union, scene for scene *)
@@ -826,7 +826,7 @@ VerificationTest[
     {ps = ArcheSceneInstance[#, m] & /@ RandomArcheSceneInstance[ meet, g, All ], qs = ArcheSceneInstance[#, m] & /@ RandomArcheSceneInstance[ join, g, All ]},
     ps =!= {} && SubsetQ[qs, ps] && Length[qs] > Length[ps]],
   True,
-  TestID -> "InfraScene-meet-inside-union"
+  TestID -> "ArcheScene-meet-inside-union"
 ]
 
 (* Euclid I.1 with the union in place of the meet: every vertex at distance d(a, b)
@@ -841,7 +841,7 @@ VerificationTest[
         Union @@ RandomArcheCircle[ g, ArcheCircle[1, GraphDistance[g, 1, 7]], All ],
         Union @@ RandomArcheCircle[ g, ArcheCircle[7, GraphDistance[g, 1, 7]], All ]]],
   True,
-  TestID -> "InfraScene-union-of-two-circles-agrees-with-the-circles"
+  TestID -> "ArcheScene-union-of-two-circles-agrees-with-the-circles"
 ]
 
 (* "EmbeddingClosest" on a segment keeps the geodesic nearest the straight line through its endpoints *)
@@ -849,7 +849,7 @@ VerificationTest[
   With[{d = ({ graph, token } |-> ( instance |-> instance[[ 1 ]][ syntheticTarget ] ) /@ RandomArcheSceneInstance[ ArcheScene[ { syntheticTarget }, { syntheticTarget == token } ], graph, All ]), g = GridGraph[{5, 5}]},
     {Length @ d[g, ArcheSegment[1, 25]], d[g, ArcheSegment[1, 25, "Select" -> "EmbeddingClosest"]]}],
   {70, {{1, 2, 7, 8, 13, 14, 19, 20, 25}}},
-  TestID -> "InfraScene-select-embedding-closest-segment"
+  TestID -> "ArcheScene-select-embedding-closest-segment"
 ]
 
 VerificationTest[
@@ -860,7 +860,7 @@ VerificationTest[
         ArcheSceneInstance[ RandomArcheSceneInstance[ scene, graph, <| p -> 3 |>, RandomSeeding -> Inherited ], p ] } ],
     RandomSeeding -> 41 ],
   { True, 1, 3 },
-  TestID -> "RandomInfraSceneInstance-default-one-count-list-initial-association"
+  TestID -> "RandomArcheSceneInstance-default-one-count-list-initial-association"
 ]
 
 VerificationTest[
@@ -869,7 +869,7 @@ VerificationTest[
       { samples === Table[ RandomArcheSceneInstance[ scene, graph, RandomSeeding -> seed ], { seed, 12 } ],
         AllTrue[ samples, instance |-> VertexQ[ graph, ArcheSceneInstance[ instance, p ] ] ] } ] ],
   { True, True },
-  TestID -> "RandomInfraSceneInstance-explicit-seed-reproducible-admissible"
+  TestID -> "RandomArcheSceneInstance-explicit-seed-reproducible-admissible"
 ]
 
 VerificationTest[
@@ -883,7 +883,7 @@ VerificationTest[
           RandomArcheSceneInstance[ scene, graph, UpTo[ 0 ], RandomSeeding -> Inherited ] } ] ],
     RandomSeeding -> 41 ],
   { 3, True, 5, True, { }, { }, { }, { } },
-  TestID -> "RandomInfraSceneInstance-distinct-counts-shortage-zero"
+  TestID -> "RandomArcheSceneInstance-distinct-counts-shortage-zero"
 ]
 
 VerificationTest[
@@ -892,7 +892,7 @@ VerificationTest[
       RandomArcheSceneInstance[ scene, graph, UpTo[ 3 ], RandomSeeding -> Inherited ],
       RandomArcheSceneInstance[ scene, graph, All ] }, RandomSeeding -> 41 ] ],
   { { }, { }, { } },
-  TestID -> "RandomInfraSceneInstance-impossible-scene"
+  TestID -> "RandomArcheSceneInstance-impossible-scene"
 ]
 
 VerificationTest[
@@ -903,7 +903,7 @@ VerificationTest[
         MatchQ[ instance, ArcheSceneInstance[ _Association ] ] &&
           GraphDistance[ graph, Sequence @@ ArcheSceneInstance[ instance, { p, q } ] ] == 3 ] ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-backtracks-from-empty-construction"
+  TestID -> "RandomArcheSceneInstance-backtracks-from-empty-construction"
 ]
 
 VerificationTest[
@@ -911,7 +911,7 @@ VerificationTest[
           graph = PathGraph[ Range[ 4 ] ] },
     ArcheSceneInstance[ RandomArcheSceneInstance[ scene, graph, "NextVertexFunction" -> Identity ], { p, q } ] ],
   { 3, 2 },
-  TestID -> "RandomInfraSceneInstance-backtracks-after-bound-assertion"
+  TestID -> "RandomArcheSceneInstance-backtracks-after-bound-assertion"
 ]
 
 VerificationTest[
@@ -920,7 +920,7 @@ VerificationTest[
     { ArcheSceneInstance[ #, p ] & /@ RandomArcheSceneInstance[ scene, graph, All, "Steps" -> 1 ],
       ArcheSceneInstance[ #, { p, q } ] & /@ RandomArcheSceneInstance[ scene, graph, All ] } ],
   { { 1, 2, 3 }, { { 1, 3 } } },
-  TestID -> "RandomInfraSceneInstance-partial-steps-defer-unbound-assertions"
+  TestID -> "RandomArcheSceneInstance-partial-steps-defer-unbound-assertions"
 ]
 
 VerificationTest[
@@ -929,7 +929,7 @@ VerificationTest[
     { ArcheSceneInstance[ #, { p, q } ] & /@ RandomArcheSceneInstance[ scene, graph, All, <| p -> 1 |> ],
       RandomArcheSceneInstance[ scene, graph, All, <| p -> 4 |> ] } ],
   { { { 1, 3 }, { 1, 4 } }, { } },
-  TestID -> "RandomInfraSceneInstance-partly-fixed-tuple-preserved"
+  TestID -> "RandomArcheSceneInstance-partly-fixed-tuple-preserved"
 ]
 
 VerificationTest[
@@ -937,7 +937,7 @@ VerificationTest[
           graph = CompleteGraph[ 4 ] },
     ArcheSceneInstance[ RandomArcheSceneInstance[ scene, graph, <| p -> 1, q -> 3 |> ], { p, q } ] ],
   { 1, 3 },
-  TestID -> "RandomInfraSceneInstance-fully-fixed-tuple"
+  TestID -> "RandomArcheSceneInstance-fully-fixed-tuple"
 ]
 
 VerificationTest[
@@ -951,7 +951,7 @@ VerificationTest[
         RandomInteger[ 1000000 ], RandomSeeding -> 41 ] ===
         BlockRandom[ RandomInteger[ 1000000 ], RandomSeeding -> 41 ] } ],
   { { 1, 2, 3, 4, 5 }, True, True, True },
-  TestID -> "RandomInfraSceneInstance-All-Identity-deterministic-no-random-draw"
+  TestID -> "RandomArcheSceneInstance-All-Identity-deterministic-no-random-draw"
 ]
 
 VerificationTest[
@@ -961,7 +961,7 @@ VerificationTest[
       MemberQ[ Table[ RandomArcheSceneInstance[ scene, graph, "NextVertexFunction" -> RandomChoice,
         RandomSeeding -> seed ], { seed, 20 } ], { } ] } ],
   { RandomArcheSceneInstance, True },
-  TestID -> "RandomInfraSceneInstance-RandomChoice-one-route-refuses-All"
+  TestID -> "RandomArcheSceneInstance-RandomChoice-one-route-refuses-All"
 ]
 
 VerificationTest[
@@ -969,7 +969,7 @@ VerificationTest[
     { RandomArcheSceneInstance[ scene, graph, "NextVertexFunction" -> (Take[ #, UpTo[ 1 ] ] &) ],
       ArcheSceneInstance[ RandomArcheSceneInstance[ scene, graph, "NextVertexFunction" -> Identity ], p ] } ],
   { { }, 3 },
-  TestID -> "RandomInfraSceneInstance-pruned-failure-is-local-to-retained-tree"
+  TestID -> "RandomArcheSceneInstance-pruned-failure-is-local-to-retained-tree"
 ]
 
 VerificationTest[
@@ -981,7 +981,7 @@ VerificationTest[
           ArcheSceneInstance[ #, { p, q } ] & /@ RandomArcheSceneInstance[ scene, graph, All, fixed, "Steps" -> 2 ],
           RandomArcheSceneInstance[ scene, graph, All, "Steps" -> 1 ] === partial } ] ] ],
   { 4, { { 1, 2 } }, True },
-  TestID -> "RandomInfraSceneInstance-viewer-partial-fix-advance-stable"
+  TestID -> "RandomArcheSceneInstance-viewer-partial-fix-advance-stable"
 ]
 
 VerificationTest[
@@ -989,7 +989,7 @@ VerificationTest[
     { Length @ RandomArcheSceneInstance[ scene, graph, All, "NextVertexFunction" -> (Join[ #, # ] &) ],
       RandomArcheSceneInstance[ scene, graph, 3, "NextVertexFunction" -> (Join[ #, # ] &) ] } ],
   { 2, { } },
-  TestID -> "RandomInfraSceneInstance-repeated-extensions-do-not-count-as-distinct"
+  TestID -> "RandomArcheSceneInstance-repeated-extensions-do-not-count-as-distinct"
 ]
 
 VerificationTest[
@@ -999,7 +999,7 @@ VerificationTest[
     MatchQ[ TimeConstrained[ RandomArcheSceneInstance[ scene, graph, RandomSeeding -> 41 ], 10 ],
       ArcheSceneInstance[ bindings_Association /; Length[ bindings ] == 6 ] ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-bounded-search-avoids-full-branch-product"
+  TestID -> "RandomArcheSceneInstance-bounded-search-avoids-full-branch-product"
 ]
 
 VerificationTest[
@@ -1009,7 +1009,7 @@ VerificationTest[
       RandomArcheSceneInstance[ scene, graph, <| p -> 1 |>, RandomSeeding -> Inherited ]; RandomInteger[ 1000000 ], RandomSeeding -> 41 ] ===
       BlockRandom[ RandomInteger[ 1000000 ], RandomSeeding -> 41 ] ],
   True,
-  TestID -> "RandomInfraSceneInstance-bound-assertions-reject-before-further-draws"
+  TestID -> "RandomArcheSceneInstance-bound-assertions-reject-before-further-draws"
 ]
 
 (* the walk of a directed graph stops at a sink: a branching DAG gives one source-to-sink path *)

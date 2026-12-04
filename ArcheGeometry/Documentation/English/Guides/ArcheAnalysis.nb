@@ -37,7 +37,7 @@ sources to sinks. ",
 the corresponding integration, it satisfies the ",
  StyleBox["fundamental theorem of calculus",
   FontWeight->"Bold"],
- ". That is, differentiation is a left inverse of infra integration. \
+ ". That is, differentiation is a left inverse of integration. \
 Interestingly, some derivatives are non-local."
 }], "GuideAbstract",
  CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
@@ -55,7 +55,7 @@ induce an action on functions on the graph, giving a ",
  StyleBox["renormalization flow",
   FontWeight->"Bold"],
  ". We then ask about the ",
- StyleBox["renormalizability of infra calculus",
+ StyleBox["renormalizability of Arche Calculus",
   FontWeight->"Bold"],
  "."
 }], "GuideAbstract",

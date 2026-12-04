@@ -17,12 +17,12 @@ Cell[TextData[StyleBox["Reviewed by Pavel Hajek on 25 October 2026.", "TI"]], \
  CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
 
 Cell[TextData[{
- "Infra fiber bundles are ",
+ "Fiber bundles are ",
  StyleBox["minimal models of fibrations on graphs",
   FontWeight->"Bold"],
  ". Unlike lattice gauge theory, which usually uses continuous or discrete \
 labels for parallel transport on edges and gauge transformations at vertices, \
-infra fiber bundles operate with ",
+fiber bundles operate with ",
  StyleBox["unlabeled graphs",
   FontWeight->"Bold"],
  " and a vertex projection, and all structure is derived from the fibers and \
@@ -35,7 +35,7 @@ Cell[TextData[{
  StyleBox["sections, connections and holonomy",
   FontWeight->"Bold"],
  ", and that certain natural properties make sense even at the ",
- StyleBox["infra-level",
+ StyleBox["graph level",
   FontWeight->"Bold"],
  ", where all the information is specified by binary vertex connectivity and \
 the projection. We have to relax some conditions because the objects are \
@@ -170,7 +170,7 @@ Cell[TextData[{
     StyleBox["r", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
   "0177622e-ecde-4441-bdaf-b309053c6211"],
- ". These can be used to define infra notions of a ",
+ ". These can be used to define graph analogues of a ",
  StyleBox["Levi-Civita connection",
   FontWeight->"Bold"],
  " and a ",

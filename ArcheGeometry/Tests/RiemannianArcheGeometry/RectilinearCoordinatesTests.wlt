@@ -3,13 +3,13 @@ BeginTestSection[ "RectilinearCoordinates" ]
 VerificationTest[
   FindArcheCoordinateAxes[ GridGraph[ { 3, 3 } ], { 5, 6, 8 } ],
   { { 4, 5, 6 }, { 2, 5, 8 } },
-  TestID -> "FindInfraCoordinateAxes-square-grid-straight-axes"
+  TestID -> "FindArcheCoordinateAxes-square-grid-straight-axes"
 ]
 
 VerificationTest[
   FindArcheCoordinateAxes[ GridGraph[ { 3, 3, 3 } ], { 14, 15, 17, 23 } ],
   { { 13, 14, 15 }, { 11, 14, 17 }, { 5, 14, 23 } },
-  TestID -> "FindInfraCoordinateAxes-cubic-grid-straight-axes"
+  TestID -> "FindArcheCoordinateAxes-cubic-grid-straight-axes"
 ]
 
 VerificationTest[
@@ -74,7 +74,7 @@ VerificationTest[
 VerificationTest[
   FindArcheCoordinateAxes[ GridGraph[ { 3, 3 } ], { 5, 9 } ],
   { { 5, 6, 9 } },
-  TestID -> "FindInfraCoordinateAxes-branching-germ-stops-at-excess-bound"
+  TestID -> "FindArcheCoordinateAxes-branching-germ-stops-at-excess-bound"
 ]
 
 VerificationTest[
@@ -91,7 +91,7 @@ VerificationTest[
     { reordered = Graph[ Reverse[ VertexList[ graph ] ], Reverse[ EdgeList[ graph ] ] ] },
     FindArcheCoordinateAxes[ graph, { 5, 9 } ] === FindArcheCoordinateAxes[ reordered, { 5, 9 } ] ],
   True,
-  TestID -> "FindInfraCoordinateAxes-deterministic-under-graph-order"
+  TestID -> "FindArcheCoordinateAxes-deterministic-under-graph-order"
 ]
 
 VerificationTest[

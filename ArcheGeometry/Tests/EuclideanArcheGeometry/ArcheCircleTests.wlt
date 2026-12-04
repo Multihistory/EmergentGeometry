@@ -66,33 +66,33 @@ unrolledReport[g_Graph, c_, rs_] :=
 VerificationTest[
   unrolledReport[GridGraph[{11, 11}], 61, {2, 4}],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-grid-11"
+  TestID -> "ArcheCircle-unrolled-grid-11"
 ]
 
 VerificationTest[
   unrolledReport[GridGraph[{13, 13}], 85, {2, 5}],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-grid-13"
+  TestID -> "ArcheCircle-unrolled-grid-13"
 ]
 
 VerificationTest[
   With[{g = TessellationNeighborhoodGraph[{3, 6}, 5]}, unrolledReport[g, First @ GraphCenter[g], {2, 2}]],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-triangular"
+  TestID -> "ArcheCircle-unrolled-triangular"
 ]
 
 (* a vertex of the hexagonal tiling has one neighbour off the seam, so each seam vertex sees one bank, and the seam as a whole both *)
 VerificationTest[
   With[{g = TessellationNeighborhoodGraph[{6, 3}, 8]}, unrolledReport[g, First @ GraphCenter[g], #] & /@ {{2, 4}, {3, 5}, {4, 6}}],
   {{True, True, True}, {True, True, True}, {True, True, True}},
-  TestID -> "InfraCircle-unrolled-hexagonal"
+  TestID -> "ArcheCircle-unrolled-hexagonal"
 ]
 
 VerificationTest[
   SeedRandom[3]; With[{g = IndexGraph @ MeshConnectivityGraph[DelaunayMesh[RandomReal[1, {150, 2}]], 0]},
     unrolledReport[g, First @ GraphCenter[g], {2, 3}]],
   {True, True, True},
-  TestID -> "InfraCircle-unrolled-delaunay"
+  TestID -> "ArcheCircle-unrolled-delaunay"
 ]
 
 (* off the centre of the same substrate the circles split over two atoms, 30 at the first seam vertex and 10 at the second *)
@@ -100,7 +100,7 @@ VerificationTest[
   SeedRandom[3]; With[{g = IndexGraph @ MeshConnectivityGraph[DelaunayMesh[RandomReal[1, {150, 2}]], 0]},
     {unrolledReport[g, 91, {2, 3}], Sort[Last /@ drawnAtomCounts[g, 91, {2, 3}]]}],
   {{True, True, True}, {10, 30}},
-  TestID -> "InfraCircle-unrolled-delaunay-two-atoms"
+  TestID -> "ArcheCircle-unrolled-delaunay-two-atoms"
 ]
 
 (* ===== the triangular patch: the hexagonal ring of radius 2 is the one circle ===== *)
@@ -113,7 +113,7 @@ VerificationTest[
      AllTrue[Replace[ cir, { token_ArchePoint :> RandomArchePoint[ g, token ], token_ArcheSegment :> RandomArcheSegment[ g, token ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token ], token_ArcheCircle :> RandomArcheCircle[ g, token ], token_ArcheArc :> RandomArcheArc[ g, token ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token ], token_ArchePlane :> RandomArchePlane[ g, token ], token_ArcheBall :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheShell :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheSphere :> RandomArcheSphere[ g, token ], token_ArcheTube :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheCylinder :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheCone :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheSolidOfRevolution :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheBallHull :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheConvexHull :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheQuadric :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheWalk :> RandomArcheWalk[ g, token ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token ], token_ArcheEllipse :> RandomArcheEllipse[ g, token ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ], GraphDistance[g, c, #] == 2 &]}],
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
   {1, 12, Missing[ "NotCertified" ], True},
-  TestID -> "InfraCircle-triangular-hexagonal-ring"
+  TestID -> "ArcheCircle-triangular-hexagonal-ring"
 ]
 
 (* the search sweeps the substrate and finds the same cycle, in its own rotation and direction *)
@@ -123,7 +123,7 @@ VerificationTest[
     cycleSets[circleChains[g, cir]] === cycleSets[swept] &&
     AllTrue[swept, ArcheMemberQ[g, cir, #] &]],
   True,
-  TestID -> "InfraCircle-search-finds-the-same-circle"
+  TestID -> "ArcheCircle-search-finds-the-same-circle"
 ]
 
 (* ===== the square grid: the level set is edgeless, so the circle needs a band ===== *)
@@ -134,7 +134,7 @@ VerificationTest[
      ArcheMeasurement[g, ArcheCircle[25, {2, 3}], "Cardinality"] > 0,
      ArcheMeasurement[g, ArcheCircle[25, {2, 3}], "Length"]}],
   {0, True, 16},
-  TestID -> "InfraCircle-grid-needs-the-band"
+  TestID -> "ArcheCircle-grid-needs-the-band"
 ]
 
 (* the family is the brute-force family, on several bands *)
@@ -145,7 +145,7 @@ VerificationTest[
         cycleSets[circleChains[g, cir]] === cycleSets[bruteCircles[g, 25, rs]] &&
         ArcheMeasurement[g, cir, "Cardinality"] == Length @ circleChains[g, cir]]]],
   True,
-  TestID -> "InfraCircle-equals-brute-force-on-the-grid"
+  TestID -> "ArcheCircle-equals-brute-force-on-the-grid"
 ]
 
 (* ===== a band with sixteen circles: the counting DP against the enumeration ===== *)
@@ -160,7 +160,7 @@ VerificationTest[
        ArcheMeasurement[g, cir, "Length"] ArcheMeasurement[g, cir, "Cardinality"],
      ArcheMeasurement[g, cir, "CountingMeasure"] == Length @ Union @ Catenate[members]}],
   {True, True, True, True, True},
-  TestID -> "InfraCircle-densities-by-DP-equal-the-enumeration"
+  TestID -> "ArcheCircle-densities-by-DP-equal-the-enumeration"
 ]
 
 (* every member is a simple cycle of the band that separates the centre from beyond it *)
@@ -173,7 +173,7 @@ VerificationTest[
         AllTrue[VertexComponent[VertexDelete[g, cyc], 61], GraphDistance[g, 61, #] <= 4 &] &&
         ArcheMemberQ[g, cir, cyc]]],
   True,
-  TestID -> "InfraCircle-members-are-separating-band-cycles"
+  TestID -> "ArcheCircle-members-are-separating-band-cycles"
 ]
 
 (* the count fixes the mode, and a random draw is a member *)
@@ -186,7 +186,7 @@ VerificationTest[
      AllTrue[Replace[ cir, { token_ArchePoint :> RandomArchePoint[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheSegment :> RandomArcheSegment[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheCircle :> RandomArcheCircle[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheArc :> RandomArcheArc[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, UpTo[20], RandomSeeding -> None ], token_ArchePlane :> RandomArchePlane[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ], MemberQ[members, #] &],
      Length @ DeleteDuplicates @ Replace[ cir, { token_ArchePoint :> RandomArchePoint[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheSegment :> RandomArcheSegment[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheCircle :> RandomArcheCircle[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheArc :> RandomArcheArc[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, UpTo[20], RandomSeeding -> None ], token_ArchePlane :> RandomArchePlane[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, UpTo[20], RandomSeeding -> None ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ] > 1}],
   {List, 3, 16, True, True},
-  TestID -> "InfraCircle-count-contract-and-random-draws"
+  TestID -> "ArcheCircle-count-contract-and-random-draws"
 ]
 
 (* ===== the hypercube: without a winding functional the banks are one-sided ===== *)
@@ -200,7 +200,7 @@ VerificationTest[
     {ArcheMeasurement[g, cir, "Graph"], ArcheMeasurement[g, cir, "Faithful"], Length[swept], Union[Length /@ swept],
      AllTrue[swept, AllTrue[VertexComponent[VertexDelete[g, #], c], GraphDistance[g, c, #] <= 2 &] &]}],
   {{}, False, 3, {8}, True},
-  TestID -> "InfraCircle-hypercube-has-no-winding-functional"
+  TestID -> "ArcheCircle-hypercube-has-no-winding-functional"
 ]
 
 (* the representative finder reads the circle by the sweep, so it finds the three circles the graph misses *)
@@ -218,7 +218,7 @@ VerificationTest[
   With[{g = GridGraph[{11, 11}]}, {cir = ArcheCircle[6, {2, 4}]},
     {ArcheMeasurement[g, cir, "Graph"], ArcheMeasurement[g, cir, "Faithful"], Replace[ cir, { token_ArchePoint :> RandomArchePoint[ g, token, All ], token_ArcheSegment :> RandomArcheSegment[ g, token, All ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All ], token_ArcheCircle :> RandomArcheCircle[ g, token, All ], token_ArcheArc :> RandomArcheArc[ g, token, All ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All ], token_ArchePlane :> RandomArchePlane[ g, token, All ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ]}],
   {{}, False, {}},
-  TestID -> "InfraCircle-one-sided-banks-off-an-annulus"
+  TestID -> "ArcheCircle-one-sided-banks-off-an-annulus"
 ]
 
 (* ===== the octagon: (W) holds and (T) fails ===== *)
@@ -248,7 +248,7 @@ VerificationTest[
        cyc |-> Length[cyc] == 8 && AllTrue[VertexComponent[VertexDelete[g, cyc], "o"], GraphDistance[g, "o", #] <= 3 &]]}],
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
   {2, 1, Missing[ "NotCertified" ], True},
-  TestID -> "InfraCircle-octagon-disconnected-cut-band-gives-the-necklaces"
+  TestID -> "ArcheCircle-octagon-disconnected-cut-band-gives-the-necklaces"
 ]
 
 (* on the seam (e, j, k) the cut band is connected, and the one atom at e carries both circles, the one that meets the seam (a, b, c) twice
@@ -258,7 +258,7 @@ VerificationTest[
     {unrolledReport[octagonDrawn[], "o", {1, 3}], ArcheMeasurement[octagonDrawn[], ArcheCircle["o", {1, 3}], {"Cardinality", "Length", "Faithful"}]},
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
   {{True, True, True}, <|"Cardinality" -> 2, "Length" -> 8, "Faithful" -> Missing[ "NotCertified" ]|>},
-  TestID -> "InfraCircle-octagon-seam-through-e-agrees-with-the-sweep"
+  TestID -> "ArcheCircle-octagon-seam-through-e-agrees-with-the-sweep"
 ]
 
 (* ===== degenerate bands and the inert head ===== *)
@@ -269,7 +269,7 @@ VerificationTest[
     ArcheMeasurement[GridGraph[{5, 5}], ArcheCircle[13, 0], {"Cardinality", "Faithful"}],
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
   <|"Cardinality" -> 0, "Faithful" -> Missing[ "NotCertified" ]|>,
-  TestID -> "InfraCircle-radius-zero-is-empty"
+  TestID -> "ArcheCircle-radius-zero-is-empty"
 ]
 
 (* a positional second argument is a radius, never a point: an integer vertex label is read as a radius,
@@ -280,7 +280,7 @@ VerificationTest[
      Head @ RandomArcheCircle[ g, ArcheCircle[61, "a"], All ],
      MatchQ[ArcheMeasurement[octagonGraph[], ArcheCircle["o", "a"], "Graph"], _ArcheMeasurement]}],
   {0, 32, RandomArcheCircle, True},
-  TestID -> "InfraCircle-second-argument-is-a-radius"
+  TestID -> "ArcheCircle-second-argument-is-a-radius"
 ]
 
 (* a band reaching the eccentricity has nothing beyond it, so no radial geodesic leaves it and the
@@ -295,13 +295,13 @@ VerificationTest[
      Union[Length /@ RandomArcheCircle[ g, ArcheCircle[1, 2], All ]]}],
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
   {{}, Missing[ "NotCertified" ], 1, {6}},
-  TestID -> "InfraCircle-a-band-with-nothing-beyond-it"
+  TestID -> "ArcheCircle-a-band-with-nothing-beyond-it"
 ]
 
 VerificationTest[
   {ArcheCircle[13, 2], ArcheCircle[13, {2, 3}]},
   {ArcheCircle[13, 2], ArcheCircle[13, {2, 3}]},
-  TestID -> "InfraCircle-without-a-graph-stays-inert"
+  TestID -> "ArcheCircle-without-a-graph-stays-inert"
 ]
 
 (* an atom, and a necklace alike, is a DAG from a seam vertex x to its copy {x, 3/2}, its chains the circles as closed walks *)
@@ -312,7 +312,7 @@ VerificationTest[
       Count[VertexInDegree[dag], 0] == 1 && Count[VertexOutDegree[dag], 0] == 1 &&
       First @ Pick[VertexList@dag, VertexOutDegree@dag, 0] === {First @ Pick[VertexList@dag, VertexInDegree@dag, 0], 3/2}],
   True,
-  TestID -> "InfraCircle-graph-closes-on-a-copy-of-the-source"
+  TestID -> "ArcheCircle-graph-closes-on-a-copy-of-the-source"
 ]
 
 (* ===== the family against the search and the brute force ===== *)
@@ -323,7 +323,7 @@ VerificationTest[
     {Length[brute], cycleSets[Replace[ cir, { token_ArchePoint :> RandomArchePoint[ g, token, All ], token_ArcheSegment :> RandomArcheSegment[ g, token, All ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All ], token_ArcheCircle :> RandomArcheCircle[ g, token, All ], token_ArcheArc :> RandomArcheArc[ g, token, All ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All ], token_ArchePlane :> RandomArchePlane[ g, token, All ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ]] === brute,
      cycleSets[circleChains[g, cir]] === brute}],
   {16, True, True},
-  TestID -> "InfraCircle-search-graph-and-brute-force-agree"
+  TestID -> "ArcheCircle-search-graph-and-brute-force-agree"
 ]
 
 (* widening the band keeps the least circumference *)
@@ -331,7 +331,7 @@ VerificationTest[
   With[{g = GridGraph[{11, 11}]},
     ArcheMeasurement[g, ArcheCircle[61, #], "Length"] & /@ {{2, 3}, {2, 4}}],
   {16, 16},
-  TestID -> "InfraCircle-Length-is-the-least-circumference"
+  TestID -> "ArcheCircle-Length-is-the-least-circumference"
 ]
 
 (* the edge into the sink copy is read as the closing edge u -> x *)
@@ -340,7 +340,7 @@ VerificationTest[
     ArcheMeasurement[g, cir, "EdgeDensity"] ===
       KeySort @ Counts @ Catenate[Apply[DirectedEdge, Partition[#, 2, 1, 1], {1}] & /@ circleChains[g, cir]]],
   True,
-  TestID -> "InfraCircle-EdgeDensity-equals-the-enumeration"
+  TestID -> "ArcheCircle-EdgeDensity-equals-the-enumeration"
 ]
 
 (* ===== a family too large to list ===== *)
@@ -349,7 +349,7 @@ VerificationTest[
 VerificationTest[
   ArcheMeasurement[GridGraph[{25, 25}], ArcheCircle[313, {5, 9}], "Cardinality"],
   41^4,
-  TestID -> "InfraCircle-counts-an-unenumerable-family"
+  TestID -> "ArcheCircle-counts-an-unenumerable-family"
 ]
 
 VerificationTest[
@@ -358,7 +358,7 @@ VerificationTest[
      AllTrue[cycles, cyc |-> DuplicateFreeQ[cyc] &&
        AllTrue[Partition[Append[cyc, First @ cyc], 2, 1], EdgeQ[g, UndirectedEdge @@ #] &]]}],
   {5, {40}, True},
-  TestID -> "InfraCircle-bounded-count-is-lazy"
+  TestID -> "ArcheCircle-bounded-count-is-lazy"
 ]
 
 (* a cycle graph's band carries no separating cycle *)

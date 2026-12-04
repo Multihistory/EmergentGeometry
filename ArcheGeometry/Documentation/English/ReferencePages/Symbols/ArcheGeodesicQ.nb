@@ -36,7 +36,7 @@ Cell[TextData[{
   "fe4bc14a-526d-42cc-a80b-385e671c4839"],
  " if ",
  StyleBox["walk", "TI"],
- " is a geodesic at infra-scale ",
+ " is a geodesic at scale ",
  StyleBox["s", "TI"],
  " in ",
  StyleBox["g", "TI"],
@@ -80,7 +80,7 @@ Cell[TextData[{
  StyleBox["v\:2080", "TI"],
  ", \[Ellipsis], ",
  StyleBox["v\:2096", "TI"],
- " is a geodesic at infra-scale ",
+ " is a geodesic at scale ",
  StyleBox["s", "TI"],
  " when every ",
  StyleBox["s", "TI"],
@@ -5114,7 +5114,7 @@ TaggingRules->{
    "title" -> "ArcheGeodesicQ", "context" ->
     "ArcheGeometry`",
     "keywords" -> {
-     "geodesic", "infra-scale", "locally shortest", "walk", "test"}, 
+     "geodesic", "scale", "locally shortest", "walk", "test"},
     "summary" -> "", "paclet" -> "ArcheGeometry", "uri" ->
     "ArcheGeometry/ref/ArcheGeodesicQ", "type" -> "Symbol",
     "index" -> True, "language" -> "en"}},

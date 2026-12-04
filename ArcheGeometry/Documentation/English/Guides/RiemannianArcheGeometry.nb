@@ -135,7 +135,7 @@ limiting Riemannian manifold."}], "GuideAbstract", CellID -> 2001916300,
 encoded as chains in the spray graph at ", Cell[BoxData[StyleBox["p", "TI"]], 
          "InlineFormula", FontSize -> 0.9*Inherited, ExpressionUUID -> 
           "794bb1d6-a638-4f48-8863-91988e14b249"], 
-        ". We have an even simpler infra-bundle, ", 
+        ". We have an even simpler bundle, ",
         Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData[
                 "ArcheDisplacementBundle"]], "paclet:ArcheGeometry/ref/ArcheDisplacementBundle",
               "ArcheGeometry Package Symbol"},
@@ -207,7 +207,7 @@ path projections of rays, displacement commutator ",
             "InlineGuideFunction", TaggingRules -> 
              {"PageType" -> "Function"}, ExpressionUUID -> 
              "6efc5ab4-ba95-4ed2-a3fb-691d76eb4024"], " \[LongDash] ", 
-           "the geodesics at infra-scale ", Cell[BoxData[StyleBox["s", 
+           "the geodesics at scale ", Cell[BoxData[StyleBox["s",
               "TI"]], "InlineFormula", FontSize -> 0.9*Inherited, 
             ExpressionUUID -> "eb82456e-9d54-4f40-ab8a-168feaa51384"], " \
 through a germ, walks that are shortest paths in every window of ", 
@@ -223,7 +223,7 @@ through a germ, walks that are shortest paths in every window of ",
             "InlineGuideFunction", TaggingRules -> 
              {"PageType" -> "Function"}, ExpressionUUID -> 
              "da67e090-73fd-46ed-8975-4b1dc448ef87"], " \[LongDash] ", 
-           "random geodesics at infra-scale ", 
+           "random geodesics at scale ",
            Cell[BoxData[StyleBox["s", "TI"]], "InlineFormula", 
             FontSize -> 0.9*Inherited, ExpressionUUID -> 
              "a01851df-a3a6-4d29-bdd8-5fd19bb33ab2"], 
@@ -237,7 +237,7 @@ through a germ, walks that are shortest paths in every window of ",
             "InlineGuideFunction", TaggingRules -> 
              {"PageType" -> "Function"}, ExpressionUUID -> 
              "e5ff79c5-5e77-43d2-af73-203817217ba0"], " \[LongDash] ", 
-           "whether a walk is a geodesic at infra-scale ", 
+           "whether a walk is a geodesic at scale ",
            Cell[BoxData[StyleBox["s", "TI"]], "InlineFormula", 
             FontSize -> 0.9*Inherited, ExpressionUUID -> 
              "07385144-2312-4049-8461-36c0265eaa47"]}], "GuideText", 
@@ -832,7 +832,7 @@ this association as the projection of ", StyleBox["ArcheFiberedGraph",
          ExpressionUUID -> "90374130-df8e-4799-aaa2-c8b32eecdde9"], 
         Cell["geodesic", "Keywords", CellID -> 1251852827, 
          ExpressionUUID -> "90374130-df8e-4799-aaa2-c8b32eecdde9"], 
-        Cell["infra-scale", "Keywords", CellID -> 1251852827, 
+        Cell["scale", "Keywords", CellID -> 1251852827,
          ExpressionUUID -> "90374130-df8e-4799-aaa2-c8b32eecdde9"], 
         Cell["ball", "Keywords", CellID -> 1251852827, ExpressionUUID -> 
           "90374130-df8e-4799-aaa2-c8b32eecdde9"], Cell["shell", "Keywords", 
@@ -852,7 +852,7 @@ this association as the projection of ", StyleBox["ArcheFiberedGraph",
  TaggingRules -> {"Metadata" -> {"title" -> "RiemannianArcheGeometry",
      "context" -> "ArcheGeometry`",
      "keywords" -> {"Riemannian geometry", "graph", "geodesic", 
-       "infra-scale", "ball", "shell", "tube", "volume growth", "dimension", 
+       "scale", "ball", "shell", "tube", "volume growth", "dimension",
        "scalar curvature", "metric tensor"}, "summary" -> "", 
      "paclet" -> "ArcheGeometry",
      "uri" -> "ArcheGeometry/guide/RiemannianArcheGeometry",

@@ -39,7 +39,7 @@ Cell["A beam at a scale", "Section",ExpressionUUID->"11d2f585-5c45-4dc3-9e07-53a
 
 Cell[TextData[{
  "A walk is ",
- StyleBox["geodesic at infra-scale",
+ StyleBox["geodesic at scale",
   FontWeight->Bold],
  " ",
  Cell[BoxData[
@@ -105105,7 +105105,7 @@ Cell["Keywords", "KeywordsSection",
 Cell["geodesic", "Keywords",
  CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
 
-Cell["infra-scale", "Keywords",
+Cell["scale", "Keywords",
  CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
 
 Cell["germ", "Keywords",
@@ -105140,7 +105140,7 @@ TaggingRules->{
    "title" -> "StraighteningAtScaleTutorial", "context" -> 
     "ArcheGeometry`",
     "keywords" -> {
-     "geodesic", "infra-scale", "germ", "extension", "beam", "most visited", 
+     "geodesic", "scale", "germ", "extension", "beam", "most visited",
       "straightness", "segment", "tiling", "mesh"}, "summary" -> "", "paclet" -> 
     "ArcheGeometry", "uri" ->
     "ArcheGeometry/tutorial/StraighteningAtScaleTutorial",

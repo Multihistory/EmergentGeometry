@@ -1,271 +1,271 @@
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"VertexDensity"],
   <|2->1,4->1|>,
-  TestID -> "T5-InfraMidpointVertexDensity"
+  TestID -> "T5-ArcheMidpointVertexDensity"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"Cardinality"],
   2,
-  TestID -> "T5-InfraMidpointCardinality"
+  TestID -> "T5-ArcheMidpointCardinality"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"CountingMeasure"],
   2,
-  TestID -> "T5-InfraMidpointCountingMeasure"
+  TestID -> "T5-ArcheMidpointCountingMeasure"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"RiemannianMeasure"],
   0,
-  TestID -> "T5-InfraMidpointRiemannianMeasure"
+  TestID -> "T5-ArcheMidpointRiemannianMeasure"
 ]
 
 VerificationTest[
   VertexList[ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"Subgraph"]],
   {2,4},
-  TestID -> "T5-InfraMidpointsubgraph"
+  TestID -> "T5-ArcheMidpointsubgraph"
 ]
 
 VerificationTest[
   ArcheMemberQ[CycleGraph[4],ArcheMidpoint[1,3],2],
   True,
-  TestID -> "T5-InfraMidpointmember"
+  TestID -> "T5-ArcheMidpointmember"
 ]
 
 VerificationTest[
   ArcheMemberQ[CycleGraph[4],ArcheMidpoint[1,3],1],
   False,
-  TestID -> "T5-InfraMidpointnonmember"
+  TestID -> "T5-ArcheMidpointnonmember"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"Graph"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraMidpointunsupportedGraph"
+  TestID -> "T5-ArcheMidpointunsupportedGraph"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"EdgeDensity"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraMidpointunsupportedEdgeDensity"
+  TestID -> "T5-ArcheMidpointunsupportedEdgeDensity"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"Length"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraMidpointunsupportedLength"
+  TestID -> "T5-ArcheMidpointunsupportedLength"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"Area"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraMidpointunsupportedArea"
+  TestID -> "T5-ArcheMidpointunsupportedArea"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3],"Volume"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraMidpointunsupportedVolume"
+  TestID -> "T5-ArcheMidpointunsupportedVolume"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheMidpoint[1,3], "VertexDensity" ],
   <|2->1,4->1|>,
-  TestID -> "T5-InfraMidpointdensity"
+  TestID -> "T5-ArcheMidpointdensity"
 ]
 
 VerificationTest[
   ArcheDistance[CycleGraph[4],ArcheMidpoint[1,3],1],
   1,
-  TestID -> "T5-InfraMidpointdistance"
+  TestID -> "T5-ArcheMidpointdistance"
 ]
 
 VerificationTest[
   With[{g=CycleGraph[4]},SeedRandom[831];With[{expected=RandomInteger[100000]},SeedRandom[831];ArcheMeasurement[g,ArcheMidpoint[1,3],All];ArcheMemberQ[g,ArcheMidpoint[1,3],2];ArcheDistance[g,ArcheMidpoint[1,3],1];RandomInteger[100000]===expected]],
   True,
-  TestID -> "T5-InfraMidpointrng"
+  TestID -> "T5-ArcheMidpointrng"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"VertexDensity"],
   <|2->1,4->1|>,
-  TestID -> "T5-InfraPerpendicularBisectorVertexDensity"
+  TestID -> "T5-ArchePerpendicularBisectorVertexDensity"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"Cardinality"],
   1,
-  TestID -> "T5-InfraPerpendicularBisectorCardinality"
+  TestID -> "T5-ArchePerpendicularBisectorCardinality"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"CountingMeasure"],
   2,
-  TestID -> "T5-InfraPerpendicularBisectorCountingMeasure"
+  TestID -> "T5-ArchePerpendicularBisectorCountingMeasure"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"RiemannianMeasure"],
   0,
-  TestID -> "T5-InfraPerpendicularBisectorRiemannianMeasure"
+  TestID -> "T5-ArchePerpendicularBisectorRiemannianMeasure"
 ]
 
 VerificationTest[
   VertexList[ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"Subgraph"]],
   {2,4},
-  TestID -> "T5-InfraPerpendicularBisectorsubgraph"
+  TestID -> "T5-ArchePerpendicularBisectorsubgraph"
 ]
 
 VerificationTest[
   ArcheMemberQ[CycleGraph[4],ArchePerpendicularBisector[1,3],{2,4}],
   True,
-  TestID -> "T5-InfraPerpendicularBisectormember"
+  TestID -> "T5-ArchePerpendicularBisectormember"
 ]
 
 VerificationTest[
   ArcheMemberQ[CycleGraph[4],ArchePerpendicularBisector[1,3],{2}],
   False,
-  TestID -> "T5-InfraPerpendicularBisectornonmember"
+  TestID -> "T5-ArchePerpendicularBisectornonmember"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"Graph"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraPerpendicularBisectorunsupportedGraph"
+  TestID -> "T5-ArchePerpendicularBisectorunsupportedGraph"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"EdgeDensity"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraPerpendicularBisectorunsupportedEdgeDensity"
+  TestID -> "T5-ArchePerpendicularBisectorunsupportedEdgeDensity"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"Length"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraPerpendicularBisectorunsupportedLength"
+  TestID -> "T5-ArchePerpendicularBisectorunsupportedLength"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"Area"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraPerpendicularBisectorunsupportedArea"
+  TestID -> "T5-ArchePerpendicularBisectorunsupportedArea"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3],"Volume"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraPerpendicularBisectorunsupportedVolume"
+  TestID -> "T5-ArchePerpendicularBisectorunsupportedVolume"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArchePerpendicularBisector[1,3], "VertexDensity" ],
   <|2->1,4->1|>,
-  TestID -> "T5-InfraPerpendicularBisectordensity"
+  TestID -> "T5-ArchePerpendicularBisectordensity"
 ]
 
 VerificationTest[
   ArcheDistance[CycleGraph[4],ArchePerpendicularBisector[1,3],1],
   1,
-  TestID -> "T5-InfraPerpendicularBisectordistance"
+  TestID -> "T5-ArchePerpendicularBisectordistance"
 ]
 
 VerificationTest[
   With[{g=CycleGraph[4]},SeedRandom[831];With[{expected=RandomInteger[100000]},SeedRandom[831];ArcheMeasurement[g,ArchePerpendicularBisector[1,3],All];ArcheMemberQ[g,ArchePerpendicularBisector[1,3],{2,4}];ArcheDistance[g,ArchePerpendicularBisector[1,3],1];RandomInteger[100000]===expected]],
   True,
-  TestID -> "T5-InfraPerpendicularBisectorrng"
+  TestID -> "T5-ArchePerpendicularBisectorrng"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"VertexDensity"],
   <|2->1,4->1|>,
-  TestID -> "T5-InfraRegionNearestVertexDensity"
+  TestID -> "T5-ArcheRegionNearestVertexDensity"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"Cardinality"],
   2,
-  TestID -> "T5-InfraRegionNearestCardinality"
+  TestID -> "T5-ArcheRegionNearestCardinality"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"CountingMeasure"],
   2,
-  TestID -> "T5-InfraRegionNearestCountingMeasure"
+  TestID -> "T5-ArcheRegionNearestCountingMeasure"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"RiemannianMeasure"],
   0,
-  TestID -> "T5-InfraRegionNearestRiemannianMeasure"
+  TestID -> "T5-ArcheRegionNearestRiemannianMeasure"
 ]
 
 VerificationTest[
   VertexList[ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"Subgraph"]],
   {2,4},
-  TestID -> "T5-InfraRegionNearestsubgraph"
+  TestID -> "T5-ArcheRegionNearestsubgraph"
 ]
 
 VerificationTest[
   ArcheMemberQ[CycleGraph[4],ArcheRegionNearest[{2,4},1],2],
   True,
-  TestID -> "T5-InfraRegionNearestmember"
+  TestID -> "T5-ArcheRegionNearestmember"
 ]
 
 VerificationTest[
   ArcheMemberQ[CycleGraph[4],ArcheRegionNearest[{2,4},1],1],
   False,
-  TestID -> "T5-InfraRegionNearestnonmember"
+  TestID -> "T5-ArcheRegionNearestnonmember"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"Graph"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraRegionNearestunsupportedGraph"
+  TestID -> "T5-ArcheRegionNearestunsupportedGraph"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"EdgeDensity"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraRegionNearestunsupportedEdgeDensity"
+  TestID -> "T5-ArcheRegionNearestunsupportedEdgeDensity"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"Length"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraRegionNearestunsupportedLength"
+  TestID -> "T5-ArcheRegionNearestunsupportedLength"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"Area"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraRegionNearestunsupportedArea"
+  TestID -> "T5-ArcheRegionNearestunsupportedArea"
 ]
 
 VerificationTest[
   Head[ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1],"Volume"]],
   ArcheMeasurement,
-  TestID -> "T5-InfraRegionNearestunsupportedVolume"
+  TestID -> "T5-ArcheRegionNearestunsupportedVolume"
 ]
 
 VerificationTest[
   ArcheMeasurement[CycleGraph[4],ArcheRegionNearest[{2,4},1], "VertexDensity" ],
   <|2->1,4->1|>,
-  TestID -> "T5-InfraRegionNearestdensity"
+  TestID -> "T5-ArcheRegionNearestdensity"
 ]
 
 VerificationTest[
   ArcheDistance[CycleGraph[4],ArcheRegionNearest[{2,4},1],1],
   1,
-  TestID -> "T5-InfraRegionNearestdistance"
+  TestID -> "T5-ArcheRegionNearestdistance"
 ]
 
 VerificationTest[
   With[{g=CycleGraph[4]},SeedRandom[831];With[{expected=RandomInteger[100000]},SeedRandom[831];ArcheMeasurement[g,ArcheRegionNearest[{2,4},1],All];ArcheMemberQ[g,ArcheRegionNearest[{2,4},1],2];ArcheDistance[g,ArcheRegionNearest[{2,4},1],1];RandomInteger[100000]===expected]],
   True,
-  TestID -> "T5-InfraRegionNearestrng"
+  TestID -> "T5-ArcheRegionNearestrng"
 ]
 
 VerificationTest[

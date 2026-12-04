@@ -19,7 +19,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraEllipse-default-returns-separating-cycle"
+  TestID -> "RandomArcheEllipse-default-returns-separating-cycle"
 ]
 
 (* Cycle vertices lie inside the level band *)
@@ -32,7 +32,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraEllipse-default-cycle-in-level-band"
+  TestID -> "RandomArcheEllipse-default-cycle-in-level-band"
 ]
 
 (* Cycle separates near region from far region in the original graph *)
@@ -50,14 +50,14 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraEllipse-default-cycle-separates-near-from-far"
+  TestID -> "RandomArcheEllipse-default-cycle-separates-near-from-far"
 ]
 
 (* Properties -> {} reverts to "any simple cycle in level set" *)
 VerificationTest[
   VertexCount @ RandomArcheEllipse[ GridGraph[ { 4, 4 } ], { 2, 15 }, 4, Properties -> { } ],
   4,
-  TestID -> "RandomInfraEllipse-NoProperties-Grid4x4-shortest-cycle-length-4"
+  TestID -> "RandomArcheEllipse-NoProperties-Grid4x4-shortest-cycle-length-4"
 ]
 
 VerificationTest[
@@ -66,7 +66,7 @@ VerificationTest[
     VertexList @ RandomArcheEllipse[ GridGraph[ { 4, 4 } ], { 2, 15 }, 4, Properties -> { } ]
   ],
   True,
-  TestID -> "RandomInfraEllipse-NoProperties-Grid4x4-cycle-in-level-set"
+  TestID -> "RandomArcheEllipse-NoProperties-Grid4x4-cycle-in-level-set"
 ]
 
 (* All cycles returned with All are within the level set *)
@@ -76,7 +76,7 @@ VerificationTest[
     SubsetQ[ { 2, 3, 6, 7, 10, 11, 14, 15 }, VertexList @ # ] &
   ],
   True,
-  TestID -> "RandomInfraEllipse-NoProperties-Grid4x4-all-cycles-in-level-set"
+  TestID -> "RandomArcheEllipse-NoProperties-Grid4x4-all-cycles-in-level-set"
 ]
 
 (* Cycles sorted by length ascending *)
@@ -88,7 +88,7 @@ VerificationTest[
     shortest <= Min @ allLengths
   ],
   True,
-  TestID -> "RandomInfraEllipse-NoProperties-Grid4x4-sorted-by-length"
+  TestID -> "RandomArcheEllipse-NoProperties-Grid4x4-sorted-by-length"
 ]
 
 (* Default "Shortest": all returned ties share the minimum length *)
@@ -96,21 +96,21 @@ VerificationTest[
   Apply[ SameQ,
     VertexCount /@ RandomArcheEllipse[ GridGraph[ { 7, 7 } ], { 25, 12 }, { 4, 8 }, All ] ],
   True,
-  TestID -> "RandomInfraEllipse-default-Shortest-ties-equal-length"
+  TestID -> "RandomArcheEllipse-default-Shortest-ties-equal-length"
 ]
 
 (* Empty level set -> $Failed for count=1 *)
 VerificationTest[
   RandomArcheEllipse[ PathGraph[ Range[ 5 ] ], { 1, 3 }, 100, 1 ],
   { },
-  TestID -> "RandomInfraEllipse-empty-level-set"
+  TestID -> "RandomArcheEllipse-empty-level-set"
 ]
 
 (* Level set with no cycle (path, not a cycle) -> $Failed for count=1 *)
 VerificationTest[
   RandomArcheEllipse[ PathGraph[ Range[ 5 ] ], { 1, 3 }, 2, 1 ],
   { },
-  TestID -> "RandomInfraEllipse-PathGraph-no-cycle-in-level-set"
+  TestID -> "RandomArcheEllipse-PathGraph-no-cycle-in-level-set"
 ]
 
 (* ===== ArcheEllipseQ ===== *)
@@ -121,21 +121,21 @@ VerificationTest[
     { ArcheEllipseQ[ GridGraph[ { 4, 4 } ], cycle ], ArcheEllipseQ[ GridGraph[ { 4, 4 } ], walkSequence @ cycle ] }
   ],
   { True, True },
-  TestID -> "InfraEllipseQ-Grid4x4-found-cycle-true"
+  TestID -> "ArcheEllipseQ-Grid4x4-found-cycle-true"
 ]
 
 (* A path is not an ellipse *)
 VerificationTest[
   ArcheEllipseQ[ GridGraph[ { 4, 4 } ], { 1, 2, 3, 4 } ],
   False,
-  TestID -> "InfraEllipseQ-Grid4x4-path-false"
+  TestID -> "ArcheEllipseQ-Grid4x4-path-false"
 ]
 
 (* Short cycle: length < 3 is not an ellipse *)
 VerificationTest[
   ArcheEllipseQ[ CycleGraph[ 6 ], { 1, 2 } ],
   False,
-  TestID -> "InfraEllipseQ-too-short-false"
+  TestID -> "ArcheEllipseQ-too-short-false"
 ]
 
 (* ===== RandomArcheEllipse on the Method ladder ===== *)
@@ -145,7 +145,7 @@ VerificationTest[
   { GraphQ @ RandomArcheEllipse[ GridGraph[ { 4, 4 } ], { 2, 15 }, 4, Properties -> { } ],
     Length @ RandomArcheEllipse[ GridGraph[ { 4, 4 } ], { 2, 15 }, 4, All, Properties -> { } ] },
   { True, 6 },
-  TestID -> "RandomInfraEllipse-countless-is-one-witness"
+  TestID -> "RandomArcheEllipse-countless-is-one-witness"
 ]
 
 VerificationTest[
@@ -153,7 +153,7 @@ VerificationTest[
           all = RandomArcheEllipse[ GridGraph[ { 4, 4 } ], { 2, 15 }, 4, All, Properties -> { } ] },
     RandomArcheEllipse[ g, { 2, 15 }, 4, Properties -> { }, "NextVertexFunction" -> Identity ] === First @ all ],
   True,
-  TestID -> "RandomInfraEllipse-Identity-preserves-first-member"
+  TestID -> "RandomArcheEllipse-Identity-preserves-first-member"
 ]
 
 VerificationTest[
@@ -162,7 +162,7 @@ VerificationTest[
       RandomSeeding -> s ],
     { s, 1, 8 } ] > 1,
   True,
-  TestID -> "RandomInfraEllipse-default-varies-across-seeds"
+  TestID -> "RandomArcheEllipse-default-varies-across-seeds"
 ]
 
 VerificationTest[
@@ -170,7 +170,7 @@ VerificationTest[
     BlockRandom[ RandomArcheEllipse[ g, { 2, 15 }, 4, Properties -> { }, RandomSeeding -> None ], RandomSeeding -> 23 ] ===
       BlockRandom[ RandomArcheEllipse[ g, { 2, 15 }, 4, Properties -> { }, RandomSeeding -> None ], RandomSeeding -> 23 ] ],
   True,
-  TestID -> "RandomInfraEllipse-default-is-seeded"
+  TestID -> "RandomArcheEllipse-default-is-seeded"
 ]
 
 (* with the 2-side of K_{2,3} as foci every vertex has distance sum 2, so the members are the three 4-cycles: 3 through a focus, 2 through
@@ -183,7 +183,7 @@ VerificationTest[
        "EdgeDensity" -> AssociationThread[ UndirectedEdge @@@ { { 1, 3 }, { 1, 4 }, { 1, 5 }, { 2, 3 }, { 2, 4 }, { 2, 5 } }, 2 ],
        "Cardinality" -> 3 |>,
     <| "VertexDensity" -> <| |>, "EdgeDensity" -> <| |>, "Cardinality" -> 0 |> },
-  TestID -> "InfraMeasurement-InfraEllipse-counts-members-through-vertices-and-edges"
+  TestID -> "ArcheMeasurement-ArcheEllipse-counts-members-through-vertices-and-edges"
 ]
 
 EndTestSection[]

@@ -7,7 +7,7 @@ It contains experimental code and a developing language for geometry emerging as
 The work grew out of research at the Wolfram Institute under the direction of [Stephen Wolfram](https://writings.stephenwolfram.com/).
 The name draws on the Greek *archē*, meaning beginning or origin.
 We start with elementary constructions on graphs and ask which features of familiar geometry emerge as the scale grows.
-For the distinction between the earlier Infrageometry programme and this direction, see [Wolfram Institute Involvement](https://p135246.github.io/math/software/2026/11/15/wolfram-involvement.html).
+For the history of this direction, see [Wolfram Institute Involvement](https://p135246.github.io/math/software/2026/11/15/wolfram-involvement.html).
 
 ![The emergent triangle: three colored ArcheSegment families on Small, Medium, and Large square tessellation substrates, with interior corners and automatic graph layouts.](assets/emergent-triangle.png)
 
@@ -33,7 +33,7 @@ The Riemannian direction studies the graph substrate itself. Riemann described c
 
 The causal geometry module provides chains, antichains, causal intervals, worldlines, longest chains, light cones, and causal-height slices on directed acyclic graphs.
 See the [causal geometry guide](ArcheGeometry/docs/Guides/ArcheCausality.md) or its [Wolfram notebook](ArcheGeometry/Documentation/English/Guides/ArcheCausality.nb).
-These constructions are copied from [InfraCausality](https://github.com/WolframInstitute/InfraCausality); the specialized observer and physical models remain there.
+These constructions come from [an earlier Wolfram Institute package](MIGRATION.md#source-credit), which still holds the specialized observer and physical models.
 See the [Spatial Coordinatization tutorial](ArcheGeometry/Documentation/English/Tutorials/SpatialCoordinatization.nb) for spatial reconstruction, frame coordinates, coordinate fibers and inter-slice maps.
 
 ## 🌀 Symplectic geometry

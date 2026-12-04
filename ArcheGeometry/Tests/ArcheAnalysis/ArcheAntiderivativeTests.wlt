@@ -22,7 +22,7 @@ antiderivativeRandomForms = ( SeedRandom[ 3 ]; AssociationThread[ VertexList @ #
 VerificationTest[
   ArcheMeasurement[ antiderivativeDiamond, ArcheAntiderivative[ antiderivativeDiamondF ], "Function" ],
   <| 1 -> 2, 2 -> 5, 3 -> 7, 4 -> 17 |>,
-  TestID -> "InfraAntiderivative-Diamond-Zeta-sums-the-past"
+  TestID -> "ArcheAntiderivative-Diamond-Zeta-sums-the-past"
 ]
 
 (* "PathCount" counts each u once per chain from u to v: the two chains from the bottom reach the top *)
@@ -30,33 +30,33 @@ VerificationTest[
   ArcheMeasurement[ antiderivativeDiamond, ArcheAntiderivative[ antiderivativeDiamondF, Method -> "PathCount" ], "Function" ] -
     ArcheMeasurement[ antiderivativeDiamond, ArcheAntiderivative[ antiderivativeDiamondF ], "Function" ],
   <| 1 -> 0, 2 -> 0, 3 -> 0, 4 -> 2 |>,
-  TestID -> "InfraAntiderivative-Diamond-PathCount-minus-Zeta-is-f-of-the-bottom"
+  TestID -> "ArcheAntiderivative-Diamond-PathCount-minus-Zeta-is-f-of-the-bottom"
 ]
 
 (* the minimal non-local case: mu(a, d) = 1 on the diamond, so the Moebius derivative reaches past the links, by f(a) *)
 VerificationTest[
   ArcheMeasurement[ antiderivativeDiamond, ArcheDerivative[ antiderivativeDiamondF ], "Kernel" ],
   <| { 1, 1 } -> 1, { 1, 2 } -> -1, { 1, 3 } -> -1, { 1, 4 } -> 1, { 2, 2 } -> 1, { 2, 4 } -> -1, { 3, 3 } -> 1, { 3, 4 } -> -1, { 4, 4 } -> 1 |>,
-  TestID -> "InfraDerivative-Diamond-Moebius-kernel"
+  TestID -> "ArcheDerivative-Diamond-Moebius-kernel"
 ]
 
 VerificationTest[
   ArcheMeasurement[ antiderivativeDiamond, ArcheDerivative[ antiderivativeDiamondF ], "Function" ] -
     ArcheMeasurement[ antiderivativeDiamond, ArcheDerivative[ antiderivativeDiamondF, Method -> "PathCount" ], "Function" ],
   <| 1 -> 0, 2 -> 0, 3 -> 0, 4 -> 2 |>,
-  TestID -> "InfraDerivative-Diamond-Zeta-minus-PathCount-is-f-of-the-bottom"
+  TestID -> "ArcheDerivative-Diamond-Zeta-minus-PathCount-is-f-of-the-bottom"
 ]
 
 VerificationTest[
   ArcheMeasurement[ antiderivativeDiamond, ArcheAntiderivative[ antiderivativeDiamondF, Method -> "UniformChain" ], "Kernel" ],
   <| { 1, 1 } -> 1, { 1, 2 } -> 1, { 1, 3 } -> 1, { 1, 4 } -> 1, { 2, 2 } -> 1, { 2, 4 } -> 1/2, { 3, 3 } -> 1, { 3, 4 } -> 1/2, { 4, 4 } -> 1 |>,
-  TestID -> "InfraAntiderivative-Diamond-UniformChain-kernel-is-exact"
+  TestID -> "ArcheAntiderivative-Diamond-UniformChain-kernel-is-exact"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ antiderivativeDiamond, ArcheAntiderivative[ antiderivativeDiamondF, Method -> "BackwardRandomWalk" ], All ],
   { "Function", "Kernel" },
-  TestID -> "InfraAntiderivative-Diamond-All"
+  TestID -> "ArcheAntiderivative-Diamond-All"
 ]
 
 (* D_K = K^-1: the two "Kernel" readings are inverse matrices for every method *)
@@ -66,7 +66,7 @@ VerificationTest[
             inverse = ArcheMeasurement[ antiderivativeDiamond, ArcheDerivative[ antiderivativeDiamondF, Method -> m ], "Kernel" ] },
       Table[ Sum[ Lookup[ k, Key @ { u, w }, 0 ] Lookup[ inverse, Key @ { w, v }, 0 ], { w, 4 } ], { u, 4 }, { v, 4 } ] === IdentityMatrix[ 4 ] ] ],
   True,
-  TestID -> "InfraDerivative-Diamond-kernel-inverts-the-antiderivative-kernel"
+  TestID -> "ArcheDerivative-Diamond-kernel-inverts-the-antiderivative-kernel"
 ]
 
 (* D(I f) = f and I(D f) = f, exactly, for every method; the integrand head is read through its "Function" *)
@@ -78,7 +78,7 @@ VerificationTest[
           ArcheMeasurement[ g, ArcheDerivative[ ArcheAntiderivative[ f, Method -> m ], Method -> m ], "Function" ] === f &&
           ArcheMeasurement[ g, ArcheAntiderivative[ ArcheDerivative[ f, Method -> m ], Method -> m ], "Function" ] === f ] ] ] ],
   True,
-  TestID -> "InfraDerivative-RandomDAGs-inverts-every-method-in-both-orders"
+  TestID -> "ArcheDerivative-RandomDAGs-inverts-every-method-in-both-orders"
 ]
 
 (* the order, not its encoding: the transitive closure gives the same readings for both heads and every method *)
@@ -89,7 +89,7 @@ VerificationTest[
     ArcheMeasurement[ antiderivativeImplied, ArcheDerivative[ antiderivativeF, Method -> m ], All ] ===
       ArcheMeasurement[ TransitiveClosureGraph @ antiderivativeImplied, ArcheDerivative[ antiderivativeF, Method -> m ], All ] ],
   True,
-  TestID -> "InfraAntiderivative-ImpliedEdgesDAG-order-invariance"
+  TestID -> "ArcheAntiderivative-ImpliedEdgesDAG-order-invariance"
 ]
 
 (* K = (1 - W)^-1 for link weights W: the derivative is F(v) - Sum over links u -> v of W(u, v) F(u), supported on the diagonal and the links *)
@@ -99,7 +99,7 @@ VerificationTest[
       AllTrue[ Keys @ ArcheMeasurement[ antiderivativeImplied, ArcheDerivative[ antiderivativeF, Method -> m ], "Kernel" ],
         pair |-> SameQ @@ pair || MemberQ[ links, pair ] ] ] ],
   True,
-  TestID -> "InfraDerivative-ImpliedEdgesDAG-path-methods-are-link-local"
+  TestID -> "ArcheDerivative-ImpliedEdgesDAG-path-methods-are-link-local"
 ]
 
 (* the Moebius derivative is local iff every interval is a chain, iff no two chains share their ends *)
@@ -110,7 +110,7 @@ VerificationTest[
         Max @ Values @ ArcheMeasurement[ g, ArcheAntiderivative[ 0 &, Method -> "PathCount" ], "Kernel" ] <= 1 } ],
     antiderivativeRandomDAGs ],
   <| { False, False } -> 4, { True, True } -> 26 |>,
-  TestID -> "InfraDerivative-RandomDAGs-Moebius-local-iff-every-interval-is-a-chain"
+  TestID -> "ArcheDerivative-RandomDAGs-Moebius-local-iff-every-interval-is-a-chain"
 ]
 
 (* on the Z^2 product order the Moebius derivative is the mixed second difference, the wave operator in null coordinates *)
@@ -122,7 +122,7 @@ VerificationTest[
       AssociationMap[ p |-> Lookup[ F, Key @ p, 0 ] - Lookup[ F, Key[ p - { 1, 0 } ], 0 ] - Lookup[ F, Key[ p - { 0, 1 } ], 0 ] + Lookup[ F, Key[ p - { 1, 1 } ], 0 ],
         VertexList @ lattice ] ],
   True,
-  TestID -> "InfraDerivative-Lattice-Moebius-is-the-mixed-second-difference"
+  TestID -> "ArcheDerivative-Lattice-Moebius-is-the-mixed-second-difference"
 ]
 
 (* P. Hall: the Moebius derivative of 1 is 1 - chi of the order complex of the strict past *)
@@ -132,13 +132,13 @@ VerificationTest[
       { euler = past |-> Total[ ( -1 ) ^ ( Length[ # ] - 1 ) & /@ Select[ Rest @ Subsets[ past ], chain |-> AllTrue[ Subsets[ chain, { 2 } ], pair |-> comparable @@ pair ] ] ] },
       ArcheMeasurement[ g, ArcheDerivative[ 1 & ], "Function" ] === AssociationMap[ v |-> 1 - euler @ DeleteCases[ VertexInComponent[ g, { v } ], v ], VertexList @ g ] ] ],
   True,
-  TestID -> "InfraDerivative-RandomDAGs-Hall-Euler-characteristic"
+  TestID -> "ArcheDerivative-RandomDAGs-Hall-Euler-characteristic"
 ]
 
 VerificationTest[
   ArcheMeasurement[ Graph[ Range[ 5 ], { 1 -> 3, 1 -> 4, 2 -> 3, 2 -> 4, 3 -> 5, 4 -> 5 } ], ArcheDerivative[ 1 & ], "Function" ],
   <| 1 -> 1, 2 -> 1, 3 -> -1, 4 -> -1, 5 -> 1 |>,
-  TestID -> "InfraDerivative-CrownWithTop-Hall-values"
+  TestID -> "ArcheDerivative-CrownWithTop-Hall-values"
 ]
 
 (* "ForwardRandomWalk" splits the mass of each vertex evenly over its out-links, so the sinks receive all of it *)
@@ -146,7 +146,7 @@ VerificationTest[
   AllTrue[ Transpose[ { antiderivativeRandomDAGs, antiderivativeRandomForms } ],
     Apply[ { g, f } |-> Total @ Lookup[ ArcheMeasurement[ g, ArcheAntiderivative[ f, Method -> "ForwardRandomWalk" ], "Function" ], Pick[ VertexList @ g, VertexOutDegree @ g, 0 ] ] == Total @ f ] ],
   True,
-  TestID -> "InfraAntiderivative-RandomDAGs-ForwardRandomWalk-conserves-mass-at-the-sinks"
+  TestID -> "ArcheAntiderivative-RandomDAGs-ForwardRandomWalk-conserves-mass-at-the-sinks"
 ]
 
 (* "BackwardRandomWalk" and "UniformChain" kill constants off the sources: D 1 is the indicator of the minimal elements *)
@@ -154,7 +154,7 @@ VerificationTest[
   AllTrue[ antiderivativeRandomDAGs, g |-> AllTrue[ { "BackwardRandomWalk", "UniformChain" }, m |->
     ArcheMeasurement[ g, ArcheDerivative[ 1 &, Method -> m ], "Function" ] === AssociationThread[ VertexList @ g, Boole @ Thread[ VertexInDegree @ g == 0 ] ] ] ],
   True,
-  TestID -> "InfraDerivative-RandomDAGs-BackwardRandomWalk-and-UniformChain-kill-constants"
+  TestID -> "ArcheDerivative-RandomDAGs-BackwardRandomWalk-and-UniformChain-kill-constants"
 ]
 
 (* "UniformChain" is the mean of the integral of f over all chains from the sources, each chain counting both ends *)
@@ -167,14 +167,14 @@ VerificationTest[
             Mean[ Total[ Lookup[ f, # ] ] & /@ Catenate[ FindPath[ hasse, #, v, Infinity, All ] & /@ sources ] ] ],
           VertexList @ g ] ] ] ],
   True,
-  TestID -> "InfraAntiderivative-RandomDAGs-UniformChain-is-the-mean-over-maximal-chains"
+  TestID -> "ArcheAntiderivative-RandomDAGs-UniformChain-is-the-mean-over-maximal-chains"
 ]
 
 VerificationTest[
   ArcheMeasurement[ antiderivativeImplied, ArcheAntiderivative[ antiderivativeF, Method -> { "Weights", AssociationThread[ EdgeList @ TransitiveReductionGraph @ antiderivativeImplied, 1 ] } ], "Function" ] ===
     ArcheMeasurement[ antiderivativeImplied, ArcheAntiderivative[ antiderivativeF, Method -> "PathCount" ], "Function" ],
   True,
-  TestID -> "InfraAntiderivative-ImpliedEdgesDAG-unit-weights-are-PathCount"
+  TestID -> "ArcheAntiderivative-ImpliedEdgesDAG-unit-weights-are-PathCount"
 ]
 
 VerificationTest[
@@ -184,7 +184,7 @@ VerificationTest[
     ArcheMeasurement[ antiderivativeImplied, ArcheDerivative[ antiderivativeF, Method -> m, "Direction" -> "Future" ], "Function" ] ===
       ArcheMeasurement[ ReverseGraph @ antiderivativeImplied, ArcheDerivative[ antiderivativeF, Method -> m ], "Function" ] ],
   True,
-  TestID -> "InfraAntiderivative-ImpliedEdgesDAG-Future-is-time-reversal"
+  TestID -> "ArcheAntiderivative-ImpliedEdgesDAG-Future-is-time-reversal"
 ]
 
 (* blow up each vertex into n copies and each link into K_(n, n): "BackwardRandomWalk" and "ForwardRandomWalk" commute with it,
@@ -200,14 +200,14 @@ VerificationTest[
         commutesQ[ Graph[ { 1, 2, 3, 4 }, { 1 -> 2, 2 -> 4, 3 -> 4 } ], 2, method, blowF ] },
       { method, antiderivativeMethods } ] ],
   { { False, False, False }, { False, False, False }, { True, True, True }, { True, True, False }, { True, True, True } },
-  TestID -> "InfraAntiderivative-BlowUp-random-walks-commute-UniformChain-on-graded-orders"
+  TestID -> "ArcheAntiderivative-BlowUp-random-walks-commute-UniformChain-on-graded-orders"
 ]
 
 (* the spray order from c on an undirected substrate: u <= v iff d(c, u) + d(u, v) == d(c, v), its intervals the segments *)
 VerificationTest[
   With[ { spray = SprayGraph[ GridGraph[ { 5, 5 } ], 7 ] }, EdgeCount @ spray == EdgeCount @ TransitiveReductionGraph @ spray ],
   True,
-  TestID -> "InfraAntiderivative-GridGraph-spray-graph-is-its-own-Hasse-diagram"
+  TestID -> "ArcheAntiderivative-GridGraph-spray-graph-is-its-own-Hasse-diagram"
 ]
 
 VerificationTest[
@@ -215,7 +215,7 @@ VerificationTest[
     { uniform = ArcheMeasurement[ g, ArcheAntiderivative[ f, Method -> "UniformChain", "Origin" -> 7 ], "Function" ] },
     AllTrue[ Range[ 25 ], v |-> uniform[ v ] == ArcheMeasurement[ g, ArcheIntegral[ f, ArcheSegment[ 7, v ] ], "Mean" ] ] ],
   True,
-  TestID -> "InfraAntiderivative-GridGraph-spray-UniformChain-is-the-mean-along-the-segment"
+  TestID -> "ArcheAntiderivative-GridGraph-spray-UniformChain-is-the-mean-along-the-segment"
 ]
 
 VerificationTest[
@@ -223,7 +223,7 @@ VerificationTest[
     { zeta = ArcheMeasurement[ g, ArcheAntiderivative[ f, "Origin" -> 7 ], "Function" ] },
     AllTrue[ Range[ 25 ], v |-> zeta[ v ] == ArcheMeasurement[ g, ArcheIntegral[ f, ArcheMeasurement[ g, ArcheSegment[ 7, v ], "VertexDensity" ] ], "Value" ] ] ],
   True,
-  TestID -> "InfraAntiderivative-GridGraph-spray-Zeta-is-the-sum-over-the-segment-support"
+  TestID -> "ArcheAntiderivative-GridGraph-spray-Zeta-is-the-sum-over-the-segment-support"
 ]
 
 VerificationTest[
@@ -233,7 +233,7 @@ VerificationTest[
     { uniform = ArcheMeasurement[ g, ArcheAntiderivative[ f, Method -> "UniformChain", "Origin" -> c ], "Function" ] },
     AllTrue[ VertexList @ g, v |-> uniform[ v ] == ArcheMeasurement[ g, ArcheIntegral[ f, ArcheSegment[ c, v ] ], "Mean" ] ] ],
   True,
-  TestID -> "InfraAntiderivative-HexagonalTiling-spray-UniformChain-is-the-mean-along-the-segment"
+  TestID -> "ArcheAntiderivative-HexagonalTiling-spray-UniformChain-is-the-mean-along-the-segment"
 ]
 
 VerificationTest[
@@ -241,7 +241,7 @@ VerificationTest[
     AllTrue[ Append[ antiderivativeMethods, { "Weights", <| DirectedEdge[ 6, 7 ] -> 2 |> } ], m |->
       ArcheMeasurement[ g, ArcheDerivative[ ArcheAntiderivative[ f, Method -> m, "Origin" -> 6 ], Method -> m, "Origin" -> 6 ], "Function" ] === f ] ],
   True,
-  TestID -> "InfraDerivative-GridGraph-spray-inverts-every-method"
+  TestID -> "ArcheDerivative-GridGraph-spray-inverts-every-method"
 ]
 
 (* without an origin an undirected substrate has no order; a DAG takes none; unknown methods, options and readings stay unevaluated *)
@@ -257,7 +257,7 @@ VerificationTest[
     Head @ ArcheMeasurement[ antiderivativeDiamond, ArcheAntiderivative[ #^2 & ], "Cardinality" ],
     Head @ ArcheMeasurement[ antiderivativeDiamond, ArcheDerivative[ #^2 & ], "Subgraph" ] },
   ConstantArray[ ArcheMeasurement, 10 ],
-  TestID -> "InfraAntiderivative-unsupported-input-unevaluated"
+  TestID -> "ArcheAntiderivative-unsupported-input-unevaluated"
 ]
 
 EndTestSection[]

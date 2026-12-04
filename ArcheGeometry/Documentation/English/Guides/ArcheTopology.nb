@@ -17,8 +17,8 @@ Cell[TextData[StyleBox["Reviewed by Pavel Hajek on 27 October 2026.", "TI"]], \
  CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
 
 Cell[TextData[{
- "We study the topology, or global structure, of an infra substrate as seen \
-by an infra observer at scale ",
+ "We study the topology, or global structure, of a graph substrate as seen \
+by an observer at scale ",
  Cell[BoxData[
   StyleBox["r", "TI"]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
@@ -305,7 +305,7 @@ common prefix and suffix."
  CellID->2001916300,ExpressionUUID->"ef0ab37b-2e0d-4399-8f7e-82603ccbe925"],
 
 Cell[TextData[{
- "Infra topology also includes the ",
+ "Arche Topology also includes the ",
  StyleBox["topological properties of fibre bundles",
   FontWeight->"Bold"],
  ", discussed in the ",

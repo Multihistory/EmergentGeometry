@@ -43,19 +43,19 @@ VerificationTest[
     MatchQ[ res, { __Graph } ] && Length[ res ] == 6
   ],
   True,
-  TestID -> "RandomInfraRegularPolygon-cycle6-equilateral"
+  TestID -> "RandomArcheRegularPolygon-cycle6-equilateral"
 ]
 
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ CycleGraph[ 6 ], { 1 }, 6, All ],
   1,
-  TestID -> "RandomInfraRegularPolygon-cycle6-count-All"
+  TestID -> "RandomArcheRegularPolygon-cycle6-count-All"
 ]
 
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ CycleGraph[ 6 ], { 1 }, 6, UpTo[ 5 ] ],
   1,
-  TestID -> "RandomInfraRegularPolygon-cycle6-count-UpTo"
+  TestID -> "RandomArcheRegularPolygon-cycle6-count-UpTo"
 ]
 
 
@@ -67,7 +67,7 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ CycleGraph[ 6 ], { 1, 2, 3 }, 6, All ],
   1,
-  TestID -> "RandomInfraRegularPolygon-cycle6-full-profile"
+  TestID -> "RandomArcheRegularPolygon-cycle6-full-profile"
 ]
 
 (* Asking for a 2-diagonal at distance 5 in CycleGraph[6] cannot be satisfied
@@ -76,7 +76,7 @@ VerificationTest[
 VerificationTest[
   RandomArcheRegularPolygon[ CycleGraph[ 6 ], { 1, 5 }, 6, 1 ],
   { },
-  TestID -> "RandomInfraRegularPolygon-cycle6-impossible-diagonal"
+  TestID -> "RandomArcheRegularPolygon-cycle6-impossible-diagonal"
 ]
 
 
@@ -87,7 +87,7 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 3, 3 } ], { 1 }, 4, All ],
   4,
-  TestID -> "RandomInfraRegularPolygon-grid3x3-unit-squares"
+  TestID -> "RandomArcheRegularPolygon-grid3x3-unit-squares"
 ]
 
 
@@ -96,7 +96,7 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ PetersenGraph[ ], { 1 }, 5, All ],
   12,
-  TestID -> "RandomInfraRegularPolygon-petersen-12-pentagons"
+  TestID -> "RandomArcheRegularPolygon-petersen-12-pentagons"
 ]
 
 
@@ -105,13 +105,13 @@ VerificationTest[
 VerificationTest[
   RandomArcheRegularPolygon[ PathGraph[ Range[ 5 ] ], { 1 }, 4, 1 ],
   { },
-  TestID -> "RandomInfraRegularPolygon-pathgraph-no-4-cycle"
+  TestID -> "RandomArcheRegularPolygon-pathgraph-no-4-cycle"
 ]
 
 VerificationTest[
   RandomArcheRegularPolygon[ PathGraph[ Range[ 5 ] ], { 1 }, 4, All ],
   { },
-  TestID -> "RandomInfraRegularPolygon-pathgraph-no-4-cycle-All"
+  TestID -> "RandomArcheRegularPolygon-pathgraph-no-4-cycle-All"
 ]
 
 
@@ -123,7 +123,7 @@ VerificationTest[
 VerificationTest[
   RandomArcheRegularPolygon[ PathGraph[ Range[ 5 ] ], { 2 }, 3, 1 ],
   { },
-  TestID -> "RandomInfraRegularPolygon-pathgraph-distance2-no-triangle"
+  TestID -> "RandomArcheRegularPolygon-pathgraph-distance2-no-triangle"
 ]
 
 (* On CycleGraph[8] with A_1 = 2: distance-2 graph is two disjoint CycleGraph[4]s
@@ -132,7 +132,7 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ CycleGraph[ 8 ], { 2 }, 4, All ],
   2,
-  TestID -> "RandomInfraRegularPolygon-cycle8-distance2-squares"
+  TestID -> "RandomArcheRegularPolygon-cycle8-distance2-squares"
 ]
 
 
@@ -141,31 +141,31 @@ VerificationTest[
 VerificationTest[
   ArcheRegularPolygonQ[ CycleGraph[ 6 ], { 1, 2, 3, 4, 5, 6 }, { 1, 2, 3 } ],
   True,
-  TestID -> "InfraRegularPolygonQ-cycle6-full-profile"
+  TestID -> "ArcheRegularPolygonQ-cycle6-full-profile"
 ]
 
 VerificationTest[
   ArcheRegularPolygonQ[ CycleGraph[ 6 ], { 1, 2, 3, 4, 5, 6, 1 }, { 1 } ],
   True,
-  TestID -> "InfraRegularPolygonQ-cycle6-closed-input"
+  TestID -> "ArcheRegularPolygonQ-cycle6-closed-input"
 ]
 
 VerificationTest[
   ArcheRegularPolygonQ[ CycleGraph[ 6 ], { 1, 2, 3, 4, 5, 6 }, { 1, 5 } ],
   False,
-  TestID -> "InfraRegularPolygonQ-cycle6-wrong-diagonal"
+  TestID -> "ArcheRegularPolygonQ-cycle6-wrong-diagonal"
 ]
 
 VerificationTest[
   ArcheRegularPolygonQ[ PathGraph[ Range[ 5 ] ], { 1, 2, 3, 4 }, { 1 } ],
   False,
-  TestID -> "InfraRegularPolygonQ-pathgraph-not-a-cycle"
+  TestID -> "ArcheRegularPolygonQ-pathgraph-not-a-cycle"
 ]
 
 VerificationTest[
   ArcheRegularPolygonQ[ CycleGraph[ 6 ], { 1, 2 }, { 1 } ],
   False,
-  TestID -> "InfraRegularPolygonQ-too-short"
+  TestID -> "ArcheRegularPolygonQ-too-short"
 ]
 
 
@@ -180,19 +180,19 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 3, 3 } ], { 1, Automatic }, 4, All ],
   4,
-  TestID -> "RandomInfraRegularPolygon-grid-Automatic-2diagonal"
+  TestID -> "RandomArcheRegularPolygon-grid-Automatic-2diagonal"
 ]
 
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 3, 3 } ], { 1, { 2, 2 } }, 4, All ],
   4,
-  TestID -> "RandomInfraRegularPolygon-grid-range-2diagonal"
+  TestID -> "RandomArcheRegularPolygon-grid-range-2diagonal"
 ]
 
 VerificationTest[
   RandomArcheRegularPolygon[ GridGraph[ { 3, 3 } ], { 1, { 3, 3 } }, 4, 1 ],
   { },
-  TestID -> "RandomInfraRegularPolygon-grid-range-2diagonal-impossible"
+  TestID -> "RandomArcheRegularPolygon-grid-range-2diagonal-impossible"
 ]
 
 (* PetersenGraph is 3-regular with girth 5; its 12 pentagons are all
@@ -201,7 +201,7 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ PetersenGraph[ ], { Automatic }, 5, All ],
   12,
-  TestID -> "RandomInfraRegularPolygon-petersen-Automatic-equilateral"
+  TestID -> "RandomArcheRegularPolygon-petersen-Automatic-equilateral"
 ]
 
 (* {Automatic, Automatic}: 2-diagonal must also be constant.  In Petersen
@@ -210,7 +210,7 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ PetersenGraph[ ], { Automatic, Automatic }, 5, All ],
   12,
-  TestID -> "RandomInfraRegularPolygon-petersen-Automatic-pair"
+  TestID -> "RandomArcheRegularPolygon-petersen-Automatic-pair"
 ]
 
 
@@ -222,19 +222,19 @@ VerificationTest[
 VerificationTest[
   ArcheRegularPolygonQ[ GridGraph[ { 3, 3 } ], { 1, 2, 5, 4 }, { 1, Automatic } ],
   True,
-  TestID -> "InfraRegularPolygonQ-grid-Automatic-2diagonal"
+  TestID -> "ArcheRegularPolygonQ-grid-Automatic-2diagonal"
 ]
 
 VerificationTest[
   ArcheRegularPolygonQ[ GridGraph[ { 3, 3 } ], { 1, 2, 5, 4 }, { 1, { 2, 2 } } ],
   True,
-  TestID -> "InfraRegularPolygonQ-grid-range-2diagonal"
+  TestID -> "ArcheRegularPolygonQ-grid-range-2diagonal"
 ]
 
 VerificationTest[
   ArcheRegularPolygonQ[ GridGraph[ { 3, 3 } ], { 1, 2, 5, 4 }, { 1, { 3, 3 } } ],
   False,
-  TestID -> "InfraRegularPolygonQ-grid-range-2diagonal-false"
+  TestID -> "ArcheRegularPolygonQ-grid-range-2diagonal-false"
 ]
 
 
@@ -247,13 +247,13 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All ],
   16,
-  TestID -> "RandomInfraRegularPolygon-grid5-default-From-All"
+  TestID -> "RandomArcheRegularPolygon-grid5-default-From-All"
 ]
 
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All, "From" -> 13 ],
   4,
-  TestID -> "RandomInfraRegularPolygon-grid5-From-center-membership"
+  TestID -> "RandomArcheRegularPolygon-grid5-From-center-membership"
 ]
 
 (* "From" -> v -> 1: squares whose vertices all lie in N_1(13) = {8, 12, 13, 14, 18}.
@@ -262,7 +262,7 @@ VerificationTest[
 VerificationTest[
   RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All, "From" -> 13 -> 1 ],
   { },
-  TestID -> "RandomInfraRegularPolygon-grid5-From-radius1-empty"
+  TestID -> "RandomArcheRegularPolygon-grid5-From-radius1-empty"
 ]
 
 (* "From" -> v -> 2: N_2(13) is large enough for unit squares around 13 to fit. *)
@@ -270,7 +270,7 @@ VerificationTest[
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All, "From" -> 13 -> 2 ] >= 4,
   True,
-  TestID -> "RandomInfraRegularPolygon-grid5-From-radius2-localized"
+  TestID -> "RandomArcheRegularPolygon-grid5-From-radius2-localized"
 ]
 
 (* "From" accepts a bare vertex. *)
@@ -280,7 +280,7 @@ VerificationTest[
     "From" -> 13 ] ===
   RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All, "From" -> 13 ],
   True,
-  TestID -> "RandomInfraRegularPolygon-From-bare-vertex"
+  TestID -> "RandomArcheRegularPolygon-From-bare-vertex"
 ]
 
 (* "From" accepts the vertex list returned by RandomArchePoint. *)
@@ -291,7 +291,7 @@ VerificationTest[
   RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All,
     "From" -> 13 -> 2 ],
   True,
-  TestID -> "RandomInfraRegularPolygon-From-RandomInfraPoint-pipe"
+  TestID -> "RandomArcheRegularPolygon-From-RandomArchePoint-pipe"
 ]
 
 (* Multi-anchor density in localization: NeighborhoodGraph
@@ -303,7 +303,7 @@ VerificationTest[
   Sort @ RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All,
     "From" -> { 1, 25 } -> 1 ],
   True,
-  TestID -> "RandomInfraRegularPolygon-From-density-multi-radius"
+  TestID -> "RandomArcheRegularPolygon-From-density-multi-radius"
 ]
 
 (* Multi-anchor membership: cycles containing at least one of the listed
@@ -315,7 +315,7 @@ VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All,
     "From" -> <| 1 -> 1, 25 -> 1 |> ],
   2,
-  TestID -> "RandomInfraRegularPolygon-From-density-multi-membership"
+  TestID -> "RandomArcheRegularPolygon-From-density-multi-membership"
 ]
 
 
@@ -327,7 +327,7 @@ VerificationTest[
   With[ { g = CycleGraph[ 6 ], legs = RandomArcheRegularPolygon[ CycleGraph[ 6 ], { 1 }, 6 ] },
     ArcheMemberQ[ g, ArcheSegment @@ polylineToKnots @ legs, polylineToVertexSeq @ legs ] ],
   True,
-  TestID -> "RandomInfraRegularPolygon-is-a-member-of-the-closed-polyline-on-its-corners"
+  TestID -> "RandomArcheRegularPolygon-is-a-member-of-the-closed-polyline-on-its-corners"
 ]
 
 
@@ -338,13 +338,13 @@ VerificationTest[
   With[ { res = RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4 ] },
     { MatchQ[ res, { __Graph } ], Length @ res } ],
   { True, 4 },
-  TestID -> "RandomInfraRegularPolygon-countless-is-one-witness"
+  TestID -> "RandomArcheRegularPolygon-countless-is-one-witness"
 ]
 
 VerificationTest[
   Length @ RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All ],
   16,
-  TestID -> "RandomInfraRegularPolygon-All-is-the-whole-class"
+  TestID -> "RandomArcheRegularPolygon-All-is-the-whole-class"
 ]
 
 VerificationTest[
@@ -352,7 +352,7 @@ VerificationTest[
           all = RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All ] },
     RandomArcheRegularPolygon[ g, { 1 }, 4, "NextVertexFunction" -> Identity ] === First @ all ],
   True,
-  TestID -> "RandomInfraRegularPolygon-Identity-preserves-first-member"
+  TestID -> "RandomArcheRegularPolygon-Identity-preserves-first-member"
 ]
 
 VerificationTest[
@@ -361,7 +361,7 @@ VerificationTest[
       RandomSeeding -> s ],
     { s, 1, 8 } ] > 1,
   True,
-  TestID -> "RandomInfraRegularPolygon-default-varies-across-seeds"
+  TestID -> "RandomArcheRegularPolygon-default-varies-across-seeds"
 ]
 
 VerificationTest[
@@ -369,7 +369,7 @@ VerificationTest[
     BlockRandom[ RandomArcheRegularPolygon[ g, { 1 }, 4, RandomSeeding -> None ], RandomSeeding -> 23 ] ===
       BlockRandom[ RandomArcheRegularPolygon[ g, { 1 }, 4, RandomSeeding -> None ], RandomSeeding -> 23 ] ],
   True,
-  TestID -> "RandomInfraRegularPolygon-default-is-seeded"
+  TestID -> "RandomArcheRegularPolygon-default-is-seeded"
 ]
 
 EndTestSection[]

@@ -4,7 +4,7 @@ VerificationTest[
     {Sort[all] === {{3}, {4}},
      Replace[ plane, { token_ArchePoint :> RandomArchePoint[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheSegment :> RandomArcheSegment[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheCircle :> RandomArcheCircle[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheArc :> RandomArcheArc[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All, "NextVertexFunction" -> Identity ], token_ArchePlane :> RandomArchePlane[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All, "NextVertexFunction" -> Identity ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ] === all}],
   {True, True},
-  TestID -> "NamedConstructionSampler-InfraPlane-All-is-deterministic"
+  TestID -> "NamedConstructionSampler-ArchePlane-All-is-deterministic"
 ]
 
 VerificationTest[
@@ -15,7 +15,7 @@ VerificationTest[
      Length @ DeleteDuplicates @ Table[
        BlockRandom[Replace[ plane, { token_ArchePoint :> RandomArchePoint[ g, token, RandomSeeding -> None ], token_ArcheSegment :> RandomArcheSegment[ g, token, RandomSeeding -> None ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, RandomSeeding -> None ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, RandomSeeding -> None ], token_ArcheCircle :> RandomArcheCircle[ g, token, RandomSeeding -> None ], token_ArcheArc :> RandomArcheArc[ g, token, RandomSeeding -> None ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, RandomSeeding -> None ], token_ArchePlane :> RandomArchePlane[ g, token, RandomSeeding -> None ], token_ArcheBall :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheShell :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheSphere :> RandomArcheSphere[ g, token, RandomSeeding -> None ], token_ArcheTube :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheCylinder :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheCone :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheSolidOfRevolution :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheBallHull :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheConvexHull :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheQuadric :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheWalk :> RandomArcheWalk[ g, token, RandomSeeding -> None ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, RandomSeeding -> None ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, RandomSeeding -> None ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ], RandomSeeding -> s], {s, 1, 32}] > 1}],
   {True, True, True},
-  TestID -> "NamedConstructionSampler-InfraPlane-random-and-seeded"
+  TestID -> "NamedConstructionSampler-ArchePlane-random-and-seeded"
 ]
 
 planeOracle[ g_Graph, p_, q_, window_List ] :=
@@ -115,7 +115,7 @@ VerificationTest[
       RandomArchePlane[ g, ArchePlane[ 13, 9, { -1, 1 } ], All, Properties -> { "Separating", "Connected" } ] ===
         FindArcheBisectingHyperplane[ g, 13, 9, { -1, 1 }, All, Properties -> { "Separating", "Connected" } ] } ],
   { True, True },
-  TestID -> "RandomInfraPlane-Properties-default-is-the-separators"
+  TestID -> "RandomArchePlane-Properties-default-is-the-separators"
 ]
 
 VerificationTest[

@@ -5,14 +5,14 @@ Context: ArcheGeometry`
 ContextPath: [WolframInstitute`DiscreteGeometry`]
 Paclet: ArcheGeometry
 URI: ArcheGeometry/ref/RandomArcheGeodesic
-Keywords: [geodesic, infra-scale, locally shortest, walk, Riemannian geodesic]
+Keywords: [geodesic, scale, locally shortest, walk, Riemannian geodesic]
 SeeAlso: [ArcheGeodesic, ArcheGeodesicQ, RandomArcheWalk, RandomArcheSegment, RandomArcheInfiniteLine, ArcheMeasurement]
 RelatedGuides: [RiemannianArcheGeometry]
 ---
 
 ## Usage
 
-<code>[RandomArcheGeodesic]()[*g*, *germ*, *s*, *kspec*]</code> gives a random geodesic at infra-scale *s* that extends *germ* by a number of edges within *kspec*.
+<code>[RandomArcheGeodesic]()[*g*, *germ*, *s*, *kspec*]</code> gives a random geodesic at scale *s* that extends *germ* by a number of edges within *kspec*.
 
 <code>[RandomArcheGeodesic]()[*g*, *germ*, *s*, *kspec*, *n*]</code> gives a list of *n* such geodesics.
 
@@ -24,7 +24,7 @@ RelatedGuides: [RiemannianArcheGeometry]
 
 ## Details & Options
 
-A walk is a geodesic at infra-scale *s* when every *s* + 1 consecutive vertices form a shortest path, as [ArcheGeodesicQ]() tests. At scale 1 every walk is a geodesic; at scale 2 a geodesic never steps back; at scale [Infinity]() it is a shortest path.
+A walk is a geodesic at scale *s* when every *s* + 1 consecutive vertices form a shortest path, as [ArcheGeodesicQ]() tests. At scale 1 every walk is a geodesic; at scale 2 a geodesic never steps back; at scale [Infinity]() it is a shortest path.
 
 A geodesic at a finite scale is locally shortest and may be long overall: it can go round a square and come back to where it started.
 
@@ -48,7 +48,7 @@ Options:
 
 ## Basic Examples
 
-A geodesic at infra-scale 4 of 12 edges from the centre, on the square grid and on the square mesh:
+A geodesic at scale 4 of 12 edges from the centre, on the square grid and on the square mesh:
 
 ```wl
 GraphicsRow @ Table[

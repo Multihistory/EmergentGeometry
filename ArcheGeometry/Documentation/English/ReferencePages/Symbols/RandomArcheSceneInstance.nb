@@ -6193,7 +6193,7 @@ xt2N58meq3ueo5/PRvx8di/Hy8K5Lq7X2+1yW/wF9ZZppA==
            AbsoluteThickness[1.]]}, GraphLayout -> {"Dimension" -> 2}, 
        ImageSize -> Medium, 
        PlotLabel -> {{MTNB$sicsfvska8tu`pA, MTNB$sicsfvska8tu`pB}, {
-         WolframInstitute`ArcheGeometry`ArcheShell`PackagePrivate`ab}},
+         ArcheGeometry`ArcheShell`PackagePrivate`ab}},
        VertexCoordinates -> CompressedData["
 1:eJx1UwlQU1cU/dJgSyGKo8SFEWEQaq1ahCq1oIel4AIYywQ1tohbZajgBuNQ
 hAItalgqu1VplcUKQgVEAQ1QAiiDgBpigAAJhCQk+VlExQ2BUjsFOv2Od+bN

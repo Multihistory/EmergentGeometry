@@ -15032,7 +15032,7 @@ vertices adjacent (revisits allowed)."], Condition[
        TagSet[ArcheGeometry`RandomArcheGeodesic,
         MessageName[ArcheGeometry`RandomArcheGeodesic, "usage"],
         "RandomArcheGeodesic[graph, germ, scale, kspec] grows the geodesics \
-at infra-scale scale, the walks whose every piece of scale edges is a \
+at the given scale, the walks whose every piece of scale edges is a \
 shortest path. Automatic randomizes candidate order; Identity preserves \
 deterministic order. Options RandomSeeding, Properties, \
 \"StoppingCondition\", \"NextVertexFunction\", \"Direction\"."],

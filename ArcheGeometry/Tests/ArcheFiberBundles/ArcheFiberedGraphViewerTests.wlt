@@ -41,7 +41,7 @@ VerificationTest[
     { Head @ ArcheFiberedGraphViewer[ fib, { }, "UnknownOption" -> True ],
       Head @ ArcheFiberedGraphViewer[ malformed, { } ] } ],
   { ArcheFiberedGraphViewer, ArcheFiberedGraphViewer },
-  TestID -> "InfraFiberedGraphViewer-unknown-option-and-malformed-projection-stay-unevaluated"
+  TestID -> "ArcheFiberedGraphViewer-unknown-option-and-malformed-projection-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -50,7 +50,7 @@ VerificationTest[
       Head @ ArcheFiberedGraphViewer[ fib, { }, "BaseVertexCoordinates" -> coordinates ], "Message" ],
       { <| 1 -> { 0, 0 } |>, <| 1 -> { 0, 0 }, 2 -> { 1, 0, 1 }, 3 -> { 2, 0 } |> } ] ],
   { ArcheFiberedGraphViewer, ArcheFiberedGraphViewer },
-  TestID -> "InfraFiberedGraphViewer-malformed-coordinate-associations-remain-unevaluated"
+  TestID -> "ArcheFiberedGraphViewer-malformed-coordinate-associations-remain-unevaluated"
 ]
 
 VerificationTest[

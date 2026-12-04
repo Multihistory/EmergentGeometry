@@ -5,18 +5,18 @@ Context: ArcheGeometry`
 ContextPath: [WolframInstitute`DiscreteGeometry`]
 Paclet: ArcheGeometry
 URI: ArcheGeometry/ref/ArcheGeodesic
-Keywords: [geodesic, infra-scale, window graph, extension, germ, symbolic object]
+Keywords: [geodesic, scale, window graph, extension, germ, symbolic object]
 SeeAlso: [RandomArcheGeodesic, ArcheGeodesicQ, ArcheMeasurement, ArcheHalfLine, ArcheInfiniteLine]
 RelatedGuides: [RiemannianArcheGeometry]
 ---
 
 ## Usage
 
-<code>[ArcheGeodesic]()[*germ*, *s*]</code> is the family of the geodesics at infra-scale *s* through the vertex list *germ* that are simple and cannot be extended.
+<code>[ArcheGeodesic]()[*germ*, *s*]</code> is the family of the geodesics at scale *s* through the vertex list *germ* that are simple and cannot be extended.
 
 ## Details & Options
 
-A walk is a geodesic at infra-scale *s* when every *s* + 1 consecutive vertices form a shortest path, as [ArcheGeodesicQ]() tests. A member of <code>[ArcheGeodesic]()[*germ*, *s*]</code> contains *germ*, visits no vertex twice, and cannot be prolonged at either end without breaking one of the two conditions.
+A walk is a geodesic at scale *s* when every *s* + 1 consecutive vertices form a shortest path, as [ArcheGeodesicQ]() tests. A member of <code>[ArcheGeodesic]()[*germ*, *s*]</code> contains *germ*, visits no vertex twice, and cannot be prolonged at either end without breaking one of the two conditions.
 
 The geodesic is the Riemannian geodesic seen by an observer who compares only points fewer than *s* + 1 steps apart. At scale 1 every walk qualifies; at scale [Infinity]() a member is a maximal shortest path through *germ*. The larger the scale, the straighter the members.
 

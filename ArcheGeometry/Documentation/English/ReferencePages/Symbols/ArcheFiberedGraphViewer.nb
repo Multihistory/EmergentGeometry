@@ -335,7 +335,7 @@ Cell[BoxData[
 
 Cell[BoxData[
  DynamicModuleBox[{
-  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
+  ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
 hovered$$ = {}}, 
   TagBox[GridBox[{
      {
@@ -344,30 +344,30 @@ hovered$$ = {}},
          DynamicBox[
           ToBoxes[
            
-           With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`selectedVertices$ = 
-             Which[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+             Which[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ === {}, {}, 
-               First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+               First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Vertex", {
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]}, True, 
                Apply[List, 
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]]]}, {
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`overlays$ = 
-             If[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+             If[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ === {}, {}, 
                Join[
                 If[
-                First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Vertex", {
                   Style[
-                   WolframInstitute`ArcheGeometry`ArcheFiber[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraph[
+                   ArcheGeometry`ArcheFiber[
+                    ArcheGeometry`ArcheFiberedGraph[
                     
                     Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3,
                      1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 
@@ -434,27 +434,27 @@ ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
                     7, {8, 1} -> 8, {8, 2} -> 8, {8, 3} -> 8, {9, 1} -> 
                     9, {9, 2} -> 9, {9, 3} -> 9|>], 
                     Last[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]], StandardYellow, 
                    Opacity[0.7]]}, {}], 
                 Map[Style[
-                  WolframInstitute`ArcheGeometry`ArcheSection[
+                  ArcheGeometry`ArcheSection[
                    
                    KeyTake[#, 
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`selectedVertices$]], StandardOrange, 
                   AbsolutePointSize[10]]& , {}], 
                 If[
-                First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Edge", 
                  Map[
                   Function[
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`edges$, 
                    Style[
-                    WolframInstitute`ArcheGeometry`ArcheConnection[
+                    ArcheGeometry`ArcheConnection[
                     Select[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`edges$, Sort[
                     
                     Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
@@ -466,7 +466,7 @@ PackagePrivate`edges$, Sort[
                     8, {9, 1} -> 9, {9, 2} -> 9, {9, 3} -> 9|>, 
                     Map[Key, 
                     Apply[List, #]]]] === 
-                    Sort[WolframInstitute`ArcheGeometry`\
+                    Sort[ArcheGeometry`\
 ArcheFiberedGraphViewer`PackagePrivate`selectedVertices$]& ]], StandardPurple,
                     AbsoluteThickness[4]]], {{
                     UndirectedEdge[{1, 1}, {2, 3}], 
@@ -505,10 +505,10 @@ ArcheFiberedGraphViewer`PackagePrivate`selectedVertices$]& ]], StandardPurple,
                     UndirectedEdge[{8, 1}, {9, 1}], 
                     UndirectedEdge[{8, 2}, {9, 3}], 
                     UndirectedEdge[{8, 3}, {9, 2}]}}], {}]]]}, {
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$ = 
-             WolframInstitute`ArcheGeometry`ArcheFiberedGraphHighlight[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraph[
+             ArcheGeometry`ArcheFiberedGraphHighlight[
+               ArcheGeometry`ArcheFiberedGraph[
                 
                 Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3, 
                  1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 2}, {
@@ -574,7 +574,7 @@ ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
                  7, {8, 1} -> 8, {8, 2} -> 8, {8, 3} -> 8, {9, 1} -> 
                  9, {9, 2} -> 9, {9, 3} -> 9|>], 
                Join[{
-                 WolframInstitute`ArcheGeometry`ArcheConnection[{
+                 ArcheGeometry`ArcheConnection[{
                    UndirectedEdge[{1, 1}, {2, 3}], 
                    UndirectedEdge[{1, 2}, {2, 2}], 
                    UndirectedEdge[{1, 3}, {2, 1}], 
@@ -611,7 +611,7 @@ ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
                    UndirectedEdge[{8, 1}, {9, 1}], 
                    UndirectedEdge[{8, 2}, {9, 3}], 
                    UndirectedEdge[{8, 3}, {9, 2}]}]}, 
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`overlays$], Method -> "HighlightFiber", 
                "BaseVertexCoordinates" -> <|
                 1 -> {0.014412001751776593`, 1.993009029669945}, 
@@ -634,38 +634,38 @@ B92v9qcNI8/zShzdv33ODyvpOR+g/Kv2csGHd7wWfQGXd13L8zTGnMmhmoN7
 ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
 7t2/t7dSNtaMweFqdaDpnJAb9kEaMXem3P5tD5MHAJF7yV4=
                 "]]}, {
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`shapes$ = Replace[
                ReplaceAll[VertexShapeFunction, 
                 Options[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$, VertexShapeFunction]], {
                Pattern[
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`rules, 
                   Blank[List]] :> <|
                   Cases[
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`rules, 
                    Blank[Rule]]|>, Blank[] -> <||>}], 
-             WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+             ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`defaultShape$ = Replace[
                OptionValue[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer, {},
+               ArcheGeometry`ArcheFiberedGraphViewer, {},
                 VertexShapeFunction], {
                Pattern[
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, 
                   Blank[Function]] :> 
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, 
                 Pattern[
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, 
                   Except[
                    Alternatives[Automatic, None, Inherited], 
                    Blank[Symbol]]] :> 
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, Blank[] :> If[Length[
                     First[CompressedData["
 1:eJxTTMoPSmViYGCQBmIQXWiccXqrwWX70idHt0Y7/LVnuNWjyNXSaz9h9eHC
@@ -681,50 +681,50 @@ ZHxj3xJzzWJ5EIPDMy7BpztffrV/cFRUWFPkjz1MPpD96Jn3dUwOedYX2R7Z
                    Max[
                     Flatten[{#3}]]]& , Disk[#, #3]& ]}]}, 
             Graph[
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$, VertexShapeFunction -> Map[
                Function[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+               ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex$, 
                 
-                With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`shape = 
-                  Lookup[WolframInstitute`ArcheGeometry`\
+                  Lookup[ArcheGeometry`\
 ArcheFiberedGraphViewer`PackagePrivate`shapes$,
                     Key[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex$], 
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`defaultShape$], 
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex = 
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex$}, 
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex -> (Annotation[
                    
-                   WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                   ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`shape[
                     SlotSequence[1]], {
                    "TotalVertex", 
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex}, "Mouse"]& )]], 
                VertexList[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+               ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$]]]], StandardForm], 
           TrackedSymbols :> {
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$}], 
          EventHandlerTag[{
           "MouseMoved" :> 
-           With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$ = MouseAnnotation[]}, 
              If[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$, {"TotalVertex", 
                 Blank[]}], 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {"Vertex", 
                 
                 Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
@@ -736,10 +736,10 @@ PackagePrivate`hovered$$ = {"Vertex",
                   8, {9, 1} -> 9, {9, 2} -> 9, {9, 3} -> 9|>, 
                  Key[
                   Last[
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$]]]}]], 
            "MouseExited" :> (
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
            "Preemptive", PassEventsUp -> True}]], 
         TemplateBox[{20}, "Spacer1"], 
@@ -762,16 +762,16 @@ PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method ->
                9 -> {2.026544790527366, 0.05057105978008336}|>], VertexStyle -> 
             If[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$, {"Vertex", 
                 Blank[]}], {
-              Last[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              Last[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] -> StandardYellow}, {}], EdgeStyle -> If[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$, {"Edge", 
                 Blank[]}], {
-              Last[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              Last[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] -> StandardPurple}, {}], 
             VertexShapeFunction -> (Annotation[
               Disk[#, #3], {"BaseVertex", #2}, "Mouse"]& ), 
@@ -783,57 +783,57 @@ PackagePrivate`hovered$$] -> StandardPurple}, {}],
               ImageSize, Background, BaseStyle, LabelStyle, VertexLabels, 
                EdgeLabels, PlotLabel}]]], StandardForm], 
           TrackedSymbols :> {
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$}], 
          EventHandlerTag[{
           "MouseMoved" :> 
-           With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$ = MouseAnnotation[]}, 
              Which[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$, {"BaseVertex", 
                 Blank[]}], 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {"Vertex", 
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$]}, 
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$, {"BaseEdge", 
                 Blank[]}], 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {"Edge", 
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$]}, True, 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {}]], 
            "MouseExited" :> (
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
            "Preemptive", PassEventsUp -> True}]]},
        "RowDefault"]},
      {
       DynamicBox[ToBoxes[
         Which[
-        WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
+        ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
 hovered$$ === {}, 
          "Hover a vertex to inspect its fiber, or a base edge to inspect \
 section and connection edges.", 
-         First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+         First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Vertex", 
          Row[{"Fiber over ", 
            Last[
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]}], True, 
          Row[{"Lifts over ", 
            Last[
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]}]], StandardForm],
        TrackedSymbols:>{
-        WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
+        ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
 hovered$$}]}
     },
     DefaultBaseStyle->"Column",
@@ -916,7 +916,7 @@ Cell[BoxData[
 
 Cell[BoxData[
  DynamicModuleBox[{
-  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
+  ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
 hovered$$ = {}}, 
   TagBox[GridBox[{
      {
@@ -925,30 +925,30 @@ hovered$$ = {}},
          DynamicBox[
           ToBoxes[
            
-           With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`selectedVertices$ = 
-             Which[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+             Which[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ === {}, {}, 
-               First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+               First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Vertex", {
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]}, True, 
                Apply[List, 
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]]]}, {
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`overlays$ = 
-             If[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+             If[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ === {}, {}, 
                Join[
                 If[
-                First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Vertex", {
                   Style[
-                   WolframInstitute`ArcheGeometry`ArcheFiber[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraph[
+                   ArcheGeometry`ArcheFiber[
+                    ArcheGeometry`ArcheFiberedGraph[
                     
                     Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3,
                      1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 
@@ -995,29 +995,29 @@ Gs4GaO6RgoYzunoArw4WYw==
                     5, {5, 2} -> 5, {5, 3} -> 5, {6, 1} -> 6, {6, 2} -> 
                     6, {6, 3} -> 6|>], 
                     Last[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]], StandardYellow, 
                    Opacity[0.7]]}, {}], 
                 Map[Style[
-                  WolframInstitute`ArcheGeometry`ArcheSection[
+                  ArcheGeometry`ArcheSection[
                    
                    KeyTake[#, 
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`selectedVertices$]], StandardOrange, 
                   AbsolutePointSize[10]]& , {<|
                   1 -> {1, 2}, 2 -> {2, 2}, 3 -> {3, 3}, 4 -> {4, 2}, 
                    5 -> {5, 3}, 6 -> {6, 1}|>}], 
                 If[
-                First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Edge", 
                  Map[
                   Function[
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`edges$, 
                    Style[
-                    WolframInstitute`ArcheGeometry`ArcheConnection[
+                    ArcheGeometry`ArcheConnection[
                     Select[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`edges$, Sort[
                     
                     Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
@@ -1027,7 +1027,7 @@ PackagePrivate`edges$, Sort[
                     6, {6, 2} -> 6, {6, 3} -> 6|>, 
                     Map[Key, 
                     Apply[List, #]]]] === 
-                    Sort[WolframInstitute`ArcheGeometry`\
+                    Sort[ArcheGeometry`\
 ArcheFiberedGraphViewer`PackagePrivate`selectedVertices$]& ]], StandardPurple,
                     AbsoluteThickness[4]]], {{
                     UndirectedEdge[{1, 1}, {2, 1}], 
@@ -1048,10 +1048,10 @@ ArcheFiberedGraphViewer`PackagePrivate`selectedVertices$]& ]], StandardPurple,
                     UndirectedEdge[{5, 1}, {6, 2}], 
                     UndirectedEdge[{5, 2}, {6, 3}], 
                     UndirectedEdge[{5, 3}, {6, 1}]}}], {}]]]}, {
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$ = 
-             WolframInstitute`ArcheGeometry`ArcheFiberedGraphHighlight[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraph[
+             ArcheGeometry`ArcheFiberedGraphHighlight[
+               ArcheGeometry`ArcheFiberedGraph[
                 
                 Graph[{{1, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}, {3, 
                  1}, {3, 2}, {3, 3}, {4, 1}, {4, 2}, {4, 3}, {5, 1}, {5, 2}, {
@@ -1099,10 +1099,10 @@ Gs4GaO6RgoYzunoArw4WYw==
                  6, {6, 3} -> 6|>], 
                Join[{
                  
-                 WolframInstitute`ArcheGeometry`ArcheSection[<|
+                 ArcheGeometry`ArcheSection[<|
                   1 -> {1, 2}, 2 -> {2, 2}, 3 -> {3, 3}, 4 -> {4, 2}, 
                    5 -> {5, 3}, 6 -> {6, 1}|>], 
-                 WolframInstitute`ArcheGeometry`ArcheConnection[{
+                 ArcheGeometry`ArcheConnection[{
                    UndirectedEdge[{1, 1}, {2, 1}], 
                    UndirectedEdge[{1, 2}, {2, 3}], 
                    UndirectedEdge[{1, 3}, {2, 2}], 
@@ -1121,7 +1121,7 @@ Gs4GaO6RgoYzunoArw4WYw==
                    UndirectedEdge[{5, 1}, {6, 2}], 
                    UndirectedEdge[{5, 2}, {6, 3}], 
                    UndirectedEdge[{5, 3}, {6, 1}]}]}, 
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`overlays$], Method -> "HighlightFiber", 
                "BaseVertexCoordinates" -> <|
                 1 -> {-0.8660254037844389, 0.5000000000000008}, 
@@ -1137,38 +1137,38 @@ zRGFqN+Prh5izid7ATTzV0HcY38HzT1yEPdjqIe6074GbO/D/Wj+sg8AG3Nj
 P8wcaDhgqJeH+ssSrP4DXPzfC6vismm7bWTB9r6BmyMI9Re6ehloOOegmb8C
 Gs4GaO6RgoYzunoArw4WYw==
                 "], Method -> "3DFiber"]}, {
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`shapes$ = Replace[
                ReplaceAll[VertexShapeFunction, 
                 Options[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$, VertexShapeFunction]], {
                Pattern[
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`rules, 
                   Blank[List]] :> <|
                   Cases[
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`rules, 
                    Blank[Rule]]|>, Blank[] -> <||>}], 
-             WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+             ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`defaultShape$ = Replace[
                OptionValue[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer, {
+               ArcheGeometry`ArcheFiberedGraphViewer, {
                 Method -> "3DFiber"}, VertexShapeFunction], {
                Pattern[
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, 
                   Blank[Function]] :> 
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, 
                 Pattern[
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, 
                   Except[
                    Alternatives[Automatic, None, Inherited], 
                    Blank[Symbol]]] :> 
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`function, Blank[] :> If[Length[
                     First[CompressedData["
 1:eJxTTMoPSmViYGAQAmJmIFY0nuC6vPLRfu3jhTLHC+/Y//oPAvft1/pEvKja
@@ -1180,50 +1180,50 @@ Gs4GaO6RgoYzunoArw4WYw==
                    Max[
                     Flatten[{#3}]]]& , Disk[#, #3]& ]}]}, 
             Graph[
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$, VertexShapeFunction -> Map[
                Function[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+               ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex$, 
                 
-                With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`shape = 
-                  Lookup[WolframInstitute`ArcheGeometry`\
+                  Lookup[ArcheGeometry`\
 ArcheFiberedGraphViewer`PackagePrivate`shapes$,
                     Key[
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex$], 
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`defaultShape$], 
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex = 
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex$}, 
-                 WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                 ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex -> (Annotation[
                    
-                   WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                   ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`shape[
                     SlotSequence[1]], {
                    "TotalVertex", 
-                    WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                    ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`vertex}, "Mouse"]& )]], 
                VertexList[
-               WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+               ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`highlighted$]]]], StandardForm], 
           TrackedSymbols :> {
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$}], 
          EventHandlerTag[{
           "MouseMoved" :> 
-           With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$ = MouseAnnotation[]}, 
              If[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$, {"TotalVertex", 
                 Blank[]}], 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {"Vertex", 
                 
                 Lookup[<|{1, 1} -> 1, {1, 2} -> 1, {1, 3} -> 1, {2, 1} -> 
@@ -1233,10 +1233,10 @@ PackagePrivate`hovered$$ = {"Vertex",
                   6, {6, 2} -> 6, {6, 3} -> 6|>, 
                  Key[
                   Last[
-                  WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                  ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$]]]}]], 
            "MouseExited" :> (
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
            "Preemptive", PassEventsUp -> True}]], 
         TemplateBox[{20}, "Spacer1"], 
@@ -1256,16 +1256,16 @@ PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method ->
                6 -> {-0.8660254037844384, -0.4999999999999994}|>], 
             VertexStyle -> If[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$, {"Vertex", 
                 Blank[]}], {
-              Last[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              Last[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] -> StandardYellow}, {}], EdgeStyle -> If[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$, {"Edge", 
                 Blank[]}], {
-              Last[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              Last[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] -> StandardPurple}, {}], 
             VertexShapeFunction -> (Annotation[
               Disk[#, #3], {"BaseVertex", #2}, "Mouse"]& ), 
@@ -1277,57 +1277,57 @@ PackagePrivate`hovered$$] -> StandardPurple}, {}],
               ImageSize, Background, BaseStyle, LabelStyle, VertexLabels, 
                EdgeLabels, PlotLabel}]]], StandardForm], 
           TrackedSymbols :> {
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$}], 
          EventHandlerTag[{
           "MouseMoved" :> 
-           With[{WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           With[{ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$ = MouseAnnotation[]}, 
              Which[
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$, {"BaseVertex", 
                 Blank[]}], 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {"Vertex", 
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$]}, 
               MatchQ[
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$, {"BaseEdge", 
                 Blank[]}], 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {"Edge", 
                 Last[
-                WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+                ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`annotation$]}, True, 
-              WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+              ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {}]], 
            "MouseExited" :> (
-            WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+            ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$ = {}), PassEventsDown -> True, Method -> 
            "Preemptive", PassEventsUp -> True}]]},
        "RowDefault"]},
      {
       DynamicBox[ToBoxes[
         Which[
-        WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
+        ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
 hovered$$ === {}, 
          "Hover a vertex to inspect its fiber, or a base edge to inspect \
 section and connection edges.", 
-         First[WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+         First[ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$] === "Vertex", 
          Row[{"Fiber over ", 
            Last[
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]}], True, 
          Row[{"Lifts over ", 
            Last[
-           WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`\
+           ArcheGeometry`ArcheFiberedGraphViewer`\
 PackagePrivate`hovered$$]}]], StandardForm],
        TrackedSymbols:>{
-        WolframInstitute`ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
+        ArcheGeometry`ArcheFiberedGraphViewer`PackagePrivate`\
 hovered$$}]}
     },
     DefaultBaseStyle->"Column",

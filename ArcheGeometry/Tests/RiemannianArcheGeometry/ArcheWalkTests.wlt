@@ -73,7 +73,7 @@ VerificationTest[
   { MatchQ[ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, 2, All, Properties -> { "Simple" } ], _RandomArcheWalk ],
     walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, UpTo[ 2 ], All, Properties -> { "Simple" } ] },
   { True, { { 1, 2, 3 } } },
-  TestID -> "RandomInfraWalk-bare-integer-is-no-budget"
+  TestID -> "RandomArcheWalk-bare-integer-is-no-budget"
 ]
 
 (* ===================== RandomArcheWalk ===================== *)
@@ -83,27 +83,27 @@ VerificationTest[
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, Properties -> { "Simple" } ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraWalk-pointed-default-witness"
+  TestID -> "RandomArcheWalk-pointed-default-witness"
 ]
 
 (* growth stops at the budget: kspec counts edges *)
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, UpTo[ 2 ], All, Properties -> { "Simple" } ],
   { { 1, 2, 3 } },
-  TestID -> "RandomInfraWalk-pointed-budget"
+  TestID -> "RandomArcheWalk-pointed-budget"
 ]
 
 (* from an interior vertex the maximal simple walks run both ways *)
 VerificationTest[
   Sort @ walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 3, Infinity, All, Properties -> { "Simple" } ],
   Sort[ { { 3, 2, 1 }, { 3, 4, 5 } } ],
-  TestID -> "RandomInfraWalk-pointed-maximal-both-ways"
+  TestID -> "RandomArcheWalk-pointed-maximal-both-ways"
 ]
 
 VerificationTest[
   Sort @ walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], <| 1 -> 1, 2 -> 1 |>, UpTo[ 3 ], All, Properties -> { "Simple" } ],
   Sort[ { { 1, 2, 3, 4 }, { 2, 1 }, { 2, 3, 4, 5 } } ],
-  TestID -> "RandomInfraWalk-pointed-multi-source-spread"
+  TestID -> "RandomArcheWalk-pointed-multi-source-spread"
 ]
 
 (* the vertex and the one-vertex walk are the same germ: they agree on every
@@ -118,7 +118,7 @@ VerificationTest[
     RandomArcheWalk[ GridGraph[ { 4, 4 } ], { 6 }, Properties -> { "Simple" }, "NextVertexFunction" -> Identity ] ===
       RandomArcheWalk[ GridGraph[ { 4, 4 } ], 6, Properties -> { "Simple" }, "NextVertexFunction" -> Identity ] },
   { True, True, True },
-  TestID -> "RandomInfraWalk-one-vertex-germ-is-the-point"
+  TestID -> "RandomArcheWalk-one-vertex-germ-is-the-point"
 ]
 
 (* under "BothSides" a germ grows at both ends, the budget counted per side:
@@ -127,7 +127,7 @@ VerificationTest[
   Sort @ walkSeqs @ RandomArcheWalk[ GridGraph[ { 4, 4 } ], { 1, 2 }, UpTo[ 2 ], All, Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   Sort[ { { 6, 5, 1, 2, 3, 4 }, { 6, 5, 1, 2, 3, 7 }, { 9, 5, 1, 2, 3, 4 }, { 9, 5, 1, 2, 3, 7 },
     { 9, 5, 1, 2, 6, 7 }, { 9, 5, 1, 2, 6, 10 }, { 1, 2, 6, 5 } } ],
-  TestID -> "RandomInfraWalk-walk-germ-grows-both-sides"
+  TestID -> "RandomArcheWalk-walk-germ-grows-both-sides"
 ]
 
 (* a germ is a vertex before it is a vertex list: on the list-labelled square
@@ -143,7 +143,7 @@ VerificationTest[
       Length @ reps,
       AllTrue[ reps, w |-> ArcheGeodesicQ[ g, w, 2 ] && SequenceCount[ w, { { 1, 1 }, { 2, 1 } } ] === 1 ] } ],
   { 12, True, True, 12, 2, True },
-  TestID -> "RandomInfraWalk-list-labelled-vertex-is-one-point"
+  TestID -> "RandomArcheWalk-list-labelled-vertex-is-one-point"
 ]
 
 (* an endpoint is a stopping condition: each walk stops at its first arrival
@@ -151,7 +151,7 @@ VerificationTest[
 VerificationTest[
   walkSeqs @ endingAt[ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, Infinity, All, stopAt[ 5 ], Properties -> { "Simple" } ], 5 ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraWalk-endpoint-is-a-stopping-condition"
+  TestID -> "RandomArcheWalk-endpoint-is-a-stopping-condition"
 ]
 
 (* corner to corner on the 4-by-4 grid: the arrivals are the simple paths of
@@ -166,13 +166,13 @@ VerificationTest[
       Length @ generic,
       AllTrue[ walkSeqs @ generic, w |-> ArcheGenericQ[ g, w ] && Count[ w, 16 ] === 1 ] } ],
   { True, 800, True },
-  TestID -> "RandomInfraWalk-endpoint-spelling-simple-and-generic"
+  TestID -> "RandomArcheWalk-endpoint-spelling-simple-and-generic"
 ]
 
 VerificationTest[
   Length @ endingAt[ RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, UpTo[ 4 ], All, stopAt[ 9 ], Properties -> { "Simple" } ], 9 ],
   Length @ FindPath[ GridGraph[ { 3, 3 } ], 1, 9, 4, All ],
-  TestID -> "RandomInfraWalk-All-matches-Wolfram-FindPath"
+  TestID -> "RandomArcheWalk-All-matches-Wolfram-FindPath"
 ]
 
 VerificationTest[
@@ -180,7 +180,7 @@ VerificationTest[
     RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, UpTo[ 4 ], All, Properties -> { "Simple" } ],
     { __Graph } ],
   True,
-  TestID -> "RandomInfraWalk-output-shape"
+  TestID -> "RandomArcheWalk-output-shape"
 ]
 
 VerificationTest[
@@ -188,20 +188,20 @@ VerificationTest[
     walkSeqs @ RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, UpTo[ 4 ], All, Properties -> { "Simple" } ],
     p |-> ArcheWalkQ[ GridGraph[ { 3, 3 } ], p ] ],
   True,
-  TestID -> "RandomInfraWalk-all-paths-pass-InfraWalkQ"
+  TestID -> "RandomArcheWalk-all-paths-pass-ArcheWalkQ"
 ]
 
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, { 4 }, 1, Properties -> { "Simple" } ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraWalk-exact-length-spec"
+  TestID -> "RandomArcheWalk-exact-length-spec"
 ]
 
 (* "Simple" is FindPath's class exactly, at every length *)
 VerificationTest[
   Length @ endingAt[ RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, { 4, 6 }, All, stopAt[ 9 ], Properties -> { "Simple" } ], 9 ],
   Length @ FindPath[ GridGraph[ { 3, 3 } ], 1, 9, { 4, 6 }, All ],
-  TestID -> "RandomInfraWalk-range-length-spec"
+  TestID -> "RandomArcheWalk-range-length-spec"
 ]
 
 (* the crossing count is an invariant, never a class option: the exhaustive
@@ -218,7 +218,7 @@ VerificationTest[
       Select[ reps, Length[ # ] - Length[ DeleteDuplicates @ # ] === 1 & ],
       Sort @ Select[ reps, Length[ # ] - Length[ DeleteDuplicates @ # ] === 3 & ] } ],
   { { }, { }, Sort[ { { 1, 2, 3, 4, 1, 2, 3 }, { 1, 4, 3, 2, 1, 4, 3 } } ] },
-  TestID -> "RandomInfraWalk-crossing-count-exhaustive-spelling"
+  TestID -> "RandomArcheWalk-crossing-count-exhaustive-spelling"
 ]
 
 (* the pointed random walk stopped at its first self-intersection: the tip is
@@ -234,7 +234,7 @@ VerificationTest[
     { First[ w ] === 1, Count[ w, Last @ w ] === 2,
       Length[ w ] - Length[ DeleteDuplicates[ w ] ] === 1 } ],
   { True, True, True },
-  TestID -> "RandomInfraWalk-random-walk-stops-at-first-crossing"
+  TestID -> "RandomArcheWalk-random-walk-stops-at-first-crossing"
 ]
 
 (* a bounded count is the certified lazy descent: the
@@ -246,7 +246,7 @@ VerificationTest[
     { got = walkSeqs @ RandomArcheWalk[ g, 1, { 6 }, 3, Properties -> { "Simple" } ] },
     Length[ got ] === 3 && DuplicateFreeQ[ got ] && SubsetQ[ class, got ] ],
   True,
-  TestID -> "RandomInfraWalk-Automatic-greedy-members-of-class"
+  TestID -> "RandomArcheWalk-Automatic-greedy-members-of-class"
 ]
 
 (* "Simple" is the census filter DuplicateFreeQ over the bare walk class, and
@@ -263,7 +263,7 @@ VerificationTest[
       SubsetQ[ generic, simple ] && AnyTrue[ generic, ! DuplicateFreeQ[ # ] & ],
       Sort @ generic === Sort @ Select[ bare, ArcheGenericQ[ g, # ] & ] } ],
   { True, True, True },
-  TestID -> "RandomInfraWalk-default-class-is-simple-Generic-opt-in"
+  TestID -> "RandomArcheWalk-default-class-is-simple-Generic-opt-in"
 ]
 
 (* Properties -> {} is the bare walk class: backtracking walks are members,
@@ -275,19 +275,19 @@ VerificationTest[
     AnyTrue[ reps, ! ArcheImmersedQ[ g, # ] & ] &&
     AnyTrue[ reps, Count[ #, 9 ] >= 2 & ] ],
   True,
-  TestID -> "RandomInfraWalk-empty-properties-bare-walk-class"
+  TestID -> "RandomArcheWalk-empty-properties-bare-walk-class"
 ]
 
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, Infinity, UpTo[ 10 ], Properties -> { "Simple" } ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraWalk-UpTo-no-failure"
+  TestID -> "RandomArcheWalk-UpTo-no-failure"
 ]
 
 VerificationTest[
   RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, Infinity, 7, Properties -> { "Simple" } ],
   { },
-  TestID -> "RandomInfraWalk-strict-shortfall-Failed"
+  TestID -> "RandomArcheWalk-strict-shortfall-Failed"
 ]
 
 (* the condition is not read on a one-vertex germ, and a simple walk never
@@ -295,7 +295,7 @@ VerificationTest[
 VerificationTest[
   walkSeqs @ endingAt[ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 3, Infinity, All, stopAt[ 3 ], Properties -> { "Simple" } ], 3 ],
   { },
-  TestID -> "RandomInfraWalk-endpoint-at-the-germ"
+  TestID -> "RandomArcheWalk-endpoint-at-the-germ"
 ]
 
 (* ===================== Multi-anchor spread ===================== *)
@@ -305,7 +305,7 @@ VerificationTest[
     walkSeqs @ endingAt[ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], <| 1 -> 1, 2 -> 1 |>, Infinity, All, stopAt[ 5 ],
         Properties -> { "Simple" } ], 5 ] ],
   Sort[ { { 1, 5 }, { 2, 5 } } ],
-  TestID -> "RandomInfraWalk-multi-source-spread"
+  TestID -> "RandomArcheWalk-multi-source-spread"
 ]
 
 (* ===================== ArcheGeodesicQ: the scale ladder ===================== *)
@@ -319,7 +319,7 @@ VerificationTest[
       ArcheGeodesicQ[ g, { 1, 2, 3, 4 }, Infinity ], ArcheSegmentQ[ g, { 1, 2, 3, 4 } ] }
   ],
   { True, True, True, True },
-  TestID -> "InfraGeodesicQ-ladder-ends"
+  TestID -> "ArcheGeodesicQ-ladder-ends"
 ]
 
 (* A walk that winds all the way around C6 is minimizing at every scale <= 3
@@ -327,7 +327,7 @@ VerificationTest[
 VerificationTest[
   ArcheGeodesicQ[ CycleGraph[ 6 ], { 1, 2, 3, 4, 5, 6, 1 }, # ] & /@ { 1, 2, 3, 4, Infinity },
   { True, True, True, False, False },
-  TestID -> "InfraGeodesicQ-winding-walk-scale-threshold"
+  TestID -> "ArcheGeodesicQ-winding-walk-scale-threshold"
 ]
 
 (* Doubling back fails already at scale 2: d(1, 1) == 0, not 2. *)
@@ -335,14 +335,14 @@ VerificationTest[
   { ArcheGeodesicQ[ PathGraph[ Range[ 5 ] ], { 1, 2, 1 }, 1 ],
     ArcheGeodesicQ[ PathGraph[ Range[ 5 ] ], { 1, 2, 1 }, 2 ] },
   { True, False },
-  TestID -> "InfraGeodesicQ-backtrack-fails-at-scale-2"
+  TestID -> "ArcheGeodesicQ-backtrack-fails-at-scale-2"
 ]
 
 (* A non-walk (non-adjacent consecutive vertices) is no geodesic at any scale. *)
 VerificationTest[
   ArcheGeodesicQ[ PathGraph[ Range[ 5 ] ], { 1, 3, 5 }, Infinity ],
   False,
-  TestID -> "InfraGeodesicQ-non-walk-rejected"
+  TestID -> "ArcheGeodesicQ-non-walk-rejected"
 ]
 
 
@@ -356,7 +356,7 @@ VerificationTest[
       Sort @ RandomArcheSegment[ g, 1, 9, All ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-scale-Infinity-is-the-segment-class"
+  TestID -> "RandomArcheGeodesic-scale-Infinity-is-the-segment-class"
 ]
 
 (* Finder and predicate agree: every realisation is a geodesic at the scale asked for. *)
@@ -368,7 +368,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-realisations-pass-InfraGeodesicQ"
+  TestID -> "RandomArcheGeodesic-realisations-pass-ArcheGeodesicQ"
 ]
 
 (* Scale-2 minimizing simple walks on C6 from 1 to 4 are the two geodesics: a shorter local
@@ -377,7 +377,7 @@ VerificationTest[
   Sort @ walkSeqs @ endingAt[ RandomArcheGeodesic[ CycleGraph[ 6 ], 1, 2, Infinity, All, stopAt[ 4 ],
     Properties -> { "Simple" } ], 4 ],
   Sort[ { { 1, 2, 3, 4 }, { 1, 6, 5, 4 } } ],
-  TestID -> "RandomInfraGeodesic-scale-2-cycle-geodesics"
+  TestID -> "RandomArcheGeodesic-scale-2-cycle-geodesics"
 ]
 
 (* a next-vertex function only chooses among admissible candidates, so it can only
@@ -390,7 +390,7 @@ VerificationTest[
           "NextVertexFunction" -> MinimalBy[ w |-> -GraphDistance[ g, w[[ -2 ]], Last @ w ] ] ], 9 ] ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-NextVertexFunction-refines-the-class"
+  TestID -> "RandomArcheGeodesic-NextVertexFunction-refines-the-class"
 ]
 
 (* A constant score discriminates nothing, so the function is vacuous. *)
@@ -400,7 +400,7 @@ VerificationTest[
       Sort @ RandomArcheSegment[ g, 1, 9, All ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-constant-selector-is-vacuous"
+  TestID -> "RandomArcheGeodesic-constant-selector-is-vacuous"
 ]
 
 (* Minimising the degree sum keeps the two boundary geodesics of the grid: the
@@ -411,7 +411,7 @@ VerificationTest[
       "NextVertexFunction" -> MinimalBy[ w |-> VertexDegree[ g, w[[ -2 ]] ] + VertexDegree[ g, w[[ -1 ]] ] ] ], 9 ]
   ],
   Sort[ { { 1, 2, 3, 6, 9 }, { 1, 4, 7, 8, 9 } } ],
-  TestID -> "RandomInfraGeodesic-MinimalBy-degree-sum-hugs-the-boundary"
+  TestID -> "RandomArcheGeodesic-MinimalBy-degree-sum-hugs-the-boundary"
 ]
 
 (* At scale 1 the window is an edge -- the last vertex and the candidate -- so an
@@ -424,7 +424,7 @@ VerificationTest[
       Sort @ walkSeqs @ RandomArcheWalk[ g, 1, { 3 }, All, Properties -> { } ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-scale-1-window-is-an-edge"
+  TestID -> "RandomArcheGeodesic-scale-1-window-is-an-edge"
 ]
 
 (* A bare predicate is a custom local law; True keeps the whole class. *)
@@ -434,7 +434,7 @@ VerificationTest[
       Sort @ walkSeqs @ RandomArcheWalk[ g, 1, { 4 }, All, Properties -> { "Simple" } ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-bare-predicate-True-keeps-the-class"
+  TestID -> "RandomArcheGeodesic-bare-predicate-True-keeps-the-class"
 ]
 
 (* the least window defect on the square with a chord: the straightest walks to 3 are
@@ -444,7 +444,7 @@ VerificationTest[
     Sort @ walkSeqs @ endingAt[ RandomArcheGeodesic[ g, 1, 2, Infinity, All, stopAt[ 3 ], Properties -> { "Simple" },
       "NextVertexFunction" -> { MinimalBy[ w |-> Length[ w ] - 1 - GraphDistance[ g, First @ w, Last @ w ] ], 2 } ], 3 ] ],
   Sort[ { { 1, 2, 3 }, { 1, 4, 3 } } ],
-  TestID -> "RandomInfraGeodesic-least-defect-pull-apart"
+  TestID -> "RandomArcheGeodesic-least-defect-pull-apart"
 ]
 
 (* kspec bounds the sweep depth, and an exact-length spec is honoured. *)
@@ -453,7 +453,7 @@ VerificationTest[
     walks =!= { } && DeleteDuplicates[ Length[ # ] - 1 & /@ walks ] === { 5 }
   ],
   True,
-  TestID -> "RandomInfraGeodesic-kspec-bounds-the-sweep"
+  TestID -> "RandomArcheGeodesic-kspec-bounds-the-sweep"
 ]
 
 (* on the 6-cycle the generic walks 1 -> 4 are exactly the two geodesics
@@ -463,7 +463,7 @@ VerificationTest[
   Sort @ walkSeqs @ endingAt[ RandomArcheGeodesic[ CycleGraph[ 6 ], 1, 1, UpTo[ 11 ], All, stopAt[ 4 ],
     Properties -> genericRules ], 4 ],
   Sort @ { { 1, 2, 3, 4 }, { 1, 6, 5, 4 } },
-  TestID -> "RandomInfraGeodesic-Generic-bounds-the-class"
+  TestID -> "RandomArcheGeodesic-Generic-bounds-the-class"
 ]
 
 (* the pointed geodesic: the maximal minimizing walks from 1 are the two
@@ -471,7 +471,7 @@ VerificationTest[
 VerificationTest[
   Sort @ walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], 1, Infinity, Infinity, All ],
   Sort[ { { 1, 2, 3, 4 }, { 1, 6, 5, 4 } } ],
-  TestID -> "RandomInfraGeodesic-pointed-maximal-minimizing"
+  TestID -> "RandomArcheGeodesic-pointed-maximal-minimizing"
 ]
 
 (* at scale 1 every step minimizes, so the budget is the only stop: all 2^3
@@ -479,7 +479,7 @@ VerificationTest[
 VerificationTest[
   Length @ walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], 1, 1, { 3 }, All ],
   8,
-  TestID -> "RandomInfraGeodesic-pointed-scale-1-budget-class"
+  TestID -> "RandomArcheGeodesic-pointed-scale-1-budget-class"
 ]
 
 (* under a finite-scale rule a walk may pass through q and return to end
@@ -489,7 +489,7 @@ VerificationTest[
   AnyTrue[ Select[ walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], 1, 1, { 5 }, All ], Last[ # ] === 4 & ],
     Count[ #, 4 ] >= 2 & ],
   True,
-  TestID -> "RandomInfraGeodesic-exact-budget-reaches-later-arrivals"
+  TestID -> "RandomArcheGeodesic-exact-budget-reaches-later-arrivals"
 ]
 
 (* the canonical order is deterministic; a random tie-break varies with the ambient seed. *)
@@ -501,7 +501,7 @@ VerificationTest[
       RandomArcheGeodesic[ g, 1, Infinity, Infinity, 1, "NextVertexFunction" -> MinimalBy[ f ] ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-canonical-order-deterministic"
+  TestID -> "RandomArcheGeodesic-canonical-order-deterministic"
 ]
 
 VerificationTest[
@@ -516,7 +516,7 @@ VerificationTest[
   ],
   _Integer?( # > 1 & ),
   SameTest -> MatchQ,
-  TestID -> "RandomInfraGeodesic-random-tie-break-varies-across-seeds"
+  TestID -> "RandomArcheGeodesic-random-tie-break-varies-across-seeds"
 ]
 
 VerificationTest[
@@ -526,7 +526,7 @@ VerificationTest[
       RandomSeeding -> 42 ]
   ],
   1,
-  TestID -> "RandomInfraGeodesic-pruning-one-branch-per-node"
+  TestID -> "RandomArcheGeodesic-pruning-one-branch-per-node"
 ]
 
 
@@ -548,7 +548,7 @@ VerificationTest[
       Sort @ walkSeqs @ RandomArcheGeodesic[ g, 1, 1, { 6 }, All ] ===
         Sort @ walkSeqs @ RandomArcheWalk[ g, 1, { 6 }, All, Properties -> { } ] } ],
   { True, True, True },
-  TestID -> "RandomInfraGeodesic-is-RandomInfraWalk-with-a-shortest-window"
+  TestID -> "RandomArcheGeodesic-is-RandomArcheWalk-with-a-shortest-window"
 ]
 
 (* the window is the horizon of the rule: the walk winding once round
@@ -560,7 +560,7 @@ VerificationTest[
     { MemberQ[ walkSeqs @ RandomArcheGeodesic[ g, 1, #, { 6 }, All, Properties -> { { "Simple", "Window" -> 2 } } ], winding ],
       ArcheGeodesicQ[ g, winding, # ] } & /@ { 2, 3, 4, Infinity } ],
   { { True, True }, { True, True }, { False, False }, { False, False } },
-  TestID -> "RandomInfraGeodesic-window-semantics"
+  TestID -> "RandomArcheGeodesic-window-semantics"
 ]
 
 (* a geodesic between two points is an endpoint condition on the geodesics
@@ -571,7 +571,7 @@ VerificationTest[
     Sort @ walkSeqs @ endingAt[ RandomArcheGeodesic[ g, 41, Infinity, Infinity, All, stopAt[ 61 ] ], 61 ] ===
       Sort @ RandomArcheSegment[ g, 41, 61, All ] ],
   True,
-  TestID -> "RandomInfraGeodesic-endpoint-from-the-centre"
+  TestID -> "RandomArcheGeodesic-endpoint-from-the-centre"
 ]
 
 (* the argument after the germ is the scale, also when it names a vertex:
@@ -587,7 +587,7 @@ VerificationTest[
       Sort @ walkSeqs @ RandomArcheGeodesic[ g, 1, 3, Infinity, All, Properties -> { "Simple" },
         "NextVertexFunction" -> Identity ] } ],
   { True, { { 1, 2, 3, 4, 5, 6 }, { 1, 6, 5, 4, 3, 2 } } },
-  TestID -> "RandomInfraGeodesic-scale-naming-a-vertex-is-a-scale"
+  TestID -> "RandomArcheGeodesic-scale-naming-a-vertex-is-a-scale"
 ]
 
 (* the three-argument form grows the germ 1 at scale 3 with no budget *)
@@ -595,7 +595,7 @@ VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], 1, 3, Properties -> { "Simple" },
     "NextVertexFunction" -> Identity ],
   { { 1, 2, 3, 4, 5, 6 } },
-  TestID -> "RandomInfraGeodesic-three-argument-form-is-pointed"
+  TestID -> "RandomArcheGeodesic-three-argument-form-is-pointed"
 ]
 
 
@@ -611,7 +611,7 @@ VerificationTest[
         Properties -> { { ( w |-> GraphDistance[ g, First @ w, Last @ w ] == Length[ w ] - 1 ), "Window" -> 2 }, "Simple" },
         "Direction" -> "BothSides" ] ],
   True,
-  TestID -> "RandomInfraGeodesic-walk-germ-is-RandomInfraWalk-with-a-shortest-window"
+  TestID -> "RandomArcheGeodesic-walk-germ-is-RandomArcheWalk-with-a-shortest-window"
 ]
 
 (* the extensions of a germ at a scale are geodesics at that scale, so a germ
@@ -626,7 +626,7 @@ VerificationTest[
       With[ { exts = walkSeqs @ RandomArcheGeodesic[ h, { 1, 2, 5, 4 }, 2, UpTo[ 2 ], All, "Direction" -> "BothSides" ] },
         exts =!= { } && AllTrue[ exts, w |-> ArcheGeodesicQ[ h, w, 2 ] ] ] } ],
   { { }, { }, { }, { }, True },
-  TestID -> "RandomInfraGeodesic-non-geodesic-germ-has-no-extension"
+  TestID -> "RandomArcheGeodesic-non-geodesic-germ-has-no-extension"
 ]
 
 (* both sides grown from a germ shorter than the scale meet in a window the
@@ -640,7 +640,7 @@ VerificationTest[
         exts =!= { } && AllTrue[ exts, w |-> ArcheGeodesicQ[ g, w, sc ] ] ],
       { seed, { { 41 }, { 41, 42 } } }, { sc, { 2, 3, 4 } } ] ],
   { { True, True, True }, { True, True, True } },
-  TestID -> "RandomInfraGeodesic-BothSides-short-germ-joins-as-a-geodesic"
+  TestID -> "RandomArcheGeodesic-BothSides-short-germ-joins-as-a-geodesic"
 ]
 
 (* under "Simple" the growth is bounded by itself: a simple walk
@@ -649,21 +649,21 @@ VerificationTest[
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], { 2, 3 }, Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraWalk-walk-germ-default-simple-bounds-the-class"
+  TestID -> "RandomArcheWalk-walk-germ-default-simple-bounds-the-class"
 ]
 
 VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 3, 4 }, Infinity, UpTo[ 1 ], 1, Properties -> { "Simple" },
     "Direction" -> "Forward" ],
   { { 3, 4, 5 } },
-  TestID -> "RandomInfraGeodesic-PathGraph-forward"
+  TestID -> "RandomArcheGeodesic-PathGraph-forward"
 ]
 
 VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 3, 4 }, Infinity, UpTo[ 2 ], 1, Properties -> { "Simple" },
     "Direction" -> "Backward" ],
   { { 1, 2, 3, 4 } },
-  TestID -> "RandomInfraGeodesic-PathGraph-backward"
+  TestID -> "RandomArcheGeodesic-PathGraph-backward"
 ]
 
 (* a one-vertex germ grows forward by default; "BothSides" gives the geodesics through it *)
@@ -671,14 +671,14 @@ VerificationTest[
   Sort @ walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 3 }, Infinity, Infinity, All,
       Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   Sort[ { { 1, 2, 3, 4, 5 }, { 5, 4, 3, 2, 1 } } ],
-  TestID -> "RandomInfraGeodesic-PathGraph-both-unbudgeted"
+  TestID -> "RandomArcheGeodesic-PathGraph-both-unbudgeted"
 ]
 
 VerificationTest[
   Sort @ walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], RandomArcheSegment[ CycleGraph[ 6 ], 1, 4, All ],
       Infinity, UpTo[ 0 ], All, Properties -> { "Simple" } ],
   Sort[ { { 1, 2, 3, 4 }, { 1, 6, 5, 4 } } ],
-  TestID -> "RandomInfraGeodesic-bundle-of-segments-spread"
+  TestID -> "RandomArcheGeodesic-bundle-of-segments-spread"
 ]
 
 VerificationTest[
@@ -686,7 +686,7 @@ VerificationTest[
       "NextVertexFunction" -> MinimalBy[ w |-> Length[ w ] - 1 - GraphDistance[ CycleGraph[ 6 ], First @ w, Last @ w ] ],
       "Direction" -> "Forward" ],
   Sort[ { { 1, 2, 3 }, { 1, 6, 5 } } ],
-  TestID -> "RandomInfraGeodesic-CycleGraph-least-defect-forward"
+  TestID -> "RandomArcheGeodesic-CycleGraph-least-defect-forward"
 ]
 
 VerificationTest[
@@ -695,7 +695,7 @@ VerificationTest[
       "Direction" -> "Forward" ],
     p |-> ArcheWalkQ[ GridGraph[ { 3, 3 } ], p ] ],
   True,
-  TestID -> "RandomInfraGeodesic-all-extensions-pass-InfraWalkQ"
+  TestID -> "RandomArcheGeodesic-all-extensions-pass-ArcheWalkQ"
 ]
 
 VerificationTest[
@@ -703,7 +703,7 @@ VerificationTest[
     RandomArcheGeodesic[ GridGraph[ { 3, 3 } ], { 1, 2 }, Infinity, UpTo[ 2 ], All, "Direction" -> "BothSides" ],
     { __Graph } ],
   True,
-  TestID -> "RandomInfraGeodesic-output-shape"
+  TestID -> "RandomArcheGeodesic-output-shape"
 ]
 
 VerificationTest[
@@ -712,7 +712,7 @@ VerificationTest[
       Properties -> { "Simple" },
       "Direction" -> "Forward" ] )[[ 1 ]],
   4,
-  TestID -> "RandomInfraGeodesic-budget-truncation"
+  TestID -> "RandomArcheGeodesic-budget-truncation"
 ]
 
 (* a bundle germ: each of its walks is grown, each with its own
@@ -722,7 +722,7 @@ VerificationTest[
       walkGraph /@ { { 3 }, { 5 } }, Infinity, UpTo[ 1 ], All, Properties -> { "Simple" },
       "Direction" -> "Forward" ],
   Sort[ { { 3, 2 }, { 3, 4 }, { 5, 4 }, { 5, 6 } } ],
-  TestID -> "RandomInfraGeodesic-bundle-germ"
+  TestID -> "RandomArcheGeodesic-bundle-germ"
 ]
 
 (* Dead-end freeze: forward growth of the right endpoint freezes *)
@@ -730,14 +730,14 @@ VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 4, 5 }, Infinity, UpTo[ 5 ], 1, Properties -> { "Simple" },
     "Direction" -> "Forward" ],
   { { 4, 5 } },
-  TestID -> "RandomInfraGeodesic-dead-end-freeze"
+  TestID -> "RandomArcheGeodesic-dead-end-freeze"
 ]
 
 VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 2, 3 }, Infinity, Infinity, 1,
     Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraGeodesic-BothSides-extends-segment-to-line"
+  TestID -> "RandomArcheGeodesic-BothSides-extends-segment-to-line"
 ]
 
 (* on "BothSides" the budget counts edges added per growing side -- outer
@@ -746,7 +746,7 @@ VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 3, 4 }, Infinity, UpTo[ 1 ], 1,
     Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { { 2, 3, 4, 5 } },
-  TestID -> "RandomInfraGeodesic-BothSides-symmetric-one-step"
+  TestID -> "RandomArcheGeodesic-BothSides-symmetric-one-step"
 ]
 
 (* a frozen side stops paying: at kspec 2 the live side keeps growing one
@@ -755,7 +755,7 @@ VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 3, 4 }, Infinity, UpTo[ 2 ], 1,
     Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraGeodesic-BothSides-budget-per-side"
+  TestID -> "RandomArcheGeodesic-BothSides-budget-per-side"
 ]
 
 (* Asymmetric tail: forward freezes immediately, backward keeps growing one
@@ -764,7 +764,7 @@ VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 4, 5 }, Infinity, UpTo[ 5 ], 1,
     Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraGeodesic-BothSides-asymmetric-tail"
+  TestID -> "RandomArcheGeodesic-BothSides-asymmetric-tail"
 ]
 
 (* the two-sided Cartesian is re-checked as a whole geodesic: without the
@@ -774,7 +774,7 @@ VerificationTest[
     walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], { 1 }, Infinity, Infinity, All, "Direction" -> "BothSides" ],
     w |-> ArcheGeodesicQ[ CycleGraph[ 6 ], w ] ],
   True,
-  TestID -> "RandomInfraGeodesic-BothSides-joined-Shortest-filter"
+  TestID -> "RandomArcheGeodesic-BothSides-joined-Shortest-filter"
 ]
 
 (* the two sides move independently: in C4 no joint step survives the joined
@@ -783,7 +783,7 @@ VerificationTest[
 VerificationTest[
   Sort @ walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 4 ], { 1, 2 }, Infinity, Infinity, All, "Direction" -> "BothSides" ],
   Sort[ { { 1, 2, 3 }, { 4, 1, 2 } } ],
-  TestID -> "RandomInfraGeodesic-BothSides-single-side-move"
+  TestID -> "RandomArcheGeodesic-BothSides-single-side-move"
 ]
 
 (* the two L-shaped lines carrying the top row of a 4x4 grid: each needs the
@@ -792,7 +792,7 @@ VerificationTest[
   Sort @ walkSeqs @ RandomArcheGeodesic[ GridGraph[ { 4, 4 } ], { 1, 2, 3, 4 }, Infinity, Infinity,
     All, "Direction" -> "BothSides" ],
   Sort[ { { 1, 2, 3, 4, 8, 12, 16 }, { 13, 9, 5, 1, 2, 3, 4 } } ],
-  TestID -> "RandomInfraGeodesic-BothSides-grid-row-L-lines"
+  TestID -> "RandomArcheGeodesic-BothSides-grid-row-L-lines"
 ]
 
 (* at scale Infinity the two-sided growth of a geodesic is the class of lines
@@ -803,7 +803,7 @@ VerificationTest[
     Sort[ unoriented /@ walkSeqs @ RandomArcheGeodesic[ g, { 1, 2 }, Infinity, Infinity, All, "Direction" -> "BothSides" ] ] ===
     Sort[ unoriented /@ RandomArcheInfiniteLine[ g, { 1, 2 }, All ] ] ],
   True,
-  TestID -> "RandomInfraGeodesic-BothSides-agrees-with-RandomInfraInfiniteLine"
+  TestID -> "RandomArcheGeodesic-BothSides-agrees-with-RandomArcheInfiniteLine"
 ]
 
 (* an unbudgeted growth is maximal: growing a returned line again returns it *)
@@ -812,7 +812,7 @@ VerificationTest[
     walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], { 1, 2 }, Infinity, Infinity, All, "Direction" -> "BothSides" ],
     w |-> walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], w, Infinity, Infinity, All ] === { w } ],
   True,
-  TestID -> "RandomInfraGeodesic-BothSides-extension-is-maximal"
+  TestID -> "RandomArcheGeodesic-BothSides-extension-is-maximal"
 ]
 
 (* kspec bounds the edges added per side, not the moves taken: at kspec 1 the
@@ -822,14 +822,14 @@ VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 7 ] ], { 4, 5 }, Infinity, UpTo[ 1 ], All,
     Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { { 3, 4, 5, 6 } },
-  TestID -> "RandomInfraGeodesic-BothSides-budget-caps-each-side"
+  TestID -> "RandomArcheGeodesic-BothSides-budget-caps-each-side"
 ]
 
 (* exact kspec on both sides: a budget the graph cannot pay returns nothing *)
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 6 ] ], { 3, 4 }, { 10 }, All, Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { },
-  TestID -> "RandomInfraWalk-BothSides-exact-kspec-unreachable"
+  TestID -> "RandomArcheWalk-BothSides-exact-kspec-unreachable"
 ]
 
 (* exact relative kspec: the branch frozen after one added edge fails {2} *)
@@ -837,7 +837,7 @@ VerificationTest[
   walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 4 }, Infinity, { 2 }, All, Properties -> { "Simple" },
     "Direction" -> "Forward" ],
   { { 4, 3, 2 } },
-  TestID -> "RandomInfraGeodesic-exact-kspec-drops-short-freeze"
+  TestID -> "RandomArcheGeodesic-exact-kspec-drops-short-freeze"
 ]
 
 (* a stopping condition on a class that may self-intersect: the winding walk
@@ -847,7 +847,7 @@ VerificationTest[
   walkSeqs @ RandomArcheWalk[ CycleGraph[ 6 ], { 1, 2 }, UpTo[ 20 ], 1,
     Properties -> { { "Simple", "Window" -> 2 } }, "StoppingCondition" -> ( Length[ # ] - Length[ DeleteDuplicates @ # ] >= 1 & ) ],
   { { 1, 2, 3, 4, 5, 6, 1 } },
-  TestID -> "RandomInfraWalk-stopping-condition-on-a-walk-germ"
+  TestID -> "RandomArcheWalk-stopping-condition-on-a-walk-germ"
 ]
 
 (* a delay is the condition read on the walk without its last edges: two
@@ -856,7 +856,7 @@ VerificationTest[
   walkSeqs @ RandomArcheWalk[ CycleGraph[ 6 ], { 1, 2 }, UpTo[ 20 ], 1, Properties -> { { "Simple", "Window" -> 2 } },
     "StoppingCondition" -> ( With[ { w = Drop[ #, -2 ] }, Length[ w ] - Length[ DeleteDuplicates @ w ] >= 1 ] & ) ],
   { { 1, 2, 3, 4, 5, 6, 1, 2, 3 } },
-  TestID -> "RandomInfraWalk-walk-germ-stopping-condition-delay"
+  TestID -> "RandomArcheWalk-walk-germ-stopping-condition-delay"
 ]
 
 (* events replay over the germ: a deadline that already passed inside the
@@ -866,7 +866,7 @@ VerificationTest[
     "StoppingCondition" -> ( Length[ # ] - Length[ DeleteDuplicates @ # ] >= 1 & ),
     "Direction" -> "Forward" ],
   { { 1, 2, 3, 4, 5, 6, 1 } },
-  TestID -> "RandomInfraWalk-events-replay-over-the-germ"
+  TestID -> "RandomArcheWalk-events-replay-over-the-germ"
 ]
 
 (* under "Simple" no arrival at a visited vertex can happen: the
@@ -876,14 +876,14 @@ VerificationTest[
       "StoppingCondition" -> ( Length[ # ] - Length[ DeleteDuplicates @ # ] >= 1 & ),
       "Direction" -> "Forward" ],
   Sort[ { { 3, 2, 1 }, { 3, 4, 5 } } ],
-  TestID -> "RandomInfraWalk-germ-dead-event-runs-to-the-budget"
+  TestID -> "RandomArcheWalk-germ-dead-event-runs-to-the-budget"
 ]
 
 VerificationTest[
   RandomArcheGeodesic[ PathGraph[ Range[ 5 ] ], { 3 }, Infinity, Infinity, 99,
     Properties -> { "Simple" }, "Direction" -> "BothSides" ],
   { },
-  TestID -> "RandomInfraGeodesic-germ-strict-shortfall"
+  TestID -> "RandomArcheGeodesic-germ-strict-shortfall"
 ]
 
 VerificationTest[
@@ -894,7 +894,7 @@ VerificationTest[
       MatchQ[ r, { _Graph } ] && VertexCount[ First @ r ] == 5 ],
     RandomSeeding -> 7 ],
   True,
-  TestID -> "RandomInfraGeodesic-RandomSample-forward-trajectory"
+  TestID -> "RandomArcheGeodesic-RandomSample-forward-trajectory"
 ]
 
 VerificationTest[
@@ -905,7 +905,7 @@ VerificationTest[
       { _Graph } ],
     RandomSeeding -> 7 ],
   True,
-  TestID -> "RandomInfraGeodesic-RandomSample-BothSides-trajectory"
+  TestID -> "RandomArcheGeodesic-RandomSample-BothSides-trajectory"
 ]
 
 
@@ -921,7 +921,7 @@ VerificationTest[
         RandomArcheWalk[ g, 1, UpTo[ 6 ], Properties -> { "Simple" }, "NextVertexFunction" -> Identity ],
       endingAt[ RandomArcheWalk[ g, 1, { 6 }, All, stopAt[ 16 ], Properties -> { "Simple" }, "NextVertexFunction" -> First ], 16 ] } ],
   { True, { } },
-  TestID -> "RandomInfraWalk-First-is-the-first-branch"
+  TestID -> "RandomArcheWalk-First-is-the-first-branch"
 ]
 
 (* RandomChoice is the random walk: one admissible step at a time, no
@@ -935,7 +935,7 @@ VerificationTest[
       Length @ three, AllTrue[ walkSeqs @ three, First[ # ] === 13 && DuplicateFreeQ[ # ] & ],
       MatchQ[ RandomArcheWalk[ g, 13, UpTo[ 6 ], All, Properties -> { "Simple" }, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], _RandomArcheWalk ] } ],
   { True, 3, True, True },
-  TestID -> "RandomInfraWalk-RandomChoice-is-the-random-walk"
+  TestID -> "RandomArcheWalk-RandomChoice-is-the-random-walk"
 ]
 
 (* the five walks of a count are five runs, not five branches of one descent:
@@ -947,7 +947,7 @@ VerificationTest[
         RandomSeeding -> seed ], { seed, 20 } ] },
     { AllTrue[ firsts, Length[ # ] == 5 & ], AnyTrue[ firsts, ! SameQ @@ # & ] } ],
   { True, True },
-  TestID -> "RandomInfraWalk-RandomChoice-count-is-independent-runs"
+  TestID -> "RandomArcheWalk-RandomChoice-count-is-independent-runs"
 ]
 
 (* the random walk straightened: the window defect is the number of edges the
@@ -967,7 +967,7 @@ VerificationTest[
     { draw[ { "Simple", { ( w |-> defect[ w ] <= 1 ), "Window" -> r } } ] > uniform,
       draw[ { "Simple", { "Geodesic", "Window" -> r, "Straightness" -> 2 } } ] > uniform } ],
   { True, True },
-  TestID -> "RandomInfraWalk-random-walk-straightened-by-the-window-defect"
+  TestID -> "RandomArcheWalk-random-walk-straightened-by-the-window-defect"
 ]
 
 
@@ -983,7 +983,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraWalk-scene-DSL-bare-chain"
+  TestID -> "ArcheWalk-scene-DSL-bare-chain"
 ]
 
 (* No edge between 1 and 3 on P5 => empty result. *)
@@ -995,7 +995,7 @@ VerificationTest[
     RandomArcheSceneInstance[ scene, g, All ]
   ],
   { },
-  TestID -> "InfraWalk-scene-DSL-no-edge-empty"
+  TestID -> "ArcheWalk-scene-DSL-no-edge-empty"
 ]
 
 (* Non-simple chain 1-2-1 on P3 is kept (no DuplicateFreeQ filter). *)
@@ -1009,7 +1009,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraWalk-scene-DSL-non-simple-kept"
+  TestID -> "ArcheWalk-scene-DSL-non-simple-kept"
 ]
 
 (* the graph carries what the accessors used to: the length is the edge count,
@@ -1033,7 +1033,7 @@ VerificationTest[
         AllTrue[ Partition[ w, 2, 1 ], Apply[ EdgeQ[ CycleGraph[ 4 ], UndirectedEdge[ #1, #2 ] ] & ] ] ]
   ],
   True,
-  TestID -> "RandomInfraWalk-property-sweep-depth-bounded"
+  TestID -> "RandomArcheWalk-property-sweep-depth-bounded"
 ]
 
 (* the first walk of the endpoint spelling is the first branch of the
@@ -1044,7 +1044,7 @@ VerificationTest[
           "NextVertexFunction" -> Identity ], 16 ],
       EdgeCount /@ RandomArcheGeodesic[ g, 1, Infinity, Infinity, 1, "NextVertexFunction" -> Identity ] } ],
   { { 12 }, { 6 } },
-  TestID -> "RandomInfraWalk-endpoint-witness-is-the-first-branch"
+  TestID -> "RandomArcheWalk-endpoint-witness-is-the-first-branch"
 ]
 
 (* bare k means at most k: same class as the explicit {0, k} range *)
@@ -1053,7 +1053,7 @@ VerificationTest[
     Properties -> { } ],
   Sort @ walkSeqs @ RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, { 0, 6 }, All,
     Properties -> { } ],
-  TestID -> "RandomInfraWalk-bare-k-at-most-both-paths"
+  TestID -> "RandomArcheWalk-bare-k-at-most-both-paths"
 ]
 
 (* a lower length bound must not be starved by the early-stop count *)
@@ -1061,7 +1061,7 @@ VerificationTest[
   Length @ walkSeqs @ RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, { 8 }, 2,
     Properties -> { } ],
   2,
-  TestID -> "RandomInfraWalk-exact-length-strict-count"
+  TestID -> "RandomArcheWalk-exact-length-strict-count"
 ]
 
 (* lazy DFS, one instance; "Simple" bounds the unconstrained descent
@@ -1069,7 +1069,7 @@ VerificationTest[
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, Infinity, 1, Properties -> { "Simple" } ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraWalk-unconstrained-canonical-witness"
+  TestID -> "RandomArcheWalk-unconstrained-canonical-witness"
 ]
 
 (* a bounded kspec in canonical order: from the high end of the path graph
@@ -1077,7 +1077,7 @@ VerificationTest[
 VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 5, UpTo[ 4 ], 1, Properties -> { "Simple" } ],
   { { 5, 4, 3, 2, 1 } },
-  TestID -> "RandomInfraWalk-canonical-bounded-succeeds"
+  TestID -> "RandomArcheWalk-canonical-bounded-succeeds"
 ]
 
 
@@ -1097,7 +1097,7 @@ VerificationTest[
           AllTrue[ got, w |-> ArcheWalkQ[ g, w ] && Length[ w ] - 1 === 6 ] ] ],
       RandomArcheWalk[ g, 1, { 6 }, Length[ whole ] + 1, Properties -> { { "Simple", "Window" -> 2 } } ] } ],
   { True, { } },
-  TestID -> "RandomInfraWalk-finite-count-is-exact"
+  TestID -> "RandomArcheWalk-finite-count-is-exact"
 ]
 
 (* Count-coupling: the count-less call is one instance -- a genuine member of the
@@ -1110,7 +1110,7 @@ VerificationTest[
       ArcheWalkQ[ g, First @ one ] && Length[ First @ one ] - 1 === 6,
       Length @ walkSeqs @ RandomArcheWalk[ g, 1, { 6 }, All, Properties -> { { "Simple", "Window" -> 2 } } ] > 1 } ],
   { True, True, True },
-  TestID -> "RandomInfraWalk-countless-is-one-instance"
+  TestID -> "RandomArcheWalk-countless-is-one-instance"
 ]
 
 (* RandomSample moves which walks come out first, never which
@@ -1127,7 +1127,7 @@ VerificationTest[
       SubsetQ[ class,
         walkSeqs @ RandomArcheWalk[ g, 1, { 6 }, 2, Properties -> { { "Simple", "Window" -> 2 } } ] ] } ],
   { True, { 2 }, True },
-  TestID -> "RandomInfraWalk-RandomSample-is-complete"
+  TestID -> "RandomArcheWalk-RandomSample-is-complete"
 ]
 
 (* a bounded count draws by default; a seed reproduces it and Identity retains the former order *)
@@ -1141,7 +1141,7 @@ VerificationTest[
       walkSeq @ RandomArcheWalk[ g, 1, { 6 }, Properties -> { "Simple" }, "NextVertexFunction" -> Identity, RandomSeeding -> None ] ===
         First @ walkSeqs @ RandomArcheWalk[ g, 1, { 6 }, All, Properties -> { "Simple" }, RandomSeeding -> None ] } ],
   { True, True, True },
-  TestID -> "RandomInfraWalk-default-is-seeded-and-Identity-preserves-first-member"
+  TestID -> "RandomArcheWalk-default-is-seeded-and-Identity-preserves-first-member"
 ]
 
 (* RandomSample draws the witness from the ambient random state -- SeedRandom
@@ -1156,7 +1156,7 @@ VerificationTest[
         First @ walkSeqs @ RandomArcheWalk[ g, 1, { 6 }, Properties -> { "Simple" }, "NextVertexFunction" -> RandomSample, RandomSeeding -> None ],
         { 30 } ] > 1 } ],
   { True, True },
-  TestID -> "RandomInfraWalk-RandomSample-witness-is-ambient-seeded"
+  TestID -> "RandomArcheWalk-RandomSample-witness-is-ambient-seeded"
 ]
 
 (* the count-less default is a seeded geodesic; Identity retains the former first member *)
@@ -1169,7 +1169,7 @@ VerificationTest[
       walkSeq @ RandomArcheGeodesic[ g, 1, Infinity, "NextVertexFunction" -> Identity, RandomSeeding -> None ] ===
         First @ walkSeqs @ RandomArcheGeodesic[ g, 1, Infinity, Infinity, All, RandomSeeding -> None ] } ],
   { True, 16, True, True },
-  TestID -> "RandomInfraGeodesic-countless-is-seeded-and-Identity-preserves-first-member"
+  TestID -> "RandomArcheGeodesic-countless-is-seeded-and-Identity-preserves-first-member"
 ]
 
 
@@ -1184,7 +1184,7 @@ VerificationTest[
     walkSeqs @ RandomArcheWalk[ PathGraph[ { 1, 2 } ], 1, UpTo[ 9 ], Properties -> { },
       "StoppingCondition" -> ( With[ { w = Drop[ #, -2 ] }, Length[ w ] - Length[ DeleteDuplicates @ w ] >= 1 ] & ) ] },
   { { { 1, 2, 1 } }, { { 1, 2, 1, 2, 1 } } },
-  TestID -> "RandomInfraWalk-stopping-delay-arithmetic"
+  TestID -> "RandomArcheWalk-stopping-delay-arithmetic"
 ]
 
 (* n counts arrivals at visited vertices, whichever vertex: the bounce's
@@ -1193,7 +1193,7 @@ VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ { 1, 2 } ], 1, UpTo[ 9 ], Properties -> { },
     "StoppingCondition" -> ( Length[ # ] - Length[ DeleteDuplicates @ # ] >= 2 & ) ],
   { { 1, 2, 1, 2 } },
-  TestID -> "RandomInfraWalk-stopping-count-second-arrival"
+  TestID -> "RandomArcheWalk-stopping-count-second-arrival"
 ]
 
 (* the second firing, on the generic class: two isolated double points *)
@@ -1206,7 +1206,7 @@ VerificationTest[
         RandomSeeding -> 1 ] },
     Length[ w ] - Length[ DeleteDuplicates @ w ] ],
   2,
-  TestID -> "RandomInfraWalk-stopping-count-second-firing"
+  TestID -> "RandomArcheWalk-stopping-count-second-firing"
 ]
 
 (* a condition awaiting a self-intersection the constraints exclude warns and
@@ -1215,7 +1215,7 @@ VerificationTest[
   walkSeqs @ RandomArcheWalk[ PathGraph[ Range[ 5 ] ], 1, Properties -> { "Simple" },
     "StoppingCondition" -> ( Length[ # ] - Length[ DeleteDuplicates @ # ] >= 1 & ) ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "RandomInfraWalk-dead-event-warns"
+  TestID -> "RandomArcheWalk-dead-event-warns"
 ]
 
 (* the endpoint is one stopping condition among many, and one predicate
@@ -1226,7 +1226,7 @@ VerificationTest[
         "StoppingCondition" -> ( Last[ # ] === 9 || MemberQ[ #, 5 ] & ) ], 9 ] },
     reps =!= { } && AllTrue[ reps, FreeQ[ #, 5 ] & ] ],
   True,
-  TestID -> "RandomInfraWalk-endpoint-and-predicate-in-one-condition"
+  TestID -> "RandomArcheWalk-endpoint-and-predicate-in-one-condition"
 ]
 
 (* ===================== WalkSingularities ===================== *)
@@ -1370,7 +1370,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 3, 3 } ], w = { 2, 5, 4, 7, 8, 5, 6 } },
     { ArcheWalkQ[ g, w ], ArcheImmersedQ[ g, w ], ArcheGenericQ[ g, w ] } ],
   { True, True, True },
-  TestID -> "InfraGenericQ-crossing-is-generic"
+  TestID -> "ArcheGenericQ-crossing-is-generic"
 ]
 
 (* a self-tangency is immersed but not generic *)
@@ -1378,21 +1378,21 @@ VerificationTest[
   With[ { g = GridGraph[ { 3, 3 } ], w = { 3, 2, 5, 8, 7, 4, 5, 2, 1 } },
     { ArcheImmersedQ[ g, w ], ArcheGenericQ[ g, w ] } ],
   { True, False },
-  TestID -> "InfraGenericQ-tangency-not-generic"
+  TestID -> "ArcheGenericQ-tangency-not-generic"
 ]
 
 (* a cusp breaks immersion *)
 VerificationTest[
   ArcheImmersedQ[ Graph[ { 1 <-> 2, 1 <-> 3, 1 <-> 4 } ], { 2, 1, 3, 1, 4 } ],
   False,
-  TestID -> "InfraImmersedQ-cusp-not-immersed"
+  TestID -> "ArcheImmersedQ-cusp-not-immersed"
 ]
 
 VerificationTest[
   { ArcheImmersedQ[ GridGraph[ { 3, 3 } ], walkGraph /@ { { 1, 2, 5 }, { 1, 2, 1 } } ],
     ArcheImmersedQ[ GridGraph[ { 3, 3 } ], walkGraph /@ { { 1, 2, 5 }, { 2, 5, 8 } } ] },
   { False, True },
-  TestID -> "InfraImmersedQ-wrapper-AllTrue"
+  TestID -> "ArcheImmersedQ-wrapper-AllTrue"
 ]
 
 (* a self-crossing walk on the square torus grid is generic *)
@@ -1402,7 +1402,7 @@ VerificationTest[
       w = { { 1, 2 }, { 2, 2 }, { 2, 1 }, { 3, 1 }, { 3, 2 }, { 2, 2 }, { 2, 3 } } },
     { WalkSingularities[ w ][ "SelfIntersections" ], ArcheGenericQ[ g, w ] } ],
   { { { 2, 6 } }, True },
-  TestID -> "InfraGenericQ-torus-grid-crossing"
+  TestID -> "ArcheGenericQ-torus-grid-crossing"
 ]
 
 (* open endpoint coincidence is an incidence, the closed heads are clean *)
@@ -1411,14 +1411,14 @@ VerificationTest[
     ArcheGenericQ[ CycleGraph[ 6 ], closedWalkGraph /@ { { 1, 2, 3, 4, 5, 6, 1 } } ],
     ArcheGenericQ[ CycleGraph[ 6 ], closedWalkGraph /@ { { 1, 2, 3, 4, 5, 6 } } ] },
   { False, True, True },
-  TestID -> "InfraGenericQ-open-vs-closed-endpoint"
+  TestID -> "ArcheGenericQ-open-vs-closed-endpoint"
 ]
 
 (* the closing step of a string must be a graph edge *)
 VerificationTest[
   ArcheGenericQ[ CycleGraph[ 6 ], closedWalkGraph /@ { { 1, 2, 3 } } ],
   False,
-  TestID -> "InfraGenericQ-string-wrap-edge-checked"
+  TestID -> "ArcheGenericQ-string-wrap-edge-checked"
 ]
 
 (* a multiply covered loop is not generic *)
@@ -1426,7 +1426,7 @@ VerificationTest[
   ArcheGenericQ[ Graph[ { 1 <-> 2, 2 <-> 3, 3 <-> 1, 3 <-> 4, 4 <-> 5, 5 <-> 3 } ],
     closedWalkGraph /@ { { 1, 2, 3, 1, 2, 3, 1 } } ],
   False,
-  TestID -> "InfraGenericQ-multiple-cover-not-generic"
+  TestID -> "ArcheGenericQ-multiple-cover-not-generic"
 ]
 
 (* the default RandomArcheWalk class (simple paths) is generic *)
@@ -1434,7 +1434,7 @@ VerificationTest[
   AllTrue[ walkSeqs @ RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, UpTo[ 4 ], All, Properties -> { "Simple" } ],
     w |-> ArcheGenericQ[ GridGraph[ { 3, 3 } ], w ] ],
   True,
-  TestID -> "InfraGenericQ-simple-paths-are-generic"
+  TestID -> "ArcheGenericQ-simple-paths-are-generic"
 ]
 
 (* ===================== Singularity classes ===================== *)
@@ -1482,7 +1482,7 @@ VerificationTest[
     { ArcheWalkCrossingQ[ g, w, 5, 1 ], ArcheWalkCrossingQ[ g, w, 5, 1 ],
       ArcheWalkCrossingQ[ g, w, { 3, 7 }, 1 ] } ],
   { True, True, True },
-  TestID -> "InfraWalkCrossingQ-straight-crossing-is-transverse"
+  TestID -> "ArcheWalkCrossingQ-straight-crossing-is-transverse"
 ]
 
 (* two corner turns at the centre kiss on the shell: a double visit the
@@ -1491,7 +1491,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 3, 3 } ], w = { 1, 2, 5, 4, 7, 8, 5, 6, 9 } },
     { ArcheGenericQ[ g, w ], ArcheWalkCrossingQ[ g, w, 5, 1 ] } ],
   { True, False },
-  TestID -> "InfraWalkCrossingQ-corner-kiss-is-not-a-crossing"
+  TestID -> "ArcheWalkCrossingQ-corner-kiss-is-not-a-crossing"
 ]
 
 (* a pass has to leave the shell for its radial arc to cut it: a walk ending
@@ -1499,14 +1499,14 @@ VerificationTest[
 VerificationTest[
   ArcheWalkCrossingQ[ GridGraph[ { 3, 3 } ], { 4, 5, 6, 9, 8, 5, 2 }, 5, 1 ],
   False,
-  TestID -> "InfraWalkCrossingQ-truncated-pass-unresolved"
+  TestID -> "ArcheWalkCrossingQ-truncated-pass-unresolved"
 ]
 
 (* a point visited three times is no crossing *)
 VerificationTest[
   ArcheWalkCrossingQ[ GridGraph[ { 3, 3 } ], { 2, 5, 4, 1, 2, 5, 8, 7, 4, 5, 6 }, 5, 1 ],
   False,
-  TestID -> "InfraWalkCrossingQ-triple-point-is-no-crossing"
+  TestID -> "ArcheWalkCrossingQ-triple-point-is-no-crossing"
 ]
 
 (* the wrapper answers for all its realisations *)
@@ -1517,7 +1517,7 @@ VerificationTest[
       ArcheWalkCrossingQ[ g,
         walkGraph /@ { { 1, 4, 5, 6, 9, 8, 5, 2, 3 }, { 1, 2, 5, 4, 7, 8, 5, 6, 9 } }, 5, 1 ] } ],
   { True, False },
-  TestID -> "InfraWalkCrossingQ-wrapper-AllTrue"
+  TestID -> "ArcheWalkCrossingQ-wrapper-AllTrue"
 ]
 
 (* on the square torus grid the walk turns W -> S and E -> N at {2, 2}:
@@ -1528,7 +1528,7 @@ VerificationTest[
       w = { { 0, 2 }, { 1, 2 }, { 2, 2 }, { 2, 1 }, { 3, 1 }, { 3, 2 }, { 2, 2 }, { 2, 3 }, { 2, 0 } } },
     { ArcheGenericQ[ g, w ], ArcheWalkCrossingQ[ g, w, { 3, 7 }, 1 ] } ],
   { True, False },
-  TestID -> "InfraWalkCrossingQ-torus-corner-kiss"
+  TestID -> "ArcheWalkCrossingQ-torus-corner-kiss"
 ]
 
 (* on a larger grid the straight crossing holds at scales 1 and 2 and is
@@ -1541,7 +1541,7 @@ VerificationTest[
     { ArcheWalkCrossingQ[ g, straight, 25, # ] & /@ { 1, 2, 3 },
       ArcheWalkCrossingQ[ g, corners, 25, # ] & /@ { 1, 2 } } ],
   { { True, True, False }, { False, False } },
-  TestID -> "InfraWalkCrossingQ-grid-scales"
+  TestID -> "ArcheWalkCrossingQ-grid-scales"
 ]
 
 (* in three dimensions the shell minus two radial cuts stays connected: no
@@ -1550,7 +1550,7 @@ VerificationTest[
   ArcheWalkCrossingQ[ GridGraph[ { 5, 5, 5 } ],
     { 61, 62, 63, 64, 65, 90, 115, 114, 113, 88, 63, 38, 13 }, 63, 1 ],
   False,
-  TestID -> "InfraWalkCrossingQ-three-dimensions-no-crossing"
+  TestID -> "ArcheWalkCrossingQ-three-dimensions-no-crossing"
 ]
 
 (* on a triangulated patch, where the exact sphere is itself a cycle, the
@@ -1563,7 +1563,7 @@ VerificationTest[
     { ArcheWalkCrossingQ[ g, straight, 25, # ] & /@ { 1, 2 },
       ArcheWalkCrossingQ[ g, diagonal, 25, # ] & /@ { 1, 2 } } ],
   { { True, True }, { True, True } },
-  TestID -> "InfraWalkCrossingQ-triangulated-patch"
+  TestID -> "ArcheWalkCrossingQ-triangulated-patch"
 ]
 
 (* a figure eight through the centre of the 5-by-5 grid, both passes
@@ -1573,7 +1573,7 @@ VerificationTest[
     { ArcheWalkCrossingQ[ g, closedWalkGraph /@ { { 13, 14, 19, 18, 13, 8, 7, 12, 13 } }, 13, 1 ],
       ArcheWalkCrossingQ[ g, closedWalkGraph /@ { { 13, 14, 19, 18, 13, 8, 7, 12 } }, 13, 1 ] } ],
   { True, True },
-  TestID -> "InfraWalkCrossingQ-figure-eight-loop"
+  TestID -> "ArcheWalkCrossingQ-figure-eight-loop"
 ]
 
 (* ArcheGeodesic head: the representatives are the simple geodesics grown on
@@ -1584,7 +1584,7 @@ VerificationTest[
       Sort @ walkSeqs @ RandomArcheGeodesic[ g, { 6, 7 }, Infinity, Infinity, All,
         Properties -> { "Simple" }, "Direction" -> "BothSides" ] ],
   True,
-  TestID -> "InfraGeodesic-representatives-are-RandomInfraGeodesic-BothSides"
+  TestID -> "ArcheGeodesic-representatives-are-RandomArcheGeodesic-BothSides"
 ]
 
 (* a one-vertex germ is grown on both sides too: through the centre of the
@@ -1594,7 +1594,7 @@ VerificationTest[
     { Length @ RandomArcheGeodesic[ g, ArcheGeodesic[ { 13 }, Infinity ], All ],
       Length @ RandomArcheGeodesic[ g, 13, Infinity, Infinity, All ] } ],
   { 144, 24 },
-  TestID -> "InfraGeodesic-one-vertex-germ-runs-both-ways"
+  TestID -> "ArcheGeodesic-one-vertex-germ-runs-both-ways"
 ]
 
 VerificationTest[
@@ -1604,7 +1604,7 @@ VerificationTest[
       MemberQ[ RandomArcheGeodesic[ g, ArcheGeodesic[ { 6, 7 }, Infinity ], All ],
       RandomArcheGeodesic[ g, ArcheGeodesic[ { 6, 7 }, Infinity ], 1 ][[ 1 ]] ] } ],
   { 2, True, True },
-  TestID -> "InfraGeodesic-count-and-random-sample"
+  TestID -> "ArcheGeodesic-count-and-random-sample"
 ]
 
 VerificationTest[
@@ -1612,7 +1612,7 @@ VerificationTest[
     { members = RandomArcheGeodesic[ g, ArcheGeodesic[ { 6, 7 }, Infinity ], All ] },
     ArcheMeasurement[ g, members, "VertexDensity" ] === KeySort @ Counts @ Catenate @ members ],
   True,
-  TestID -> "InfraGeodesic-members-InfraMeasurement"
+  TestID -> "ArcheGeodesic-members-ArcheMeasurement"
 ]
 
 (* the representative of a germ at a finite scale is a simple geodesic at that scale: without the
@@ -1624,7 +1624,7 @@ VerificationTest[
     { ArcheGeodesicQ[ g, one, 2 ] && DuplicateFreeQ[ one ],
       Length[ some ] === 3 && AllTrue[ some, ArcheGeodesicQ[ g, #, 3 ] && DuplicateFreeQ[ # ] && SequenceCount[ #, { 1, 2 } ] === 1 & ] } ],
   { True, True },
-  TestID -> "InfraGeodesic-representative-at-finite-scale-is-simple"
+  TestID -> "ArcheGeodesic-representative-at-finite-scale-is-simple"
 ]
 
 (* ===================== The window graph of ArcheGeodesic ===================== *)
@@ -1646,7 +1646,7 @@ VerificationTest[
         Sort[ Last /@ VertexList[ # ] & /@ RandomArcheGeodesic[ g, germ, scale, { 5 }, All, Properties -> { }, "Direction" -> "Forward" ] ],
       { germ, { { 41 }, { 41, 42, 51 } } }, { scale, { 2, 3, Infinity } } ] ],
   { { True, True, True }, { True, True, True } },
-  TestID -> "InfraGeodesic-window-graph-walks-are-the-finder-geodesics"
+  TestID -> "ArcheGeodesic-window-graph-walks-are-the-finder-geodesics"
 ]
 
 (* the window graph has no budget, so its cycles are the closed geodesics: at scale 2 the squares of the grid, at scale 1 the grid itself
@@ -1656,7 +1656,7 @@ VerificationTest[
     { AcyclicGraphQ @ ArcheMeasurement[ g, ArcheGeodesic[ { 41, 42 }, 2 ], "Graph" ],
       { VertexCount @ #, EdgeCount @ # } & @ ArcheMeasurement[ g, ArcheGeodesic[ { 41, 42 }, 1 ], "Graph" ] } ],
   { False, { 81, 288 } },
-  TestID -> "InfraGeodesic-window-graph-has-cycles"
+  TestID -> "ArcheGeodesic-window-graph-has-cycles"
 ]
 
 (* at scale Infinity the window is the last vertex: from a vertex germ the graph is the pencil's ray DAG, from a longer germ the part of
@@ -1668,7 +1668,7 @@ VerificationTest[
     { sameQ[ ArcheMeasurement[ g, ArcheGeodesic[ { 41 }, Infinity ], "Graph" ], ArcheMeasurement[ g, ArcheHalfLine[ 41, 41 ], "Graph" ] ],
       sameQ[ ArcheMeasurement[ g, ArcheGeodesic[ { 41, 42, 51 }, Infinity ], "Graph" ], Subgraph[ ray, VertexOutComponent[ ray, 51 ] ] ] } ],
   { True, True },
-  TestID -> "InfraGeodesic-window-graph-at-Infinity-is-the-ray-graph"
+  TestID -> "ArcheGeodesic-window-graph-at-Infinity-is-the-ray-graph"
 ]
 
 (* a germ that is no geodesic at the scale has no window graph *)
@@ -1677,7 +1677,7 @@ VerificationTest[
     { MatchQ[ ArcheMeasurement[ g, ArcheGeodesic[ { 41, 42, 41 }, 2 ], "Graph" ], _ArcheMeasurement ],
       MatchQ[ ArcheMeasurement[ g, ArcheGeodesic[ { 41, 43 }, 2 ], "Graph" ], _ArcheMeasurement ] } ],
   { True, True },
-  TestID -> "InfraGeodesic-window-graph-non-geodesic-germ-unevaluated"
+  TestID -> "ArcheGeodesic-window-graph-non-geodesic-germ-unevaluated"
 ]
 
 
@@ -1687,14 +1687,14 @@ VerificationTest[
 VerificationTest[
   MatchQ[ RandomArcheWalk[ GridGraph[ { 4, 4 } ], 1, Infinity, 1, Properties -> { { "Simple", "Window" -> 2 } } ], _RandomArcheWalk ],
   True,
-  TestID -> "RandomInfraWalk-pointed-unbounded-unevaluated"
+  TestID -> "RandomArcheWalk-pointed-unbounded-unevaluated"
 ]
 
 VerificationTest[
   MatchQ[ RandomArcheWalk[ GridGraph[ { 3, 3 } ], { 1, 2 }, Infinity, 1, Properties -> { { "Simple", "Window" -> 2 } },
       "Direction" -> "BothSides" ], _RandomArcheWalk ],
   True,
-  TestID -> "RandomInfraWalk-walk-germ-unbounded-unevaluated"
+  TestID -> "RandomArcheWalk-walk-germ-unbounded-unevaluated"
 ]
 
 (* the argument after the germ is the scale: at a scale naming a vertex, the
@@ -1703,14 +1703,14 @@ VerificationTest[
 VerificationTest[
   MatchQ[ RandomArcheGeodesic[ GridGraph[ { 9, 9 } ], 41, 61, Infinity, All ], _RandomArcheGeodesic ],
   True,
-  TestID -> "RandomInfraGeodesic-vertex-after-the-germ-is-a-scale"
+  TestID -> "RandomArcheGeodesic-vertex-after-the-germ-is-a-scale"
 ]
 
 (* the shortest window at a finite scale does not bound the class *)
 VerificationTest[
   MatchQ[ RandomArcheGeodesic[ CycleGraph[ 6 ], { 1 }, 2 ], _RandomArcheGeodesic ],
   True,
-  TestID -> "RandomInfraGeodesic-unbounded-finite-scale-unevaluated"
+  TestID -> "RandomArcheGeodesic-unbounded-finite-scale-unevaluated"
 ]
 
 (* under "BothSides" the condition reads the whole walk, both tips: on the
@@ -1724,7 +1724,7 @@ VerificationTest[
       AllTrue[ ws, Count[ Most @ Rest @ #, 22 | 28 ] == 0 & ],
       MemberQ[ ws, { 22, 23, 24, 25, 26, 27 } ], MemberQ[ ws, { 23, 24, 25, 26, 27, 28 } ] } ],
   { True, True, True, True },
-  TestID -> "RandomInfraWalk-BothSides-condition-reads-both-tips"
+  TestID -> "RandomArcheWalk-BothSides-condition-reads-both-tips"
 ]
 
 (* ===================== Rules: a window and a weight ===================== *)
@@ -1741,7 +1741,7 @@ VerificationTest[
     { AllTrue[ ws, GraphQ ], EdgeCount /@ ws, AllTrue[ walkSeq /@ ws, First[ # ] === c && ArcheWalkQ[ g, # ] & ],
       Length @ DeleteDuplicates @ walkSeq @ First @ ws > 2 } ],
   { True, { 9, 9, 9 }, True, True },
-  TestID -> "RandomInfraWalk-soft-shortest-one-line-per-walk"
+  TestID -> "RandomArcheWalk-soft-shortest-one-line-per-walk"
 ]
 
 (* the walk that rarely crosses itself, a return weighed p by the user energy
@@ -1753,7 +1753,7 @@ VerificationTest[
         "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], RandomSeeding -> 3 ], { p, { 0.01, 0.1, 1 } } ] },
     { Length[ # ] - Length[ DeleteDuplicates @ # ] & /@ ws, AllTrue[ ws, ArcheWalkQ[ g, # ] & ] } ],
   { { 0, 0, 3 }, True },
-  TestID -> "RandomInfraWalk-soft-simple-rarely-crosses"
+  TestID -> "RandomArcheWalk-soft-simple-rarely-crosses"
 ]
 
 (* a property is any energy of the window: the walk pulled toward q by the
@@ -1766,7 +1766,7 @@ VerificationTest[
           "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ], q ], RandomSeeding -> seed ], { seed, 40 } ] },
     endDistance[ { { w |-> 1.2 GraphDistance[ g, Last @ w, q ], "Window" -> 1 } } ] < endDistance[ { } ] ],
   True,
-  TestID -> "RandomInfraWalk-energy-function-pulls-toward-a-point"
+  TestID -> "RandomArcheWalk-energy-function-pulls-toward-a-point"
 ]
 
 (* a predicate is the 0/Infinity energy, False forbidding the window: the
@@ -1783,7 +1783,7 @@ VerificationTest[
     { 13, 14, 19, 24, 23 }, { 13, 18, 17, 12, 7 }, { 13, 18, 17, 12, 11 }, { 13, 18, 17, 16, 11 }, { 13, 18, 17, 22, 23 },
     { 13, 18, 19, 14, 9 }, { 13, 18, 19, 14, 15 }, { 13, 18, 19, 20, 15 }, { 13, 18, 19, 24, 23 }, { 13, 18, 23, 22, 17 },
     { 13, 18, 23, 24, 19 } },
-  TestID -> "RandomInfraWalk-windowed-predicate-is-the-2.0.2-class"
+  TestID -> "RandomArcheWalk-windowed-predicate-is-the-2.0.2-class"
 ]
 
 (* no combination of property and order is refused: Identity and a function
@@ -1795,7 +1795,7 @@ VerificationTest[
     { soft[ Identity, { "Simple", { "Geodesic", "Window" -> 3, "Straightness" -> 1.2 } } ] === soft[ Identity, { "Simple" } ],
       soft[ Reverse, { "Simple", { "Geodesic", "Window" -> 3, "Straightness" -> 1.2 } } ] === soft[ Reverse, { "Simple" } ] } ],
   { True, True },
-  TestID -> "RandomInfraWalk-no-rule-and-order-is-refused"
+  TestID -> "RandomArcheWalk-no-rule-and-order-is-refused"
 ]
 
 (* the straightness of "Geodesic" is one minus the mean gain g(c) = Mean[ d(w_i, c) - d(w_i, tip) ] over
@@ -1811,7 +1811,7 @@ VerificationTest[
         RandomArcheWalk[ g, c, { 8 }, Properties -> { "Simple", { w |-> b energy[ w ], "Window" -> r } }, "NextVertexFunction" -> order, RandomSeeding -> seed ],
       { order, { Automatic, RandomSample, RandomChoice } }, { b, { 0, 1.2, 5 } }, { r, { 3, Infinity } }, { seed, 2 } ] ],
   { True },
-  TestID -> "RandomInfraWalk-Straightness-is-one-minus-the-mean-gain"
+  TestID -> "RandomArcheWalk-Straightness-is-one-minus-the-mean-gain"
 ]
 
 (* on the square grid the step straight on and the two turns by 90 degrees all move away from every earlier
@@ -1821,7 +1821,7 @@ VerificationTest[
   With[ { g = NearestNeighborGraph[ Tuples[ Range @ 5, 2 ] ] },
     Sort[ Last /@ walkSeqs @ RandomArcheWalk[ g, { { 1, 3 }, { 2, 3 }, { 3, 3 } }, { 1 }, All, Properties -> { "Geodesic" } ] ] ],
   { { 3, 2 }, { 3, 4 }, { 4, 3 } },
-  TestID -> "RandomInfraWalk-Straightness-keeps-the-grid-turns"
+  TestID -> "RandomArcheWalk-Straightness-keeps-the-grid-turns"
 ]
 
 (* at a large β every step takes a candidate of least energy, and a walk whose
@@ -1832,7 +1832,7 @@ VerificationTest[
     Table[ ArcheGeodesicQ[ g, walkSeq @ RandomArcheWalk[ g, 61, { 5 }, Properties -> { "Simple", { "Geodesic", "Window" -> r, "Straightness" -> 1000 } },
         RandomSeeding -> seed ], r ], { r, { 2, 3, Infinity } }, { seed, 5 } ] ],
   ConstantArray[ True, { 3, 5 } ],
-  TestID -> "RandomInfraWalk-Straightness-Infinity-is-geodesic-on-the-grid"
+  TestID -> "RandomArcheWalk-Straightness-Infinity-is-geodesic-on-the-grid"
 ]
 
 (* under "BothSides" the window of a step is the joined walk: a joint move
@@ -1844,7 +1844,7 @@ VerificationTest[
         "Direction" -> "BothSides", "NextVertexFunction" -> order, RandomSeeding -> seed ] ],
       { order, { Automatic, RandomChoice } }, { seed, 10 } ] ],
   ConstantArray[ True, { 2, 10 } ],
-  TestID -> "RandomInfraWalk-Straightness-BothSides-is-one-walk"
+  TestID -> "RandomArcheWalk-Straightness-BothSides-is-one-walk"
 ]
 
 (* a weight far below $MachineEpsilon of the step's best is never drawn and is
@@ -1856,7 +1856,7 @@ VerificationTest[
     Table[ With[ { w = RandomArcheWalk[ core, c, { 12 }, Properties -> { "Simple", { "Geodesic", "Straightness" -> b } }, "Direction" -> "BothSides", RandomSeeding -> 1 ] },
         { EdgeCount @ w, DuplicateFreeQ @ walkSeq @ w } ], { b, { 20, 30, 700, 10^6 } } ] ],
   ConstantArray[ { 24, True }, 4 ],
-  TestID -> "RandomInfraWalk-Straightness-large-beta-no-repeat"
+  TestID -> "RandomArcheWalk-Straightness-large-beta-no-repeat"
 ]
 
 (* the rule triples and "Stretched" of 2.11 and the soft "Simple" of 2.12 are refused,
@@ -1865,7 +1865,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 4, 4 } ] },
     MatchQ[ RandomArcheWalk[ g, 1, { 3 }, Properties -> { "Simple", { "Shortest", 3, 0.3 } } ], _RandomArcheWalk ] ],
   True,
-  TestID -> "RandomInfraWalk-soft-Shortest-unevaluated"
+  TestID -> "RandomArcheWalk-soft-Shortest-unevaluated"
 ]
 
 (* bare "Geodesic" is the rule of RandomArcheGeodesic: the same walks seed for seed in
@@ -1880,7 +1880,7 @@ VerificationTest[
       Table[ Sort @ walkSeqs @ RandomArcheGeodesic[ g, c, r, { 5 }, All ] ===
           Sort @ walkSeqs @ RandomArcheWalk[ g, c, { 5 }, All, Properties -> { { "Geodesic", "Window" -> r } } ], { r, { 2, 3, Infinity } } ] } ],
   { True },
-  TestID -> "RandomInfraWalk-Geodesic-is-RandomInfraGeodesic"
+  TestID -> "RandomArcheWalk-Geodesic-is-RandomArcheGeodesic"
 ]
 
 (* the candidates of least energy are the ones MinimalBy returns as the next-vertex
@@ -1897,16 +1897,16 @@ VerificationTest[
         "NextVertexFunction" -> { MaximalBy[ w |-> GraphDistance[ t, First @ w, Last @ w ] ], 3 } ] },
     { Length @ least, least === farthest, Take[ least, 3 ] } ],
   { 246, True, { { 2, 1, 6, 17, 34, 57 }, { 2, 1, 6, 17, 34, 58 }, { 2, 1, 6, 17, 35, 47 } } },
-  TestID -> "RandomInfraWalk-least-energy-is-MinimalBy"
+  TestID -> "RandomArcheWalk-least-energy-is-MinimalBy"
 ]
 
-(* the removed spellings are non-matches: the global window, the old rule
+(* Unsupported options and removed spellings remain unevaluated: the global window, the old rule
    names, the automatic direction, the integer and delayed conditions, and the
    property spellings of 2.12 *)
 VerificationTest[
   With[ { g = GridGraph[ { 4, 4 } ] },
     MatchQ[ #, _RandomArcheWalk ] & /@ {
-      RandomArcheWalk[ g, 1, { 3 }, "InfraScale" -> 2 ],
+      RandomArcheWalk[ g, 1, { 3 }, "ArcheScale" -> 2 ],
       RandomArcheWalk[ g, 1, { 3 }, Properties -> { "Minimizing" } ],
       RandomArcheWalk[ g, 1, { 3 }, Properties -> { "Immersed" } ],
       RandomArcheWalk[ g, 1, { 3 }, Properties -> { "Generic" } ],
@@ -1922,7 +1922,7 @@ VerificationTest[
       RandomArcheWalk[ g, 1, Infinity, Properties -> { "Shortest" } ],
       RandomArcheWalk[ g, 1, { 3 }, Properties -> { { Length[ # ] &, 2, 0.5 } } ] } ],
   ConstantArray[ True, 15 ],
-  TestID -> "RandomInfraWalk-removed-spellings-unevaluated"
+  TestID -> "RandomArcheWalk-removed-spellings-unevaluated"
 ]
 
 (* "Simple" at a window forbids a return only within it: round a hexagon of
@@ -1934,7 +1934,7 @@ VerificationTest[
     { closed = rules |-> Count[ walkSeqs @ RandomArcheWalk[ h, c, { 6 }, All, Properties -> rules ], w_ /; Last @ w === c ] },
     closed /@ { { { "Simple", "Window" -> 3 } }, { { "Simple", "Window" -> 5 } }, { { "Simple", "Window" -> 6 } }, { "Simple" } } ],
   { 6, 6, 0, 0 },
-  TestID -> "RandomInfraWalk-windowed-Simple-admits-the-hexagon"
+  TestID -> "RandomArcheWalk-windowed-Simple-admits-the-hexagon"
 ]
 
 (* a soft rule never changes the class, only its order: under All every
@@ -1946,7 +1946,7 @@ VerificationTest[
       Sort @ walkSeqs @ RandomArcheWalk[ g, 6, { 4 }, All, Properties -> { "Simple", { "Geodesic", "Window" -> 3, "Straightness" -> 1.2 } }, "NextVertexFunction" -> #, RandomSeeding -> None ] === class,
       RandomSeeding -> 5 ] & /@ { Identity, Automatic, RandomSample } ],
   { True, True, True },
-  TestID -> "RandomInfraWalk-soft-rule-keeps-the-class"
+  TestID -> "RandomArcheWalk-soft-rule-keeps-the-class"
 ]
 
 (* β = 0 weighs every candidate alike: under a seed it is the plain
@@ -1962,7 +1962,7 @@ VerificationTest[
         GraphQ @ RandomArcheWalk[ g, v, { k }, Properties -> { "Simple" }, RandomSeeding -> None ] ===
           GraphQ @ BlockRandom[ RandomArcheWalk[ g, v, { k }, Properties -> { "Simple", { "Geodesic", "Window" -> 4, "Straightness" -> 1.2 } }, RandomSeeding -> None ], RandomSeeding -> 6 ] ] ] } ],
   { True, True },
-  TestID -> "RandomInfraWalk-weight-one-is-uniform-and-exact-budgets-are-met"
+  TestID -> "RandomArcheWalk-weight-one-is-uniform-and-exact-budgets-are-met"
 ]
 
 (* the physicist's walk on the 30-by-30 grid, forty seeds, thirty steps: the
@@ -1980,7 +1980,7 @@ VerificationTest[
     { Greater @@ ( mean[ { { "Geodesic", "Window" -> 8, "Straightness" -> # } }, stretch ] & /@ { 1.2, 0.5, 0 } ),
       Less @@ ( mean[ #, crossings ] & /@ { { "Simple" }, { w |-> -Log[ 0.1 ] ( Count[ w, Last @ w ] - 1 ) }, { } } ) } ],
   { True, True },
-  TestID -> "RandomInfraWalk-soft-rules-interpolate"
+  TestID -> "RandomArcheWalk-soft-rules-interpolate"
 ]
 
 (* "Forward" is the default for every germ: a two-vertex germ grows after its
@@ -1992,7 +1992,7 @@ VerificationTest[
     { AllTrue[ fwd, Take[ #, 2 ] === { 1, 2 } & ], AllTrue[ bwd, Take[ #, -2 ] === { 1, 2 } & ],
       Sort @ bwd === Sort[ Reverse /@ walkSeqs @ RandomArcheWalk[ g, { 2, 1 }, UpTo[ 2 ], All, Properties -> { "Simple" } ] ] } ],
   { True, True, True },
-  TestID -> "RandomInfraWalk-Forward-default-for-every-germ"
+  TestID -> "RandomArcheWalk-Forward-default-for-every-germ"
 ]
 
 (* the straightening tutorial's beams on the square tiling: RandomArcheGeodesic
@@ -2005,7 +2005,7 @@ VerificationTest[
     { walks = Sort @ walkSeqs @ RandomArcheGeodesic[ g, germ, 2, { 10 }, All, RandomSeeding -> None ] },
     { Length @ walks, Hash @ walks } ],
   { 59049, 4937401386186909691 },
-  TestID -> "RandomInfraGeodesic-tutorial-beam-scale-2"
+  TestID -> "RandomArcheGeodesic-tutorial-beam-scale-2"
 ]
 
 VerificationTest[
@@ -2015,7 +2015,7 @@ VerificationTest[
     { walks = Sort @ walkSeqs @ RandomArcheGeodesic[ g, germ, 3, { 10 }, All, RandomSeeding -> None ] },
     { Length @ walks, Hash @ walks } ],
   { 5741, 1211033947011603389 },
-  TestID -> "RandomInfraGeodesic-tutorial-beam-scale-3"
+  TestID -> "RandomArcheGeodesic-tutorial-beam-scale-3"
 ]
 
 VerificationTest[
@@ -2025,7 +2025,7 @@ VerificationTest[
     { walks = Sort @ walkSeqs @ RandomArcheGeodesic[ g, germ, 4, { 10 }, All, RandomSeeding -> None ] },
     { Length @ walks, Hash @ walks } ],
   { 2296, 7425623505775655544 },
-  TestID -> "RandomInfraGeodesic-tutorial-beam-scale-4"
+  TestID -> "RandomArcheGeodesic-tutorial-beam-scale-4"
 ]
 
 VerificationTest[
@@ -2035,7 +2035,7 @@ VerificationTest[
     { walks = Sort @ walkSeqs @ RandomArcheGeodesic[ g, germ, 5, { 10 }, All, RandomSeeding -> None ] },
     { Length @ walks, Hash @ walks } ],
   { 1496, 1532773979078602271 },
-  TestID -> "RandomInfraGeodesic-tutorial-beam-scale-5"
+  TestID -> "RandomArcheGeodesic-tutorial-beam-scale-5"
 ]
 
 VerificationTest[
@@ -2045,7 +2045,7 @@ VerificationTest[
     { walks = Sort @ walkSeqs @ RandomArcheGeodesic[ g, germ, Infinity, { 10 }, All, RandomSeeding -> None ] },
     { Length @ walks, Hash @ walks } ],
   { 1024, 2474424299912191782 },
-  TestID -> "RandomInfraGeodesic-tutorial-beam-scale-Infinity"
+  TestID -> "RandomArcheGeodesic-tutorial-beam-scale-Infinity"
 ]
 
 (* ===== the readings of ArcheGeodesic are read off its members ===== *)
@@ -2054,7 +2054,7 @@ VerificationTest[
 VerificationTest[
   ArcheMeasurement[ CycleGraph[ 6 ], ArcheGeodesic[ { 1, 2 }, 2 ], { "VertexDensity", "Cardinality", "Length" } ],
   <| "VertexDensity" -> <| 1 -> 5, 2 -> 5, 3 -> 5, 4 -> 5, 5 -> 5, 6 -> 5 |>, "Cardinality" -> 5, "Length" -> 5 |>,
-  TestID -> "InfraGeodesic-readings-on-the-6-cycle"
+  TestID -> "ArcheGeodesic-readings-on-the-6-cycle"
 ]
 
 (* on a path the one member through an edge at scale Infinity is the whole path, extended backwards as well as forwards *)
@@ -2063,7 +2063,7 @@ VerificationTest[
   <| "VertexDensity" -> <| 1 -> 1, 2 -> 1, 3 -> 1, 4 -> 1, 5 -> 1 |>,
      "EdgeDensity" -> <| DirectedEdge[ 1, 2 ] -> 1, DirectedEdge[ 2, 3 ] -> 1, DirectedEdge[ 3, 4 ] -> 1, DirectedEdge[ 4, 5 ] -> 1 |>,
      "Cardinality" -> 1 |>,
-  TestID -> "InfraGeodesic-readings-on-a-path"
+  TestID -> "ArcheGeodesic-readings-on-a-path"
 ]
 
 (* the vertex density counts the members through each vertex, at a finite scale and at Infinity *)
@@ -2072,7 +2072,7 @@ VerificationTest[
     Table[ ArcheMeasurement[ g, ArcheGeodesic[ { 5, 6 }, s ], "VertexDensity" ] ===
         KeySort @ Counts @ Catenate @ RandomArcheGeodesic[ g, ArcheGeodesic[ { 5, 6 }, s ], All ], { s, { 2, Infinity } } ] ],
   { True, True },
-  TestID -> "InfraGeodesic-VertexDensity-counts-the-members"
+  TestID -> "ArcheGeodesic-VertexDensity-counts-the-members"
 ]
 
 (* a member is a maximal geodesic through the germ; a proper part of one is not a member *)
@@ -2081,7 +2081,7 @@ VerificationTest[
     { ArcheMemberQ[ g, ArcheGeodesic[ { 2, 3 }, Infinity ], { 1, 2, 3, 4, 5 } ],
       ArcheMemberQ[ g, ArcheGeodesic[ { 2, 3 }, Infinity ], { 2, 3, 4, 5 } ] } ],
   { True, False },
-  TestID -> "InfraGeodesic-member-is-a-maximal-geodesic"
+  TestID -> "ArcheGeodesic-member-is-a-maximal-geodesic"
 ]
 
 (* ===== the vertex density of a walk token ===== *)
@@ -2091,14 +2091,14 @@ VerificationTest[
   With[ { g = PathGraph[ Range[ 4 ] ] },
     { ArcheMeasurement[ g, ArcheWalk[ 1, 2, 3, 2 ], "VertexDensity" ], ArcheMeasurement[ g, ArcheWalk[ { 1, 2, 3, 2 } ], "VertexDensity" ] } ],
   { <| 1 -> 1, 2 -> 2, 3 -> 1 |>, <| 1 -> 1, 2 -> 2, 3 -> 1 |> },
-  TestID -> "InfraWalk-VertexDensity-counts-the-visits"
+  TestID -> "ArcheWalk-VertexDensity-counts-the-visits"
 ]
 
 (* a vertex sequence that is not a walk of the graph has no density *)
 VerificationTest[
   Head @ ArcheMeasurement[ PathGraph[ Range[ 4 ] ], ArcheWalk[ 1, 3 ], "VertexDensity" ],
   ArcheMeasurement,
-  TestID -> "InfraWalk-VertexDensity-of-a-non-walk-stays-unevaluated"
+  TestID -> "ArcheWalk-VertexDensity-of-a-non-walk-stays-unevaluated"
 ]
 
 EndTestSection[]

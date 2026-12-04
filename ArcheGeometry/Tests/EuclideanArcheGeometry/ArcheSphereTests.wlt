@@ -24,7 +24,7 @@ VerificationTest[
   Flatten @ Table[ With[ { g = case[[ 1 ]], c = case[[ 2 ]] },
       RandomArcheSphere[ g, c, band, All ] === sphereOracle[ g, c, band, True ] ], { case, $sphereCases }, { band, case[[ 3 ]] } ],
   ConstantArray[ True, 13 ],
-  TestID -> "RandomInfraSphere-All-is-every-wall-of-the-band"
+  TestID -> "RandomArcheSphere-All-is-every-wall-of-the-band"
 ]
 
 VerificationTest[
@@ -32,7 +32,7 @@ VerificationTest[
       RandomArcheSphere[ g, c, band, All, Properties -> { "Separating" } ] === sphereOracle[ g, c, band, False ] ],
     { case, $sphereCases }, { band, case[[ 3 ]] } ],
   ConstantArray[ True, 13 ],
-  TestID -> "RandomInfraSphere-Separating-All-is-every-minimal-separator"
+  TestID -> "RandomArcheSphere-Separating-All-is-every-minimal-separator"
 ]
 
 (* the 3 x 3 torus: about 1 the shell of radius 1 is two edges, not connected; the band {1, 2} is everything, so the empty set separates *)
@@ -40,7 +40,7 @@ VerificationTest[
   With[ { g = IndexGraph @ GraphProduct[ CycleGraph[ 3 ], CycleGraph[ 3 ], "Cartesian" ] },
     { RandomArcheSphere[ g, 1, 1, All ], RandomArcheSphere[ g, 1, { 1, 2 }, All ], Length @ RandomArcheSphere[ g, 1, 1, All, Properties -> { "Separating" } ] } ],
   { { }, { { } }, 1 },
-  TestID -> "RandomInfraSphere-3x3-torus"
+  TestID -> "RandomArcheSphere-3x3-torus"
 ]
 
 VerificationTest[
@@ -49,7 +49,7 @@ VerificationTest[
     AllTrue[ Range[ 30 ], s |-> MemberQ[ walls, RandomArcheSphere[ g, 13, { 1, 2 }, RandomSeeding -> s ] ] &&
       MemberQ[ walls, RandomArcheSphere[ g, 13, { 2, 3 }, RandomSeeding -> s ] ] ] ],
   True,
-  TestID -> "RandomInfraSphere-every-greedy-draw-is-a-wall"
+  TestID -> "RandomArcheSphere-every-greedy-draw-is-a-wall"
 ]
 
 VerificationTest[
@@ -57,7 +57,7 @@ VerificationTest[
     { AllTrue[ RandomArcheSphere[ g, 1, { 1, 2 }, UpTo[ 5 ], RandomSeeding -> 3 ], MemberQ[ sphereOracle[ g, 1, { 1, 2 }, True ], # ] & ],
       AllTrue[ RandomArcheSphere[ m, 5, 2, UpTo[ 5 ], RandomSeeding -> 3 ], MemberQ[ sphereOracle[ m, 5, { 2, 2 }, True ], # ] & ] } ],
   { True, True },
-  TestID -> "RandomInfraSphere-greedy-draws-on-Petersen-and-mesh-are-walls"
+  TestID -> "RandomArcheSphere-greedy-draws-on-Petersen-and-mesh-are-walls"
 ]
 
 VerificationTest[
@@ -67,7 +67,7 @@ VerificationTest[
       Sort @ RandomArcheSphere[ GridGraph[ { 5, 5 } ], 13, { 1, 2 }, UpTo[ 100 ], RandomSeeding -> 1 ] === RandomArcheSphere[ GridGraph[ { 5, 5 } ], 13, { 1, 2 }, All ],
       RandomArcheSphere[ GridGraph[ { 5, 5 } ], 13, { 1, 2 }, 5 ] } ],
   { 4, True, True, { } },
-  TestID -> "RandomInfraSphere-a-count-gives-distinct-walls"
+  TestID -> "RandomArcheSphere-a-count-gives-distinct-walls"
 ]
 
 VerificationTest[
@@ -76,7 +76,7 @@ VerificationTest[
       RandomArcheSphere[ g, 45, { 2, 3 }, 3, RandomSeeding -> "a" ] === RandomArcheSphere[ g, 45, { 2, 3 }, 3, RandomSeeding -> "a" ],
       Length @ DeleteDuplicates @ Table[ RandomArcheSphere[ g, 45, { 3, 4 }, RandomSeeding -> s ], { s, 10 } ] > 1 } ],
   { True, True, True },
-  TestID -> "RandomInfraSphere-seeded-reproducible-and-varies"
+  TestID -> "RandomArcheSphere-seeded-reproducible-and-varies"
 ]
 
 VerificationTest[
@@ -87,7 +87,7 @@ VerificationTest[
       PathGraphQ @ Subgraph[ g, wall ] && GraphDistance[ g, First @ ends, Last @ ends ] == 2, sphereSeparatesQ[ g, 45, 3, wall ],
       SubsetQ[ sphereBand[ g, 45, { 2, 3 } ], wall ], ArcheMemberQ[ g, ArcheSphere[ 45, { 2, 3 } ], wall ] } ],
   { 15, True, True, True, True, True },
-  TestID -> "RandomInfraSphere-Small-grid-band-2-3-is-a-15-vertex-zigzag-loop"
+  TestID -> "RandomArcheSphere-Small-grid-band-2-3-is-a-15-vertex-zigzag-loop"
 ]
 
 VerificationTest[
@@ -97,14 +97,14 @@ VerificationTest[
       { first } === RandomArcheSphere[ g, 6, { 1, 2 }, 1, "NextVertexFunction" -> Identity ],
       MemberQ[ RandomArcheSphere[ g, 6, { 1, 2 }, All ], first ] } ],
   { True, True, True },
-  TestID -> "RandomInfraSphere-Identity-is-deterministic"
+  TestID -> "RandomArcheSphere-Identity-is-deterministic"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 4, 4 } ], props = Properties -> { "Separating", "Connected" } },
     RandomArcheSphere[ g, 6, { 1, 2 }, All, props ] === RandomArcheSphere[ g, 6, { 1, 2 }, All, props, "NextVertexFunction" -> RandomSample ] ],
   True,
-  TestID -> "RandomInfraSphere-All-is-the-class-in-any-order"
+  TestID -> "RandomArcheSphere-All-is-the-class-in-any-order"
 ]
 
 VerificationTest[
@@ -112,21 +112,21 @@ VerificationTest[
       First @ AbsoluteTiming[ RandomArcheSphere[ g, c, { 3, 4 }, RandomSeeding -> 1 ] ] < 1 ],
     { name, { "SquareGridGraph", "SquareMeshGraph" } }, { size, { "Small", "Medium" } } ],
   { { True, True }, { True, True } },
-  TestID -> "RandomInfraSphere-one-draw-is-quick"
+  TestID -> "RandomArcheSphere-one-draw-is-quick"
 ]
 
 VerificationTest[
   Length @ RandomArcheSphere[ GridGraph[ { 4, 4 } ], 6, { 1, 2 }, All,
     Properties -> { "Separating" }, "NextVertexFunction" -> ( RandomSample[ #, UpTo[ 1 ] ] & ) ] >= 1,
   True,
-  TestID -> "RandomInfraSphere-one-branch-per-node-runs"
+  TestID -> "RandomArcheSphere-one-branch-per-node-runs"
 ]
 
 VerificationTest[
   With[ { g = ArcheSubstrate[ "SquareGridGraph", "Small" ] },
     { RandomArcheSphere[ g, 45, 3, RandomSeeding -> 1 ], Length @ RandomArcheSphere[ g, 45, 3, Properties -> { "Separating" }, RandomSeeding -> 1 ] } ],
   { { }, 12 },
-  TestID -> "RandomInfraSphere-grid-shell-separates-but-is-no-wall"
+  TestID -> "RandomArcheSphere-grid-shell-separates-but-is-no-wall"
 ]
 
 (* ===== The head: a family read through the exhaustive search ===== *)
@@ -141,7 +141,7 @@ VerificationTest[
     { members = RandomArcheSphere[ g, ArcheSphere[ 25, { 2, 3 } ], All ] },
     { Length @ members, AllTrue[ members, t |-> sphereWallQ[ g, 25, { 2, 3 }, t ] ] } ],
   { 12, True },
-  TestID -> "InfraSphere-7x7-members-are-walls"
+  TestID -> "ArcheSphere-7x7-members-are-walls"
 ]
 
 VerificationTest[
@@ -150,7 +150,7 @@ VerificationTest[
     { members = RandomArcheSphere[ g, ArcheSphere[ c, { 2, 4 } ], UpTo[ 3 ] ] },
     { Length @ members, AllTrue[ members, t |-> sphereWallQ[ g, c, { 2, 4 }, t ] ] } ],
   { 3, True },
-  TestID -> "InfraSphere-hexagonal-members-are-walls"
+  TestID -> "ArcheSphere-hexagonal-members-are-walls"
 ]
 
 (* on the thin torus C3 x C12 the band {2, 3} has one piece on each side of the centre, so no connected subset of it separates *)
@@ -159,7 +159,7 @@ VerificationTest[
     { RandomArcheSphere[ g, 1, { 2, 3 }, All ], RandomArcheSphere[ g, ArcheSphere[ 1, { 2, 3 } ] ],
       ArcheMeasurement[ g, ArcheSphere[ 1, { 2, 3 } ], { "Cardinality", "VertexDensity" } ] } ],
   { { }, { }, <| "Cardinality" -> 0, "VertexDensity" -> <| |> |> },
-  TestID -> "InfraSphere-wrapped-torus-band-is-empty"
+  TestID -> "ArcheSphere-wrapped-torus-band-is-empty"
 ]
 
 VerificationTest[
@@ -170,7 +170,7 @@ VerificationTest[
       Total @ ArcheMeasurement[ g, ArcheSphere[ 13, { 1, 2 } ], "EdgeDensity" ] === Total[ EdgeCount @ Subgraph[ g, # ] & /@ members ],
       ArcheMeasurement[ g, ArcheSphere[ 13, { 1, 2 } ], "CountingMeasure" ] === Length @ Union @ Catenate @ members } ],
   { True, True, True, True },
-  TestID -> "InfraSphere-5x5-family-cardinality-and-densities"
+  TestID -> "ArcheSphere-5x5-family-cardinality-and-densities"
 ]
 
 VerificationTest[
@@ -181,7 +181,7 @@ VerificationTest[
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
   { { "Faithful", "Cardinality", "VertexDensity", "EdgeDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" },
     Missing[ "NotCertified" ] },
-  TestID -> "InfraSphere-All-seven-properties-not-faithful"
+  TestID -> "ArcheSphere-All-seven-properties-not-faithful"
 ]
 
 VerificationTest[
@@ -189,7 +189,7 @@ VerificationTest[
     { ArcheMeasurement[ g, ArcheSphere[ 13, { 1, 2 } ], "Graph" ], ArcheMeasurement[ g, ArcheSphere[ 13, { 1, 2 } ], "Length" ] } ],
   { ArcheMeasurement[ GridGraph[ { 5, 5 } ], ArcheSphere[ 13, { 1, 2 } ], "Graph" ],
     ArcheMeasurement[ GridGraph[ { 5, 5 } ], ArcheSphere[ 13, { 1, 2 } ], "Length" ] },
-  TestID -> "InfraSphere-Graph-and-Length-stay-unevaluated"
+  TestID -> "ArcheSphere-Graph-and-Length-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -201,20 +201,20 @@ VerificationTest[
       Sort @ RandomArcheSphere[ g, ArcheSphere[ 13, { 1, 2 } ], All, "NextVertexFunction" -> Identity, RandomSeeding -> None ] ===
         Sort @ RandomArcheSphere[ g, 13, { 1, 2 }, All, RandomSeeding -> None ] } ],
   { True, True, True, True },
-  TestID -> "InfraSphere-representative-translates-the-sampler-options"
+  TestID -> "ArcheSphere-representative-translates-the-sampler-options"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 5, 5 } ] },
     RandomArcheSphere[ g, 13, 2, All, Properties -> { } ] === { Keys @ ArcheMeasurement[ g, ArcheShell[ 13, 2 ], "VertexDensity" ] } ],
   True,
-  TestID -> "RandomInfraSphere-without-Properties-is-the-level-set"
+  TestID -> "RandomArcheSphere-without-Properties-is-the-level-set"
 ]
 
 VerificationTest[
   Head @ ArcheSubstrateHighlight[ GridGraph[ { 5, 5 } ], { ArcheSphere[ 13, { 1, 2 } ], RandomArcheSphere[ GridGraph[ { 5, 5 } ], ArcheSphere[ 13, { 1, 2 } ] ] } ],
   Graph,
-  TestID -> "InfraSphere-draws"
+  TestID -> "ArcheSphere-draws"
 ]
 
 (* the members of a sphere are its walls; the whole band separates but is not minimal, a disconnected separator is no member *)
@@ -225,7 +225,7 @@ VerificationTest[
       ArcheMemberQ[ g, ArcheSphere[ 13, { 1, 2 } ], Keys @ ArcheMeasurement[ g, ArcheShell[ 13, { 1, 2 } ], "VertexDensity" ] ],
       ArcheMemberQ[ g, ArcheSphere[ 13, 1 ], { 8, 12, 14, 18 } ] } ],
   { True, True, False, False },
-  TestID -> "InfraMemberQ-sphere-members-are-its-walls"
+  TestID -> "ArcheMemberQ-sphere-members-are-its-walls"
 ]
 
 VerificationTest[
@@ -233,7 +233,7 @@ VerificationTest[
     Sort @ Select[ Subsets[ sphereBand[ g, 13, { 1, 2 } ], { 6, 8 } ], ArcheMemberQ[ g, ArcheSphere[ 13, { 1, 2 } ], # ] & ] ===
       Sort @ Select[ RandomArcheSphere[ g, 13, { 1, 2 }, All ], 6 <= Length[ # ] <= 8 & ] ],
   True,
-  TestID -> "InfraMemberQ-sphere-agrees-with-the-family"
+  TestID -> "ArcheMemberQ-sphere-agrees-with-the-family"
 ]
 
 EndTestSection[]

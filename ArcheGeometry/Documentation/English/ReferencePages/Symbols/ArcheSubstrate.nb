@@ -3023,258 +3023,258 @@ rj/4AThewYw=
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 9 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 3 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 1 -> (Append[{
                  RGBColor[0.192157, 0.388235, 0.807843], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 10 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 5 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 34 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 39 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 37 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 6 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 20 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 31 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 30 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 38 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
                  
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 33 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 29 -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& )}, VertexSize -> {{"Scaled", 0.013}}, 
             VertexStyle -> {
               Directive[
@@ -4126,209 +4126,209 @@ wkjv8rGWMnMwdzpgnfbF8ycwrygeQp+5Maf8fe58A/PqP1N/wTo=
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {1, 2} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {9, 1} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {1, 10} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {1, 9} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {1, 3} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {1, 1} -> (Append[{
                  RGBColor[0.192157, 0.388235, 0.807843], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {10, 1} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {10, 10} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {2, 1} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {2, 10} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {10, 2} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), {3, 1} -> (Append[{
                  RGBColor[0.790588, 0.201176, 0.], 
                  Opacity[1.]}, 
                 
                 Function[{
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-                  WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                  ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
                  Sphere[
-                 WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                 ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
                   Max[
                    
                    Flatten[{
-                    WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+                    ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& )}, VertexSize -> {{"Scaled", 0.013}}, 
             VertexStyle -> {
               Directive[
@@ -5700,401 +5700,401 @@ Cell[BoxData[
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 62 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 13 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 63 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 88 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 73 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 65 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 57 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 113 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 59 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 43 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 39 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 37 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 87 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 93 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 61 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 67 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 53 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 58 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 68 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 38 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 33 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 89 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 69 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 83 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+             ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+            ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`InfraSceneVisualization`\
+               ArcheGeometry`ArcheSceneVisualization`\
 PackagePrivate`radius}]]]][#, 1 #3]]& )}, VertexSize -> {{"Scaled", 0.013}}, 
        VertexStyle -> {
          Directive[

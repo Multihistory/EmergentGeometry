@@ -12,13 +12,13 @@ polylineToKnots = legs |-> If[ legs === { }, { }, Prepend[ Last @ walkSequence @
 VerificationTest[
   FindArchePolylineSubdivision[ PathGraph @ Range[ 5 ], { } ],
   { },
-  TestID -> "FindInfraPolylineSubdivision-empty-path"
+  TestID -> "FindArchePolylineSubdivision-empty-path"
 ]
 
 VerificationTest[
   FindArchePolylineSubdivision[ PathGraph @ Range[ 5 ], { 3 } ],
   { },
-  TestID -> "FindInfraPolylineSubdivision-single-vertex-path"
+  TestID -> "FindArchePolylineSubdivision-single-vertex-path"
 ]
 
 
@@ -30,7 +30,7 @@ VerificationTest[
 VerificationTest[
   walkSequence /@ FindArchePolylineSubdivision[ PathGraph @ Range[ 6 ], Range[ 6 ] ],
   { Range[ 6 ] },
-  TestID -> "FindInfraPolylineSubdivision-infinite-maxlength"
+  TestID -> "FindArchePolylineSubdivision-infinite-maxlength"
 ]
 
 
@@ -42,13 +42,13 @@ VerificationTest[
 VerificationTest[
   walkSequence /@ FindArchePolylineSubdivision[ PathGraph @ Range[ 11 ], Range[ 11 ], "MaxLength" -> 3 ],
   { { 1, 2, 3, 4 }, { 4, 5, 6, 7 }, { 7, 8, 9, 10 }, { 10, 11 } },
-  TestID -> "FindInfraPolylineSubdivision-maxlength-3-on-PathGraph-11"
+  TestID -> "FindArchePolylineSubdivision-maxlength-3-on-PathGraph-11"
 ]
 
 VerificationTest[
   polylineToKnots @ FindArchePolylineSubdivision[ PathGraph @ Range[ 11 ], Range[ 11 ], "MaxLength" -> 3 ],
   { 1, 4, 7, 10, 11 },
-  TestID -> "FindInfraPolylineSubdivision-knots-are-the-leg-ends"
+  TestID -> "FindArchePolylineSubdivision-knots-are-the-leg-ends"
 ]
 
 
@@ -60,7 +60,7 @@ VerificationTest[
       PathGraph @ Range[ 11 ], Range[ 11 ], "MaxLength" -> 3 ] },
     AllTrue[ Partition[ legs, 2, 1 ], pair |-> Last[ pair[[ 1 ]] ] === First[ pair[[ 2 ]] ] ] ],
   True,
-  TestID -> "FindInfraPolylineSubdivision-shared-endpoints"
+  TestID -> "FindArchePolylineSubdivision-shared-endpoints"
 ]
 
 
@@ -70,7 +70,7 @@ VerificationTest[
 VerificationTest[
   walkSequence /@ FindArchePolylineSubdivision[ PathGraph @ Range[ 4 ], { 1, 2, 3, 4, 3, 2, 1 } ],
   { { 1, 2, 3, 4 }, { 4, 3, 2, 1 } },
-  TestID -> "FindInfraPolylineSubdivision-detour-break"
+  TestID -> "FindArchePolylineSubdivision-detour-break"
 ]
 
 
@@ -80,7 +80,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 4, 4 } ], walk = { 1, 2, 6, 5, 9, 13, 14, 15, 16 } },
     ArcheMemberQ[ g, ArcheSegment @@ polylineToKnots @ FindArchePolylineSubdivision[ g, walk, "MaxLength" -> 2 ], walk ] ],
   True,
-  TestID -> "FindInfraPolylineSubdivision-walk-is-a-member-of-the-polyline-on-its-knots"
+  TestID -> "FindArchePolylineSubdivision-walk-is-a-member-of-the-polyline-on-its-knots"
 ]
 
 (* a closed walk subdivides into a closed polyline *)
@@ -89,7 +89,7 @@ VerificationTest[
     { knots = polylineToKnots @ FindArchePolylineSubdivision[ g, walk ] },
     { knots, ArcheMemberQ[ g, ArcheSegment @@ knots, walk ] } ],
   { { 1, 5, 1 }, True },
-  TestID -> "FindInfraPolylineSubdivision-closed-walk-gives-a-closed-polyline"
+  TestID -> "FindArchePolylineSubdivision-closed-walk-gives-a-closed-polyline"
 ]
 
 
@@ -102,7 +102,7 @@ VerificationTest[
     { Head @ HighlightGraph[ PathGraph @ Range[ 11 ], poly ],
       Head @ ArcheSubstrateHighlight[ PathGraph @ Range[ 11 ], { poly } ] } ],
   { Graph, Graph },
-  TestID -> "InfraSubstrateHighlight-accepts-polyline"
+  TestID -> "ArcheSubstrateHighlight-accepts-polyline"
 ]
 
 EndTestSection[]

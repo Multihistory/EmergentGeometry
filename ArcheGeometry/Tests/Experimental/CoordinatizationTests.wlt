@@ -3,7 +3,7 @@ BeginTestSection["Coordinatization"]
 geodesicGraph = ArcheGeometry`PackageScope`geodesicGraph;
 walkSequence  = ArcheGeometry`PackageScope`walkSequence;
 
-(* The FindInfraRadarBasis / InfraRadarBasisQ deprecation aliases were deleted with the
+(* The deprecated radar basis aliases were deleted with the
    Coordinatization merge (PacletSplit T3, per Work/Backlog/APISurfaceCleanup.md).  What
    they tested is the ResolvingSetQ-path-endpoint-resolves, ResolvingSetQ-cycle-two-resolves
    and MetricDimension-path tests, which arrive with the rest of the suite in T2c. *)

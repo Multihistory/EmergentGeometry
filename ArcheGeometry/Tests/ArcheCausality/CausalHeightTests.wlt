@@ -70,24 +70,24 @@ VerificationTest[ CausalHeight @ $cylinder, AssociationMap[ Last, VertexList @ $
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ CausalHeightFoliation @ g, slice |-> ArcheAntichainQ[ g, slice ] ] ],
   True,
-  TestID -> "InfraAntichainQ-All-accepts-every-slice"
+  TestID -> "ArcheAntichainQ-All-accepts-every-slice"
 ]
 
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ EdgeList @ g, e |-> ! ArcheAntichainQ[ g, List @@ e ] && ! ArcheAntichainQ[ g, Reverse[ List @@ e ] ] ] ],
   True,
-  TestID -> "InfraAntichainQ-All-rejects-two-element-chains"
+  TestID -> "ArcheAntichainQ-All-rejects-two-element-chains"
 ]
 
 VerificationTest[
   AllTrue[ { $twoSource, $mechGraph, $cylinder }, g |-> AllTrue[ Subsets[ VertexList @ g, { 1, 3 } ],
     set |-> ArcheAntichainQ[ g, set ] === $pairwiseIncomparableQ[ g, set ] ] ],
   True,
-  TestID -> "InfraAntichainQ-All-agrees-with-pairwise-incomparability"
+  TestID -> "ArcheAntichainQ-All-agrees-with-pairwise-incomparability"
 ]
 
-VerificationTest[ ArcheAntichainQ[ $twoSource, { 1, 2, 1 } ], False, TestID -> "InfraAntichainQ-TwoSource-duplicates-rejected" ]
+VerificationTest[ ArcheAntichainQ[ $twoSource, { 1, 2, 1 } ], False, TestID -> "ArcheAntichainQ-TwoSource-duplicates-rejected" ]
 
-VerificationTest[ ArcheAntichainQ[ $diamond, { { 0, 3 }, { 1, 2 }, { 2, 1 }, { 3, 0 } } ], True, TestID -> "InfraAntichainQ-Diamond-antidiagonal" ]
+VerificationTest[ ArcheAntichainQ[ $diamond, { { 0, 3 }, { 1, 2 }, { 2, 1 }, { 3, 0 } } ], True, TestID -> "ArcheAntichainQ-Diamond-antidiagonal" ]
 
 EndTestSection[]

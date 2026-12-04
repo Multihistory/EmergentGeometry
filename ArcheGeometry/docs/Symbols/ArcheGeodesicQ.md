@@ -5,20 +5,20 @@ Context: ArcheGeometry`
 ContextPath: [WolframInstitute`DiscreteGeometry`]
 Paclet: ArcheGeometry
 URI: ArcheGeometry/ref/ArcheGeodesicQ
-Keywords: [geodesic, infra-scale, locally shortest, walk, test]
+Keywords: [geodesic, scale, locally shortest, walk, test]
 SeeAlso: [RandomArcheGeodesic, ArcheGeodesic, ArcheWalkQ, ArcheSegmentQ, ArcheMeasurement]
 RelatedGuides: [RiemannianArcheGeometry]
 ---
 
 ## Usage
 
-<code>[ArcheGeodesicQ]()[*g*, *walk*, *s*]</code> gives `True` if *walk* is a geodesic at infra-scale *s* in *g*, and `False` otherwise.
+<code>[ArcheGeodesicQ]()[*g*, *walk*, *s*]</code> gives `True` if *walk* is a geodesic at scale *s* in *g*, and `False` otherwise.
 
 <code>[ArcheGeodesicQ]()[*g*, *walk*]</code> tests at scale [Infinity](): whether *walk* is a shortest path.
 
 ## Details & Options
 
-A walk *v₀*, …, *vₖ* is a geodesic at infra-scale *s* when every *s* + 1 consecutive vertices form a shortest path: *d(vᵢ₋ₛ, vᵢ) = s* for *i ≥ s*, and *d(v₀, vᵢ) = i* for *i < s*.
+A walk *v₀*, …, *vₖ* is a geodesic at scale *s* when every *s* + 1 consecutive vertices form a shortest path: *d(vᵢ₋ₛ, vᵢ) = s* for *i ≥ s*, and *d(v₀, vᵢ) = i* for *i < s*.
 
 It is locally shortest, as a Riemannian geodesic is: the walk is shortest between any two of its vertices fewer than *s* + 1 steps apart, and may be long between its ends.
 

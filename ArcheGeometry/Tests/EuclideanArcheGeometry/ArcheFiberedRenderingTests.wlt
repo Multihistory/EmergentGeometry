@@ -63,7 +63,7 @@ VerificationTest[
     { FreeQ[ PropertyValue[ { drawing, UndirectedEdge[ 1, 2 ] }, EdgeStyle ], StandardRed ],
       ! FreeQ[ PropertyValue[ { drawing, label }, VertexShapeFunction ], StandardRed ] } ],
   { True, True },
-  TestID -> "Fibered-rendering-literal-InfraWalk-headed-vertex-keeps-vertex-precedence"
+  TestID -> "Fibered-rendering-literal-ArcheWalk-headed-vertex-keeps-vertex-precedence"
 ]
 
 EndTestSection[ ]

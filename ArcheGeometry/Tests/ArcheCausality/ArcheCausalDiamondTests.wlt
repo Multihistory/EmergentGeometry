@@ -31,17 +31,17 @@ $diamondQAcceptsQ = g |-> AllTrue[ $comparablePairs @ g, pair |-> ArcheCausalDia
 $chainHullQ = { g, p, q } |-> AllTrue[ FindPath[ g, p, q, Infinity, All ], chain |->
   ArcheMeasurement[ g, ArcheCausalDiamond[ chain ], "VertexDensity" ] === ArcheMeasurement[ g, ArcheCausalDiamond[ p, q ], "VertexDensity" ] ];
 
-VerificationTest[ $convexQ[ $twoSource ], True, TestID -> "InfraCausalDiamond-TwoSource-convex" ]
+VerificationTest[ $convexQ[ $twoSource ], True, TestID -> "ArcheCausalDiamond-TwoSource-convex" ]
 
-VerificationTest[ $convexQ[ $diamond ], True, TestID -> "InfraCausalDiamond-Diamond-convex" ]
+VerificationTest[ $convexQ[ $diamond ], True, TestID -> "ArcheCausalDiamond-Diamond-convex" ]
 
-VerificationTest[ $convexQ[ $cylinder ], True, TestID -> "InfraCausalDiamond-Cylinder-convex" ]
+VerificationTest[ $convexQ[ $cylinder ], True, TestID -> "ArcheCausalDiamond-Cylinder-convex" ]
 
-VerificationTest[ $intersectionQ[ $twoSource ], True, TestID -> "InfraCausalDiamond-TwoSource-intersection-of-cones" ]
+VerificationTest[ $intersectionQ[ $twoSource ], True, TestID -> "ArcheCausalDiamond-TwoSource-intersection-of-cones" ]
 
-VerificationTest[ $intersectionQ[ $diamond ], True, TestID -> "InfraCausalDiamond-Diamond-intersection-of-cones" ]
+VerificationTest[ $intersectionQ[ $diamond ], True, TestID -> "ArcheCausalDiamond-Diamond-intersection-of-cones" ]
 
-VerificationTest[ $intersectionQ[ $cylinder ], True, TestID -> "InfraCausalDiamond-Cylinder-intersection-of-cones" ]
+VerificationTest[ $intersectionQ[ $cylinder ], True, TestID -> "ArcheCausalDiamond-Cylinder-intersection-of-cones" ]
 
 VerificationTest[
   AllTrue[ Tuples[ Tuples[ { Range[ 0, 3 ], Range[ 0, 3 ] } ], 2 ], pair |->
@@ -49,18 +49,18 @@ VerificationTest[
       ArcheMeasurement[ $diamond, ArcheCausalDiamond @@ pair, "CountingMeasure" ] ==
         If[ AllTrue[ span, NonNegative ], Times @@ ( span + 1 ), 0 ] ] ],
   True,
-  TestID -> "InfraCausalDiamond-Diamond-volume-is-rectangle"
+  TestID -> "ArcheCausalDiamond-Diamond-volume-is-rectangle"
 ]
 
-VerificationTest[ AllTrue[ $fixtures, $diamondQAcceptsQ ], True, TestID -> "InfraCausalDiamondQ-All-accepts-sampled-diamonds" ]
+VerificationTest[ AllTrue[ $fixtures, $diamondQAcceptsQ ], True, TestID -> "ArcheCausalDiamondQ-All-accepts-sampled-diamonds" ]
 
-VerificationTest[ ArcheCausalDiamondQ[ $diamond, { { 0, 0 }, { 3, 3 } } ], False, TestID -> "InfraCausalDiamondQ-Diamond-hollow-pair-rejected" ]
+VerificationTest[ ArcheCausalDiamondQ[ $diamond, { { 0, 0 }, { 3, 3 } } ], False, TestID -> "ArcheCausalDiamondQ-Diamond-hollow-pair-rejected" ]
 
-VerificationTest[ ArcheCausalDiamondQ[ $twoSource, { 1, 2, 4 } ], False, TestID -> "InfraCausalDiamondQ-TwoSource-two-minima-rejected" ]
+VerificationTest[ ArcheCausalDiamondQ[ $twoSource, { 1, 2, 4 } ], False, TestID -> "ArcheCausalDiamondQ-TwoSource-two-minima-rejected" ]
 
-VerificationTest[ $chainHullQ[ $diamond, { 0, 0 }, { 3, 3 } ], True, TestID -> "InfraCausalDiamond-Diamond-worldline-hull-is-endpoint-diamond" ]
+VerificationTest[ $chainHullQ[ $diamond, { 0, 0 }, { 3, 3 } ], True, TestID -> "ArcheCausalDiamond-Diamond-worldline-hull-is-endpoint-diamond" ]
 
-VerificationTest[ $chainHullQ[ $cylinder, { 0, 0 }, { 0, 3 } ], True, TestID -> "InfraCausalDiamond-Cylinder-worldline-hull-is-endpoint-diamond" ]
+VerificationTest[ $chainHullQ[ $cylinder, { 0, 0 }, { 0, 3 } ], True, TestID -> "ArcheCausalDiamond-Cylinder-worldline-hull-is-endpoint-diamond" ]
 
 VerificationTest[
   AllTrue[ $fixtures, g |-> AllTrue[ $comparablePairs @ g, pair |->
@@ -68,7 +68,7 @@ VerificationTest[
       ArcheMemberQ[ g, diamond, Reverse @ Keys @ ArcheMeasurement[ g, diamond, "VertexDensity" ] ] &&
         ArcheMeasurement[ g, diamond, "Cardinality" ] == 1 ] ] ],
   True,
-  TestID -> "InfraCausalDiamond-All-single-member-is-the-support"
+  TestID -> "ArcheCausalDiamond-All-single-member-is-the-support"
 ]
 
 VerificationTest[
@@ -77,7 +77,7 @@ VerificationTest[
       { points = RandomArchePoint[ g, ArcheCausalDiamond @@ pair, Min[ 3, Length @ support ] ] },
       Length @ points == Min[ 3, Length @ support ] && DuplicateFreeQ @ points && SubsetQ[ support, points ] ] ] ],
   True,
-  TestID -> "InfraCausalDiamond-All-random-points-are-distinct-events-of-the-support"
+  TestID -> "ArcheCausalDiamond-All-random-points-are-distinct-events-of-the-support"
 ]
 
 EndTestSection[]

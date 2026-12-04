@@ -8,56 +8,56 @@ geodesicCycleGraph = ArcheGeometry`PackageScope`geodesicCycleGraph;
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], 4, 4 ],
   True,
-  TestID -> "InfraEqualQ-Point-identical-default"
+  TestID -> "ArcheEqualQ-Point-identical-default"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], <| 3 -> 1, 4 -> 1 |>, <| 4 -> 1, 5 -> 1 |> ],
   False,
-  TestID -> "InfraEqualQ-Point-half-overlap-Diffuse-False"
+  TestID -> "ArcheEqualQ-Point-half-overlap-Diffuse-False"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], <| 3 -> 1, 4 -> 1, 5 -> 1 |>, <| 4 -> 1, 5 -> 1 |> ],
   True,
-  TestID -> "InfraEqualQ-Point-majority-overlap-Diffuse-True"
+  TestID -> "ArcheEqualQ-Point-majority-overlap-Diffuse-True"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], <| 3 -> 1, 4 -> 1 |>, <| 4 -> 1, 5 -> 1 |>, Method -> "Overlap" ],
   True,
-  TestID -> "InfraEqualQ-Point-half-overlap-Overlap-True"
+  TestID -> "ArcheEqualQ-Point-half-overlap-Overlap-True"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], <| 1 -> 1, 2 -> 1 |>, <| 6 -> 1, 7 -> 1 |>, Method -> "Overlap" ],
   False,
-  TestID -> "InfraEqualQ-Point-disjoint-Overlap-False"
+  TestID -> "ArcheEqualQ-Point-disjoint-Overlap-False"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], <| 3 -> 1, 4 -> 1, 5 -> 1 |>, <| 3 -> 1, 4 -> 1, 5 -> 1 |>, Method -> "Set" ],
   True,
-  TestID -> "InfraEqualQ-Point-permuted-Set-True"
+  TestID -> "ArcheEqualQ-Point-permuted-Set-True"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], <| 3 -> 1, 4 -> 1, 5 -> 1 |>, <| 3 -> 1, 4 -> 1, 5 -> 1 |>, Method -> "Multiset" ],
   True,
-  TestID -> "InfraEqualQ-Point-permuted-Multiset-True"
+  TestID -> "ArcheEqualQ-Point-permuted-Multiset-True"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ],
     <| 3 -> 1, 4 -> 2 |>, <| 3 -> 1, 4 -> 1 |>, Method -> "Multiset" ],
   False,
-  TestID -> "InfraEqualQ-effectivepoint-multiplicity-mismatch-Multiset-False"
+  TestID -> "ArcheEqualQ-effectivepoint-multiplicity-mismatch-Multiset-False"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], <| 3 -> 1, 4 -> 1 |>, <| 3 -> 1, 4 -> 1 |>, Method -> "Set" ],
   True,
-  TestID -> "InfraEqualQ-repeated-vertex-collapses-to-the-same-multiset"
+  TestID -> "ArcheEqualQ-repeated-vertex-collapses-to-the-same-multiset"
 ]
 
 (* ===== Cross-shape: the method says what is compared, so nothing is refused ===== *)
@@ -73,7 +73,7 @@ VerificationTest[
       ArcheEqualQ[ g, 3, { 2, 3, 4 }, Method -> "Overlap" ],
       ArcheEqualQ[ g, 1, { 3, 4 }, Method -> "Overlap" ] } ],
   { True, True, True, False },
-  TestID -> "InfraEqualQ-compares-across-shapes"
+  TestID -> "ArcheEqualQ-compares-across-shapes"
 ]
 
 (* ===== Bad method ===== *)
@@ -86,7 +86,7 @@ VerificationTest[
     geodesicGraph /@ { { 1, 4, 5 }, { 1, 2, 5 } },
     Method -> "Multiset" ],
   True,
-  TestID -> "InfraEqualQ-Segment-permuted-realisations-Multiset"
+  TestID -> "ArcheEqualQ-Segment-permuted-realisations-Multiset"
 ]
 
 VerificationTest[
@@ -94,7 +94,7 @@ VerificationTest[
     RandomArcheSegment[ GridGraph[ { 3, 3 } ], 1, 9 , All],
     RandomArcheSegment[ GridGraph[ { 3, 3 } ], 1, 9 , All] ],
   True,
-  TestID -> "InfraEqualQ-Segment-RandomInfraSegment-self"
+  TestID -> "ArcheEqualQ-Segment-RandomArcheSegment-self"
 ]
 
 (* ===== ArcheBall ===== *)
@@ -102,19 +102,19 @@ VerificationTest[
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], Keys @ ArcheMeasurement[ PathGraph[ Range[ 7 ] ], ArcheBall[4, 1], "VertexDensity" ], Keys @ ArcheMeasurement[ PathGraph[ Range[ 7 ] ], ArcheBall[4, 1], "VertexDensity" ] ],
   True,
-  TestID -> "InfraEqualQ-Ball-identical"
+  TestID -> "ArcheEqualQ-Ball-identical"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], Keys @ ArcheMeasurement[ PathGraph[ Range[ 7 ] ], ArcheBall[4, 1], "VertexDensity" ], Keys @ ArcheMeasurement[ PathGraph[ Range[ 7 ] ], ArcheBall[4, 2], "VertexDensity" ] ],
   True,
-  TestID -> "InfraEqualQ-Ball-nested-Diffuse-True"
+  TestID -> "ArcheEqualQ-Ball-nested-Diffuse-True"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], Keys @ ArcheMeasurement[ PathGraph[ Range[ 7 ] ], ArcheBall[4, 1], "VertexDensity" ], Keys @ ArcheMeasurement[ PathGraph[ Range[ 7 ] ], ArcheBall[4, 2], "VertexDensity" ], Method -> "Set" ],
   False,
-  TestID -> "InfraEqualQ-Ball-nested-Set-False"
+  TestID -> "ArcheEqualQ-Ball-nested-Set-False"
 ]
 
 (* ===== Boundary case |A cap B| == |A delta B| (strict inequality) ===== *)
@@ -122,7 +122,7 @@ VerificationTest[
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], { 2, 3, 4 }, { 3, 4, 5 } ],
   False,
-  TestID -> "InfraEqualQ-Ball-boundary-tie-Diffuse-False"
+  TestID -> "ArcheEqualQ-Ball-boundary-tie-Diffuse-False"
 ]
 
 (* ===== ArcheShell, multisets ===== *)
@@ -130,13 +130,13 @@ VerificationTest[
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 7 ] ], { 2, 4 }, { 2, 4 } ],
   True,
-  TestID -> "InfraEqualQ-Shell-identical"
+  TestID -> "ArcheEqualQ-Shell-identical"
 ]
 
 VerificationTest[
   ArcheEqualQ[ PathGraph[ Range[ 5 ] ], <| 1 -> 1, 2 -> 1, 3 -> 1 |>, <| 1 -> 1, 2 -> 1, 3 -> 1 |> ],
   True,
-  TestID -> "InfraEqualQ-Object-identical"
+  TestID -> "ArcheEqualQ-Object-identical"
 ]
 
 (* ===== cycle graphs are multiset-equal under rotation ===== *)
@@ -147,7 +147,7 @@ VerificationTest[
     geodesicCycleGraph @ { 2, 3, 4, 5, 6, 1 },
     Method -> "Multiset" ],
   True,
-  TestID -> "InfraEqualQ-Circle-rotation-Multiset"
+  TestID -> "ArcheEqualQ-Circle-rotation-Multiset"
 ]
 
 (* ===== a polyline is its List of legs ===== *)
@@ -157,7 +157,7 @@ VerificationTest[
     geodesicGraph /@ { { 1, 2, 3 }, { 3, 4, 5 } },
     geodesicGraph /@ { { 1, 2, 3 }, { 3, 4, 5 } } ],
   True,
-  TestID -> "InfraEqualQ-Polyline-identical"
+  TestID -> "ArcheEqualQ-Polyline-identical"
 ]
 
 (* ===== Lattice: Multiset => Set => Diffuse => Overlap ===== *)
@@ -180,7 +180,7 @@ VerificationTest[
     }, # === True & ]
   ],
   True,
-  TestID -> "InfraEqualQ-lattice-monotonicity"
+  TestID -> "ArcheEqualQ-lattice-monotonicity"
 ]
 
 (* point and walk tokens are compared through their vertex densities: a walk's revisits count as multiplicity *)
@@ -189,14 +189,14 @@ VerificationTest[
     { ArcheEqualQ[ g, ArchePoint[ 2 ], 2 ], ArcheEqualQ[ g, ArcheWalk[ 1, 2, 3 ], { 1, 2, 3 }, Method -> "Multiset" ],
       ArcheEqualQ[ g, ArcheWalk[ 1, 2, 1 ], { 1, 2 }, Method -> "Multiset" ], ArcheEqualQ[ g, ArcheWalk[ 1, 2, 1 ], { 1, 2 }, Method -> "Set" ] } ],
   { True, True, False, True },
-  TestID -> "InfraEqualQ-on-point-and-walk-tokens"
+  TestID -> "ArcheEqualQ-on-point-and-walk-tokens"
 ]
 
 (* an object without a vertex density is a non-match *)
 VerificationTest[
   Head @ ArcheEqualQ[ PathGraph[ Range[ 3 ] ], ArcheWalk[ 1, 3 ], 1 ],
   ArcheEqualQ,
-  TestID -> "InfraEqualQ-stays-unevaluated-without-a-density"
+  TestID -> "ArcheEqualQ-stays-unevaluated-without-a-density"
 ]
 
 EndTestSection[]

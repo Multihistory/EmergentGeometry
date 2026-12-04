@@ -14651,626 +14651,626 @@ rj/4AThewYw=
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 12 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 5 -> (Append[{
             RGBColor[1., 0.607843, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 13 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 6 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 23 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 38 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 2 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 20 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 31 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 3 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 41 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 40 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 4 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 7 -> (Append[{
             RGBColor[1., 0.607843, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 24 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 14 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 39 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 25 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 16 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 26 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 29 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 28 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 1 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 37 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 34 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 10 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 21 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 8 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 35 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 36 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 42 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 15 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 32 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 33 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 27 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 22 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 19 -> (Append[{
             RGBColor[0.790588, 0.201176, 0.], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& ), 18 -> (Append[{
             RGBColor[0.192157, 0.388235, 0.807843], 
             Opacity[1.]}, 
            
            Function[{
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
-             WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+             ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}, 
             Sphere[
-            WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+            ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`point, 
              Max[
               
               Flatten[{
-               WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`\
+               ArcheGeometry`ArcheSubstrateHighlight`\
 PackagePrivate`radius}]]]][#, 1 #3]]& )}, VertexSize -> {{"Scaled", 0.013}}, 
        VertexStyle -> {
          Directive[

@@ -6,21 +6,21 @@ BeginTestSection["ArcheMetricTensor"]
 VerificationTest[
   ArcheMetricTensor[PathGraph[Range[5]], 1],
   Table[If[v == 1, 0, Min[v - 1, w - 1]/(v - 1)], {v, 5}, {w, 5}],
-  TestID -> "InfraMetricTensor-path-end"
+  TestID -> "ArcheMetricTensor-path-end"
 ]
 
 (* From the middle of a path, opposite sides are orthogonal and the entry is clamped at d(p, w)/d(p, v). *)
 VerificationTest[
   With[ { T = ArcheMetricTensor[PathGraph[Range[5]], 3] }, { T[[1, 5]], T[[5, 4]], T[[4, 5]] } ],
   { 0, 1/2, 1 },
-  TestID -> "InfraMetricTensor-path-middle"
+  TestID -> "ArcheMetricTensor-path-middle"
 ]
 
 VerificationTest[
   ArcheMetricTensor[CycleGraph[6], 1],
   { {0, 0, 0, 0, 0, 0}, {0, 1, 1, 1, 0, 0}, {0, 1/2, 1, 1, 0, 0},
     {0, 1/3, 2/3, 1, 2/3, 1/3}, {0, 0, 0, 1, 1, 1/2}, {0, 0, 0, 1, 1, 1} },
-  TestID -> "InfraMetricTensor-cycle"
+  TestID -> "ArcheMetricTensor-cycle"
 ]
 
 (* On C6 the vertex 3 is equidistant from both ends of I(1, 5) = {1, 6, 5}, at indices 0 and 1. *)
@@ -30,7 +30,7 @@ VerificationTest[
     { tensor[#][[3, 5]] & /@ { Min, Max, Mean, All },
       And @@ Thread[ Flatten @ tensor[Min] <= Flatten @ tensor[Mean] <= Flatten @ tensor[Max] ] } ],
   { { 0, 1, 1/2, {0, 1} }, True },
-  TestID -> "InfraMetricTensor-tie-rule"
+  TestID -> "ArcheMetricTensor-tie-rule"
 ]
 
 VerificationTest[
@@ -39,7 +39,7 @@ VerificationTest[
       Delete[Diagonal @ T, 5] == ConstantArray[1, 8],
       And @@ Flatten @ Table[ v == 5 || 0 <= T[[v, w]] <= dp[[w]]/dp[[v]], {v, 9}, {w, 9} ] } ],
   { True, True, True, True },
-  TestID -> "InfraMetricTensor-bounds"
+  TestID -> "ArcheMetricTensor-bounds"
 ]
 
 (* On the square grid the interval is a box and the projection the unique coordinate clamp: T is the normalised Gromov product. *)
@@ -49,7 +49,7 @@ VerificationTest[
         Table[If[v == 6, 0, (dm[[6, v]] + dm[[6, w]] - dm[[v, w]])/(2 dm[[6, v]])], {v, 16}, {w, 16}],
       ArcheMetricTensor[g, 6] == ArcheMetricTensor[g, 6, "SelectCoordinate" -> Max] } ],
   { True, True },
-  TestID -> "InfraMetricTensor-grid-Gromov-product"
+  TestID -> "ArcheMetricTensor-grid-Gromov-product"
 ]
 
 (* On a grid shell of radius r the tensor is symmetric, 1 - d(v, w)/(2 r), and the shell block of the full tensor. *)
@@ -58,13 +58,13 @@ VerificationTest[
     { T = ArcheMetricTensor[g, 13, 2] },
     { T == Transpose[T], T == 1 - dm[[s, s]]/4, Dimensions[T], T == ArcheMetricTensor[g, 13][[s, s]] } ],
   { True, True, {8, 8}, True },
-  TestID -> "InfraMetricTensor-grid-shell"
+  TestID -> "ArcheMetricTensor-grid-shell"
 ]
 
 VerificationTest[
   ArcheMetricTensor[CycleGraph[6], 1, 2, "SelectCoordinate" -> #] & /@ { Min, Max, Mean },
   { {{1, 0}, {0, 1}}, {{1, 1}, {1, 1}}, {{1, 1/2}, {1/2, 1}} },
-  TestID -> "InfraMetricTensor-cycle-shell"
+  TestID -> "ArcheMetricTensor-cycle-shell"
 ]
 
 (* The hexagonal stable norm has flat faces, so the triangular lattice has genuine ties and the square grid none. *)
@@ -73,7 +73,7 @@ VerificationTest[
     { Max[ ArcheMetricTensor[h, c, "SelectCoordinate" -> Max] - ArcheMetricTensor[h, c] ] > 0,
       ArcheMetricTensor[g, 13, "SelectCoordinate" -> Max] == ArcheMetricTensor[g, 13] } ],
   { True, True },
-  TestID -> "InfraMetricTensor-ties-triangular-not-square"
+  TestID -> "ArcheMetricTensor-ties-triangular-not-square"
 ]
 
 EndTestSection[]

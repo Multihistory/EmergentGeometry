@@ -2877,10 +2877,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {-1, 1, 1}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3083,10 +3083,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {0, 0, 0}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3184,10 +3184,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {0, 0, 1}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3390,10 +3390,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {0, 1, 0}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3491,10 +3491,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {0, 1, 1}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3592,10 +3592,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {1, -1, 1}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3693,10 +3693,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {1, 0, 0}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3794,10 +3794,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {1, 0, 1}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3895,10 +3895,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {1, 1, -1}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -3996,10 +3996,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {1, 1, 0}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[
@@ -4097,10 +4097,10 @@ geometry already visible."}], "Text"],
                    {4/3, 3/2, Sqrt[13]/9}}, VertexLabels -> {None}, 
                  VertexShapeFunction -> {event[1, {1, 1, 1}] -> 
                     (Append[{RGBColor[0.4, 0.6, 1], Opacity[1.]}, 
-                      Function[{WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
-                         WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
-                          WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
+                      Function[{ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point,
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}, Sphere[
+                         ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`point, Max[Flatten[{
+                          ArcheGeometry`ArcheSubstrateHighlight`PackagePrivate`radius}]]]][#1, 1*#3]] & )}, VertexStyle ->
                   {event[1, {-1, -1, 1}] -> RGBColor[0.9057646, 0.6405292, 
                      0.55], event[1, {0, -1, -1}] -> RGBColor[0.9057646, 
                      0.6405292, 0.55], event[1, {0, 1, 0}] -> RGBColor[

@@ -10,13 +10,13 @@ VerificationTest[
         Sort @ Nest[ t |-> Union[ t, Catenate[ MetricInterval[ g, ##1 ] & @@@ Subsets[ t, { 2 } ] ] ], s, k ],
       { k, 0, 4 } ] ],
   { True, True, True, True, True },
-  TestID -> "InfraConvexHull-rounds-equal-iterated-intervals"
+  TestID -> "ArcheConvexHull-rounds-equal-iterated-intervals"
 ]
 
 VerificationTest[
   Length @ ArcheMeasurement[ PetersenGraph[ ], ArcheConvexHull[ { 1, 2, 8 }, # ], "VertexDensity" ] & /@ { 0, 1, 2, 3, 4, Infinity },
   { 3, 6, 9, 10, 10, 10 },
-  TestID -> "InfraConvexHull-Petersen-three-strict-rounds"
+  TestID -> "ArcheConvexHull-Petersen-three-strict-rounds"
 ]
 
 VerificationTest[
@@ -24,7 +24,7 @@ VerificationTest[
     ArcheMeasurement[ g, ArcheConvexHull[ { 1, 22 } ], "VertexDensity" ] ===
       ArcheMeasurement[ g, ArcheConvexHull[ { 1, 22 }, Infinity ], "VertexDensity" ] ],
   True,
-  TestID -> "InfraConvexHull-omitted-round-is-infinity"
+  TestID -> "ArcheConvexHull-omitted-round-is-infinity"
 ]
 
 (* geometry: on a rhombic patch of the triangular lattice the first round of the corners of the equilateral triangle of side 3
@@ -39,7 +39,7 @@ VerificationTest[
       Keys @ ArcheMeasurement[ g, ArcheConvexHull[ s, 2 ], "VertexDensity" ] === Sort @ Select[ VertexList @ g, Total[ # ] <= 3 & ],
       Keys @ ArcheMeasurement[ g, ArcheConvexHull[ s ], "VertexDensity" ] === Sort @ Select[ VertexList @ g, Total[ # ] <= 3 & ] } ],
   { True, True, True, True },
-  TestID -> "InfraConvexHull-triangular-lattice-sides-then-triangle"
+  TestID -> "ArcheConvexHull-triangular-lattice-sides-then-triangle"
 ]
 
 (* the hulls of the former FindSegmentHull fixtures *)
@@ -55,7 +55,7 @@ VerificationTest[
     { GridGraph[ { 3, 3 } ], { 1, 3 } },
     { CompleteGraph[ 5 ], { 1, 2 } } },
   { { 1, 2, 3, 4, 5 }, { 2, 3, 4 }, { 3 }, { }, { 1, 2, 3, 4 }, Range[ 9 ], { 1, 2, 3 }, { 1, 2 } },
-  TestID -> "InfraConvexHull-fixtures"
+  TestID -> "ArcheConvexHull-fixtures"
 ]
 
 (* a set is geodesically convex iff it is its own hull: a path interval, a whole cycle, a grid row and any set of a complete graph
@@ -71,14 +71,14 @@ VerificationTest[
     { CycleGraph[ 4 ], { 1, 3 } },
     { CycleGraph[ 6 ], { 1, 2, 3, 4 } } },
   { True, True, True, True, False, False, False },
-  TestID -> "InfraConvexHull-convex-iff-own-hull"
+  TestID -> "ArcheConvexHull-convex-iff-own-hull"
 ]
 
 VerificationTest[
   With[ { g = Graph[ { 1, 2, 3, 4 }, { 1 <-> 2, 3 <-> 4 } ] },
     Keys @ ArcheMeasurement[ g, ArcheConvexHull[ # ], "VertexDensity" ] & /@ { { 1, 3 }, { 1, 2, 3 } } ],
   { { 1, 3 }, { 1, 2, 3 } },
-  TestID -> "InfraConvexHull-no-interval-across-components"
+  TestID -> "ArcheConvexHull-no-interval-across-components"
 ]
 
 (* S is read as ArcheTube reads its core *)
@@ -92,7 +92,7 @@ VerificationTest[
         ArcheMeasurement[ g, ArcheConvexHull[ ArcheSegment[ 1, 23 ] ], "VertexDensity" ] ],
       Keys @ ArcheMeasurement[ g, ArcheConvexHull[ 7 ], "VertexDensity" ] } ],
   { True, { 7 } },
-  TestID -> "InfraConvexHull-seed-forms"
+  TestID -> "ArcheConvexHull-seed-forms"
 ]
 
 VerificationTest[
@@ -107,7 +107,7 @@ VerificationTest[
       GraphQ @ ArcheSubstrateHighlight[ g, { hull, { 2, 9, 17 } } ] } ],
   { 1, True, True, True, True,
     { "Faithful", "Cardinality", "VertexDensity", "EdgeDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" }, True },
-  TestID -> "InfraConvexHull-readings"
+  TestID -> "ArcheConvexHull-readings"
 ]
 
 EndTestSection[]

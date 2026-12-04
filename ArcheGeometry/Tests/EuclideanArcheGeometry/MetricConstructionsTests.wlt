@@ -433,7 +433,7 @@ VerificationTest[
 VerificationTest[
   With[ { graph = PathGraph[ { ArcheMidpoint[ 1, 2 ], ArchePlane[ 3, 4 ], ArcheSegment[ 5, 6 ] } ] }, RandomArcheMidpoint[ graph, ArcheMidpoint[ 1, 2 ], ArcheSegment[ 5, 6 ], All ] ],
   { ArchePlane[ 3, 4 ] },
-  TestID -> "synthetic-t4-infra-headed-labels"
+  TestID -> "synthetic-t4-arche-headed-labels"
 ]
 
 VerificationTest[

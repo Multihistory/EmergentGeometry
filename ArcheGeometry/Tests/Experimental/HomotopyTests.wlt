@@ -159,7 +159,7 @@ VerificationTest[
     Length @ FindArcheHomotopy[grid23, paths, paths, All, "NullHomotopicCycles" -> {3, 4}]
   ],
   9,
-  TestID -> "FindInfraHomotopy-cartesian-3x3-pairs"
+  TestID -> "FindArcheHomotopy-cartesian-3x3-pairs"
 ]
 
 VerificationTest[
@@ -177,7 +177,7 @@ VerificationTest[
     { Length @ FindArcheHomotopy[ grid23, paths, paths, All, "NullHomotopicCycles" -> { 3, 4 } ],
       HomotopicQ[ grid23, paths, { 1, 2, 4, 6 }, "NullHomotopicCycles" -> { 3, 4 } ] } ],
   { 9, True },
-  TestID -> "FindInfraHomotopy-list-of-vertex-lists-is-a-bundle"
+  TestID -> "FindArcheHomotopy-list-of-vertex-lists-is-a-bundle"
 ]
 
 (* ===== The count contract on chains ===== *)
@@ -283,19 +283,19 @@ VerificationTest[
 VerificationTest[
   Length @ FindArcheHomotopy[CompleteGraph[3], {1, 2, 3}, {1, 3}, 1, Method -> "Exhaustive", "NullHomotopicCycles" -> {3}],
   1,
-  TestID -> "FindInfraHomotopy-Exhaustive-triangle"
+  TestID -> "FindArcheHomotopy-Exhaustive-triangle"
 ]
 
 VerificationTest[
   Length @ FindArcheHomotopy[CompleteGraph[3], {1, 2, 3}, {1, 3}, 1, Method -> "Greedy", "NullHomotopicCycles" -> {3}],
   1,
-  TestID -> "FindInfraHomotopy-Greedy-triangle"
+  TestID -> "FindArcheHomotopy-Greedy-triangle"
 ]
 
 VerificationTest[
   FindArcheHomotopy[CycleGraph[4], {1, 2, 3}, {1, 4, 3}, 1, "NullHomotopicCycles" -> {}],
   { },
-  TestID -> "FindInfraHomotopy-disjoint-no-faces-fails"
+  TestID -> "FindArcheHomotopy-disjoint-no-faces-fails"
 ]
 
 (* ===== Move classification ===== *)
@@ -321,7 +321,7 @@ VerificationTest[
 VerificationTest[
   HomotopyMoveTypes @ FindArcheHomotopy[CompleteGraph[3], {1, 2, 3}, {1, 3}, "NullHomotopicCycles" -> {3}],
   {"Contract"},
-  TestID -> "HomotopyMoveTypes-from-FindInfraHomotopy"
+  TestID -> "HomotopyMoveTypes-from-FindArcheHomotopy"
 ]
 
 (* a List of chains gives one move sequence each, and a bare vertex-list chain is
@@ -567,7 +567,7 @@ VerificationTest[
   chainSeqs @ FindArcheHomotopy[ CompleteGraph[ 3 ],
     ArcheHomotopy[ { 1, 2, 3 }, { 1, 3 }, "NullHomotopicCycles" -> { 3 } ] ],
   { { 1, 2, 3 }, { 1, 3 } },
-  TestID -> "FindInfraHomotopy-inert-specification"
+  TestID -> "FindArcheHomotopy-inert-specification"
 ]
 
 VerificationTest[

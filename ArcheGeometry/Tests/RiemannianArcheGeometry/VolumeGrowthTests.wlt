@@ -1,6 +1,6 @@
 BeginTestSection["VolumeGrowth"]
 
-(* The volume-growth tests, moved from the DiscreteGeometry paclet's InfrageometryTests.wlt by PacletSplit T2c as
+(* The volume-growth tests moved from the DiscreteGeometry paclet by PacletSplit T2c as
    RiemannianTests.wlt; its other sections went to the test files of their kernel files on 2026-10-05 (APISurfaceCleanup T9). *)
 
 (* ===== Synthetic invariants: the two measures of the regions / LogDifferenceQuotients ===== *)
@@ -11,7 +11,7 @@ BeginTestSection["VolumeGrowth"]
 VerificationTest[
     Table[ArcheMeasurement[PetersenGraph[], ArcheBall[1, r], #], {r, 0, 2}] & /@ {"CountingMeasure", "RiemannianMeasure"},
     {{1, 4, 10}, {0, 1, 10}},
-    TestID -> "InfraBall-two-measures-Petersen"
+    TestID -> "ArcheBall-two-measures-Petersen"
 ]
 
 (* the counting measure less the Riemannian measure is the inner vertex boundary of the ball at every radius *)
@@ -23,7 +23,7 @@ VerificationTest[
             Table[Length @ GraphBoundary[g, Pick[VertexList[g], Thread[row <= r]]], {r, 0, Max[row]}]
     ],
     True,
-    TestID -> "InfraBall-counting-less-Riemannian-is-GraphBoundary"
+    TestID -> "ArcheBall-counting-less-Riemannian-is-GraphBoundary"
 ]
 
 (* in the bulk of a lattice the boundary of B_r is the whole shell S_r, so the Riemannian
@@ -34,7 +34,7 @@ VerificationTest[
             Table[ArcheMeasurement[g, ArcheBall[61, r], "CountingMeasure"], {r, 0, 3}]
     ],
     True,
-    TestID -> "InfraBall-Riemannian-shifts-on-lattice"
+    TestID -> "ArcheBall-Riemannian-shifts-on-lattice"
 ]
 
 (* on Z^2 and Z^3 the counting measure of B_r is the Ehrhart polynomial L_d(r) of the cross-polytope,
@@ -44,7 +44,7 @@ VerificationTest[
      Table[ArcheMeasurement[GridGraph[{9, 9, 9}], ArcheBall[365, r], #], {r, 1, 3}] & /@ {"CountingMeasure", "RiemannianMeasure"}},
     {{Table[2 r^2 + 2 r + 1, {r, 1, 4}], Table[2 (r - 1)^2 + 2 (r - 1) + 1, {r, 1, 4}]},
      {Table[4/3 r^3 + 2 r^2 + 8/3 r + 1, {r, 1, 3}], Table[4/3 (r - 1)^3 + 2 (r - 1)^2 + 8/3 (r - 1) + 1, {r, 1, 3}]}},
-    TestID -> "InfraBall-two-measures-Ehrhart-Z2-Z3"
+    TestID -> "ArcheBall-two-measures-Ehrhart-Z2-Z3"
 ]
 
 (* Ehrhart-Macdonald reciprocity read off the counting measure: the polynomial through the
@@ -57,7 +57,7 @@ VerificationTest[
          Table[ell /. x -> -r, {r, 1, 4}] === Table[ArcheMeasurement[GridGraph[{11, 11}], ArcheBall[61, r], "RiemannianMeasure"], {r, 1, 4}]}
     ],
     {1 + 2 x + 2 x^2, True, True},
-    TestID -> "InfraBall-Ehrhart-reciprocity-Z2"
+    TestID -> "ArcheBall-Ehrhart-reciprocity-Z2"
 ]
 
 (* the triangular and honeycomb lattices: the counting measures 3 r^2 + 3 r + 1 and 1 + 3 r (r + 1) / 2,
@@ -68,7 +68,7 @@ VerificationTest[
     ],
     {Table[3 r^2 + 3 r + 1, {r, 1, 5}], Table[3 r^2 - 3 r + 1, {r, 1, 5}],
      Table[1 + 3 r (r + 1) / 2, {r, 1, 5}], Table[1 + 3 r (r - 1) / 2, {r, 1, 5}]},
-    TestID -> "InfraBall-two-measures-triangular-honeycomb"
+    TestID -> "ArcheBall-two-measures-triangular-honeycomb"
 ]
 
 (* the log-difference quotient of a clean power law r^d recovers the exponent d *)
@@ -84,7 +84,7 @@ VerificationTest[
         Accumulate @ Table[ArcheMeasurement[g, ArcheShell[41, r], "CountingMeasure"], {r, 0, 8}] ===
             Table[ArcheMeasurement[g, ArcheBall[41, r], "CountingMeasure"], {r, 0, 8}]],
     True,
-    TestID -> "InfraShell-counting-accumulates-to-InfraBall"
+    TestID -> "ArcheShell-counting-accumulates-to-ArcheBall"
 ]
 
 (* the counting measure of the shells is the OEIS coordination sequence, A(1) the degree *)
@@ -93,14 +93,14 @@ VerificationTest[
      Table[ArcheMeasurement[HypercubeGraph[4], ArcheShell[1, r], "CountingMeasure"], {r, 0, 4}],
      Table[ArcheMeasurement[CycleGraph[9], ArcheShell[1, r], "CountingMeasure"], {r, 0, 4}]},
     {{1, 4, 8, 12, 16}, {1, 4, 6, 4, 1}, {1, 2, 2, 2, 2}},
-    TestID -> "InfraShell-counting-is-the-coordination-sequence"
+    TestID -> "ArcheShell-counting-is-the-coordination-sequence"
 ]
 
 (* past the eccentricity the shell is empty *)
 VerificationTest[
     Table[ArcheMeasurement[PathGraph[Range[4]], ArcheShell[1, r], "CountingMeasure"], {r, 0, 6}],
     {1, 1, 1, 1, 0, 0, 0},
-    TestID -> "InfraShell-counting-is-zero-past-the-eccentricity"
+    TestID -> "ArcheShell-counting-is-zero-past-the-eccentricity"
 ]
 
 (* the sphere probe of the growth fit reads exactly the counting measure of the shells *)
@@ -392,7 +392,7 @@ VerificationTest[
         Table[ArcheMeasurement[torus, ArcheTube[Select[VertexList[torus], First[#] === 1 &], s], "CountingMeasure"], {s, 0, 8}]
     ],
     Table[20 (2 s + 1), {s, 0, 8}],
-    TestID -> "InfraTube-torus-meridian-exact"
+    TestID -> "ArcheTube-torus-meridian-exact"
 ]
 
 (* fiber tube in a Cartesian product decouples: T(s; {x0} x V(H)) = |V(H)| V_G(s; x0) *)
@@ -402,7 +402,7 @@ VerificationTest[
             6 Table[ArcheMeasurement[GridGraph[{5, 5}], ArcheBall[13, s], "CountingMeasure"], {s, 0, 4}]
     ],
     True,
-    TestID -> "InfraTube-product-fiber-decouples"
+    TestID -> "ArcheTube-product-fiber-decouples"
 ]
 
 (* T(0) = |core|; the profile is nondecreasing and saturates at the component size *)
@@ -411,7 +411,7 @@ VerificationTest[
         {First[prof] == 2, prof === Sort[prof], Last[prof] == 10}
     ],
     {True, True, True},
-    TestID -> "InfraTube-profile-shape"
+    TestID -> "ArcheTube-profile-shape"
 ]
 
 (* a one-vertex core is the ball: both measures agree with the ball's *)
@@ -421,7 +421,7 @@ VerificationTest[
             {m, {"CountingMeasure", "RiemannianMeasure"}}, {s, 0, 4}]
     ],
     True,
-    TestID -> "InfraTube-point-core-is-ball"
+    TestID -> "ArcheTube-point-core-is-ball"
 ]
 
 (* the torus meridian: the two outer rows of the tube are its boundary, so the Riemannian
@@ -431,7 +431,7 @@ VerificationTest[
         Table[ArcheMeasurement[torus, ArcheTube[Select[VertexList[torus], First[#] === 1 &], s], "RiemannianMeasure"], {s, 1, 8}]
     ],
     Table[20 (2 s - 1), {s, 1, 8}],
-    TestID -> "InfraTube-torus-meridian-Riemannian"
+    TestID -> "ArcheTube-torus-meridian-Riemannian"
 ]
 
 (* Tube probe: q(s) = (d - 1) - (tau + Ric(v,v))/(3(d+1)) s(s+1); d = 2 makes the

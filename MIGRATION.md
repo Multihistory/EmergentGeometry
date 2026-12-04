@@ -7,6 +7,13 @@ The rename preserves arguments, options and defaults.
 
 For notebooks that still use the old names, the [InfraGeometry cloud archive](https://www.wolframcloud.com/obj/hajek_pavel/InfraGeometry.paclet) and [documentation](https://www.wolframcloud.com/obj/hajek_pavel/DeployedResources/Paclet/WolframInstitute/InfraGeometry) are the legacy resources.
 
+## Source credit
+
+The causal geometry constructions were copied from the Wolfram Institute's [InfraCausality paclet](https://github.com/WolframInstitute/InfraCausality).
+Its specialized observer and physical models remain in that repository.
+
+## Symbol table
+
 | InfraGeometry | ArcheGeometry |
 | --- | --- |
 | `ConcatenateInfraWalk` | `ConcatenateArcheWalk` |

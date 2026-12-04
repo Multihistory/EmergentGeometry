@@ -13,7 +13,7 @@ differentialH = <| 1 -> 2, 2 -> 3, 3 -> -1, 4 -> 4, 5 -> 0, 6 -> 6 |>
 VerificationTest[
   ArcheMeasurement[ differentialDiamond, ArcheDifferential[ differentialF ], "Function" ],
   <| DirectedEdge[ 1, 2 ] -> -7, DirectedEdge[ 1, 3 ] -> 2, DirectedEdge[ 2, 4 ] -> 3, DirectedEdge[ 3, 4 ] -> -6 |>,
-  TestID -> "InfraDifferential-Diamond-links"
+  TestID -> "ArcheDifferential-Diamond-links"
 ]
 
 (* the differential reads the order, not its encoding: implied edges carry no value, and the transitive closure and reduction give the same 1-form *)
@@ -23,7 +23,7 @@ VerificationTest[
       df === ArcheMeasurement[ TransitiveClosureGraph @ differentialImplied, ArcheDifferential[ differentialF ], "Function" ],
       df === ArcheMeasurement[ TransitiveReductionGraph @ differentialImplied, ArcheDifferential[ differentialF ], "Function" ] } ],
   { True, True, True },
-  TestID -> "InfraDifferential-ImpliedEdgesDAG-order-invariance"
+  TestID -> "ArcheDifferential-ImpliedEdgesDAG-order-invariance"
 ]
 
 VerificationTest[
@@ -31,7 +31,7 @@ VerificationTest[
     ArcheMeasurement[ g, ArcheDifferential[ f ], "Function" ] ===
       AssociationMap[ e |-> f[ Last @ e ] - f[ First @ e ], DirectedEdge @@@ EdgeList @ g ] ],
   True,
-  TestID -> "InfraDifferential-GridGraph-every-edge-in-EdgeList-orientation"
+  TestID -> "ArcheDifferential-GridGraph-every-edge-in-EdgeList-orientation"
 ]
 
 (* a function applied to each vertex is the same 0-form as its Association *)
@@ -40,7 +40,7 @@ VerificationTest[
     ArcheMeasurement[ g, ArcheDifferential[ #^2 & ], "Function" ] ===
       ArcheMeasurement[ g, ArcheDifferential[ AssociationThread[ Range[ 9 ], Range[ 9 ]^2 ] ], "Function" ] ],
   True,
-  TestID -> "InfraDifferential-GridGraph-function-integrand"
+  TestID -> "ArcheDifferential-GridGraph-function-integrand"
 ]
 
 (* Leibniz: d(f h) = f dh + h df + df dh on every link, f and h read at its start *)
@@ -50,7 +50,7 @@ VerificationTest[
           dfh = ArcheMeasurement[ differentialImplied, ArcheDifferential[ differentialF differentialH ], "Function" ] },
     AllTrue[ Keys @ dfh, e |-> dfh[ e ] == differentialF[ First @ e ] dh[ e ] + differentialH[ First @ e ] df[ e ] + df[ e ] dh[ e ] ] ],
   True,
-  TestID -> "InfraDifferential-ImpliedEdgesDAG-Leibniz"
+  TestID -> "ArcheDifferential-ImpliedEdgesDAG-Leibniz"
 ]
 
 VerificationTest[
@@ -59,7 +59,7 @@ VerificationTest[
             dfh = ArcheMeasurement[ g, ArcheDifferential[ f h ], "Function" ] },
       AllTrue[ Keys @ dfh, e |-> dfh[ e ] == f[ First @ e ] dh[ e ] + h[ First @ e ] df[ e ] + df[ e ] dh[ e ] ] ] ],
   True,
-  TestID -> "InfraDifferential-GridGraph-Leibniz"
+  TestID -> "ArcheDifferential-GridGraph-Leibniz"
 ]
 
 (* heads compose: the differential of an antiderivative is the differential of its "Function" *)
@@ -67,13 +67,13 @@ VerificationTest[
   ArcheMeasurement[ differentialDiamond, ArcheDifferential[ ArcheAntiderivative[ differentialF, Method -> "PathCount" ] ], "Function" ] ===
     ArcheMeasurement[ differentialDiamond, ArcheDifferential[ ArcheMeasurement[ differentialDiamond, ArcheAntiderivative[ differentialF, Method -> "PathCount" ], "Function" ] ], "Function" ],
   True,
-  TestID -> "InfraDifferential-Diamond-of-an-antiderivative-head"
+  TestID -> "ArcheDifferential-Diamond-of-an-antiderivative-head"
 ]
 
 VerificationTest[
   ArcheMeasurement[ differentialDiamond, ArcheDifferential[ differentialF ], All ],
   <| "Function" -> ArcheMeasurement[ differentialDiamond, ArcheDifferential[ differentialF ], "Function" ] |>,
-  TestID -> "InfraDifferential-Diamond-All"
+  TestID -> "ArcheDifferential-Diamond-All"
 ]
 
 (* a directed graph with a cycle has no order, and a 1-form is not differentiated: both stay unevaluated with no message *)
@@ -82,7 +82,7 @@ VerificationTest[
     Head @ ArcheMeasurement[ Graph[ { 1 -> 2, 2 -> 3, 3 -> 1 } ], ArcheDifferential[ differentialF ], All ],
     Head @ ArcheMeasurement[ differentialDiamond, ArcheDifferential[ <| DirectedEdge[ 1, 2 ] -> 1 |> ], "Function" ] },
   { ArcheMeasurement, ArcheMeasurement, ArcheMeasurement },
-  TestID -> "InfraDifferential-cyclic-digraph-and-1-form-unevaluated"
+  TestID -> "ArcheDifferential-cyclic-digraph-and-1-form-unevaluated"
 ]
 
 (* the generic readings of ArcheMeasurement need a "Graph" and stay unevaluated on a differential *)
@@ -90,7 +90,7 @@ VerificationTest[
   Head @ ArcheMeasurement[ differentialDiamond, ArcheDifferential[ differentialF ], # ] & /@
     { "Graph", "Cardinality", "Length", "VertexDensity", "EdgeDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure", "Faithful" },
   ConstantArray[ ArcheMeasurement, 9 ],
-  TestID -> "InfraDifferential-generic-readings-unevaluated"
+  TestID -> "ArcheDifferential-generic-readings-unevaluated"
 ]
 
 (* ===== ArcheCodifferential: the 0-form, incoming minus outgoing link values; on an undirected substrate the sum of w(u -> v) over u ~ v ===== *)
@@ -99,14 +99,14 @@ VerificationTest[
   ArcheMeasurement[ differentialDiamond,
     ArcheCodifferential[ <| DirectedEdge[ 1, 2 ] -> 3, DirectedEdge[ 1, 3 ] -> 5, DirectedEdge[ 2, 4 ] -> -1, DirectedEdge[ 3, 4 ] -> 2 |> ], "Function" ],
   <| 1 -> -8, 2 -> 4, 3 -> 3, 4 -> 1 |>,
-  TestID -> "InfraCodifferential-Diamond-in-minus-out"
+  TestID -> "ArcheCodifferential-Diamond-in-minus-out"
 ]
 
 (* a 1-form is read antisymmetrically: w(v -> u) = -w(u -> v), whichever orientation the Association names *)
 VerificationTest[
   ArcheMeasurement[ PathGraph[ Range[ 4 ] ], ArcheCodifferential[ <| DirectedEdge[ 1, 2 ] -> 3, DirectedEdge[ 3, 2 ] -> 5, DirectedEdge[ 3, 4 ] -> 1 |> ], "Function" ],
   <| 1 -> -3, 2 -> 8, 3 -> -6, 4 -> 1 |>,
-  TestID -> "InfraCodifferential-PathGraph-antisymmetric"
+  TestID -> "ArcheCodifferential-PathGraph-antisymmetric"
 ]
 
 (* delta d is the Laplacian: of the undirected Hasse diagram on a DAG, of the graph on an undirected substrate *)
@@ -114,14 +114,14 @@ VerificationTest[
   Values @ ArcheMeasurement[ differentialImplied, ArcheCodifferential[ ArcheDifferential[ differentialF ] ], "Function" ] ===
     KirchhoffMatrix[ UndirectedGraph @ TransitiveReductionGraph @ differentialImplied ] . Values[ differentialF ],
   True,
-  TestID -> "InfraCodifferential-ImpliedEdgesDAG-delta-d-is-Laplacian"
+  TestID -> "ArcheCodifferential-ImpliedEdgesDAG-delta-d-is-Laplacian"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 4, 4 } ], f = AssociationThread[ Range[ 16 ], Prime /@ Range[ 16 ] ] },
     Values @ ArcheMeasurement[ g, ArcheCodifferential[ ArcheDifferential[ f ] ], "Function" ] === Normal[ KirchhoffMatrix[ g ] ] . Values[ f ] ],
   True,
-  TestID -> "InfraCodifferential-GridGraph-delta-d-is-Laplacian"
+  TestID -> "ArcheCodifferential-GridGraph-delta-d-is-Laplacian"
 ]
 
 VerificationTest[
@@ -129,7 +129,7 @@ VerificationTest[
     ArcheMeasurement[ differentialImplied, ArcheCodifferential[ w ], "Function" ] ===
       ArcheMeasurement[ TransitiveClosureGraph @ differentialImplied, ArcheCodifferential[ w ], "Function" ] ],
   True,
-  TestID -> "InfraCodifferential-ImpliedEdgesDAG-order-invariance"
+  TestID -> "ArcheCodifferential-ImpliedEdgesDAG-order-invariance"
 ]
 
 (* the region of every vertex has no boundary, so the codifferential sums to zero *)
@@ -139,13 +139,13 @@ VerificationTest[
     { w = AssociationThread[ RandomChoice[ { DirectedEdge @@ #, DirectedEdge @@ Reverse @ # } ] & /@ ( List @@@ EdgeList @ g ), RandomInteger[ { -5, 5 }, EdgeCount @ g ] ] },
     Total @ ArcheMeasurement[ g, ArcheCodifferential[ w ], "Function" ] ],
   0,
-  TestID -> "InfraCodifferential-GridGraph-sums-to-zero"
+  TestID -> "ArcheCodifferential-GridGraph-sums-to-zero"
 ]
 
 VerificationTest[
   Head @ ArcheMeasurement[ differentialDiamond, ArcheCodifferential[ differentialF ], "Function" ],
   ArcheMeasurement,
-  TestID -> "InfraCodifferential-0-form-unevaluated"
+  TestID -> "ArcheCodifferential-0-form-unevaluated"
 ]
 
 EndTestSection[]

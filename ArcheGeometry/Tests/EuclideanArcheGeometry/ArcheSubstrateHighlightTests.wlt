@@ -17,7 +17,7 @@ VerificationTest[
     Head @ ArcheSubstrateHighlight[ g, { RandomArcheSegment[ g, 1, 16, All ] } ]
   ],
   Graph,
-  TestID -> "InfraSubstrateHighlight-single-multiobject"
+  TestID -> "ArcheSubstrateHighlight-single-multiobject"
 ]
 
 VerificationTest[
@@ -26,7 +26,7 @@ VerificationTest[
       { RandomArcheInfiniteLine[ g, 1, 9, All ] -> RGBColor[ 0.8, 0.2, 0.2 ] } ]
   ],
   Graph,
-  TestID -> "InfraSubstrateHighlight-explicit-color-rule"
+  TestID -> "ArcheSubstrateHighlight-explicit-color-rule"
 ]
 
 VerificationTest[
@@ -34,13 +34,13 @@ VerificationTest[
     Head @ ArcheSubstrateHighlight[ g, { { Append[ vs, First @ vs ] } } ]
   ],
   Graph,
-  TestID -> "InfraSubstrateHighlight-self-closing-cycle"
+  TestID -> "ArcheSubstrateHighlight-self-closing-cycle"
 ]
 
 VerificationTest[
   Head @ ArcheSubstrateHighlight[ PathGraph[ Range[ 5 ] ], { } ],
   Graph,
-  TestID -> "InfraSubstrateHighlight-empty-input-still-graph"
+  TestID -> "ArcheSubstrateHighlight-empty-input-still-graph"
 ]
 
 VerificationTest[
@@ -48,7 +48,7 @@ VerificationTest[
     Head @ ArcheSubstrateHighlight[ g, { RandomArchePoint[ g, 5 ] } ]
   ],
   Graph,
-  TestID -> "InfraSubstrateHighlight-vertex-singletons"
+  TestID -> "ArcheSubstrateHighlight-vertex-singletons"
 ]
 
 VerificationTest[
@@ -58,7 +58,7 @@ VerificationTest[
         { 1, 16 }                                   -> Red } ]
   ],
   Graph,
-  TestID -> "InfraSubstrateHighlight-multiple-objects"
+  TestID -> "ArcheSubstrateHighlight-multiple-objects"
 ]
 
 VerificationTest[
@@ -68,7 +68,7 @@ VerificationTest[
         RandomArcheCircle[ g, ArcheCircle[ 1, 2 ], All ] -> Green } ]
   ],
   Graph,
-  TestID -> "InfraSubstrateHighlight-mixed-segment-and-circle"
+  TestID -> "ArcheSubstrateHighlight-mixed-segment-and-circle"
 ]
 
 (* a multiset of vertices: each key treated as a single vertex (no edges).
@@ -88,7 +88,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-multiset-vertices-only"
+  TestID -> "ArcheSubstrateHighlight-multiset-vertices-only"
 ]
 
 (* a family of sets: edges are the induced subgraph's.
@@ -102,7 +102,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-set-family-induced-edges"
+  TestID -> "ArcheSubstrateHighlight-set-family-induced-edges"
 ]
 
 (* a cycle graph: edges are its consecutive pairs, the wrap-around included.
@@ -117,7 +117,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-cycle-graph-closure"
+  TestID -> "ArcheSubstrateHighlight-cycle-graph-closure"
 ]
 
 (* geodesicCycleGraph is idempotent on pre-closed input: passing
@@ -133,7 +133,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-cycle-graph-idempotent-on-closed-input"
+  TestID -> "ArcheSubstrateHighlight-cycle-graph-idempotent-on-closed-input"
 ]
 
 (* a path graph: sequential-edge semantics.  Verify
@@ -147,7 +147,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-path-graph-sequential-edges"
+  TestID -> "ArcheSubstrateHighlight-path-graph-sequential-edges"
 ]
 
 (* Per-object style override via Rule -> Directive[...]: an explicit
@@ -162,7 +162,7 @@ VerificationTest[
       AbsolutePointSize[ 25 ] ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-rule-directive-pointsize-override"
+  TestID -> "ArcheSubstrateHighlight-rule-directive-pointsize-override"
 ]
 
 (* Per-object style override via Style[obj, dirs__]: equivalent to the
@@ -175,7 +175,7 @@ VerificationTest[
       AbsolutePointSize[ 30 ] ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-style-wrapper-pointsize-override"
+  TestID -> "ArcheSubstrateHighlight-style-wrapper-pointsize-override"
 ]
 
 (* Edge-level override: AbsoluteThickness on ArcheSegment must reach the
@@ -188,7 +188,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-rule-directive-thickness-override"
+  TestID -> "ArcheSubstrateHighlight-rule-directive-thickness-override"
 ]
 
 (* An explicit Opacity directive overrides the on-by-default "OpacityRange"
@@ -203,7 +203,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-explicit-opacity-overrides-opacityrange"
+  TestID -> "ArcheSubstrateHighlight-explicit-opacity-overrides-opacityrange"
 ]
 
 (* Regression test for the Flatten level bug: edges must actually be
@@ -226,7 +226,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-list-vertex-edges-actually-highlighted"
+  TestID -> "ArcheSubstrateHighlight-list-vertex-edges-actually-highlighted"
 ]
 
 (* Structured per-object spec: a flat option list is auto-sorted into the
@@ -247,7 +247,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-structured-spec-toplevel-routing"
+  TestID -> "ArcheSubstrateHighlight-structured-spec-toplevel-routing"
 ]
 
 (* "PointSizeRange" opt-in reroutes vertex sizing to top-level
@@ -261,7 +261,7 @@ VerificationTest[
       HoldPattern[ VertexShapeFunction -> _ ], Infinity ] =!= { }
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-pointsizerange-reroutes-to-vsf"
+  TestID -> "ArcheSubstrateHighlight-pointsizerange-reroutes-to-vsf"
 ]
 
 (* VertexSize is a plain graph-coordinate passthrough for every value: a
@@ -276,7 +276,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-numeric-vertexsize-stays-graphcoord"
+  TestID -> "ArcheSubstrateHighlight-numeric-vertexsize-stays-graphcoord"
 ]
 
 (* AbsolutePointSize[n] is the explicit constant-on-screen-size path: it
@@ -293,7 +293,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-abspointsize-overrides-pointsizerange"
+  TestID -> "ArcheSubstrateHighlight-abspointsize-overrides-pointsizerange"
 ]
 
 (* Scalar "ThicknessRange" is the base, the thickness at the lightest mass.  On CycleGraph[4] the two geodesics
@@ -303,7 +303,7 @@ VerificationTest[
     Union @ Cases[ EdgeStyle /. Options @ ArcheSubstrateHighlight[ g,
       { RandomArcheSegment[ g, 1, 3, All ] }, "ThicknessRange" -> 8 ], AbsoluteThickness[ t_ ] :> t, Infinity ] ],
   { 8 },
-  TestID -> "InfraSubstrateHighlight-scalar-thickness-is-the-base"
+  TestID -> "ArcheSubstrateHighlight-scalar-thickness-is-the-base"
 ]
 
 (* A crisp single-realisation object carries the full base measure. *)
@@ -315,7 +315,7 @@ VerificationTest[
       AbsoluteThickness[ 8 ] ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-scalar-thickness-crisp-full-measure"
+  TestID -> "ArcheSubstrateHighlight-scalar-thickness-crisp-full-measure"
 ]
 
 (* Default point sizing: a fuzzy ArchePoint distributes the base point measure
@@ -329,7 +329,7 @@ VerificationTest[
       (* a NON-uniform effective point draws its lightest vertex at the substrate's size and its heaviest at the top *)
       MinMax @ dotScales @ Options @ ArcheSubstrateHighlight[ g, { ArcheMeasurement[ g, ArcheSegment[ 1, 49 ], "Midpoint" ] } ] } ],
   { { 1 }, { 1, 3 } },
-  TestID -> "InfraSubstrateHighlight-density-relative-mass"
+  TestID -> "ArcheSubstrateHighlight-density-relative-mass"
 ]
 
 (* A highlighted walk is drawn as ONE joined stroke through its vertices, not as a
@@ -341,7 +341,7 @@ VerificationTest[
       Line[ q_ ] :> q, Infinity ] === { GraphEmbedding[ g ][[ { 1, 2, 6, 10, 11 } ]] }
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-walk-is-one-stroke"
+  TestID -> "ArcheSubstrateHighlight-walk-is-one-stroke"
 ]
 
 (* A walk that repeats an edge still paints every step: an edge whose shape function
@@ -355,7 +355,7 @@ VerificationTest[
     blank =!= { } && SubsetQ[ stroked, blank ]
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-repeated-edge-walk-keeps-every-step"
+  TestID -> "ArcheSubstrateHighlight-repeated-edge-walk-keeps-every-step"
 ]
 
 (* The Automatic point-size default is on for everything that is not a line: a set
@@ -368,7 +368,7 @@ VerificationTest[
       HoldPattern[ VertexShapeFunction -> _ ], Infinity ] =!= { }
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-automatic-pointsize-on-for-sets"
+  TestID -> "ArcheSubstrateHighlight-automatic-pointsize-on-for-sets"
 ]
 
 (* A symbolic per-entry VertexSize (Large / Tiny / Scaled[..]) stays on the
@@ -381,7 +381,7 @@ VerificationTest[
       HoldPattern[ VertexSize -> _ ], Infinity ] =!= { }
   ],
   True,
-  TestID -> "InfraSubstrateHighlight-symbolic-vertexsize-stays-graphcoord"
+  TestID -> "ArcheSubstrateHighlight-symbolic-vertexsize-stays-graphcoord"
 ]
 
 
@@ -397,7 +397,7 @@ VerificationTest[
         Union @ Cases[ EdgeStyle /. opts, ( _UndirectedEdge -> d_ ) :> Cases[ d, _AbsoluteThickness | _Opacity ], Infinity ],
         dotScales @ opts } ] ],
   { 4, { { Opacity[ 0.4 ], AbsoluteThickness[ 1. ] } }, { 1, 1, 1, 1, 1 } },
-  TestID -> "InfraSubstrateHighlight-vertex-list-is-dots-with-faint-edges"
+  TestID -> "ArcheSubstrateHighlight-vertex-list-is-dots-with-faint-edges"
 ]
 
 (* and its DENSITY is the point family: dots, no edges.  ArcheMeasurement is the one
@@ -408,7 +408,7 @@ VerificationTest[
       { Length @ Cases[ EdgeStyle /. opts, _UndirectedEdge -> _, Infinity ],
         dotScales @ opts } ] ],
   { 0, { 1, 1 } },
-  TestID -> "InfraSubstrateHighlight-density-is-a-point-family"
+  TestID -> "ArcheSubstrateHighlight-density-is-a-point-family"
 ]
 
 (* A CHAIN of open walks is a polyline, read off the shape: consecutive legs share
@@ -423,7 +423,7 @@ VerificationTest[
           { GraphEmbedding[ g ] },
         dotScales @ Options @ ArcheSubstrateHighlight[ g, { legs } ] } ] ],
   { 4, True, { 1, 1, 1, 1, 1 } },
-  TestID -> "InfraSubstrateHighlight-polyline-is-one-stroke-with-knots"
+  TestID -> "ArcheSubstrateHighlight-polyline-is-one-stroke-with-knots"
 ]
 
 (* a CLOSED chain is a polygon: its corner set drops the repeated closing knot,
@@ -433,7 +433,7 @@ VerificationTest[
     With[ { sides = geodesicGraph /@ { RandomArcheSegment[ g, 1, 4 ], RandomArcheSegment[ g, 4, 13 ], RandomArcheSegment[ g, 13, 1 ] } },
       Length @ dotScales @ Options @ ArcheSubstrateHighlight[ g, { sides } ] ] ],
   3,
-  TestID -> "InfraSubstrateHighlight-polygon-corners-drop-the-closure"
+  TestID -> "ArcheSubstrateHighlight-polygon-corners-drop-the-closure"
 ]
 
 (* the knots are painted right after their own chain, in the chain's colour: one chain, knot 4 *)
@@ -442,7 +442,7 @@ VerificationTest[
     With[ { opts = Options @ ArcheSubstrateHighlight[ g, { FindArchePolylineSubdivision[ g, Range[ 11 ], "MaxLength" -> 3 ] } ] },
       First @ Cases[ VertexShapeFunction /. opts, ( 4 -> f_ ) :> First @ Cases[ f, _RGBColor, Infinity ] ] ] ],
   First @ strikeOutPalette,
-  TestID -> "InfraSubstrateHighlight-knots-take-their-object-colour"
+  TestID -> "ArcheSubstrateHighlight-knots-take-their-object-colour"
 ]
 
 (* a bundle of geodesics between the same two points does NOT chain -- every leg
@@ -452,7 +452,7 @@ VerificationTest[
     Cases[ Options @ ArcheSubstrateHighlight[ g, { RandomArcheSegment[ g, 1, 16, UpTo[ 3 ] ] } ],
       AbsolutePointSize[ s_ ] :> s, Infinity ] ],
   { },
-  TestID -> "InfraSubstrateHighlight-same-endpoint-bundle-is-not-a-polyline"
+  TestID -> "ArcheSubstrateHighlight-same-endpoint-bundle-is-not-a-polyline"
 ]
 
 (* no weight exceeds 1, whatever the shape: a fraction above 1 would lerp the
@@ -469,7 +469,7 @@ VerificationTest[
       Union @ Cases[ Options @ ArcheSubstrateHighlight[ g, objects ],
         Opacity[ x_ ] :> x <= 1, Infinity ] ] ],
   { True },
-  TestID -> "InfraSubstrateHighlight-no-weight-exceeds-one"
+  TestID -> "ArcheSubstrateHighlight-no-weight-exceeds-one"
 ]
 
 (* a bare vertex is a legal highlight object *)
@@ -477,7 +477,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 4, 4 } ] },
     dotScales @ Options @ ArcheSubstrateHighlight[ g, { 7 -> Red } ] ],
   { 1 },
-  TestID -> "InfraSubstrateHighlight-bare-vertex"
+  TestID -> "ArcheSubstrateHighlight-bare-vertex"
 ]
 
 (* a dot at density 1 is the substrate's own vertex, coloured, on every graph *)
@@ -485,13 +485,13 @@ VerificationTest[
   DeleteDuplicates[ ( graph |-> dotScales @ Options @ ArcheSubstrateHighlight[ graph, { First @ VertexList @ graph } ] ) /@
     { PathGraph @ Range @ 5, GridGraph[ { 6, 6 } ], PetersenGraph[ ] } ],
   { { 1 } },
-  TestID -> "InfraSubstrateHighlight-dot-at-density-one-is-the-substrate-vertex"
+  TestID -> "ArcheSubstrateHighlight-dot-at-density-one-is-the-substrate-vertex"
 ]
 
 VerificationTest[
   { ArcheGeometry`PackageScope`$ArchePointSizes, ArcheGeometry`PackageScope`$ArcheAccentPointSize },
   { <| Small -> 4, Medium -> 7, Large -> 10 |>, 12 },
-  TestID -> "InfraPointSizes-closed-table"
+  TestID -> "ArchePointSizes-closed-table"
 ]
 
 (* the head is asked for by a directive and drawn as an Epilog, over the dots: none without the directive, one open head
@@ -502,14 +502,14 @@ VerificationTest[
       Length @ headsOf @ ArcheSubstrateHighlight[ g, { seg -> Arrowheads[ Automatic ] } ],
       FreeQ[ Options @ ArcheSubstrateHighlight[ g, { seg -> Arrowheads[ Automatic ] } ], _Polygon ] } ] ],
   { True, 1, True },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-off-by-default-drawn-by-the-directive"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-off-by-default-drawn-by-the-directive"
 ]
 
 (* directives only: ArcheSubstrateHighlight has no "Arrowheads" option, so neither has a symbol that takes its options *)
 VerificationTest[
   MemberQ[ Keys @ Options @ #, "Arrowheads" ] & /@ { ArcheSubstrateHighlight, ArcheScenePlot, ArcheFiberedGraphHighlight },
   { False, False, False },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-no-option"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-no-option"
 ]
 
 (* the head is as broad as the stroke, thickness t, and its barbs are 14 + 2 t printer points long, behind the tip *)
@@ -519,7 +519,7 @@ VerificationTest[
       { head[[ 2 ]], - Min @ Cases[ head[[ 3 ]], Offset[ d_, _ ] :> Last @ d, Infinity ] } ] ) /@ { Automatic, 2, 9 } ],
   { { 1, 16 }, { 2, 18 }, { 9, 32 } },
   SameTest -> Equal,
-  TestID -> "InfraSubstrateHighlight-Arrowheads-scaled-to-the-stroke"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-scaled-to-the-stroke"
 ]
 
 (* the head is in a darker shade of the walk's own colour *)
@@ -528,7 +528,7 @@ VerificationTest[
     ( c |-> First @ First @ headsOf @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] -> { c, Arrowheads[ Automatic ] } } ] ) /@
       { StandardYellow, strikeOutPalette[[ 2 ]] } ],
   Darker /@ { StandardYellow, strikeOutPalette[[ 2 ]] },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-in-the-walks-colour"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-in-the-walks-colour"
 ]
 
 (* each head is one stroke of its barbs, no contour: Darker of the walk's colour, so the head reads where it lies on its
@@ -543,7 +543,7 @@ VerificationTest[
         Union @ Cases[ EdgeStyle /. Options[ drawing, EdgeStyle ], ( UndirectedEdge[ 2, 3 ] -> d_ ) :> First @ Cases[ d, AbsoluteThickness[ w_ ] :> w, Infinity ], Infinity ] } ] ) /@ { Automatic, 0.5, 3 } ],
   { { 1, True, Darker[ StandardBlue ], 1, { 1 } }, { 1, True, Darker[ StandardBlue ], 0.5, { 0.5 } }, { 1, True, Darker[ StandardBlue ], 3, { 3 } } },
   SameTest -> Equal,
-  TestID -> "InfraSubstrateHighlight-Arrowheads-one-darker-stroke-at-the-edges-breadth"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-one-darker-stroke-at-the-edges-breadth"
 ]
 
 (* the tip is the last vertex; the walk turns by a right angle before it, so the head points along the last edge:
@@ -555,7 +555,7 @@ VerificationTest[
       { head[[ 3, 1, 3 ]] == c[ 8 ],
         Norm[ Normalize @ Total @ Cases[ head[[ 3 ]], Offset[ d_, _ ] :> d, Infinity ][[ { 1, -1 } ]] + Normalize[ c[ 8 ] - c[ 3 ] ] ] < 10^-9 } ] ],
   { True, True },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-along-the-walk"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-along-the-walk"
 ]
 
 (* a one-step walk is drawn with its head, so a 1-cochain edge shows its orientation: one head, its tip at v *)
@@ -564,7 +564,7 @@ VerificationTest[
     With[ { heads = headsOf @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2 } ] -> Arrowheads[ Automatic ] } ] },
       { Length @ heads, heads[[ 1, 3, 1, 3 ]] } ] ],
   { 1, { 1., 2. } },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-one-step-walk"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-one-step-walk"
 ]
 
 (* an object carries its own head: obj -> Arrowheads[Automatic] arms that object alone, a Directive every object after
@@ -578,7 +578,7 @@ VerificationTest[
         Length @ headsOf @ ArcheSubstrateHighlight[ g, { Directive[ Arrowheads[ Automatic ] ], a, b } ],
         Length @ headsOf @ ArcheSubstrateHighlight[ g, { Directive[ Arrowheads[ Automatic ] ], a, b -> Arrowheads[ { } ] } ] } ] ],
   { 1, 1, 2, 1 },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-per-object"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-per-object"
 ]
 
 (* the directive arms the object and never reaches its stroke or dot directives *)
@@ -587,7 +587,7 @@ VerificationTest[
     FreeQ[ Options[ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] -> { StandardBlue, Arrowheads[ Automatic ] } } ],
       { EdgeStyle, VertexShapeFunction } ], _Arrowheads ] ],
   True,
-  TestID -> "InfraSubstrateHighlight-Arrowheads-directive-not-in-the-stroke-style"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-directive-not-in-the-stroke-style"
 ]
 
 (* the head joins an Epilog the caller passes instead of replacing it *)
@@ -596,7 +596,7 @@ VerificationTest[
     With[ { drawing = ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] -> Arrowheads[ Automatic ] }, Epilog -> { Red, Disk[ ] } ] },
       { Length @ headsOf @ drawing, Count[ Epilog /. Options[ drawing, Epilog ], _Disk, Infinity ] } ] ],
   { 1, 1 },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-keep-the-callers-Epilog"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-keep-the-callers-Epilog"
 ]
 
 (* an object's own spec overrides a Directive's for that object: its head is sized by the spec, with no head at the
@@ -607,7 +607,7 @@ VerificationTest[
       With[ { epilog = Epilog /. Options[ ArcheSubstrateHighlight[ g, { Directive[ Arrowheads[ Automatic ] ], seg -> Arrowheads[ 0.09 ] } ], Epilog ] },
         { Cases[ epilog, Arrowheads[ l_List ] :> l[[ All, 1 ]], Infinity ], Count[ epilog, _Offset, Infinity ] } ] ] ],
   { { { 0.09 } }, 0 },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-object-overrides-directive"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-object-overrides-directive"
 ]
 
 (* the head is opaque on a substrate whose vertices are drawn translucent: an Epilog is outside the vertex style *)
@@ -616,7 +616,7 @@ VerificationTest[
     { Length @ headsOf @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] -> Arrowheads[ Automatic ] } ],
       FreeQ[ Epilog /. Options[ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] -> Arrowheads[ Automatic ] } ], Epilog ], _Opacity ] } ],
   { 1, True },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-opaque-on-a-styled-substrate"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-opaque-on-a-styled-substrate"
 ]
 
 (* a sized Arrowheads spec, in a style list, alone, in a Directive or in Style, draws the same open head through
@@ -631,7 +631,7 @@ VerificationTest[
       ArcheSubstrateHighlight[ g, { Directive[ Arrowheads[ Large ] ], w } ],
       ArcheSubstrateHighlight[ g, { Style[ w, Arrowheads[ Medium ] ] } ] } ],
   { { { { 0.05 } }, 1, True, True }, { { { Small } }, 1, True, True }, { { { Large } }, 1, True, True }, { { { Medium } }, 1, True, True } },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-spec-sizes-the-open-head"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-spec-sizes-the-open-head"
 ]
 
 (* the head rides on an Arrow whose shaft is invisible, Opacity[0]; the head graphic restores full opacity and is the
@@ -644,7 +644,7 @@ VerificationTest[
         First[ headsOf @ drawing ][[ { 1, 2 } ]] } ] ],
   { 1, { Darker[ StandardRed ], 1 } },
   SameTest -> Equal,
-  TestID -> "InfraSubstrateHighlight-Arrowheads-spec-invisible-shaft"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-spec-invisible-shaft"
 ]
 
 (* the Arrow leaves out the vertex before the tip when the last two edges run straight on, and keeps it at a corner,
@@ -655,7 +655,7 @@ VerificationTest[
       ( { walk, shaft } |-> Cases[ Epilog /. Options[ ArcheSubstrateHighlight[ g, { ArcheWalk[ walk ] -> Arrowheads[ Small ] } ], Epilog ],
         Arrow[ points_ ] :> points == Lookup[ c, shaft ], Infinity ] ) @@@ { { { 1, 2, 3, 4 }, { 1, 2, 4 } }, { { 1, 2, 3, 8 }, { 1, 2, 3, 8 } } } ] ],
   { { True }, { True } },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-spec-along-the-walk"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-spec-along-the-walk"
 ]
 
 (* a list of specs places one head per spec as Arrow does: plain sizes evenly from tail to tip, a negative one reversed,
@@ -668,7 +668,7 @@ VerificationTest[
   { { 2, { { { -0.05, Automatic }, { 0.05, Automatic } } } },
     { 1, { { { 0.05, 0.5 } } } },
     { 3, { { { 0.05, Automatic }, { Small, 0.3 }, { 0.05, Automatic } } } } },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-list-of-specs"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-list-of-specs"
 ]
 
 (* a spec carrying its own head graphic is Wolfram's, drawn as given: Arrow on the walk's last stroke, no open head *)
@@ -677,7 +677,7 @@ VerificationTest[
     With[ { opts = Options @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] -> spec } ] },
       { DeleteDuplicates @ Cases[ EdgeShapeFunction /. opts, _Arrowheads, Infinity ] === { spec }, FreeQ[ opts, Epilog ] } ] ],
   { True, True },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-own-graphic-drawn-as-given"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-own-graphic-drawn-as-given"
 ]
 
 (* drawn, the head's size means what it means to Arrow: Small is smaller than Large, both absolute, while a number is a
@@ -693,7 +693,7 @@ VerificationTest[
       ink[ Arrowheads[ Large ], 600 ] < 1.25 ink[ Arrowheads[ Large ], 300 ],
       ink[ Arrowheads[ 0.1 ], 600 ] > 1.6 ink[ Arrowheads[ 0.1 ], 300 ] } ],
   { True, True, True },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-spec-drawn-at-Arrows-size"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-spec-drawn-at-Arrows-size"
 ]
 
 (* in 3D an Arrowheads directive, Automatic among them, goes as given to Wolfram's own head on the last stroke *)
@@ -703,7 +703,7 @@ VerificationTest[
         { DeleteDuplicates @ Cases[ EdgeShapeFunction /. opts, _Arrowheads, Infinity ], FreeQ[ opts, Epilog ] } ] ) /@
       { Arrowheads[ Automatic ], Arrowheads[ Small ] } ],
   { { { Arrowheads[ Automatic ] }, True }, { { Arrowheads[ Small ] }, True } },
-  TestID -> "InfraSubstrateHighlight-Arrowheads-3D-drawn-by-Arrow"
+  TestID -> "ArcheSubstrateHighlight-Arrowheads-3D-drawn-by-Arrow"
 ]
 
 (* the stroke rules are keyed as the graph stores its edges, so a run whose first edge is stored reversed keeps its stroke *)
@@ -714,7 +714,7 @@ VerificationTest[
       SubsetQ[ EdgeList @ g, Cases[ EdgeStyle /. opts, ( e_ -> _ ) :> e ] ],
       FreeQ[ UndirectedEdge[ 2, 1 ] /. ( EdgeShapeFunction /. opts ), Line ] } ],
   { True, True, False },
-  TestID -> "InfraSubstrateHighlight-stroke-rules-keyed-as-the-graph-stores-its-edges"
+  TestID -> "ArcheSubstrateHighlight-stroke-rules-keyed-as-the-graph-stores-its-edges"
 ]
 
 (* StrikeOutPalette: colour follows ADDITION ORDER, not object type. *)
@@ -726,7 +726,7 @@ VerificationTest[
         c2 = Cases[ ToBoxes @ ArcheSubstrateHighlight[ g, { b, a } ], _RGBColor, Infinity ];
         { MemberQ[ c1, First @ strikeOutPalette ], c1 =!= c2 } ] ] ],
   { True, True },
-  TestID -> "InfraSubstrateHighlight-Palette-follows-addition-order"
+  TestID -> "ArcheSubstrateHighlight-Palette-follows-addition-order"
 ]
 
 VerificationTest[
@@ -735,13 +735,13 @@ VerificationTest[
       MemberQ[ Cases[ ToBoxes @ ArcheSubstrateHighlight[ g, { seg -> RGBColor[ 0, 1, 0 ] } ], _RGBColor, Infinity ],
         RGBColor[ 0, 1, 0 ] ] ] ],
   True,
-  TestID -> "InfraSubstrateHighlight-Palette-explicit-colour-still-wins"
+  TestID -> "ArcheSubstrateHighlight-Palette-explicit-colour-still-wins"
 ]
 
 VerificationTest[
   { Length @ strikeOutPalette, First @ strikeOutPalette === First @ ColorData[ 112, "ColorList" ] },
   { 15, True },
-  TestID -> "InfraStrikeOutPalette-is-ColorData-112"
+  TestID -> "ArcheStrikeOutPalette-is-ColorData-112"
 ]
 
 
@@ -762,7 +762,7 @@ VerificationTest[
     { <| UndirectedEdge[ 7, 8 ] -> 1 |>, { 7, 8 } },
     { <| |>, None },
     { <| UndirectedEdge[ 1, 2 ] -> 1, UndirectedEdge[ 2, 7 ] -> 1 |>, { 1, 2, 7 } } },
-  TestID -> "infraInk-one-row-per-object"
+  TestID -> "archeInk-one-row-per-object"
 ]
 
 VerificationTest[
@@ -772,7 +772,7 @@ VerificationTest[
         walkGraph @ { 1, 2, 7 }, geodesicCycleGraph @ { 1, 2, 7, 6 }, walkGraph /@ { { 1, 2, 7 }, { 1, 6, 7 } } },
       x |-> archeInk[ g, x ][ "VertexDensity" ] === ArcheMeasurement[ g, x, "VertexDensity" ] ] ],
   True,
-  TestID -> "infraInk-vertex-column-is-InfraMeasurement"
+  TestID -> "archeInk-vertex-column-is-ArcheMeasurement"
 ]
 
 VerificationTest[
@@ -783,7 +783,7 @@ VerificationTest[
           Union[ UndirectedEdge @@ Sort @ # & /@ Catenate[ Partition[ #, 2, 1 ] & /@ Replace[ h, { token_ArchePoint :> RandomArchePoint[ g, token, All ], token_ArcheSegment :> RandomArcheSegment[ g, token, All ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All ], token_ArcheCircle :> RandomArcheCircle[ g, token, All ], token_ArcheArc :> RandomArcheArc[ g, token, All ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All ], token_ArchePlane :> RandomArchePlane[ g, token, All ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ] ] ] } ] ) @@@
     { { CycleGraph[ 6 ], ArcheSegment[ 1, 4 ] }, { GridGraph[ { 5, 5 } ], ArcheSegment[ 1, 13 ] } },
   { { True, True, True }, { True, True, True } },
-  TestID -> "InfraSubstrateHighlight-head-ink-is-its-measurement"
+  TestID -> "ArcheSubstrateHighlight-head-ink-is-its-measurement"
 ]
 
 (* the segment draws no chord; the list 1, 2, 3, 4 has the chords 1-3 and 2-4, so it is no line and draws no
@@ -792,7 +792,7 @@ VerificationTest[
   With[ { g = Graph[ { 1 <-> 2, 1 <-> 3, 2 <-> 3, 2 <-> 4, 3 <-> 4 } ] },
     KeyExistsQ[ archeInk[ g, # ][ "EdgeDensity" ], UndirectedEdge[ 2, 3 ] ] & /@ { ArcheSegment[ 1, 4 ], { 1, 2, 3, 4 } } ],
   { False, False },
-  TestID -> "InfraSubstrateHighlight-head-draws-no-chords"
+  TestID -> "ArcheSubstrateHighlight-head-draws-no-chords"
 ]
 
 VerificationTest[
@@ -803,7 +803,7 @@ VerificationTest[
       archeInk[ g, ArcheMeasurement[ g, ArcheSegment[ 1, 25 ], "Graph" ] ][ "Walk" ],
       archeInk[ g, walkGraph @ { 1, 2, 7, 2, 3 } ][ "Walk" ] } ],
   { { 1, 2, 3, 4, 5 }, { 8, 7, 12, 17, 18, 19, 14, 9, 8 }, None, None, { 1, 2, 7, 2, 3 } },
-  TestID -> "infraInk-one-member-keeps-its-order"
+  TestID -> "archeInk-one-member-keeps-its-order"
 ]
 
 VerificationTest[
@@ -814,7 +814,7 @@ VerificationTest[
   { Sort[ UndirectedEdge @@@ { { 1, 2 }, { 2, 3 }, { 3, 4 }, { 4, 5 }, { 5, 6 }, { 1, 6 } } ],
     AssociationThread[ Range[ 6 ] -> 1 ],
     { GraphEmbedding[ CycleGraph[ 6 ] ][[ { 1, 2, 3, 4, 5, 6, 1 } ]] } },
-  TestID -> "InfraSubstrateHighlight-closed-InfraWalk-closes-the-stroke"
+  TestID -> "ArcheSubstrateHighlight-closed-ArcheWalk-closes-the-stroke"
 ]
 
 (* a closed polyline ArcheSegment[p, ..., p] is a polygon: its members return to p, which
@@ -826,7 +826,7 @@ VerificationTest[
       archeInk[ g, hexagon ][ "Walk" ],
       Union @ Cases[ EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { hexagon } ], AbsoluteThickness[ t_ ] :> t, Infinity ] } ],
   { 2, AssociationThread[ Range[ 6 ] -> 1 ], { 1, 2, 3, 4, 5, 6, 1 }, { 1. } },
-  TestID -> "InfraSubstrateHighlight-closed-polyline-counts-its-return-once"
+  TestID -> "ArcheSubstrateHighlight-closed-polyline-counts-its-return-once"
 ]
 
 VerificationTest[
@@ -834,7 +834,7 @@ VerificationTest[
     { archeInk[ listLabelled, First @ VertexList @ listLabelled ][ "EdgeDensity" ],
       archeInk[ GridGraph[ { 5, 5 } ], { 1, 2 } ][ "EdgeDensity" ] } ],
   { <| |>, <| UndirectedEdge[ 1, 2 ] -> 1 |> },
-  TestID -> "infraInk-substrate-separates-point-from-region"
+  TestID -> "archeInk-substrate-separates-point-from-region"
 ]
 
 VerificationTest[
@@ -845,7 +845,7 @@ VerificationTest[
       { RandomArcheSegment[ g, 1, 25 ] },
       RandomArcheCircle[ g, ArcheCircle[ 13, 2 ], UpTo[ 2 ] ] } ],
   { { 1, 4, 21 }, { }, { }, { } },
-  TestID -> "infraInk-chain-has-knots-bundle-has-none"
+  TestID -> "archeInk-chain-has-knots-bundle-has-none"
 ]
 
 VerificationTest[
@@ -854,7 +854,7 @@ VerificationTest[
           { ArcheWalk[ { 1, 2, 3 } ], Directive[ Red ], ArcheWalk[ { 21, 22, 23 } ], ArcheWalk[ { 11, 12, 13 } ] } ] },
       First @ Cases[ Lookup[ styles, # ], _RGBColor ] & /@ { UndirectedEdge[ 1, 2 ], UndirectedEdge[ 21, 22 ], UndirectedEdge[ 11, 12 ] } ] ],
   { First @ strikeOutPalette, Red, Red },
-  TestID -> "InfraSubstrateHighlight-Directive-styles-the-objects-after-it"
+  TestID -> "ArcheSubstrateHighlight-Directive-styles-the-objects-after-it"
 ]
 
 VerificationTest[
@@ -864,7 +864,7 @@ VerificationTest[
         twice = Lookup[ EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { ArcheSegment[ 1, 7 ], ArcheSegment[ 1, 7 ] }, "ThicknessRange" -> 8 ], UndirectedEdge[ 1, 2 ] ] },
       { Cases[ once, _AbsoluteThickness ], Cases[ twice, _AbsoluteThickness ], First @ Cases[ twice, _RGBColor ] === strikeOutPalette[[ 2 ]] } ] ],
   { { AbsoluteThickness[ 8 ] }, { AbsoluteThickness[ 8 ] }, True },
-  TestID -> "InfraSubstrateHighlight-overlap-last-object-wins-colour"
+  TestID -> "ArcheSubstrateHighlight-overlap-last-object-wins-colour"
 ]
 
 (* objects are painted in list order: where they overlap, the colour drawn is the last object's, never a blend *)
@@ -877,7 +877,7 @@ VerificationTest[
         { ArcheWalk[ { 2, 3, 4 } ] -> Blue, ArcheWalk[ { 1, 2, 3 } ] -> Red } } ],
   { { { Red, Blue, Blue }, { Red, Blue, Blue, Blue } },
     { { Red, Red, Blue }, { Red, Red, Red, Blue } } },
-  TestID -> "InfraSubstrateHighlight-last-object-wins-explicit-colours"
+  TestID -> "ArcheSubstrateHighlight-last-object-wins-explicit-colours"
 ]
 
 VerificationTest[
@@ -886,7 +886,7 @@ VerificationTest[
       { First @ Cases[ Lookup[ EdgeStyle /. opts, # ], _?ColorQ ] & /@ { UndirectedEdge[ 1, 2 ], UndirectedEdge[ 2, 3 ] },
         First @ Cases[ # /. ( GraphHighlightStyle /. opts ), _?ColorQ, Infinity ] & /@ { 1, 2 } } ] ],
   { strikeOutPalette[[ { 1, 2 } ]], strikeOutPalette[[ { 1, 2 } ]] },
-  TestID -> "InfraSubstrateHighlight-last-object-wins-palette-colours"
+  TestID -> "ArcheSubstrateHighlight-last-object-wins-palette-colours"
 ]
 
 (* a later dot covers an earlier one completely: its colour, its own size, nothing of the earlier dot left *)
@@ -895,7 +895,7 @@ VerificationTest[
     With[ { f = 13 /. ( VertexShapeFunction /. Options @ ArcheSubstrateHighlight[ g, { <| 12 -> 1, 13 -> 3 |> -> Red, <| 13 -> 1 |> -> Blue } ] ) },
       { Cases[ f[ { 0, 0 }, 13, { 1, 1 } ], _?ColorQ, Infinity ], Cases[ f[ { 0, 0 }, 13, { 1, 1 } ], Disk[ _, { r_, _ } ] :> r, Infinity ] } ] ],
   { { Blue }, { 1 } },
-  TestID -> "InfraSubstrateHighlight-last-object-wins-on-a-dot"
+  TestID -> "ArcheSubstrateHighlight-last-object-wins-on-a-dot"
 ]
 
 (* a chain's knots wear the chain's colour, not a palette one, at the base size however many chains share them;
@@ -911,7 +911,7 @@ VerificationTest[
         Union @ dotScales @ twice,
         FreeQ[ under, Red ] } ] ],
   { { StandardGreen }, { strikeOutPalette[[ 2 ]] }, { 1 }, True },
-  TestID -> "InfraSubstrateHighlight-knots-in-their-object-colour-and-place"
+  TestID -> "ArcheSubstrateHighlight-knots-in-their-object-colour-and-place"
 ]
 
 (* a family of geodesics under a family of midpoints: the midpoints in exactly their own colour, the endpoints in the geodesics' *)
@@ -924,7 +924,7 @@ VerificationTest[
         Union @ Cases[ { 1, 13 } /. ( GraphHighlightStyle /. opts ), _?ColorQ, Infinity ],
         Union @ Cases[ EdgeStyle /. opts, _?ColorQ, Infinity ] } ] ],
   { { StandardRed }, { StandardBlue }, { StandardBlue } },
-  TestID -> "InfraSubstrateHighlight-midpoints-over-geodesics-keep-their-colour"
+  TestID -> "ArcheSubstrateHighlight-midpoints-over-geodesics-keep-their-colour"
 ]
 
 (* a list of heads, or of walks, as one entry is a family: its ink is the sum of its members' inks *)
@@ -934,7 +934,7 @@ VerificationTest[
     one["VertexDensity"] === KeySort[Merge[{ia["VertexDensity"], ib["VertexDensity"]}, Total]] &&
       one["EdgeDensity"] === KeySort[Merge[{ia["EdgeDensity"], ib["EdgeDensity"]}, Total]]],
   True,
-  TestID -> "infraInk-list-of-heads-is-the-sum"
+  TestID -> "archeInk-list-of-heads-is-the-sum"
 ]
 
 VerificationTest[
@@ -942,7 +942,7 @@ VerificationTest[
     {Head @ ArcheSubstrateHighlight[g, {{ArcheSegment[1, 13], ArcheSegment[7, 19]}}],
      Head @ ArcheSubstrateHighlight[g, {{ArcheWalk[{1, 2, 3}], ArcheWalk[{3, 8, 13}]}}]}],
   {Graph, Graph},
-  TestID -> "InfraSubstrateHighlight-list-of-heads-or-walks-is-one-object"
+  TestID -> "ArcheSubstrateHighlight-list-of-heads-or-walks-is-one-object"
 ]
 
 
@@ -957,7 +957,7 @@ VerificationTest[
       { 1, 2, 3, 8, 13 }, { 1, 2, 3, 4, 5 }, { 1, 2, 7, 6 }, { 1, 2, 7, 6, 1 }, { 1, 2, 7, 6, 11 },
       Keys @ ArcheMeasurement[ g, ArcheBall[ 13, 1 ], "VertexDensity" ] } ],
   { { 1, 2, 3, 8, 13 }, { 1, 2, 3, 4, 5 }, { 1, 2, 7, 6, 1 }, { 1, 2, 7, 6, 1 }, None, None },
-  TestID -> "infraInk-line-test-induced-path-or-cycle"
+  TestID -> "archeInk-line-test-induced-path-or-cycle"
 ]
 
 (* the regions, an intersection and a union with a set among its parts carry no counted edges: they are dots *)
@@ -968,7 +968,7 @@ VerificationTest[
       ArcheIntersection[ ArcheSegment[ 1, 25 ], ArcheSegment[ 5, 21 ] ],
       ArcheUnion[ ArcheBall[ 13, 1 ], ArcheSegment[ 1, 5 ] ] } ],
   { <| |>, <| |>, <| |>, <| |>, <| |> },
-  TestID -> "infraInk-regions-intersections-mixed-unions-are-dots"
+  TestID -> "archeInk-regions-intersections-mixed-unions-are-dots"
 ]
 
 (* a union of lines is a line, the sum of its parts, and its counted edges are its measured edge density *)
@@ -978,7 +978,7 @@ VerificationTest[
       Total @ archeInk[ g, ArcheUnion[ a, b ] ][ "EdgeDensity" ] === Total @ ArcheMeasurement[ g, ArcheUnion[ a, b ], "EdgeDensity" ],
       ! FreeQ[ Options @ ArcheSubstrateHighlight[ g, { ArcheUnion[ a, b ] } ], AbsoluteThickness ] } ],
   { True, True, True },
-  TestID -> "InfraSubstrateHighlight-union-of-lines-is-a-line"
+  TestID -> "ArcheSubstrateHighlight-union-of-lines-is-a-line"
 ]
 
 (* a density draws dots sized by its masses and the edge between them faint *)
@@ -988,7 +988,7 @@ VerificationTest[
       { Cases[ EdgeStyle /. opts, ( e_UndirectedEdge -> _ ) :> e, Infinity ],
         Sort @ dotScales @ opts } ] ],
   { { UndirectedEdge[ 12, 13 ] }, { 1, 3 } },
-  TestID -> "InfraSubstrateHighlight-density-dots-and-faint-edges"
+  TestID -> "ArcheSubstrateHighlight-density-dots-and-faint-edges"
 ]
 
 (* where a line and a set share an edge the line's stroke wins; the set's other edges stay faint *)
@@ -997,7 +997,7 @@ VerificationTest[
     With[ { styles = EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { ArcheSegment[ 11, 15 ], ArcheBall[ 13, 1 ] } ] },
       Cases[ Lookup[ styles, # ], _Opacity ] & /@ { UndirectedEdge[ 12, 13 ], UndirectedEdge[ 8, 13 ] } ] ],
   { { Opacity[ 1 ] }, { Opacity[ 0.4 ] } },
-  TestID -> "InfraSubstrateHighlight-line-stroke-beats-faint-edge"
+  TestID -> "ArcheSubstrateHighlight-line-stroke-beats-faint-edge"
 ]
 
 (* an explicit style still wins on the faint edges of a set *)
@@ -1007,7 +1007,7 @@ VerificationTest[
       EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { ArcheBall[ 13, 1 ] -> Directive[ Red, AbsoluteThickness[ 3 ], Opacity[ 0.7 ] ] } ],
       ( _UndirectedEdge -> d_ ) :> Cases[ d, _AbsoluteThickness | _Opacity ], Infinity ] ],
   { { AbsoluteThickness[ 3 ], Opacity[ 0.7 ] } },
-  TestID -> "InfraSubstrateHighlight-explicit-style-wins-on-faint-edges"
+  TestID -> "ArcheSubstrateHighlight-explicit-style-wins-on-faint-edges"
 ]
 
 
@@ -1019,7 +1019,7 @@ VerificationTest[
     { Union @ Cases[ EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3, 8 } ] } ], AbsoluteThickness[ t_ ] :> t, Infinity ],
       MinMax @ Cases[ EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { ArcheSegment[ 1, 13 ] } ], AbsoluteThickness[ t_ ] :> t, Infinity ] } ],
   { { 1. }, { 1., 4. } },
-  TestID -> "InfraSubstrateHighlight-base-and-range"
+  TestID -> "ArcheSubstrateHighlight-base-and-range"
 ]
 
 (* a directive on one object beats the option, which beats the default *)
@@ -1029,7 +1029,7 @@ VerificationTest[
           { ArcheWalk[ { 1, 2, 3 } ] -> AbsoluteThickness[ 2 ], ArcheWalk[ { 11, 12, 13 } ] }, "ThicknessRange" -> 5 ] },
       Cases[ Lookup[ styles, # ], _AbsoluteThickness ] & /@ { UndirectedEdge[ 1, 2 ], UndirectedEdge[ 11, 12 ] } ] ],
   { { AbsoluteThickness[ 2 ] }, { AbsoluteThickness[ 5 ] } },
-  TestID -> "InfraSubstrateHighlight-object-beats-option-beats-default"
+  TestID -> "ArcheSubstrateHighlight-object-beats-option-beats-default"
 ]
 
 VerificationTest[
@@ -1038,7 +1038,7 @@ VerificationTest[
       SetOptions[ ArcheSubstrateHighlight, "ThicknessRange" -> 3 ];
       Union @ Cases[ EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] } ], AbsoluteThickness[ t_ ] :> t, Infinity ] ] ],
   { 3 },
-  TestID -> "InfraSubstrateHighlight-SetOptions-sets-the-global-base"
+  TestID -> "ArcheSubstrateHighlight-SetOptions-sets-the-global-base"
 ]
 
 (* a walk that reuses an edge is one opaque path: its doubled edge is thicker, never fainter *)
@@ -1048,7 +1048,7 @@ VerificationTest[
       { Union @ Cases[ styles, _Opacity, Infinity ],
         Cases[ Lookup[ styles, # ], _AbsoluteThickness ] & /@ { UndirectedEdge[ 1, 2 ], UndirectedEdge[ 2, 7 ] } } ] ],
   { { Opacity[ 1 ] }, { { AbsoluteThickness[ 1. ] }, { AbsoluteThickness[ 4. ] } } },
-  TestID -> "InfraSubstrateHighlight-walk-reusing-edges-is-one-opaque-path"
+  TestID -> "ArcheSubstrateHighlight-walk-reusing-edges-is-one-opaque-path"
 ]
 
 (* the option sizes the dots of the objects without edges; a line gets dots only from its own style *)
@@ -1057,7 +1057,7 @@ VerificationTest[
     { Cases[ Options @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ], 13 }, "PointSizeRange" -> 10 ], AbsolutePointSize[ s_ ] :> s, Infinity ],
       Cases[ Options @ ArcheSubstrateHighlight[ g, { ArcheWalk[ { 1, 2, 3 } ] -> { "PointSizeRange" -> 10 } } ], AbsolutePointSize[ s_ ] :> s, Infinity ] } ],
   { { 10 }, { 10, 10, 10 } },
-  TestID -> "InfraSubstrateHighlight-option-sizes-dots-not-lines"
+  TestID -> "ArcheSubstrateHighlight-option-sizes-dots-not-lines"
 ]
 
 (* a line's vertex masses size no dot: a set on the ends of a bundle stays at its base *)
@@ -1066,7 +1066,7 @@ VerificationTest[
     Union @ Cases[ Options @ ArcheSubstrateHighlight[ g, { ArcheSegment[ 1, 13 ], { 1, 13 } }, "PointSizeRange" -> 10 ],
       AbsolutePointSize[ s_ ] :> s, Infinity ] ],
   { 10 },
-  TestID -> "InfraSubstrateHighlight-line-masses-size-no-dot"
+  TestID -> "ArcheSubstrateHighlight-line-masses-size-no-dot"
 ]
 
 
@@ -1081,7 +1081,7 @@ VerificationTest[
         { AllTrue[ Cases[ opts, Opacity[ x_ ] :> x, Infinity ], 0 <= # <= 1 & ], Length @ sizes, AllTrue[ sizes, # > 0 & ] } ] ) /@
       { Options @ ArcheSubstrateHighlight[ g, { d } ], Options @ ArcheSubstrateHighlight[ g, { d }, "PointSizeRange" -> 10 ] } ],
   { { True, 5, True }, { True, 5, True } },
-  TestID -> "InfraSubstrateHighlight-signed-opacities-and-sizes-in-range"
+  TestID -> "ArcheSubstrateHighlight-signed-opacities-and-sizes-in-range"
 ]
 
 (* the rings sit exactly at the negative masses: in the default dot branch, at a point size, and at a VertexSize *)
@@ -1091,7 +1091,7 @@ VerificationTest[
   { <| 7 -> { Disk }, 8 -> { Circle }, 12 -> { Circle }, 13 -> { Disk }, 19 -> { Circle } |>,
     <| 7 -> { Point }, 8 -> { Circle }, 12 -> { Circle }, 13 -> { Point }, 19 -> { Circle } |>,
     <| 8 -> { Circle }, 12 -> { Circle }, 19 -> { Circle } |> },
-  TestID -> "InfraSubstrateHighlight-rings-exactly-at-the-negative-masses"
+  TestID -> "ArcheSubstrateHighlight-rings-exactly-at-the-negative-masses"
 ]
 
 (* size and opacity read the absolute mass: the rings of -d are the dots of d, and a unit boundary draws both at the base, opaque *)
@@ -1106,7 +1106,7 @@ VerificationTest[
       { dotScales @ unit, ringScales @ unit, Union @ Cases[ VertexShapeFunction /. unit, Opacity[ x_ ] :> x, Infinity ] },
       { dotScales @ peak, ringScales @ peak } } ],
   { True, True, { { 1 }, { 1 }, { 1. } }, { { 1 }, { 3 } } },
-  TestID -> "InfraSubstrateHighlight-ring-sized-by-the-absolute-mass"
+  TestID -> "ArcheSubstrateHighlight-ring-sized-by-the-absolute-mass"
 ]
 
 (* two objects on one vertex: the positive one draws its dot, the negative one its ring, each in its own colour *)
@@ -1117,7 +1117,7 @@ VerificationTest[
         Cases[ ( 13 /. ( VertexShapeFunction /. opts ) )[ { 0, 0 }, 13, { 1, 1 } ],
           { c_?ColorQ, ___, ( h : Disk | Circle )[ ___ ] } :> h -> c, Infinity ] } ] ],
   { <| 12 -> { Disk }, 13 -> { Circle, Disk }, 14 -> { Circle } |>, { Disk -> strikeOutPalette[[ 1 ]], Circle -> strikeOutPalette[[ 2 ]] } },
-  TestID -> "InfraSubstrateHighlight-dot-and-ring-on-one-vertex"
+  TestID -> "ArcheSubstrateHighlight-dot-and-ring-on-one-vertex"
 ]
 
 (* a zero mass is not drawn, and neither are the faint edges at it: an explicit zero, a cancelled mass, a density of zeros *)
@@ -1132,7 +1132,7 @@ VerificationTest[
       Keys @ shapesAt @ cancel,
       Options @ ArcheSubstrateHighlight[ g, { <| 12 -> 0, 13 -> 0 |> } ] === Options @ HighlightGraph[ g, { } ] } ],
   { { 13, 14 }, True, { UndirectedEdge[ 13, 14 ] }, { 1, 3 }, { 12 }, True },
-  TestID -> "InfraSubstrateHighlight-zero-mass-not-drawn"
+  TestID -> "ArcheSubstrateHighlight-zero-mass-not-drawn"
 ]
 
 (* edges stay unsigned: a signed density draws the edges of its absolute value *)
@@ -1141,7 +1141,7 @@ VerificationTest[
     { styles = EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { d } ] },
     { styles === ( EdgeStyle /. Options @ ArcheSubstrateHighlight[ g, { Abs /@ d } ] ), Length @ styles } ],
   { True, 4 },
-  TestID -> "InfraSubstrateHighlight-signed-density-edges-are-unsigned"
+  TestID -> "ArcheSubstrateHighlight-signed-density-edges-are-unsigned"
 ]
 
 (* the union of signed densities draws their sum and the intersection their product *)
@@ -1152,7 +1152,7 @@ VerificationTest[
       Options @ ArcheSubstrateHighlight[ g, { ArcheIntersection[ d1, d2 ] } ] ===
         Options @ ArcheSubstrateHighlight[ g, { <| 7 -> -1, 13 -> -6 |> } ] } ],
   { True, True },
-  TestID -> "InfraSubstrateHighlight-signed-union-sum-intersection-product"
+  TestID -> "ArcheSubstrateHighlight-signed-union-sum-intersection-product"
 ]
 
 (* an explicit VertexShapeFunction wins on a negative mass too *)
@@ -1160,7 +1160,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 5, 5 } ] },
     Sort[ VertexShapeFunction /. Options @ ArcheSubstrateHighlight[ g, { <| 12 -> -1, 13 -> 2 |> -> { VertexShapeFunction -> "Square" } } ] ] ],
   { 12 -> "Square", 13 -> "Square" },
-  TestID -> "InfraSubstrateHighlight-explicit-shape-wins-on-a-negative-mass"
+  TestID -> "ArcheSubstrateHighlight-explicit-shape-wins-on-a-negative-mass"
 ]
 
 
@@ -1172,7 +1172,7 @@ VerificationTest[
     { ink = archeInk[ g, dags ] },
     { ink[ "VertexDensity" ], Values @ ink[ "EdgeDensity" ], ink[ "Walk" ], ink[ "Knots" ] } ],
   { <| 1 -> 2, 2 -> 1, 4 -> 1, 5 -> 4, 6 -> 1, 8 -> 1, 9 -> 2 |>, ConstantArray[ 1, 8 ], None, { } },
-  TestID -> "infraInk-list-of-DAGs-is-the-sum-of-path-densities"
+  TestID -> "archeInk-list-of-DAGs-is-the-sum-of-path-densities"
 ]
 
 VerificationTest[
@@ -1181,7 +1181,7 @@ VerificationTest[
     { Head @ ArcheSubstrateHighlight[ g, { dags } ],
       Total @ archeInk[ g, dags ][ "EdgeDensity" ] === Total @ ArcheMeasurement[ g, ArcheInfiniteLine[ 6, 7 ], "EdgeDensity" ] } ],
   { Graph, True },
-  TestID -> "InfraSubstrateHighlight-list-of-DAGs-draws-the-line"
+  TestID -> "ArcheSubstrateHighlight-list-of-DAGs-draws-the-line"
 ]
 
 (* a digraph with a cycle that is not itself a cycle has no path density: it draws as its support, every edge once *)
@@ -1191,14 +1191,14 @@ VerificationTest[
     { Head @ ArcheSubstrateHighlight[ g, { h } ], ink[ "VertexDensity" ], ink[ "EdgeDensity" ], ink[ "Walk" ] } ],
   { Graph, AssociationThread[ Range[ 6 ] -> 1 ],
     AssociationThread[ UndirectedEdge @@@ { { 1, 2 }, { 1, 4 }, { 2, 3 }, { 2, 5 }, { 3, 6 }, { 4, 5 }, { 5, 6 } } -> 1 ], None },
-  TestID -> "infraInk-cyclic-digraph-is-its-support"
+  TestID -> "archeInk-cyclic-digraph-is-its-support"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 3, 3 } ] },
     { Head @ ArcheSubstrateHighlight[ g, { PathSubgraph[ g, 1, 3, 4 ] } ], archeInk[ g, Graph[ { 1 -> 2, 2 -> 5, 5 -> 4, 4 -> 1 } ] ][ "Walk" ] } ],
   { Graph, { 1, 2, 5, 4, 1 } },
-  TestID -> "InfraSubstrateHighlight-PathSubgraph-with-detours-and-directed-cycle"
+  TestID -> "ArcheSubstrateHighlight-PathSubgraph-with-detours-and-directed-cycle"
 ]
 
 
@@ -1212,13 +1212,13 @@ VerificationTest[
     { Head @ ArcheSubstrateHighlight[ g, { ArcheGeodesic[ { 5, 6 }, Infinity ] } ], ink[ "VertexDensity" ],
       ink[ "EdgeDensity" ][ UndirectedEdge[ 5, 6 ] ], ink[ "Walk" ] } ],
   { Graph, <| 1 -> 2, 2 -> 1, 3 -> 2, 4 -> 2, 5 -> 4, 6 -> 4, 7 -> 2, 8 -> 1, 9 -> 2 |>, 4, None },
-  TestID -> "InfraSubstrateHighlight-InfraGeodesic-draws-its-family"
+  TestID -> "ArcheSubstrateHighlight-ArcheGeodesic-draws-its-family"
 ]
 
 VerificationTest[
   archeInk[ PathGraph @ Range[ 5 ], ArcheGeodesic[ { 2, 3 }, 2 ] ][ "Walk" ],
   { 1, 2, 3, 4, 5 },
-  TestID -> "infraInk-InfraGeodesic-one-member-is-a-walk"
+  TestID -> "archeInk-ArcheGeodesic-one-member-is-a-walk"
 ]
 
 (* with the 2-side of K_{2,3} as foci every vertex has distance sum 2, so the three 4-cycles are the members: 3 through a focus, 2 through
@@ -1230,12 +1230,12 @@ VerificationTest[
     { Head @ ArcheSubstrateHighlight[ k, { ArcheEllipse[ { 1, 2 }, 2, Properties -> { } ] } ], ink[ "VertexDensity" ], Values @ ink[ "EdgeDensity" ],
       ink[ "Walk" ], one[ "Walk" ], empty[ "VertexDensity" ], empty[ "EdgeDensity" ] } ],
   { Graph, <| 1 -> 3, 2 -> 3, 3 -> 2, 4 -> 2, 5 -> 2 |>, { 2, 2, 2, 2, 2, 2 }, None, { 1, 2, 3, 4, 5, 6, 1 }, <| |>, <| |> },
-  TestID -> "InfraSubstrateHighlight-InfraEllipse-draws-its-family"
+  TestID -> "ArcheSubstrateHighlight-ArcheEllipse-draws-its-family"
 ]
 
 VerificationTest[ GraphQ[ ArcheSubstrateHighlight[ PathGraph[ Range[ 3 ] ], { ArcheMidpoint[ 1, 3 ] } ] ],
-  True, TestID -> "InfraSubstrateHighlight-midpoint-family" ]
+  True, TestID -> "ArcheSubstrateHighlight-midpoint-family" ]
 VerificationTest[ GraphQ[ ArcheSubstrateHighlight[ CycleGraph[ 4 ], { ArchePerpendicularBisector[ 1, 3 ] } ] ],
-  True, TestID -> "InfraSubstrateHighlight-bisector-family" ]
+  True, TestID -> "ArcheSubstrateHighlight-bisector-family" ]
 VerificationTest[ GraphQ[ ArcheSubstrateHighlight[ PathGraph[ Range[ 3 ] ], { ArcheRegionNearest[ { 1, 3 }, 2 ] } ] ],
-  True, TestID -> "InfraSubstrateHighlight-nearest-family" ]
+  True, TestID -> "ArcheSubstrateHighlight-nearest-family" ]

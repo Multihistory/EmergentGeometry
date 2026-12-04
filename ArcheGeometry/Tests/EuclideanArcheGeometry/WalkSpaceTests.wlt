@@ -17,7 +17,7 @@ VerificationTest[
     SubsetQ[ paths, SelectArcheWalk[ g, paths, All, "From" -> "Center" ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Center-pool-is-sublist"
+  TestID -> "SelectArcheWalk-Center-pool-is-sublist"
 ]
 
 VerificationTest[
@@ -25,7 +25,7 @@ VerificationTest[
     SubsetQ[ paths, SelectArcheWalk[ g, paths, All, "From" -> "Periphery" ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Periphery-pool-is-sublist"
+  TestID -> "SelectArcheWalk-Periphery-pool-is-sublist"
 ]
 
 (* "MostVisited" (longest additive-weight path under geodesic-occupation weights)
@@ -39,7 +39,7 @@ VerificationTest[
         "From" -> "MostVisited" ] ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-MostVisited-list-and-graph-forms-agree"
+  TestID -> "SelectArcheWalk-MostVisited-list-and-graph-forms-agree"
 ]
 
 VerificationTest[
@@ -123,7 +123,7 @@ VerificationTest[
     Length @ SelectArcheWalk[ g, paths, 1, "From" -> "Center" ]
   ],
   1,
-  TestID -> "SelectInfraWalk-strict-n-1"
+  TestID -> "SelectArcheWalk-strict-n-1"
 ]
 
 VerificationTest[
@@ -131,7 +131,7 @@ VerificationTest[
     Length @ SelectArcheWalk[ g, paths, UpTo[ 3 ], "From" -> "Center" ] <= 3
   ],
   True,
-  TestID -> "SelectInfraWalk-UpTo-soft"
+  TestID -> "SelectArcheWalk-UpTo-soft"
 ]
 
 VerificationTest[
@@ -139,19 +139,19 @@ VerificationTest[
     SelectArcheWalk[ g, paths, 99 ]
   ],
   { },
-  TestID -> "SelectInfraWalk-strict-overcount-fails"
+  TestID -> "SelectArcheWalk-strict-overcount-fails"
 ]
 
 VerificationTest[
   SelectArcheWalk[ GridGraph[ { 3, 3 } ], { }, 1 ],
   { },
-  TestID -> "SelectInfraWalk-empty-strict-fails"
+  TestID -> "SelectArcheWalk-empty-strict-fails"
 ]
 
 VerificationTest[
   SelectArcheWalk[ GridGraph[ { 3, 3 } ], { }, All ],
   { },
-  TestID -> "SelectInfraWalk-empty-All-empty"
+  TestID -> "SelectArcheWalk-empty-All-empty"
 ]
 
 (* ===== Default count = 1, matches RandomArchePoint ===== *)
@@ -161,7 +161,7 @@ VerificationTest[
     Length @ SelectArcheWalk[ g, paths ]
   ],
   1,
-  TestID -> "SelectInfraWalk-default-n-is-1"
+  TestID -> "SelectArcheWalk-default-n-is-1"
 ]
 
 (* ===== Operator form ===== *)
@@ -171,7 +171,7 @@ VerificationTest[
     SubsetQ[ paths, SelectArcheWalk[ g, All, "From" -> "Center" ][ paths ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-operator-form-runs"
+  TestID -> "SelectArcheWalk-operator-form-runs"
 ]
 
 VerificationTest[
@@ -180,7 +180,7 @@ VerificationTest[
       ( SelectArcheWalk[ g, All, "From" -> "Center", "Metric" -> "Hausdorff" ][ paths ] )
   ],
   True,
-  TestID -> "SelectInfraWalk-operator-form-options-agree"
+  TestID -> "SelectArcheWalk-operator-form-options-agree"
 ]
 
 (* ===== the shape of the pool comes back ===== *)
@@ -191,7 +191,7 @@ VerificationTest[
     MatchQ[ SelectArcheWalk[ g, walks, All, "From" -> "Center" ], { __Graph } ]
   ],
   True,
-  TestID -> "SelectInfraWalk-preserves-the-path-graph-form"
+  TestID -> "SelectArcheWalk-preserves-the-path-graph-form"
 ]
 
 (* a circle's representative family is a plain List of cyclic vertex lists (EuclideanInertHeads),
@@ -202,7 +202,7 @@ VerificationTest[
     MatchQ[ SelectArcheWalk[ g, cycles, All, "From" -> "Center" ], { { __Integer } .. } ]
   ],
   True,
-  TestID -> "SelectInfraWalk-preserves-the-vertex-list-form"
+  TestID -> "SelectArcheWalk-preserves-the-vertex-list-form"
 ]
 
 (* ===== Length-1 / empty input ===== *)
@@ -210,13 +210,13 @@ VerificationTest[
 VerificationTest[
   SelectArcheWalk[ GridGraph[ { 3, 3 } ], { { 1, 2, 3 } }, All, "From" -> "Center" ],
   { { 1, 2, 3 } },
-  TestID -> "SelectInfraWalk-Center-singleton-identity"
+  TestID -> "SelectArcheWalk-Center-singleton-identity"
 ]
 
 VerificationTest[
   SelectArcheWalk[ GridGraph[ { 3, 3 } ], { { 1, 2, 3 } }, All, "From" -> "Periphery", "Metric" -> "Hausdorff" ],
   { { 1, 2, 3 } },
-  TestID -> "SelectInfraWalk-Periphery-singleton-identity"
+  TestID -> "SelectArcheWalk-Periphery-singleton-identity"
 ]
 
 VerificationTest[
@@ -231,21 +231,21 @@ VerificationTest[
   SelectArcheWalk[ GridGraph[ { 3, 3 } ], { { 1, 2, 3, 4, 5 }, { 1, 2, 3 }, { 1, 2, 3, 4 } }, All,
     "From" -> "MinLength", "Cyclic" -> True ],
   { { 1, 2, 3 } },
-  TestID -> "SelectInfraWalk-MinLength-picks-min"
+  TestID -> "SelectArcheWalk-MinLength-picks-min"
 ]
 
 VerificationTest[
   SelectArcheWalk[ GridGraph[ { 3, 3 } ], { { 1, 2, 3, 4, 5 }, { 1, 2, 3 }, { 1, 2, 3, 4 } }, All,
     "From" -> "MaxLength", "Cyclic" -> True ],
   { { 1, 2, 3, 4, 5 } },
-  TestID -> "SelectInfraWalk-MaxLength-picks-max"
+  TestID -> "SelectArcheWalk-MaxLength-picks-max"
 ]
 
 VerificationTest[
   SelectArcheWalk[ GridGraph[ { 3, 3 } ], { { 1, 2, 3 }, { 4, 5, 6 }, { 1, 2, 3, 4 } }, All,
     "From" -> "MinLength", "Cyclic" -> True ],
   { { 1, 2, 3 }, { 4, 5, 6 } },
-  TestID -> "SelectInfraWalk-MinLength-keeps-ties"
+  TestID -> "SelectArcheWalk-MinLength-keeps-ties"
 ]
 
 (* ===== Metric option carries through ===== *)
@@ -257,7 +257,7 @@ VerificationTest[
         m |-> SubsetQ[ paths, SelectArcheWalk[ g, paths, All, "From" -> "Center", "Metric" -> m ] ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Center-all-metrics-return-sublists"
+  TestID -> "SelectArcheWalk-Center-all-metrics-return-sublists"
 ]
 
 (* ===== MostVisited pool ===== *)
@@ -267,7 +267,7 @@ VerificationTest[
     SubsetQ[ paths, SelectArcheWalk[ g, paths, All, "From" -> "MostVisited" ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-MostVisited-returns-sublist"
+  TestID -> "SelectArcheWalk-MostVisited-returns-sublist"
 ]
 
 VerificationTest[
@@ -275,7 +275,7 @@ VerificationTest[
     Length @ SelectArcheWalk[ g, paths, All, "From" -> "MostVisited" ] >= 1
   ],
   True,
-  TestID -> "SelectInfraWalk-MostVisited-non-empty"
+  TestID -> "SelectArcheWalk-MostVisited-non-empty"
 ]
 
 VerificationTest[
@@ -283,7 +283,7 @@ VerificationTest[
     SelectArcheWalk[ g, wrapped, All, "From" -> "MostVisited" ] === wrapped
   ],
   True,
-  TestID -> "SelectInfraWalk-MostVisited-unique-segment-passthrough"
+  TestID -> "SelectArcheWalk-MostVisited-unique-segment-passthrough"
 ]
 
 VerificationTest[
@@ -291,7 +291,7 @@ VerificationTest[
     SubsetQ[ cycles, SelectArcheWalk[ g, cycles, All, "From" -> "MostVisited", "Cyclic" -> True ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-MostVisited-returns-sublist"
+  TestID -> "SelectArcheWalk-MostVisited-returns-sublist"
 ]
 
 (* ===== Bottleneck pool: max-min bundle occupation of vertices + edges ===== *)
@@ -307,7 +307,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Bottleneck-maximin-occupation"
+  TestID -> "SelectArcheWalk-Bottleneck-maximin-occupation"
 ]
 
 (* ===== Distance constraint: Max k-clique in path-space ===== *)
@@ -317,7 +317,7 @@ VerificationTest[
     Length @ SelectArcheWalk[ g, paths, 2, "Distance" -> "Max" ]
   ],
   2,
-  TestID -> "SelectInfraWalk-Distance-Max-strict-2"
+  TestID -> "SelectArcheWalk-Distance-Max-strict-2"
 ]
 
 VerificationTest[
@@ -325,7 +325,7 @@ VerificationTest[
     SubsetQ[ paths, SelectArcheWalk[ g, paths, UpTo[ 3 ], "Distance" -> "Max" ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Distance-Max-UpTo-3-sublist"
+  TestID -> "SelectArcheWalk-Distance-Max-UpTo-3-sublist"
 ]
 
 (* ===== "From" anchor -> spec ===== *)
@@ -338,7 +338,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "SelectInfraWalk-From-anchor-Max-returns-sublist"
+  TestID -> "SelectArcheWalk-From-anchor-Max-returns-sublist"
 ]
 
 (* ===== Empty pool returns empty ===== *)
@@ -348,7 +348,7 @@ VerificationTest[
     SelectArcheWalk[ g, { }, All ]
   ],
   { },
-  TestID -> "SelectInfraWalk-empty-All-passthrough"
+  TestID -> "SelectArcheWalk-empty-All-passthrough"
 ]
 
 (* ===== SprayGraph ===== *)
@@ -449,7 +449,7 @@ VerificationTest[
     MemberQ[ paths, First @ SelectArcheWalk[ g, paths, 1, "From" -> { "Min", degSumScore } ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Min-returns-member-of-bundle"
+  TestID -> "SelectArcheWalk-Min-returns-member-of-bundle"
 ]
 
 VerificationTest[
@@ -462,7 +462,7 @@ VerificationTest[
     MatchQ[ SelectArcheWalk[ g, segment, 1, "From" -> { "Min", degSumScore } ], { { __Integer } } ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Min-on-a-family-keeps-the-vertex-list-form"
+  TestID -> "SelectArcheWalk-Min-on-a-family-keeps-the-vertex-list-form"
 ]
 
 VerificationTest[
@@ -476,7 +476,7 @@ VerificationTest[
     scoreFn[ picked ] == Min[ scores ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Min-score-equals-min"
+  TestID -> "SelectArcheWalk-Min-score-equals-min"
 ]
 
 VerificationTest[
@@ -490,7 +490,7 @@ VerificationTest[
     scoreFn[ picked ] == Max[ scores ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Max-score-equals-max"
+  TestID -> "SelectArcheWalk-Max-score-equals-max"
 ]
 
 VerificationTest[
@@ -503,7 +503,7 @@ VerificationTest[
     Length @ SelectArcheWalk[ g, paths, UpTo[ 3 ], "From" -> { "Min", degSumScore } ] <= 3
   ],
   True,
-  TestID -> "SelectInfraWalk-Min-UpTo-soft"
+  TestID -> "SelectArcheWalk-Min-UpTo-soft"
 ]
 
 VerificationTest[
@@ -516,7 +516,7 @@ VerificationTest[
     SubsetQ[ paths, SelectArcheWalk[ g, paths, All, "From" -> { "Min", degSumScore } ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Min-All-returns-subset"
+  TestID -> "SelectArcheWalk-Min-All-returns-subset"
 ]
 
 VerificationTest[
@@ -529,7 +529,7 @@ VerificationTest[
     MatchQ[ SelectArcheWalk[ g, 1, "From" -> { "Min", degSumScore } ] @ segment, { { __Integer } } ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Min-operator-form-keeps-the-shape"
+  TestID -> "SelectArcheWalk-Min-operator-form-keeps-the-shape"
 ]
 
 VerificationTest[
@@ -543,7 +543,7 @@ VerificationTest[
       MatchQ[ picked, { _Graph } ] && MemberQ[ RandomArcheSegment[ g, 1, 9, All ], walkSequence @ First @ picked ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-Min-on-a-DAG-returns-a-path-graph"
+  TestID -> "SelectArcheWalk-Min-on-a-DAG-returns-a-path-graph"
 ]
 
 (* ===== the interval DAG against its enumerated geodesics ===== *)
@@ -556,7 +556,7 @@ VerificationTest[
     Sort[ SelectArcheWalk[ g, RandomArcheSegment[ g, 1, 25, All ], All, "From" -> "MostVisited" ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-MostVisited-DAG-equals-enumeration"
+  TestID -> "SelectArcheWalk-MostVisited-DAG-equals-enumeration"
 ]
 
 VerificationTest[
@@ -566,7 +566,7 @@ VerificationTest[
       Length[ segs ] >= 1 && AllTrue[ segs, Length[ # ] == 5 && ArcheSegmentQ[ g, # ] & ] ]
   ],
   True,
-  TestID -> "SelectInfraWalk-EmbeddingClosest-chained-operator-form"
+  TestID -> "SelectArcheWalk-EmbeddingClosest-chained-operator-form"
 ]
 
 VerificationTest[
@@ -577,7 +577,7 @@ VerificationTest[
         BlockRandom[ SelectArcheWalk[ g, paths, 3, RandomSeeding -> None ], RandomSeeding -> 5 ],
       SelectArcheWalk[ g, 3, RandomSeeding -> 5 ][ paths ] === SelectArcheWalk[ g, paths, 3, RandomSeeding -> 5 ] } ],
   { True, True, True },
-  TestID -> "SelectInfraWalk-RandomSeeding-integer-seed-is-reproducible"
+  TestID -> "SelectArcheWalk-RandomSeeding-integer-seed-is-reproducible"
 ]
 
 VerificationTest[
@@ -587,7 +587,7 @@ VerificationTest[
       Length @ DeleteDuplicates @ Table[
         BlockRandom[ SeedRandom[ 1 ]; SelectArcheWalk[ g, RandomArcheSegment[ g, 1, 25, All ], 3 ] ], 10 ] > 1 } ],
   { True, True },
-  TestID -> "SelectInfraWalk-RandomSeeding-Automatic-is-fresh-and-graphs-are-seeded"
+  TestID -> "SelectArcheWalk-RandomSeeding-Automatic-is-fresh-and-graphs-are-seeded"
 ]
 
 VerificationTest[
@@ -597,7 +597,7 @@ VerificationTest[
     BlockRandom[ SelectArcheWalk[ g, paths, 3, RandomSeeding -> 4 ]; $RandomGeneratorState, RandomSeeding -> 17 ] ===
       BlockRandom[ $RandomGeneratorState, RandomSeeding -> 17 ] ],
   True,
-  TestID -> "SelectInfraWalk-RandomSeeding-None-draws-from-the-ambient-stream"
+  TestID -> "SelectArcheWalk-RandomSeeding-None-draws-from-the-ambient-stream"
 ]
 
 
@@ -610,7 +610,7 @@ VerificationTest[
     ArcheDeformationSize[ { 1, 2, 5 }, { 1, 4, 2, 5 } ],
     ArcheDeformationSize[ { 1, 2, 5 }, { 1, 2, 4, 2, 5 } ] },
   { 2, 1, 0 },
-  TestID -> "InfraDeformationSize-counts-replaced-reference-edges"
+  TestID -> "ArcheDeformationSize-counts-replaced-reference-edges"
 ]
 
 (* a deformation sharing a prefix and a suffix with the reference replaces only
@@ -622,7 +622,7 @@ VerificationTest[
       ArcheDeformationSize[ ref, ref ] }
   ],
   { 2, 3, 0 },
-  TestID -> "InfraDeformationSize-is-the-replaced-window"
+  TestID -> "ArcheDeformationSize-is-the-replaced-window"
 ]
 
 (* bundle form: one number per realisation *)
@@ -630,7 +630,7 @@ VerificationTest[
   ArcheDeformationSize[ { 1, 2, 5 },
     walkGraph /@ { { 1, 3, 5 }, { 1, 4, 2, 5 }, { 1, 2, 4, 2, 5 } } ],
   { 2, 1, 0 },
-  TestID -> "InfraDeformationSize-maps-over-a-bundle"
+  TestID -> "ArcheDeformationSize-maps-over-a-bundle"
 ]
 
 (* the invariant composes as a walk-space score: grouping and extremising by it
@@ -645,7 +645,7 @@ VerificationTest[
           { Min @ ArcheDeformationSize[ ref, ws ] } ] }
   ],
   { { 0, 2, 4 }, True },
-  TestID -> "InfraDeformationSize-drives-SelectInfraWalk-at-the-call-site"
+  TestID -> "ArcheDeformationSize-drives-SelectArcheWalk-at-the-call-site"
 ]
 
 
@@ -671,7 +671,7 @@ VerificationTest[
           Union @@ RandomArcheSegment[ g, 3, 7, All ] ] ]
   ],
   True,
-  TestID -> "FindInfraCommonPoint-accepts-DAG-segments"
+  TestID -> "FindArcheCommonPoint-accepts-DAG-segments"
 ]
 
 (* a vertex is the natural single source of a spray; a vertex list and a
@@ -704,7 +704,7 @@ VerificationTest[
       _SelectArcheWalk ]
   ],
   True,
-  TestID -> "SelectInfraWalk-From-vocabulary-not-refused"
+  TestID -> "SelectArcheWalk-From-vocabulary-not-refused"
 ]
 
 
@@ -716,7 +716,7 @@ VerificationTest[
     { ext = Subgraph[ ray, VertexOutComponent[ ray, 2 ] ] },
     { Sort @ VertexList @ ext, Sort @ EdgeList @ ext } ],
   { { 2, 3, 4 }, { DirectedEdge[ 2, 3 ], DirectedEdge[ 3, 4 ] } },
-  TestID -> "InfraHalfLine-past-q-C6"
+  TestID -> "ArcheHalfLine-past-q-C6"
 ]
 
 (* the vertex set is the distance condition, and every directed path from q is a geodesic that stays geodesic behind p *)
@@ -732,7 +732,7 @@ VerificationTest[
         GraphDistance[ g, p1, Last @ w ] == GraphDistance[ g, p1, p2 ] + Length[ w ] - 1 ]
   ],
   True,
-  TestID -> "InfraHalfLine-past-q-GridGraph-geodesic-extensions"
+  TestID -> "ArcheHalfLine-past-q-GridGraph-geodesic-extensions"
 ]
 
 (* the sinks of the ray graph are the inextensible ray ends *)
@@ -740,7 +740,7 @@ VerificationTest[
   With[ { ray = ArcheMeasurement[ GridGraph[ { 3, 3 } ], ArcheHalfLine[ 5, 6 ], "Graph" ] },
     Sort @ Select[ VertexList @ ray, VertexOutDegree[ ray, # ] == 0 & ] ],
   { 3, 9 },
-  TestID -> "InfraHalfLine-past-q-sinks-are-ray-ends"
+  TestID -> "ArcheHalfLine-past-q-sinks-are-ray-ends"
 ]
 
 (* two anchors through one point: one ray graph each, ending at the opposite corner *)
@@ -748,7 +748,7 @@ VerificationTest[
   Map[ ray |-> Select[ VertexList @ ray, VertexOutDegree[ ray, # ] == 0 & ],
     ArcheMeasurement[ GridGraph[ { 3, 3 } ], { ArcheHalfLine[ 1, 5 ], ArcheHalfLine[ 3, 5 ] }, "Graph" ] ],
   { { 9 }, { 7 } },
-  TestID -> "InfraHalfLine-past-q-two-anchors"
+  TestID -> "ArcheHalfLine-past-q-two-anchors"
 ]
 
 EndTestSection[]

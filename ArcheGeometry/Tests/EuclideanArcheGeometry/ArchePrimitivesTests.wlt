@@ -64,7 +64,7 @@ VerificationTest[
   { Table[ ArcheMeasurement[ PathGraph @ Range[ 7 ], ArcheBall[ 1, r ], "CountingMeasure" ], { r, 0, 3 } ],
     Table[ ArcheMeasurement[ PathGraph @ Range[ 7 ], ArcheBall[ { 1, 7 }, r ], "CountingMeasure" ], { r, 0, 3 } ] },
   { { 1, 2, 3, 4 }, { 2, 4, 6, 7 } },
-  TestID -> "point-layer-InfraBall-counting-measure"
+  TestID -> "point-layer-ArcheBall-counting-measure"
 ]
 
 (* the tube of a segment thickens the metric interval, so it is never smaller than it *)
@@ -73,7 +73,7 @@ VerificationTest[
     AllTrue[ Table[ ArcheMeasurement[ g, ArcheTube[ ArcheSegment[ 13, 25 ], s ], "CountingMeasure" ], { s, 0, 3 } ],
       # >= Length @ MetricInterval[ g, 13, 25 ] & ] ],
   True,
-  TestID -> "point-layer-InfraTube-counting-measure"
+  TestID -> "point-layer-ArcheTube-counting-measure"
 ]
 
 (* dimension readout projects VolumeGrowthObservables["BallDimension"] *)
@@ -135,7 +135,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 5, 5 } ], ends = { 1, 25 } },
     RandomArcheSegment[ g, ends[[ 1 ]], ends[[ 2 ]], All ] === RandomArcheSegment[ g, 1, 25, All ] ],
   True,
-  TestID -> "RandomInfraSegment-vertex-endpoints-give-DAG"
+  TestID -> "RandomArcheSegment-vertex-endpoints-give-DAG"
 ]
 
 

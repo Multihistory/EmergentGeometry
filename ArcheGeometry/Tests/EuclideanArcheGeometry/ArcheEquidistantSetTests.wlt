@@ -171,7 +171,7 @@ VerificationTest[
     AllTrue[ FindArcheEquidistantSet[ g, {1, 5, 21} ],
       v |-> SameQ @@ ( GraphDistance[ g, #, v ] & /@ {1, 5, 21} ) ] ],
   True,
-  TestID -> "FindInfraEquidistantSet-all-equidistant"
+  TestID -> "FindArcheEquidistantSet-all-equidistant"
 ]
 
 (* E(p1, ..., pn) == intersection of the n-1 consecutive perpendicular bisectors. *)
@@ -182,7 +182,7 @@ VerificationTest[
         {a, b} |-> Select[ VertexList[ g ], v |-> GraphDistance[ g, a, v ] == GraphDistance[ g, b, v ] ],
         { Most[ ps ], Rest[ ps ] } ] ] ],
   True,
-  TestID -> "FindInfraEquidistantSet-consecutive-bisector-identity"
+  TestID -> "FindArcheEquidistantSet-consecutive-bisector-identity"
 ]
 
 (* For n == 2 the strict set is the window {0, 0} perpendicular bisector. *)
@@ -191,21 +191,21 @@ VerificationTest[
     Sort @ FindArcheEquidistantSet[ g, {1, 25} ] ===
       Sort @ First @ FindArcheBisectingHyperplane[ g, 1, 25, {0, 0}, All ] ],
   True,
-  TestID -> "FindInfraEquidistantSet-n2-equals-bisector"
+  TestID -> "FindArcheEquidistantSet-n2-equals-bisector"
 ]
 
 (* Three corners of the square grid meet at the centre. *)
 VerificationTest[
   FindArcheEquidistantSet[ GridGraph[ {5, 5} ], {1, 5, 21} ],
   {13},
-  TestID -> "FindInfraEquidistantSet-three-corners-centre"
+  TestID -> "FindArcheEquidistantSet-three-corners-centre"
 ]
 
 (* Output is the sorted vertex list. *)
 VerificationTest[
   FindArcheEquidistantSet[ GridGraph[ {5, 5} ], {1, 5, 21} ],
   { 13 },
-  TestID -> "FindInfraEquidistantSet-shape"
+  TestID -> "FindArcheEquidistantSet-shape"
 ]
 
 (* Widening the window can only grow the set (the strict set is a subset). *)
@@ -214,5 +214,5 @@ VerificationTest[
     SubsetQ[ FindArcheEquidistantSet[ g, {1, 25}, {-1, 1} ],
              FindArcheEquidistantSet[ g, {1, 25} ] ] ],
   True,
-  TestID -> "FindInfraEquidistantSet-window-monotone"
+  TestID -> "FindArcheEquidistantSet-window-monotone"
 ]

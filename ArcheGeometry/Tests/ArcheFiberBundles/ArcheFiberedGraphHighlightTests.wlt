@@ -92,7 +92,7 @@ VerificationTest[
     { Head @ ArcheFiberedGraphHighlight[ fib, { }, "UnknownOption" -> True ],
       Head @ ArcheFiberedGraphHighlight[ malformed, { } ] } ],
   { ArcheFiberedGraphHighlight, ArcheFiberedGraphHighlight },
-  TestID -> "InfraFiberedGraphHighlight-unknown-option-and-malformed-projection-stay-unevaluated"
+  TestID -> "ArcheFiberedGraphHighlight-unknown-option-and-malformed-projection-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -101,7 +101,7 @@ VerificationTest[
       Head @ ArcheFiberedGraphHighlight[ fib, { }, "BaseVertexCoordinates" -> coordinates ], "Message" ],
       { <| 1 -> { 0, 0 } |>, <| 1 -> { 0, 0 }, 2 -> { 1, 0, 1 }, 3 -> { 2, 0 } |> } ] ],
   { ArcheFiberedGraphHighlight, ArcheFiberedGraphHighlight },
-  TestID -> "InfraFiberedGraphHighlight-malformed-coordinate-associations-remain-unevaluated"
+  TestID -> "ArcheFiberedGraphHighlight-malformed-coordinate-associations-remain-unevaluated"
 ]
 
 VerificationTest[

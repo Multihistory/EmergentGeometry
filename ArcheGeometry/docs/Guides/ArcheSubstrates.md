@@ -13,7 +13,7 @@ RelatedGuides: [ArcheGeometryBranches, EuclideanArcheGeometry, RiemannianArcheGe
 
 *Reviewed by Pavel Hajek on 27 October 2026.*
 
-We consider discrete substrates given by a **graph**. A hypothetical **infra geometer** walks on the graph, organizes his observations and builds a notion of **graph geometry**. In general, we can imagine a **computational observer** with bounded computation time and memory, and ask how it perceives the graph.
+We consider discrete substrates given by a **graph**. A hypothetical **graph geometer** walks on the graph, organizes his observations and builds a notion of **graph geometry**. In general, we can imagine a **computational observer** with bounded computation time and memory, and ask how it perceives the graph.
 
 The substrate we consider here would be called a **spatial graph** in the Wolfram Physics Project. Its vertices correspond to events in a **simultaneity slice** of the causal graph of a single rewriting history, for a chosen observer. **Spatial connectivity** comes from the lowest common ancestor relation, connecting vertices just one light tick away, while **persistence** across time comes from forward causal relations. This is how space emerges in the hypergraph rewriting model for a particular observer.
 

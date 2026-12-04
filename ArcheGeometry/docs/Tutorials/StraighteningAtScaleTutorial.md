@@ -5,7 +5,7 @@ Title: Straightening at a Scale
 Context: ArcheGeometry`
 Paclet: ArcheGeometry
 URI: ArcheGeometry/tutorial/StraighteningAtScaleTutorial
-Keywords: [geodesic, infra-scale, germ, extension, beam, most visited, straightness, segment, tiling, mesh]
+Keywords: [geodesic, scale, germ, extension, beam, most visited, straightness, segment, tiling, mesh]
 RelatedGuides: [EuclideanArcheGeometry]
 ---
 
@@ -19,7 +19,7 @@ Needs[ "ArcheGeometry`" ]
 
 ## A beam at a scale
 
-A walk is **geodesic at infra-scale** $r$ if each subwalk of at most $r$ edges is a shortest path between its ends.
+A walk is **geodesic at scale** $r$ if each subwalk of at most $r$ edges is a shortest path between its ends.
 At $r=\infty$, the whole walk must be shortest.
 A **germ** is the initial shortest path; here it has eight edges and ends at the graph centre.
 The **beam** consists of its ten-step extensions that satisfy the scale-$r$ condition.

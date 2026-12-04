@@ -65,72 +65,72 @@ $sampledHierarchyQ = g |-> AllTrue[ VertexList @ g, v |->
 VerificationTest[
   KeySort @ AssociationMap[ $cone[ $twoSource, # ] &, VertexList @ $twoSource ],
   $outgoingRaysTwoSource,
-  TestID -> "InfraFutureLightCone-TwoSource-support-equals-old-outgoing-rays"
+  TestID -> "ArcheFutureLightCone-TwoSource-support-equals-old-outgoing-rays"
 ]
 
 VerificationTest[
   AssociationMap[ $cone[ $random12, # ] &, VertexList @ $random12 ],
   $outgoingRaysRandom12,
-  TestID -> "InfraFutureLightCone-Random12-support-equals-old-outgoing-rays"
+  TestID -> "ArcheFutureLightCone-Random12-support-equals-old-outgoing-rays"
 ]
 
 VerificationTest[
   AssociationMap[ Keys @ ArcheMeasurement[ $random12, ArchePastLightCone[ # ], "VertexDensity" ] &, VertexList @ $random12 ],
   $incomingRaysRandom12,
-  TestID -> "InfraPastLightCone-Random12-support-equals-old-incoming-rays"
+  TestID -> "ArchePastLightCone-Random12-support-equals-old-incoming-rays"
 ]
 
-VerificationTest[ $inFutureQ[ $twoSource ], True, TestID -> "InfraFutureLightCone-TwoSource-in-causal-future" ]
+VerificationTest[ $inFutureQ[ $twoSource ], True, TestID -> "ArcheFutureLightCone-TwoSource-in-causal-future" ]
 
-VerificationTest[ $inFutureQ[ $random12 ], True, TestID -> "InfraFutureLightCone-Random12-in-causal-future" ]
+VerificationTest[ $inFutureQ[ $random12 ], True, TestID -> "ArcheFutureLightCone-Random12-in-causal-future" ]
 
-VerificationTest[ $nullQ[ $random12 ], True, TestID -> "InfraFutureLightCone-Random12-diamond-is-chain" ]
+VerificationTest[ $nullQ[ $random12 ], True, TestID -> "ArcheFutureLightCone-Random12-diamond-is-chain" ]
 
-VerificationTest[ $nullQ[ $cylinder ], True, TestID -> "InfraFutureLightCone-Cylinder-diamond-is-chain" ]
+VerificationTest[ $nullQ[ $cylinder ], True, TestID -> "ArcheFutureLightCone-Cylinder-diamond-is-chain" ]
 
-VerificationTest[ $treeQ[ $random12 ], True, TestID -> "InfraFutureLightCone-Random12-graph-is-tree-from-v" ]
+VerificationTest[ $treeQ[ $random12 ], True, TestID -> "ArcheFutureLightCone-Random12-graph-is-tree-from-v" ]
 
-VerificationTest[ $treeQ[ $diamond ], True, TestID -> "InfraFutureLightCone-Diamond-graph-is-tree-from-v" ]
+VerificationTest[ $treeQ[ $diamond ], True, TestID -> "ArcheFutureLightCone-Diamond-graph-is-tree-from-v" ]
 
-VerificationTest[ $treeQ[ $cylinder ], True, TestID -> "InfraFutureLightCone-Cylinder-graph-is-tree-from-v" ]
+VerificationTest[ $treeQ[ $cylinder ], True, TestID -> "ArcheFutureLightCone-Cylinder-graph-is-tree-from-v" ]
 
-VerificationTest[ $pastTreeQ[ $random12 ], True, TestID -> "InfraPastLightCone-Random12-graph-is-tree-into-v" ]
+VerificationTest[ $pastTreeQ[ $random12 ], True, TestID -> "ArchePastLightCone-Random12-graph-is-tree-into-v" ]
 
-VerificationTest[ $raysQ[ $random12 ], True, TestID -> "RandomInfraFutureLightCone-Random12-rays-are-chains-from-v" ]
+VerificationTest[ $raysQ[ $random12 ], True, TestID -> "RandomArcheFutureLightCone-Random12-rays-are-chains-from-v" ]
 
-VerificationTest[ $raysQ[ $diamond ], True, TestID -> "RandomInfraFutureLightCone-Diamond-rays-are-chains-from-v" ]
+VerificationTest[ $raysQ[ $diamond ], True, TestID -> "RandomArcheFutureLightCone-Diamond-rays-are-chains-from-v" ]
 
-VerificationTest[ $pastRaysQ[ $random12 ], True, TestID -> "RandomInfraPastLightCone-Random12-time-reverse-of-future" ]
+VerificationTest[ $pastRaysQ[ $random12 ], True, TestID -> "RandomArchePastLightCone-Random12-time-reverse-of-future" ]
 
-VerificationTest[ $pastRaysQ[ $cylinder ], True, TestID -> "RandomInfraPastLightCone-Cylinder-time-reverse-of-future" ]
+VerificationTest[ $pastRaysQ[ $cylinder ], True, TestID -> "RandomArchePastLightCone-Cylinder-time-reverse-of-future" ]
 
 VerificationTest[
   Sort @ RandomArcheFutureLightCone[ $diamond, { 1, 1 }, All ],
   { { { 1, 1 }, { 1, 2 }, { 1, 3 } }, { { 1, 1 }, { 2, 1 }, { 3, 1 } } },
-  TestID -> "RandomInfraFutureLightCone-Diamond-two-null-rays"
+  TestID -> "RandomArcheFutureLightCone-Diamond-two-null-rays"
 ]
 
-VerificationTest[ $cardinalityQ[ $random12 ], True, TestID -> "InfraFutureLightCone-Random12-cardinality-and-length" ]
+VerificationTest[ $cardinalityQ[ $random12 ], True, TestID -> "ArcheFutureLightCone-Random12-cardinality-and-length" ]
 
-VerificationTest[ $cardinalityQ[ $cylinder ], True, TestID -> "InfraFutureLightCone-Cylinder-cardinality-and-length" ]
+VerificationTest[ $cardinalityQ[ $cylinder ], True, TestID -> "ArcheFutureLightCone-Cylinder-cardinality-and-length" ]
 
-VerificationTest[ $memberQ[ $random12 ], True, TestID -> "InfraFutureLightCone-Random12-InfraMemberQ-agrees-with-sampler" ]
+VerificationTest[ $memberQ[ $random12 ], True, TestID -> "ArcheFutureLightCone-Random12-ArcheMemberQ-agrees-with-sampler" ]
 
-VerificationTest[ $memberQ[ $diamond ], True, TestID -> "InfraFutureLightCone-Diamond-InfraMemberQ-agrees-with-sampler" ]
+VerificationTest[ $memberQ[ $diamond ], True, TestID -> "ArcheFutureLightCone-Diamond-ArcheMemberQ-agrees-with-sampler" ]
 
-VerificationTest[ $sampledHierarchyQ[ $random12 ], True, TestID -> "InfraLightRayQ-Random12-sampled-rays-pass-hierarchy" ]
+VerificationTest[ $sampledHierarchyQ[ $random12 ], True, TestID -> "ArcheLightRayQ-Random12-sampled-rays-pass-hierarchy" ]
 
-VerificationTest[ $sampledHierarchyQ[ $cylinder ], True, TestID -> "InfraLightRayQ-Cylinder-sampled-rays-pass-hierarchy" ]
+VerificationTest[ $sampledHierarchyQ[ $cylinder ], True, TestID -> "ArcheLightRayQ-Cylinder-sampled-rays-pass-hierarchy" ]
 
-VerificationTest[ $hierarchyQ[ $random12 ], True, TestID -> "InfraLightRayQ-Random12-hierarchy-on-all-paths" ]
+VerificationTest[ $hierarchyQ[ $random12 ], True, TestID -> "ArcheLightRayQ-Random12-hierarchy-on-all-paths" ]
 
-VerificationTest[ $hierarchyQ[ $diamond ], True, TestID -> "InfraLightRayQ-Diamond-hierarchy-on-all-paths" ]
+VerificationTest[ $hierarchyQ[ $diamond ], True, TestID -> "ArcheLightRayQ-Diamond-hierarchy-on-all-paths" ]
 
 VerificationTest[
   { ArcheLightRayQ[ $diamond, { { 0, 0 }, { 0, 1 }, { 0, 2 } } ], ArcheLightRayQ[ $diamond, { { 0, 0 }, { 0, 1 }, { 1, 1 } } ],
     ArcheTimelikeGeodesicQ[ $diamond, { { 0, 0 }, { 0, 1 }, { 1, 1 } } ] },
   { True, False, True },
-  TestID -> "InfraLightRayQ-Diamond-timelike-worldline-is-not-a-ray"
+  TestID -> "ArcheLightRayQ-Diamond-timelike-worldline-is-not-a-ray"
 ]
 
 EndTestSection[]

@@ -21,7 +21,7 @@ Cell[TextData[{
  StyleBox["graph",
   FontWeight->"Bold"],
  ". A hypothetical ",
- StyleBox["infra geometer",
+ StyleBox["graph geometer",
   FontWeight->"Bold"],
  " walks on the graph, organizes his observations and builds a notion of ",
  StyleBox["graph geometry",

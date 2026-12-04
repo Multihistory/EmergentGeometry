@@ -5,7 +5,7 @@ BeginTestSection["ArcheInfiniteLine"]
 VerificationTest[
   {ArcheInfiniteLine[1, 2], ArcheInfiniteLine[{1, 2, 3}]},
   {ArcheInfiniteLine[1, 2], ArcheInfiniteLine[{1, 2, 3}]},
-  TestID -> "InfraInfiniteLine-head-is-inert"
+  TestID -> "ArcheInfiniteLine-head-is-inert"
 ]
 
 (* ===== the graph is the List of atoms ===== *)
@@ -20,7 +20,7 @@ VerificationTest[
        GraphDistance[g, First[Pick[VertexList[dag], VertexInDegree[dag], 0]], Last[#]] ==
        GraphDistance[g, First[Pick[VertexList[dag], VertexInDegree[dag], 0]], First[#]] + 1 &]]}],
   {List, 2, {{1}, {7}}, {{9}, {3}}, True},
-  TestID -> "InfraInfiniteLine-graph-is-the-list-of-atoms"
+  TestID -> "ArcheInfiniteLine-graph-is-the-list-of-atoms"
 ]
 
 (* the atoms are exactly the compatible maximal end pairs, against a brute-force sweep of V x V *)
@@ -38,7 +38,7 @@ VerificationTest[
             NoneTrue[AdjacencyList[g, a], GraphDistance[g, #, b] > GraphDistance[g, a, b] &] &&
             NoneTrue[AdjacencyList[g, b], GraphDistance[g, a, #] > GraphDistance[g, a, b] &]]]]]]],
   True,
-  TestID -> "InfraInfiniteLine-atoms-are-the-compatible-maximal-end-pairs"
+  TestID -> "ArcheInfiniteLine-atoms-are-the-compatible-maximal-end-pairs"
 ]
 
 (* ===== the members ===== *)
@@ -57,7 +57,7 @@ VerificationTest[
           NoneTrue[AdjacencyList[g, First[path]], GraphDistance[g, #, Last[path]] == Length[path] &] &&
           NoneTrue[AdjacencyList[g, Last[path]], GraphDistance[g, First[path], #] == Length[path] &]]]]],
   True,
-  TestID -> "InfraInfiniteLine-members-equal-the-brute-force-class"
+  TestID -> "ArcheInfiniteLine-members-equal-the-brute-force-class"
 ]
 
 (* every member is a line *)
@@ -67,7 +67,7 @@ VerificationTest[
     g |-> AllTrue[Join[List @@@ EdgeList[g], Reverse /@ List @@@ EdgeList[g]],
       pair |-> AllTrue[Replace[ ArcheInfiniteLine @@ pair, { token_ArchePoint :> RandomArchePoint[ g, token, All ], token_ArcheSegment :> RandomArcheSegment[ g, token, All ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All ], token_ArcheCircle :> RandomArcheCircle[ g, token, All ], token_ArcheArc :> RandomArcheArc[ g, token, All ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All ], token_ArchePlane :> RandomArchePlane[ g, token, All ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ], ArcheInfiniteLineQ[g, #] &]]],
   True,
-  TestID -> "InfraInfiniteLine-members-satisfy-InfraInfiniteLineQ-on-the-spread-table"
+  TestID -> "ArcheInfiniteLine-members-satisfy-ArcheInfiniteLineQ-on-the-spread-table"
 ]
 
 (* the C_6 through {1, 2} has three lines, not four (design Thm. line) *)
@@ -76,7 +76,7 @@ VerificationTest[
     {Length[atoms], Sort[RandomArcheInfiniteLine[ g, ArcheInfiniteLine[1, 2], All ]],
      ArcheMeasurement[g, ArcheInfiniteLine[1, 2], "Cardinality"], ArcheMeasurement[g, ArcheInfiniteLine[1, 2], "Length"]}],
   {3, {{1, 2, 3, 4}, {5, 6, 1, 2}, {6, 1, 2, 3}}, 3, 3},
-  TestID -> "InfraInfiniteLine-C6-three-lines"
+  TestID -> "ArcheInfiniteLine-C6-three-lines"
 ]
 
 (* the union of the atoms is not faithful: it carries the chain 5,6,1,2,3,4 while d(5, 4) == 1 *)
@@ -87,7 +87,7 @@ VerificationTest[
      GraphDistance[g, 5, 4],
      ArcheMemberQ[g, ArcheInfiniteLine[1, 2], {5, 6, 1, 2, 3, 4}]}],
   {True, 1, False},
-  TestID -> "InfraInfiniteLine-C6-the-union-of-the-atoms-is-not-faithful"
+  TestID -> "ArcheInfiniteLine-C6-the-union-of-the-atoms-is-not-faithful"
 ]
 
 (* ===== the counts add across the atoms ===== *)
@@ -99,7 +99,7 @@ VerificationTest[
     Apply[{g, p, q} |->
       ArcheMeasurement[g, ArcheInfiniteLine[p, q], "Cardinality"] === Length[RandomArcheInfiniteLine[ g, ArcheInfiniteLine[p, q], All ]]]],
   True,
-  TestID -> "InfraInfiniteLine-Cardinality-adds-across-the-atoms"
+  TestID -> "ArcheInfiniteLine-Cardinality-adds-across-the-atoms"
 ]
 
 VerificationTest[
@@ -109,7 +109,7 @@ VerificationTest[
       ArcheMeasurement[g, ArcheInfiniteLine[p, q], "VertexDensity"] ===
         KeySort[Counts[Catenate[RandomArcheInfiniteLine[ g, ArcheInfiniteLine[p, q], All ]]]]]],
   True,
-  TestID -> "InfraInfiniteLine-VertexDensity-counts-the-members-through-each-vertex"
+  TestID -> "ArcheInfiniteLine-VertexDensity-counts-the-members-through-each-vertex"
 ]
 
 VerificationTest[
@@ -119,7 +119,7 @@ VerificationTest[
      ArcheMeasurement[g, ArcheInfiniteLine[4, 5], "Faithful"],
      ArcheMeasurement[g, ArcheInfiniteLine[4, 5], "CountingMeasure"]}],
   {4, 4, True, 9},
-  TestID -> "InfraInfiniteLine-Length-Faithful-CountingMeasure"
+  TestID -> "ArcheInfiniteLine-Length-Faithful-CountingMeasure"
 ]
 
 (* ===== RandomArcheInfiniteLine: the independent search ===== *)
@@ -130,7 +130,7 @@ VerificationTest[
      {PetersenGraph[], 1, 2}, {HypercubeGraph[3], 1, 2}, {PathGraph[Range[7]], 4, 5}},
     Apply[{g, p, q} |-> Sort[RandomArcheInfiniteLine[g, p, q, All]] === Sort[RandomArcheInfiniteLine[ g, ArcheInfiniteLine[p, q], All ]]]],
   True,
-  TestID -> "RandomInfraInfiniteLine-agrees-with-the-graph"
+  TestID -> "RandomArcheInfiniteLine-agrees-with-the-graph"
 ]
 
 VerificationTest[
@@ -138,7 +138,7 @@ VerificationTest[
     {ArcheInfiniteLineQ[g, RandomArcheInfiniteLine[g, 1, 2]], Length[RandomArcheInfiniteLine[g, 1, 2, 2]],
      Length[RandomArcheInfiniteLine[g, 1, 2, UpTo[9]]], RandomArcheInfiniteLine[g, 1, 2, 5]}],
   {True, 2, 3, { }},
-  TestID -> "RandomInfraInfiniteLine-count-contract"
+  TestID -> "RandomArcheInfiniteLine-count-contract"
 ]
 
 (* the lines through a given geodesic *)
@@ -148,7 +148,7 @@ VerificationTest[
      AllTrue[RandomArcheInfiniteLine[g, {2, 6, 10}, All], path |-> ArcheInfiniteLineQ[g, path] && SubsetQ[path, {2, 6, 10}]],
      Sort[RandomArcheInfiniteLine[PathGraph[Range[7]], {3, 4}, All]]}],
   {True, True, {{1, 2, 3, 4, 5, 6, 7}}},
-  TestID -> "RandomInfraInfiniteLine-through-a-given-geodesic"
+  TestID -> "RandomArcheInfiniteLine-through-a-given-geodesic"
 ]
 
 (* ===== membership ===== *)
@@ -159,7 +159,7 @@ VerificationTest[
      ArcheMemberQ[g, ArcheInfiniteLine[6, 7], {6, 7}],
      ArcheMemberQ[g, ArcheInfiniteLine[6, 7], Reverse[First[RandomArcheInfiniteLine[g, 6, 7, All]]]]}],
   {True, False, False},
-  TestID -> "InfraInfiniteLine-InfraMemberQ-accepts-exactly-the-members"
+  TestID -> "ArcheInfiniteLine-ArcheMemberQ-accepts-exactly-the-members"
 ]
 
 (* ===== small fixtures ===== *)
@@ -169,13 +169,13 @@ VerificationTest[
   With[{g = Graph[{1 <-> 2, 2 <-> 3, 2 <-> 4, 4 <-> 5}]},
     {RandomArcheInfiniteLine[g, 1, 3, All], RandomArcheInfiniteLine[ g, ArcheInfiniteLine[1, 3], All ]}],
   {{{1, 2, 3}}, {{1, 2, 3}}},
-  TestID -> "RandomInfraInfiniteLine-keeps-short-inextensible-line"
+  TestID -> "RandomArcheInfiniteLine-keeps-short-inextensible-line"
 ]
 
 VerificationTest[
   With[{g = PathGraph[Range[5]]}, {RandomArcheInfiniteLine[g, 1, 5], RandomArcheInfiniteLine[ g, ArcheInfiniteLine[1, 5], All ]}],
   {Range[5], {Range[5]}},
-  TestID -> "RandomInfraInfiniteLine-already-maximal"
+  TestID -> "RandomArcheInfiniteLine-already-maximal"
 ]
 
 VerificationTest[
@@ -183,7 +183,7 @@ VerificationTest[
     {Sort[lines] === Sort[RandomArcheInfiniteLine[ g, ArcheInfiniteLine[1, 2], All ]], Length[lines],
      AllTrue[lines, ArcheInfiniteLineQ[g, #] &]}],
   {True, 24, True},
-  TestID -> "RandomInfraInfiniteLine-agrees-with-the-graph-TorusGraph"
+  TestID -> "RandomArcheInfiniteLine-agrees-with-the-graph-TorusGraph"
 ]
 
 (* Identity preserves the first member in the old enumeration order. *)
@@ -191,7 +191,7 @@ VerificationTest[
   With[{g = CycleGraph[6], lines = RandomArcheInfiniteLine[CycleGraph[6], 1, 2, All]},
     RandomArcheInfiniteLine[g, 1, 2, "NextVertexFunction" -> Identity] === First[lines]],
   True,
-  TestID -> "RandomInfraInfiniteLine-Identity-preserves-first-member"
+  TestID -> "RandomArcheInfiniteLine-Identity-preserves-first-member"
 ]
 
 VerificationTest[
@@ -200,7 +200,7 @@ VerificationTest[
       BlockRandom[RandomArcheInfiniteLine[g, 6, 7, RandomSeeding -> None ], RandomSeeding -> 17] &&
     ArcheInfiniteLineQ[g, BlockRandom[RandomArcheInfiniteLine[g, 6, 7, RandomSeeding -> None ], RandomSeeding -> 17]]],
   True,
-  TestID -> "RandomInfraInfiniteLine-default-is-seeded-and-valid"
+  TestID -> "RandomArcheInfiniteLine-default-is-seeded-and-valid"
 ]
 
 VerificationTest[
@@ -208,7 +208,7 @@ VerificationTest[
     BlockRandom[RandomArcheInfiniteLine[GridGraph[{4, 4}], 6, 7, RandomSeeding -> None ], RandomSeeding -> s],
     {s, 1, 8}] > 1,
   True,
-  TestID -> "RandomInfraInfiniteLine-default-varies-across-seeds"
+  TestID -> "RandomArcheInfiniteLine-default-varies-across-seeds"
 ]
 
 VerificationTest[
@@ -225,7 +225,7 @@ VerificationTest[
      AllTrue[all, ArcheParallelQ[g, line, #] &],
      Length[all] > 1}],
   {True, True, True},
-  TestID -> "RandomInfraParallel-Identity-preserves-first-member"
+  TestID -> "RandomArcheParallel-Identity-preserves-first-member"
 ]
 
 VerificationTest[
@@ -243,7 +243,7 @@ VerificationTest[
      Length @ DeleteDuplicates @ Table[
        BlockRandom[RandomArcheParallel[g, line, p, RandomSeeding -> None ], RandomSeeding -> s], {s, 1, 8}] > 1}],
   {True, True, True},
-  TestID -> "RandomInfraParallel-default-is-seeded-and-valid"
+  TestID -> "RandomArcheParallel-default-is-seeded-and-valid"
 ]
 
 VerificationTest[
@@ -262,7 +262,7 @@ VerificationTest[
        w_Graph :> {w}]},
     Length[pruned] < Length[all] && AllTrue[pruned, MemberQ[all, #] &]],
   True,
-  TestID -> "RandomInfraParallel-All-honors-pruning-function"
+  TestID -> "RandomArcheParallel-All-honors-pruning-function"
 ]
 
 walkSequence = ArcheGeometry`PackageScope`walkSequence;
@@ -346,7 +346,7 @@ VerificationTest[
     { ArcheParallelQ[ g, piece, row ], ArcheParallelQ[ g, row, piece ], ArcheParallelQ[ g, Range[ 1, 6 ], row ],
       ArcheParallelQ[ GraphDistanceMatrix @ g, piece, row ], ArcheParallelQ[ GraphDistanceMatrix @ g, row, piece ] } ],
   { True, False, True, True, False },
-  TestID -> "InfraParallelQ-one-sided"
+  TestID -> "ArcheParallelQ-one-sided"
 ]
 
 (* the parallel through a vertex two rows above the first row is the third row, and it is parallel to the first *)
@@ -354,7 +354,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 6, 6 } ] }, { parallel = RandomArcheParallel[ g, Range[ 1, 6 ], 14, RandomSeeding -> 1 ] },
     { VertexList @ parallel, ArcheParallelQ[ g, parallel, Range[ 1, 6 ] ] } ],
   { Range[ 13, 18 ], True },
-  TestID -> "InfraParallelQ-accepts-RandomInfraParallel"
+  TestID -> "ArcheParallelQ-accepts-RandomArcheParallel"
 ]
 
 (* the empty set is disjoint from every set and at constant distance from it, and every set is at constant distance Infinity
@@ -364,7 +364,7 @@ VerificationTest[
     { ArcheParallelQ[ g, { 1, 2, 3, 4 }, { } ], ArcheParallelQ[ g, { }, { 1, 2, 3, 4 } ], ArcheParallelQ[ GraphDistanceMatrix @ g, { 1, 2, 3, 4 }, { } ],
       ArcheParallelQ[ Graph[ { 1 <-> 2, 3 <-> 4 } ], { 1, 2 }, { 3, 4 } ] } ],
   { True, True, True, True },
-  TestID -> "InfraParallelQ-empty-line-and-other-component"
+  TestID -> "ArcheParallelQ-empty-line-and-other-component"
 ]
 
 (* ===== FindArchePerpendicular: the feet of an even base are its two centre vertices ===== *)
@@ -374,7 +374,7 @@ VerificationTest[
 VerificationTest[
   Sort[ VertexList /@ FindArchePerpendicular[ CycleGraph[ 7 ], #, 6, All ] ] & /@ { { 1, 2, 3, 4 }, { 4, 3, 2, 1 } },
   { { { 2, 1, 7, 6 }, { 3, 4, 5, 6 } }, { { 2, 1, 7, 6 }, { 3, 4, 5, 6 } } },
-  TestID -> "FindInfraPerpendicular-even-base-both-centres"
+  TestID -> "FindArchePerpendicular-even-base-both-centres"
 ]
 
 (* ===== ArchePerpendicularQ: lines meet in exactly one vertex, the answer is a Boolean ===== *)
@@ -384,7 +384,7 @@ VerificationTest[
     Table[ { ArchePerpendicularQ[ g, row, row, Method -> m ], ArchePerpendicularQ[ g, row, { 3, 8, 13, 14, 15 }, Method -> m ] },
       { m, { "Projection", "Coordinate", "Arclength", "Alexandrov" } } ] ],
   ConstantArray[ { False, False }, 4 ],
-  TestID -> "InfraPerpendicularQ-sharing-two-vertices-False"
+  TestID -> "ArchePerpendicularQ-sharing-two-vertices-False"
 ]
 
 (* removing the centre of a star cuts every arc: the four arclength angles are all infinite, hence equal; on the cross with the
@@ -393,14 +393,14 @@ VerificationTest[
   { ArchePerpendicularQ[ StarGraph[ 5 ], { 2, 1, 3 }, { 4, 1, 5 }, Method -> "Arclength" ],
     ArchePerpendicularQ[ Graph[ { 0 <-> 1, 0 <-> 2, 0 <-> 3, 0 <-> 4, 1 <-> 3 } ], { 1, 0, 2 }, { 3, 0, 4 }, Method -> "Arclength" ] },
   { True, False },
-  TestID -> "InfraPerpendicularQ-Arclength-cut-arcs-Boolean"
+  TestID -> "ArchePerpendicularQ-Arclength-cut-arcs-Boolean"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 5, 5 } ] },
     ArchePerpendicularQ[ g, Range[ 11, 15 ], { 3, 8, 13, 18, 23 }, Method -> "Arclength" ] ],
   True,
-  TestID -> "InfraPerpendicularQ-Arclength-grid-cross"
+  TestID -> "ArchePerpendicularQ-Arclength-grid-cross"
 ]
 
 (* ===== FindArchePerpendicular: the tangent foot ===== *)
@@ -411,7 +411,7 @@ VerificationTest[
     { perps = Replace[ FindArchePerpendicular[ g, Range[ 1, 5 ], 13, All, "Radius" -> 2 ], w_Graph :> { w } ] },
     { MemberQ[ VertexList /@ perps, { 3, 8, 13, 18, 23 } ], AllTrue[ perps, SubsetQ[ VertexList @ #, { 3, 13 } ] & ] } ],
   { True, True },
-  TestID -> "FindInfraPerpendicular-Radius-keeps-the-tangent-foot"
+  TestID -> "FindArchePerpendicular-Radius-keeps-the-tangent-foot"
 ]
 
 (* the staircase 6, 7, 12, 13, 18, 19, 24, 25 has 7 and 13 at distance 2 from 3; the midpoint of that base along the line is 12, at
@@ -421,7 +421,7 @@ VerificationTest[
     { FindArchePerpendicular[ g, line, 3, All, "Radius" -> 2 ],
       MemberQ[ Flatten[ { FindArchePerpendicular[ g, line, 3, All ] } ], w_ /; MemberQ[ VertexList @ w, 12 ] ] } ],
   { { }, True },
-  TestID -> "FindInfraPerpendicular-Radius-midpoint-along-the-line"
+  TestID -> "FindArchePerpendicular-Radius-midpoint-along-the-line"
 ]
 
 (* ===== FindArcheCommonLine ===== *)
@@ -432,38 +432,38 @@ VerificationTest[
 VerificationTest[
   walkSequence @ FindArcheCommonLine[PathGraph[Range[5]], {1, 3}],
   {1, 2, 3, 4, 5},
-  TestID -> "FindInfraCommonLine-PathGraph-default-1"
+  TestID -> "FindArcheCommonLine-PathGraph-default-1"
 ]
 
 VerificationTest[
   archeSpread @ FindArcheCommonLine[PathGraph[Range[5]], {1, 3}, All],
   {{1, 2, 3, 4, 5}},
-  TestID -> "FindInfraCommonLine-PathGraph-All"
+  TestID -> "FindArcheCommonLine-PathGraph-All"
 ]
 
 VerificationTest[
   { MatchQ[#, {_Graph}], walkSequence /@ # } & @
     FindArcheCommonLine[PathGraph[Range[5]], {1, 3}, UpTo[3]],
   { True, {{1, 2, 3, 4, 5}} },
-  TestID -> "FindInfraCommonLine-PathGraph-UpTo-soft"
+  TestID -> "FindArcheCommonLine-PathGraph-UpTo-soft"
 ]
 
 VerificationTest[
   FindArcheCommonLine[PathGraph[Range[5]], {1, 3}, 2],
   { },
-  TestID -> "FindInfraCommonLine-strict-fails-when-too-few"
+  TestID -> "FindArcheCommonLine-strict-fails-when-too-few"
 ]
 
 VerificationTest[
   walkSequence @ FindArcheCommonLine[PathGraph[Range[5]], {1, 5, 3}],
   {1, 2, 3, 4, 5},
-  TestID -> "FindInfraCommonLine-three-collinear-vertices"
+  TestID -> "FindArcheCommonLine-three-collinear-vertices"
 ]
 
 VerificationTest[
   Length @ archeSpread @ FindArcheCommonLine[CycleGraph[6], {1, 4}, All],
   2,
-  TestID -> "FindInfraCommonLine-CycleGraph6-antipode-two-lines"
+  TestID -> "FindArcheCommonLine-CycleGraph6-antipode-two-lines"
 ]
 
 VerificationTest[
@@ -471,7 +471,7 @@ VerificationTest[
     Length @ result >= 1 && AllTrue[result, SubsetQ[#, {1, 9, 5}] &]
   ],
   True,
-  TestID -> "FindInfraCommonLine-GridGraph-diagonal"
+  TestID -> "FindArcheCommonLine-GridGraph-diagonal"
 ]
 
 (* ===== FindArcheCommonLine multi-anchor (density entries) ===== *)
@@ -479,13 +479,13 @@ VerificationTest[
 VerificationTest[
   archeSpread @ FindArcheCommonLine[PathGraph[Range[5]], {<| 1 -> 1, 3 -> 1 |>}, All],
   {{1, 2, 3, 4, 5}},
-  TestID -> "FindInfraCommonLine-density-anchor"
+  TestID -> "FindArcheCommonLine-density-anchor"
 ]
 
 VerificationTest[
   archeSpread @ FindArcheCommonLine[PathGraph[Range[5]], {<| 1 -> 1, 3 -> 1 |>, 5}, All],
   {{1, 2, 3, 4, 5}},
-  TestID -> "FindInfraCommonLine-mixed-anchor"
+  TestID -> "FindArcheCommonLine-mixed-anchor"
 ]
 
 (* ===== a prolonged path grows both sides in turn, at most k vertices per side ===== *)
@@ -493,26 +493,26 @@ VerificationTest[
 VerificationTest[
   RandomArcheInfiniteLine[CycleGraph[12], {1, 2}],
   {10, 11, 12, 1, 2, 3, 4},
-  TestID -> "RandomInfraInfiniteLine-balanced"
+  TestID -> "RandomArcheInfiniteLine-balanced"
 ]
 
 VerificationTest[
   {RandomArcheInfiniteLine[CycleGraph[12], {1, 2}, UpTo[1], All], RandomArcheInfiniteLine[PathGraph[Range[9]], {2, 3}, UpTo[3], All]},
   {{{12, 1, 2, 3}}, {{1, 2, 3, 4, 5, 6}}},
-  TestID -> "RandomInfraInfiniteLine-side-budget"
+  TestID -> "RandomArcheInfiniteLine-side-budget"
 ]
 
 VerificationTest[
   {RandomArcheInfiniteLine[CycleGraph[12], 1, 2, UpTo[1], All], RandomArcheInfiniteLine[PathGraph[Range[9]], 4, 6, UpTo[1], Automatic]},
   {{{12, 1, 2, 3}}, {3, 4, 5, 6, 7}},
-  TestID -> "RandomInfraInfiniteLine-side-budget-two-points"
+  TestID -> "RandomArcheInfiniteLine-side-budget-two-points"
 ]
 
 VerificationTest[
   {RandomArcheInfiniteLine[CycleGraph[12], ArcheInfiniteLine[{1, 2}], UpTo[1], All], RandomArcheInfiniteLine[PathGraph[Range[9]], ArcheInfiniteLine[4, 6], UpTo[1], All],
    RandomArcheInfiniteLine[PathGraph[Range[9]], ArcheInfiniteLine[5], UpTo[2], All]},
   {{{12, 1, 2, 3}}, {{3, 4, 5, 6, 7}}, {{3, 4, 5, 6, 7}, {7, 6, 5, 4, 3}}},
-  TestID -> "RandomInfraInfiniteLine-side-budget-tokens"
+  TestID -> "RandomArcheInfiniteLine-side-budget-tokens"
 ]
 
 EndTestSection[]

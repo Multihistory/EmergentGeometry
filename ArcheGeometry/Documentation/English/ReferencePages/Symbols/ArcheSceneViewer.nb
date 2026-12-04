@@ -411,23 +411,23 @@ Cell[BoxData[
 
 Cell[BoxData[
  DynamicModuleBox[{
-  WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`step$$ =
-   1, WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`\
+  ArcheGeometry`ArcheSceneInteractive`PackagePrivate`step$$ =
+   1, ArcheGeometry`ArcheSceneInteractive`PackagePrivate`\
 branch$$ = 1, 
-  WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`mode$$ =
+  ArcheGeometry`ArcheSceneInteractive`PackagePrivate`mode$$ =
    "Branch", 
-  WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`menuQ$$ \
-= False, WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`\
+  ArcheGeometry`ArcheSceneInteractive`PackagePrivate`menuQ$$ \
+= False, ArcheGeometry`ArcheSceneInteractive`PackagePrivate`\
 fixStack$$ = {}, 
-  WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`\
+  ArcheGeometry`ArcheSceneInteractive`PackagePrivate`\
 hiddenSteps$$ = {}, 
-  WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`shown$$ \
+  ArcheGeometry`ArcheSceneInteractive`PackagePrivate`shown$$ \
 = {
-   WolframInstitute`ArcheGeometry`ArcheSceneInstance[<|
+   ArcheGeometry`ArcheSceneInstance[<|
     MTNB$hfewpclv5ul1`pA -> 5, MTNB$hfewpclv5ul1`pB -> 19|>]}, 
-  WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`\
+  ArcheGeometry`ArcheSceneInteractive`PackagePrivate`\
 shownStep$$ = 1, 
-  WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`deadQ$$ \
+  ArcheGeometry`ArcheSceneInteractive`PackagePrivate`deadQ$$ \
 = False}, 
   FrameBox[
    TagBox[GridBox[{
@@ -437,46 +437,46 @@ shownStep$$ = 1,
           Grid[{{
              Grid[{{
                 
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`pill[{
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                    
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`chevron[
-                   1, WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   1, ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ > 1], 
                    Function[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`s$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ = 
-                    Clip[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Clip[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`s$, {1, 4}]; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 1; (
-                    With[{WolframInstitute`ArcheGeometry`\
-InfraSceneInteractive`PackagePrivate`new$ = 
-                    WolframInstitute`ArcheGeometry`RandomArcheSceneInstance[
+                    With[{ArcheGeometry`\
+ArcheSceneInteractive`PackagePrivate`new$ =
+                    ArcheGeometry`RandomArcheSceneInstance[
                     
-                    WolframInstitute`ArcheGeometry`ArcheScene[<|
+                    ArcheGeometry`ArcheScene[<|
                     "Objects" -> {
                     MTNB$hfewpclv5ul1`pA, MTNB$hfewpclv5ul1`pB, 
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB, 
                     MTNB$hfewpclv5ul1`meet}, 
                     "Constructions" -> <|
                     MTNB$hfewpclv5ul1`pA -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[5],
+                    ArcheGeometry`ArchePoint[5],
                     MTNB$hfewpclv5ul1`pB -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[19],
+                    ArcheGeometry`ArchePoint[19],
                     MTNB$hfewpclv5ul1`cA -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pA, 3], MTNB$hfewpclv5ul1`cB -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pB, 3], MTNB$hfewpclv5ul1`meet -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[
-                    WolframInstitute`ArcheGeometry`ArcheIntersection[
+                    ArcheGeometry`ArchePoint[
+                    ArcheGeometry`ArcheIntersection[
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB]]|>, 
                     "Assertions" -> {}, "DependencyGraph" -> None, 
                     "Steps" -> {{
@@ -643,92 +643,92 @@ PPwf7p3wYg==
                     (Join[<||>, 
                     Apply[Sequence, 
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 2]]]& )[], "Steps" -> 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]}, 
                     If[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$ === {}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = True, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = False; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 
-                    Min[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Min[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Length[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$]]]]& )[]][
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ - 1]], 
                   Function[
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, 
                    
                    Row[{"step ", 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, "/", 4, 
                     If[
                     Part[{"two points", "circle about A", "circle about B", 
                     "where they meet"}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$] === None, "", 
                     Row[{": ", 
                     
                     Part[{"two points", "circle about A", "circle about B", 
                     "where they meet"}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]}]]}]][
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$], 
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                    
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`chevron[-1, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ < 4], 
                    Function[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`s$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ = 
-                    Clip[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Clip[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`s$, {1, 4}]; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 1; (
-                    With[{WolframInstitute`ArcheGeometry`\
-InfraSceneInteractive`PackagePrivate`new$ = 
-                    WolframInstitute`ArcheGeometry`RandomArcheSceneInstance[
+                    With[{ArcheGeometry`\
+ArcheSceneInteractive`PackagePrivate`new$ =
+                    ArcheGeometry`RandomArcheSceneInstance[
                     
-                    WolframInstitute`ArcheGeometry`ArcheScene[<|
+                    ArcheGeometry`ArcheScene[<|
                     "Objects" -> {
                     MTNB$hfewpclv5ul1`pA, MTNB$hfewpclv5ul1`pB, 
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB, 
                     MTNB$hfewpclv5ul1`meet}, 
                     "Constructions" -> <|
                     MTNB$hfewpclv5ul1`pA -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[5],
+                    ArcheGeometry`ArchePoint[5],
                     MTNB$hfewpclv5ul1`pB -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[19],
+                    ArcheGeometry`ArchePoint[19],
                     MTNB$hfewpclv5ul1`cA -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pA, 3], MTNB$hfewpclv5ul1`cB -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pB, 3], MTNB$hfewpclv5ul1`meet -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[
-                    WolframInstitute`ArcheGeometry`ArcheIntersection[
+                    ArcheGeometry`ArchePoint[
+                    ArcheGeometry`ArcheIntersection[
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB]]|>, 
                     "Assertions" -> {}, "DependencyGraph" -> None, 
                     "Steps" -> {{
@@ -895,80 +895,80 @@ PPwf7p3wYg==
                     (Join[<||>, 
                     Apply[Sequence, 
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 2]]]& )[], "Steps" -> 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]}, 
                     If[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$ === {}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = True, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = False; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 
-                    Min[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Min[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Length[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$]]]]& )[]][
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ + 1]]}, True], 
                 
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                  
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`eyeIcon[
                   MemberQ[
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]], 
                  Function[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, 
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$ = If[
                     MemberQ[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], 
                     DeleteCases[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], 
                     Append[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]]][
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]]}}, Spacings -> {0.6, 0}, Alignment -> {Left, Center}], 
              
-             WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+             ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
               
-              WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+              ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`barIcon[
-              WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+              ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`menuGlyph, 
-               WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+               ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`menuQ$$], 
-              WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+              ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`menuQ$$ = 
-              Not[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+              Not[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`menuQ$$]]}}, Alignment -> {{Left, Right}, Center}, 
            ItemSize -> {{
               Scaled[0.78], 
@@ -979,9 +979,9 @@ PackagePrivate`menuQ$$]]}}, Alignment -> {{Left, Right}, Center},
        OverlayBox[{
         DynamicBox[ToBoxes[
           If[
-          WolframInstitute`ArcheGeometry`InfraSceneInteractive`PackagePrivate`\
+          ArcheGeometry`ArcheSceneInteractive`PackagePrivate`\
 shown$$ === {}, 
-           WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight[
+           ArcheGeometry`ArcheSubstrateHighlight[
             Graph[CompressedData["
 1:eJwl1FV4EAQUBeCNZsRGbTBiQcdI6UZQCUEQ6U4RGCAtjRISgtIhipSAhNLd
 nR/SHYp0gzT8fDz8576el3OjWnSqFRsYEBCQTcR3E5CQRCQmiCQkJRnJCSaE
@@ -1139,10 +1139,10 @@ PPwf7p3wYg==
             Apply[
             Sequence, {
              "OpacityRange" :> 
-              WolframInstitute`ArcheGeometry`PackageScope`$InfraOpacityRange,
+              ArcheGeometry`PackageScope`$ArcheOpacityRange,
               "ThicknessRange" -> Automatic, "PointSizeRange" -> Automatic, 
               ImageSize -> 500}], ImageSize -> 500], 
-           WolframInstitute`ArcheGeometry`ArcheSubstrateHighlight[
+           ArcheGeometry`ArcheSubstrateHighlight[
             Graph[CompressedData["
 1:eJwl1FV4EAQUBeCNZsRGbTBiQcdI6UZQCUEQ6U4RGCAtjRISgtIhipSAhNLd
 nR/SHYp0gzT8fDz8576el3OjWnSqFRsYEBCQTcR3E5CQRCQmiCQkJRnJCSaE
@@ -1298,32 +1298,32 @@ PPwf7p3wYg==
                    GrayLevel[0], 
                    Opacity[0.6]}]]}}], 
             If[
-            WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+            ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`mode$$ === "Diffuse", 
              
-             With[{WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+             With[{ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`boundKeys$ = Keys[
                  Part[
                   First[
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$], 1]]}, 
               Map[
                Function[
-               WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+               ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`obj$, 
                 
-                With[{WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                With[{ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`reps$ = DeleteDuplicates[
                     Map[
                     Part[#, 1][
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`obj$]& , 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$]]}, 
                  If[
                   AllTrue[
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
-PackagePrivate`reps$, WolframInstitute`ArcheGeometry`PackageScope`pointQ[
+                  ArcheGeometry`ArcheSceneInteractive`\
+PackagePrivate`reps$, ArcheGeometry`PackageScope`pointQ[
                     Graph[CompressedData["
 1:eJwl1FV4EAQUBeCNZsRGbTBiQcdI6UZQCUEQ6U4RGCAtjRISgtIhipSAhNLd
 nR/SHYp0gzT8fDz8576el3OjWnSqFRsYEBCQTcR3E5CQRCQmiCQkJRnJCSaE
@@ -1480,9 +1480,9 @@ PPwf7p3wYg==
                     Opacity[0.6]}]]}}], #]& ], 
                   KeySort[
                    Counts[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`reps$]], 
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`reps$]]], 
                
                Select[{
@@ -1490,55 +1490,55 @@ PackagePrivate`reps$]]],
                  MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB, 
                  MTNB$hfewpclv5ul1`meet}, And[
                  MemberQ[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`boundKeys$, #], 
                  Function[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`obj$, 
                   Not[
                    MemberQ[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
                     <|
                     MTNB$hfewpclv5ul1`pA -> 1, MTNB$hfewpclv5ul1`pB -> 1, 
                     MTNB$hfewpclv5ul1`cA -> 2, MTNB$hfewpclv5ul1`cB -> 3, 
                     MTNB$hfewpclv5ul1`meet -> 4|>[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`obj$]]]][#]]& ]]], 
              Values[
               KeySelect[
                Part[
-               WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+               ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$, 
                 Min[
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                  Length[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$]], 1], 
                Function[
-               WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+               ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`obj$, 
                 Not[
                  MemberQ[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
                   <|
                   MTNB$hfewpclv5ul1`pA -> 1, MTNB$hfewpclv5ul1`pB -> 1, 
                    MTNB$hfewpclv5ul1`cA -> 2, MTNB$hfewpclv5ul1`cB -> 3, 
                    MTNB$hfewpclv5ul1`meet -> 4|>[
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`obj$]]]]]]], 
             Apply[
             Sequence, {
              "OpacityRange" :> 
-              WolframInstitute`ArcheGeometry`PackageScope`$InfraOpacityRange,
+              ArcheGeometry`PackageScope`$ArcheOpacityRange,
               "ThicknessRange" -> Automatic, "PointSizeRange" -> Automatic, 
               ImageSize -> 500}], ImageSize -> 500]], StandardForm]], 
         DynamicBox[ToBoxes[
           If[
            Not[
-           WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+           ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`menuQ$$], "", 
            Pane[
             Framed[
@@ -1546,13 +1546,13 @@ PackagePrivate`menuQ$$], "",
               Grid[
                Table[
                 
-                With[{WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                With[{ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$ = 
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k}, {
                   Item[
                    
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                     Row[{
                     Style[
@@ -1563,48 +1563,48 @@ PackagePrivate`iconButton[
                     Part[{{MTNB$hfewpclv5ul1`pA, MTNB$hfewpclv5ul1`pB}, {
                     MTNB$hfewpclv5ul1`cA}, {MTNB$hfewpclv5ul1`cB}, {
                     MTNB$hfewpclv5ul1`meet}}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]}]], ", "], Bold], "  ", 
                     Style[
                     Replace[
                     
                     Part[{"two points", "circle about A", "circle about B", 
                     "where they meet"}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], None -> ""], 
                     LightDarkSwitched[
                     GrayLevel[0.55], 
                     GrayLevel[0.6]]]}], 
                     Function[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`s$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ = 
-                    Clip[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Clip[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`s$, {1, 4}]; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 1; (
-                    With[{WolframInstitute`ArcheGeometry`\
-InfraSceneInteractive`PackagePrivate`new$ = 
-                    WolframInstitute`ArcheGeometry`RandomArcheSceneInstance[
+                    With[{ArcheGeometry`\
+ArcheSceneInteractive`PackagePrivate`new$ =
+                    ArcheGeometry`RandomArcheSceneInstance[
                     
-                    WolframInstitute`ArcheGeometry`ArcheScene[<|
+                    ArcheGeometry`ArcheScene[<|
                     "Objects" -> {
                     MTNB$hfewpclv5ul1`pA, MTNB$hfewpclv5ul1`pB, 
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB, 
                     MTNB$hfewpclv5ul1`meet}, 
                     "Constructions" -> <|
                     MTNB$hfewpclv5ul1`pA -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[5],
+                    ArcheGeometry`ArchePoint[5],
                     MTNB$hfewpclv5ul1`pB -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[19],
+                    ArcheGeometry`ArchePoint[19],
                     MTNB$hfewpclv5ul1`cA -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pA, 3], MTNB$hfewpclv5ul1`cB -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pB, 3], MTNB$hfewpclv5ul1`meet -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[
-                    WolframInstitute`ArcheGeometry`ArcheIntersection[
+                    ArcheGeometry`ArchePoint[
+                    ArcheGeometry`ArcheIntersection[
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB]]|>, 
                     "Assertions" -> {}, "DependencyGraph" -> None, 
                     "Steps" -> {{
@@ -1771,162 +1771,162 @@ PPwf7p3wYg==
                     (Join[<||>, 
                     Apply[Sequence, 
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 2]]]& )[], "Steps" -> 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]}, 
                     If[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$ === {}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = True, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = False; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = Min[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Length[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$]]]]& )[]][
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]], Background -> 
-                   If[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   If[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$ === 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$, 
                     LightDarkSwitched[
                     GrayLevel[0.93], 
                     GrayLevel[0.3]], None]], 
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                    
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`eyeIcon[
                     MemberQ[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]], 
                    Function[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$ = If[
                     MemberQ[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], 
                     DeleteCases[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], 
                     Append[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`hiddenSteps$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]]][
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]], 
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                    
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`barIcon[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`pinGlyph, 
                     MemberQ[
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 1], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$ <= 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$], 
                    Function[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, If[
                     MemberQ[
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 1], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$ = 
-                    Select[WolframInstitute`ArcheGeometry`\
-InfraSceneInteractive`PackagePrivate`fixStack$$, First[#] < 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Select[ArcheGeometry`\
+ArcheSceneInteractive`PackagePrivate`fixStack$$, First[#] <
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$& ], 
                     If[
                     And[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$ <= 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$ =!= {}], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$ = SortBy[
                     Append[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, {
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, 
                     KeySelect[
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$, 
                     Min[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Length[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$]], 1], 
                     Function[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`key$, <|MTNB$hfewpclv5ul1`pA -> 1, MTNB$hfewpclv5ul1`pB -> 1, 
                     MTNB$hfewpclv5ul1`cA -> 2, MTNB$hfewpclv5ul1`cB -> 3, 
                     MTNB$hfewpclv5ul1`meet -> 4|>[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`key$] <= 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]]}], First]]]; (
-                    With[{WolframInstitute`ArcheGeometry`\
-InfraSceneInteractive`PackagePrivate`new$ = 
-                    WolframInstitute`ArcheGeometry`RandomArcheSceneInstance[
+                    With[{ArcheGeometry`\
+ArcheSceneInteractive`PackagePrivate`new$ =
+                    ArcheGeometry`RandomArcheSceneInstance[
                     
-                    WolframInstitute`ArcheGeometry`ArcheScene[<|
+                    ArcheGeometry`ArcheScene[<|
                     "Objects" -> {
                     MTNB$hfewpclv5ul1`pA, MTNB$hfewpclv5ul1`pB, 
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB, 
                     MTNB$hfewpclv5ul1`meet}, 
                     "Constructions" -> <|
                     MTNB$hfewpclv5ul1`pA -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[5],
+                    ArcheGeometry`ArchePoint[5],
                     MTNB$hfewpclv5ul1`pB -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[19],
+                    ArcheGeometry`ArchePoint[19],
                     MTNB$hfewpclv5ul1`cA -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pA, 3], MTNB$hfewpclv5ul1`cB -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pB, 3], MTNB$hfewpclv5ul1`meet -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[
-                    WolframInstitute`ArcheGeometry`ArcheIntersection[
+                    ArcheGeometry`ArchePoint[
+                    ArcheGeometry`ArcheIntersection[
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB]]|>, 
                     "Assertions" -> {}, "DependencyGraph" -> None, 
                     "Steps" -> {{
@@ -2093,35 +2093,35 @@ PPwf7p3wYg==
                     (Join[<||>, 
                     Apply[Sequence, 
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 2]]]& )[], "Steps" -> 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]}, 
                     If[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$ === {}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = True, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = False; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 
-                    Min[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Min[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Length[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$]]]]& )[]][
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]]}], {
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k, 4}], Alignment -> {{Left, Center, Center}, Center}, 
                Spacings -> {{0, 1.5, 0.4}, 0.5}], 12, FontFamily -> 
               "Helvetica", 
@@ -2138,167 +2138,167 @@ PackagePrivate`k, 4}], Alignment -> {{Left, Center, Center}, Center},
         DynamicBox[ToBoxes[
           Grid[{{
              If[
-             WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+             ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$, 
               
-              WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+              ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`alertChip[
                
                Row[{"does not exist \[LongDash] showing step ", 
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$}]], 
               
-              With[{WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+              With[{ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`n$ = 
-                Length[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                Length[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$], 
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`enabledQ$ = 
-                And[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                And[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`mode$$ === "Branch", 
-                  Length[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  Length[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$] > 1]}, 
                
-               WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+               ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`pill[{
                  If[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`enabledQ$, 
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                    
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`chevron[1, True], 
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 
-                   Max[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   Max[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ - 1, 1]], 
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`chevron[1, False]], 
                  If[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`mode$$ === "Diffuse", "all", 
                   Row[{"branch ", 
                     Min[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Max[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`n$, 1]], "/", 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`n$}]], 
                  If[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`enabledQ$, 
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                    
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`chevron[-1, True], 
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 
-                   Min[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   Min[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ + 1, 
                     Max[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`n$, 1]]], 
                   
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`chevron[-1, False]]}, 
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`enabledQ$]]], 
              Grid[{{
                 
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                  
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`barIcon[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`pinGlyph, 
                   MemberQ[
                    Part[
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 1], 
-                   WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                   ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$], 
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$ <= 
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$], 
                  Function[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, If[
                     MemberQ[
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 1], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$ = 
-                    Select[WolframInstitute`ArcheGeometry`\
-InfraSceneInteractive`PackagePrivate`fixStack$$, First[#] < 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Select[ArcheGeometry`\
+ArcheSceneInteractive`PackagePrivate`fixStack$$, First[#] <
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$& ], 
                     If[
                     And[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$ <= 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$ =!= {}], 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$ = SortBy[
                     Append[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, {
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$, 
                     KeySelect[
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$, 
                     Min[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Length[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$]], 1], 
                     Function[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`key$, <|MTNB$hfewpclv5ul1`pA -> 1, MTNB$hfewpclv5ul1`pB -> 1, 
                     MTNB$hfewpclv5ul1`cA -> 2, MTNB$hfewpclv5ul1`cB -> 3, 
                     MTNB$hfewpclv5ul1`meet -> 4|>[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`key$] <= 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`k$]]}], First]]]; (
-                   With[{WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
-PackagePrivate`new$ = WolframInstitute`ArcheGeometry`RandomArcheSceneInstance[
+                   With[{ArcheGeometry`ArcheSceneInteractive`\
+PackagePrivate`new$ = ArcheGeometry`RandomArcheSceneInstance[
                     
                     
-                    WolframInstitute`ArcheGeometry`ArcheScene[<|
+                    ArcheGeometry`ArcheScene[<|
                     "Objects" -> {
                     MTNB$hfewpclv5ul1`pA, MTNB$hfewpclv5ul1`pB, 
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB, 
                     MTNB$hfewpclv5ul1`meet}, 
                     "Constructions" -> <|
                     MTNB$hfewpclv5ul1`pA -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[5],
+                    ArcheGeometry`ArchePoint[5],
                     MTNB$hfewpclv5ul1`pB -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[19],
+                    ArcheGeometry`ArchePoint[19],
                     MTNB$hfewpclv5ul1`cA -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pA, 3], MTNB$hfewpclv5ul1`cB -> 
-                    WolframInstitute`ArcheGeometry`ArcheCircle[
+                    ArcheGeometry`ArcheCircle[
                     MTNB$hfewpclv5ul1`pB, 3], MTNB$hfewpclv5ul1`meet -> 
-                    WolframInstitute`ArcheGeometry`ArchePoint[
-                    WolframInstitute`ArcheGeometry`ArcheIntersection[
+                    ArcheGeometry`ArchePoint[
+                    ArcheGeometry`ArcheIntersection[
                     MTNB$hfewpclv5ul1`cA, MTNB$hfewpclv5ul1`cB]]|>, 
                     "Assertions" -> {}, "DependencyGraph" -> None, 
                     "Steps" -> {{
@@ -2465,47 +2465,47 @@ PPwf7p3wYg==
                     (Join[<||>, 
                     Apply[Sequence, 
                     Part[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`fixStack$$, All, 2]]]& )[], "Steps" -> 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]}, 
                     If[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$ === {}, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = True, 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`deadQ$$ = False; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shown$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`shownStep$$ = 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$; 
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$ = 
-                    Min[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    Min[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`branch$$, 
                     Length[
-                    WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                    ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`new$]]]]& )[]][
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`step$$]], 
                 
-                WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`iconButton[
                  
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`barIcon[
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`stackGlyph, 
-                  WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                  ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`mode$$ === "Diffuse"], 
-                 WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`mode$$ = 
-                 If[WolframInstitute`ArcheGeometry`InfraSceneInteractive`\
+                 If[ArcheGeometry`ArcheSceneInteractive`\
 PackagePrivate`mode$$ === "Diffuse", "Branch", "Diffuse"]]}}, 
               Spacings -> {0.4, 0}]}}, Alignment -> {{Left, Right}, Center}, 
            ItemSize -> {{

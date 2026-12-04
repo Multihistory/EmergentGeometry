@@ -17,14 +17,14 @@ VerificationTest[
   { Head[ objectInstance ], objectInstance[ "Substrate" ] === objectScene[ "Substrate" ],
     objectInstance[ "Hypotheses" ] === objectScene[ "Hypotheses" ], objectInstance[ "Labels" ] },
   { ArcheScene, True, True, { "points", "segment" } },
-  TestID -> "InfraSceneObject-retains-head-substrate-hypotheses-and-steps"
+  TestID -> "ArcheSceneObject-retains-head-substrate-hypotheses-and-steps"
 ]
 
 VerificationTest[
   { objectScene[ "Parameters" ], objectInstance[ "Parameters" ] },
   { { objectPoint, objectEnd, objectSegment },
     { objectPoint -> 1, objectEnd -> 5, objectSegment -> { 1, 2, 3, 4, 5 } } },
-  TestID -> "InfraSceneObject-parameters-in-declaration-order"
+  TestID -> "ArcheSceneObject-parameters-in-declaration-order"
 ]
 
 VerificationTest[
@@ -32,13 +32,13 @@ VerificationTest[
     ContainsAll[ objectInstance[ "Properties" ], { "Graphics", "Parameters", "Substrate", "Hypotheses", "Properties" } ],
     Head[ objectInstance[ "unknown" ] ] },
   { False, True, objectInstance },
-  TestID -> "InfraSceneObject-supported-and-unknown-properties"
+  TestID -> "ArcheSceneObject-supported-and-unknown-properties"
 ]
 
 VerificationTest[
   ArcheSceneInstance[ objectInstance, { objectPoint, objectSegment } ],
   { 1, { 1, 2, 3, 4, 5 } },
-  TestID -> "InfraSceneObject-compatibility-accessor"
+  TestID -> "ArcheSceneObject-compatibility-accessor"
 ]
 
 VerificationTest[
@@ -52,7 +52,7 @@ VerificationTest[
       RandomArcheSceneInstance[ scene, UpTo[ 0 ] ],
       Length[ RandomArcheSceneInstance[ scene, UpTo[ 10 ] ] ] } ],
   { True, 4, { ArcheScene, ArcheScene }, {}, {}, {}, 4 },
-  TestID -> "InfraSceneObject-seeding-counts-shortage-and-zero"
+  TestID -> "ArcheSceneObject-seeding-counts-shortage-and-zero"
 ]
 
 VerificationTest[
@@ -60,7 +60,7 @@ VerificationTest[
     { partial[ "Parameters" ], RandomArcheSceneInstance[ partial ][ "Parameters" ],
       RandomArcheSceneInstance[ objectScene, <| objectEnd -> 5 |> ][ "Parameters" ] } ],
   { { objectPoint -> 1, objectEnd -> 5 }, objectInstance[ "Parameters" ], objectInstance[ "Parameters" ] },
-  TestID -> "InfraSceneObject-partial-bindings-continuation-and-init"
+  TestID -> "ArcheSceneObject-partial-bindings-continuation-and-init"
 ]
 
 VerificationTest[
@@ -68,7 +68,7 @@ VerificationTest[
       { objectPoint == ArchePoint[], ArcheDistance[ objectPoint, 1 ] > 10 } ] },
     RandomArcheSceneInstance[ scene ] ],
   {},
-  TestID -> "InfraSceneObject-impossible-assertion"
+  TestID -> "ArcheSceneObject-impossible-assertion"
 ]
 
 VerificationTest[
@@ -77,7 +77,7 @@ VerificationTest[
     Head[ RandomArcheSceneInstance[ ArcheScene[ PathGraph[ Range[ 3 ] ], { objectPoint },
       { objectPoint == objectUnknown[ 1 ] } ] ] ] },
   { True, RandomArcheSceneInstance },
-  TestID -> "InfraSceneObject-unsupported-construction-stays-unevaluated"
+  TestID -> "ArcheSceneObject-unsupported-construction-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -85,21 +85,21 @@ VerificationTest[
     { Head[ RandomArcheSceneInstance[ legacy, PathGraph[ Range[ 3 ] ] ] ],
       ArcheSceneInstance[ RandomArcheSceneInstance[ legacy, PathGraph[ Range[ 3 ] ] ], objectPoint ] } ],
   { ArcheSceneInstance, 1 },
-  TestID -> "InfraSceneObject-legacy-sampler-retains-return-type"
+  TestID -> "ArcheSceneObject-legacy-sampler-retains-return-type"
 ]
 
 VerificationTest[
   { GraphQ[ objectInstance[ "Graphics" ] ], GraphQ[ ArcheScenePlot[ objectInstance, { objectSegment } ] ],
     ImageSize /. Options[ objectInstance[ "Graphics", ImageSize -> 321 ] ] },
   { True, True, 321 },
-  TestID -> "InfraSceneObject-graphics-and-display-selection-options"
+  TestID -> "ArcheSceneObject-graphics-and-display-selection-options"
 ]
 
 VerificationTest[
   With[ { partial = RandomArcheSceneInstance[ objectScene, "Steps" -> 1 ] },
     GraphQ[ partial[ "Graphics" ] ] ],
   True,
-  TestID -> "InfraSceneObject-partial-instance-renders-bound-objects"
+  TestID -> "ArcheSceneObject-partial-instance-renders-bound-objects"
 ]
 
 VerificationTest[
@@ -107,7 +107,7 @@ VerificationTest[
     ArcheSubstrateHighlight[ _Graph, objects_, ___ ] := objects;
     ArcheScenePlot[ objectInstance, { objectSegment } ] ],
   { ArcheWalk[ { 1, 2, 3, 4, 5 } ] },
-  TestID -> "InfraSceneObject-graphics-draws-saved-path"
+  TestID -> "ArcheSceneObject-graphics-draws-saved-path"
 ]
 
 VerificationTest[
@@ -119,7 +119,7 @@ VerificationTest[
     { instance = RandomArcheSceneInstance[ scene ] },
     { ArcheSceneInstance[ instance, objectPoint ], GraphQ[ instance[ "Graphics" ] ] } ],
   { { 1, 2 }, True },
-  TestID -> "InfraSceneObject-structured-vertex-labels"
+  TestID -> "ArcheSceneObject-structured-vertex-labels"
 ]
 
 VerificationTest[
@@ -130,14 +130,14 @@ VerificationTest[
       MatchQ[ ToBoxes[ objectInstance, TraditionalForm ], FormBox[ _InterpretationBox, TraditionalForm ] ],
       FreeQ[ ToBoxes[ objectInstance, StandardForm ], _MakeBoxes ] } ] ],
   { True, True, True, True },
-  TestID -> "InfraSceneObject-rendering-and-boxing-do-not-sample"
+  TestID -> "ArcheSceneObject-rendering-and-boxing-do-not-sample"
 ]
 
 VerificationTest[
   With[ { saved = objectInstance },
     Extract[ MakeBoxes[ saved, StandardForm ], { 2 }, HoldComplete ] === HoldComplete[ saved ] ],
   True,
-  TestID -> "InfraSceneObject-boxes-preserve-exact-interpretation"
+  TestID -> "ArcheSceneObject-boxes-preserve-exact-interpretation"
 ]
 
 VerificationTest[
@@ -148,13 +148,13 @@ VerificationTest[
     ToBoxes[ objectInstance, StandardForm ];
     RandomInteger[ 10^6, 6 ] === expected ],
   True,
-  TestID -> "InfraSceneObject-rendering-preserves-random-state"
+  TestID -> "ArcheSceneObject-rendering-preserves-random-state"
 ]
 
 VerificationTest[
   FreeQ[ ArcheSceneViewer[ objectInstance ], $Failed ],
   True,
-  TestID -> "InfraSceneObject-bound-viewer-constructs"
+  TestID -> "ArcheSceneObject-bound-viewer-constructs"
 ]
 
 VerificationTest[
@@ -165,7 +165,7 @@ VerificationTest[
     { VertexList[ paired ] === VertexList[ legacy ], EdgeList[ paired ] === EdgeList[ legacy ],
       GraphEmbedding[ paired ] === GraphEmbedding[ legacy ], ImageSize /. Options[ paired ] } ],
   { True, True, True, 210 },
-  TestID -> "InfraSubstrate-pair-syntax-forwards-size-style-and-options"
+  TestID -> "ArcheSubstrate-pair-syntax-forwards-size-style-and-options"
 ]
 
 VerificationTest[
@@ -173,14 +173,14 @@ VerificationTest[
     { GraphQ[ graph ], VertexCount[ graph ] === VertexCount[ ArcheSubstrate[ { "SquareGridGraph", "Medium" } ] ],
       ImageSize /. Options[ graph ] } ],
   { True, True, 211 },
-  TestID -> "InfraSubstrate-default-size-with-options"
+  TestID -> "ArcheSubstrate-default-size-with-options"
 ]
 
 VerificationTest[
   ArcheSubstrateCode[ { "SquareGridGraph", { 4, 4 } }, "KeepCoordinates" -> True ] ===
     ArcheSubstrateCode[ "SquareGridGraph", { 4, 4 }, "KeepCoordinates" -> True ],
   True,
-  TestID -> "InfraSubstrateCode-pair-syntax"
+  TestID -> "ArcheSubstrateCode-pair-syntax"
 ]
 
 EndTestSection[]

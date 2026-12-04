@@ -199,32 +199,32 @@ straightRays[n_, d_] := With[{c = (n^d + 1)/2, h = (n - 1)/2}, Catenate @ Table[
 VerificationTest[
   FindArcheOrthogonalAxes[PathGraph[Range[5]], 3, All],
   {{1, 2, 3, 4, 5}},
-  TestID -> "FindInfraOrthogonalAxes-path-single-line"
+  TestID -> "FindArcheOrthogonalAxes-path-single-line"
 ]
 
 VerificationTest[
   FindArcheOrthogonalAxes[PathGraph[Range[5]], 1, All],
   {},
-  TestID -> "FindInfraOrthogonalAxes-path-endpoint-no-line"
+  TestID -> "FindArcheOrthogonalAxes-path-endpoint-no-line"
 ]
 
 VerificationTest[
   FindArcheOrthogonalAxes[PathGraph[Range[5]], 3, All, 100],
   {},
-  TestID -> "FindInfraOrthogonalAxes-strict-fail-too-many"
+  TestID -> "FindArcheOrthogonalAxes-strict-fail-too-many"
 ]
 
 VerificationTest[
   FindArcheOrthogonalAxes[GridGraph[{5, 5}], 13, 2, Automatic] === FindArcheOrthogonalAxes[GridGraph[{5, 5}], 13, 2],
   True,
-  TestID -> "FindInfraOrthogonalAxes-explicit-Automatic-count"
+  TestID -> "FindArcheOrthogonalAxes-explicit-Automatic-count"
 ]
 
 (* All keeps the maximal axes only: {1, 2, 3} extends to {1, 2, 3, 4} *)
 VerificationTest[
   FindArcheOrthogonalAxes[PathGraph[Range[4]], 2, All, All],
   {{{1, 2, 3, 4}}},
-  TestID -> "FindInfraOrthogonalAxes-All-keeps-maximal-axes"
+  TestID -> "FindArcheOrthogonalAxes-All-keeps-maximal-axes"
 ]
 
 (* a range of half-lengths keeps the axes maximal inside the range; a half shorter than the range ends where the graph ends *)
@@ -234,13 +234,13 @@ VerificationTest[
     FindArcheOrthogonalAxes[PathGraph[Range[9]], 5, {3, 4}],
     FindArcheOrthogonalAxes[PathGraph[Range[9]], 5, {5, 6}] },
   { {{1, 2, 3, 4, 5, 6}}, {{3, 4, 5, 6, 7}}, {Range[9]}, {} },
-  TestID -> "FindInfraOrthogonalAxes-length-ranges"
+  TestID -> "FindArcheOrthogonalAxes-length-ranges"
 ]
 
 VerificationTest[
   Table[Sort @ FindArcheOrthogonalAxes[GridGraph[ConstantArray[5, d]], (5^d + 1)/2, 2] === Sort @ straightAxes[5, d], {d, 2, 4}],
   {True, True, True},
-  TestID -> "FindInfraOrthogonalAxes-grid-straight-cross-first-in-dimensions-2-3-4"
+  TestID -> "FindArcheOrthogonalAxes-grid-straight-cross-first-in-dimensions-2-3-4"
 ]
 
 (* the straight cross comes first, the bent crosses follow; every pair passes the projection test and no axis of the class extends a set *)
@@ -252,13 +252,13 @@ VerificationTest[
         AllTrue[sets, set |-> AllTrue[Subsets[set, {2}], orthogonalProjectionQ[g, c, Sequence @@ #] &]],
         AllTrue[sets, set |-> NoneTrue[Complement[axes, set], a |-> AllTrue[set, orthogonalProjectionQ[g, c, a, #] &]]] }]],
   {True, True, True, True},
-  TestID -> "FindInfraOrthogonalAxes-sets-perpendicular-and-maximal"
+  TestID -> "FindArcheOrthogonalAxes-sets-perpendicular-and-maximal"
 ]
 
 VerificationTest[
   Sort @ FindArcheOrthogonalAxes[GridGraph[{5, 5}], 13, 2, "AxisCount" -> 2],
   Sort @ {{11, 12, 13, 14, 15}, {3, 8, 13, 18, 23}},
-  TestID -> "FindInfraOrthogonalAxes-5x5grid-centre-straight"
+  TestID -> "FindArcheOrthogonalAxes-5x5grid-centre-straight"
 ]
 
 VerificationTest[
@@ -266,20 +266,20 @@ VerificationTest[
     FindArcheOrthogonalAxes[GridGraph[{3, 3}], 5, 1, "AxisCount" -> 5],
     Length @ FindArcheOrthogonalAxes[GridGraph[{3, 3}], 5, 1, "AxisCount" -> UpTo[1]] },
   { 2, {}, 1 },
-  TestID -> "FindInfraOrthogonalAxes-AxisCount"
+  TestID -> "FindArcheOrthogonalAxes-AxisCount"
 ]
 
 (* at the corner of a 3 x 3 grid the L through it is the one maximal geodesic with 1 interior *)
 VerificationTest[
   FindArcheOrthogonalAxes[GridGraph[{3, 3}], 1, All],
   {{3, 2, 1, 4, 7}},
-  TestID -> "FindInfraOrthogonalAxes-3x3grid-corner-L"
+  TestID -> "FindArcheOrthogonalAxes-3x3grid-corner-L"
 ]
 
 VerificationTest[
   FindArcheOrthogonalAxes[GridGraph[{4, 4}], 6, All, All] === FindArcheOrthogonalAxes[GridGraph[{4, 4}], 6, All, All],
   True,
-  TestID -> "FindInfraOrthogonalAxes-deterministic"
+  TestID -> "FindArcheOrthogonalAxes-deterministic"
 ]
 
 (* bounded half-lengths make the answer depend on B(c, 2 r) only *)
@@ -288,7 +288,7 @@ VerificationTest[
     { FindArcheOrthogonalAxes[g, c, 2, All] === FindArcheOrthogonalAxes[NeighborhoodGraph[g, c, 4], c, 2, All],
       FindArcheOrthogonalRays[g, c, 2, All] === FindArcheOrthogonalRays[NeighborhoodGraph[g, c, 4], c, 2, All] }],
   {True, True},
-  TestID -> "FindInfraOrthogonalAxes-Rays-locality"
+  TestID -> "FindArcheOrthogonalAxes-Rays-locality"
 ]
 
 (* ===== the weighted centre ===== *)
@@ -297,21 +297,21 @@ VerificationTest[
   { FindArcheOrthogonalAxes[PathGraph[Range[5]], <| 3 -> 1 |>, All] === FindArcheOrthogonalAxes[PathGraph[Range[5]], 3, All],
     FindArcheOrthogonalRays[GridGraph[{5, 5}], <| 13 -> 1 |>, 2, All] === FindArcheOrthogonalRays[GridGraph[{5, 5}], 13, 2, All] },
   {True, True},
-  TestID -> "FindInfraOrthogonalAxes-Rays-singleton-centre-equals-vertex"
+  TestID -> "FindArcheOrthogonalAxes-Rays-singleton-centre-equals-vertex"
 ]
 
 VerificationTest[
   With[{sets = FindArcheOrthogonalAxes[PathGraph[Range[5]], <| 2 -> 1, 4 -> 1 |>, All, All]},
     sets =!= {} && AllTrue[Catenate @ sets, MemberQ[#, 2] || MemberQ[#, 4] &]],
   True,
-  TestID -> "FindInfraOrthogonalAxes-weighted-centre-axes-contain-some-anchor"
+  TestID -> "FindArcheOrthogonalAxes-weighted-centre-axes-contain-some-anchor"
 ]
 
 VerificationTest[
   With[{sets = FindArcheOrthogonalAxes[GridGraph[{4, 4}], <| 6 -> 1, 11 -> 1 |>, All, All]},
     sets =!= {} && AllTrue[sets, set |-> Or @@ (c |-> AllTrue[set, MemberQ[#, c] &]) /@ {6, 11}] && DuplicateFreeQ[Sort /@ sets]],
   True,
-  TestID -> "FindInfraOrthogonalAxes-weighted-centre-one-anchor-per-set"
+  TestID -> "FindArcheOrthogonalAxes-weighted-centre-one-anchor-per-set"
 ]
 
 (* ===== the search options ===== *)
@@ -322,7 +322,7 @@ VerificationTest[
     { FindArcheOrthogonalAxes[g, c, 2, All] === (SeedRandom[1]; FindArcheOrthogonalAxes[g, c, 2, All, "NextVertexFunction" -> RandomSample]),
       FindArcheOrthogonalRays[g, c, 2, All] === (SeedRandom[1]; FindArcheOrthogonalRays[g, c, 2, All, "NextVertexFunction" -> RandomSample]) }],
   {True, True},
-  TestID -> "FindInfraOrthogonalAxes-Rays-class-invariant-under-NextVertexFunction"
+  TestID -> "FindArcheOrthogonalAxes-Rays-class-invariant-under-NextVertexFunction"
 ]
 
 (* RandomChoice draws one maximal set; a pruning returns some of them *)
@@ -332,7 +332,7 @@ VerificationTest[
       { MemberQ[all, Sort @ (SeedRandom[3]; FindArcheOrthogonalAxes[g, c, 2, "NextVertexFunction" -> RandomChoice])],
         SubsetQ[all, (SeedRandom[3]; FindArcheOrthogonalAxes[g, c, 2, All, "NextVertexFunction" -> (RandomSample[#, UpTo[1]] &)])] }]],
   {True, True},
-  TestID -> "FindInfraOrthogonalAxes-RandomChoice-and-pruning"
+  TestID -> "FindArcheOrthogonalAxes-RandomChoice-and-pruning"
 ]
 
 (* Properties names an ArchePerpendicularQ test, or is a predicate on the window *)
@@ -345,7 +345,7 @@ VerificationTest[
         Length @ FindArcheOrthogonalAxes[g, 13, 2, Properties -> (True &)] ===
           Length @ FindArcheOrthogonalAxes[g, 13, 2, All, "AxisCount" -> 1] }]],
   {True, True, True},
-  TestID -> "FindInfraOrthogonalAxes-Properties"
+  TestID -> "FindArcheOrthogonalAxes-Properties"
 ]
 
 (* ===== rays ===== *)
@@ -353,13 +353,13 @@ VerificationTest[
 VerificationTest[
   { FindArcheOrthogonalRays[PathGraph[Range[5]], 3, All], FindArcheOrthogonalRays[PathGraph[Range[5]], 1, All] },
   { {{3, 2, 1}, {3, 4, 5}}, {{1, 2, 3, 4, 5}} },
-  TestID -> "FindInfraOrthogonalRays-path"
+  TestID -> "FindArcheOrthogonalRays-path"
 ]
 
 VerificationTest[
   Table[Sort @ FindArcheOrthogonalRays[GridGraph[ConstantArray[5, d]], (5^d + 1)/2, 2] === Sort @ straightRays[5, d], {d, 2, 4}],
   {True, True, True},
-  TestID -> "FindInfraOrthogonalRays-grid-straight-frame-first-in-dimensions-2-3-4"
+  TestID -> "FindArcheOrthogonalRays-grid-straight-frame-first-in-dimensions-2-3-4"
 ]
 
 VerificationTest[
@@ -370,14 +370,14 @@ VerificationTest[
         AllTrue[sets, set |-> AllTrue[Subsets[set, {2}], orthogonalProjectionQ[g, c, Sequence @@ #] &]],
         AllTrue[sets, set |-> NoneTrue[Complement[rays, set], a |-> AllTrue[set, orthogonalProjectionQ[g, c, a, #] &]]] }]],
   {True, True, True, True},
-  TestID -> "FindInfraOrthogonalRays-sets-perpendicular-and-maximal"
+  TestID -> "FindArcheOrthogonalRays-sets-perpendicular-and-maximal"
 ]
 
 VerificationTest[
   { Length @ FindArcheOrthogonalRays[GridGraph[{5, 5}], 13, 2, "RayCount" -> 2],
     FindArcheOrthogonalRays[GridGraph[{5, 5}], 13, 2, "RayCount" -> 5] },
   { 2, {} },
-  TestID -> "FindInfraOrthogonalRays-RayCount"
+  TestID -> "FindArcheOrthogonalRays-RayCount"
 ]
 
 (* an axis splits at c into two rays of the frame *)
@@ -386,7 +386,7 @@ VerificationTest[
     Sort @ Catenate[{Reverse @ Take[#, Position[#, c][[1, 1]]], Drop[#, Position[#, c][[1, 1]] - 1]} & /@ FindArcheOrthogonalAxes[g, c, 3]] ===
       Sort @ FindArcheOrthogonalRays[g, c, 3]],
   True,
-  TestID -> "FindInfraOrthogonalRays-axes-split-into-rays"
+  TestID -> "FindArcheOrthogonalRays-axes-split-into-rays"
 ]
 
 (* ===== the coordinates read off a found set ===== *)
@@ -401,7 +401,7 @@ VerificationTest[
             v |-> With[{coords = OrthogonalCoordinates[g, c, axes, v]},
               AllTrue[Range @ Length @ coords, j |-> j == i || coords[[j]] == 0]]]] }]],
   {True, True},
-  TestID -> "FindInfraOrthogonalAxes-well-conditioned-coords"
+  TestID -> "FindArcheOrthogonalAxes-well-conditioned-coords"
 ]
 
 (* ===== the fibration over the coordinate grid ===== *)
@@ -463,19 +463,19 @@ VerificationTest[
 VerificationTest[
   Length @ FindArcheSpanningAxes[PathGraph[Range[5]], All] >= 1,
   True,
-  TestID -> "FindInfraSpanningAxes-path-some-axes"
+  TestID -> "FindArcheSpanningAxes-path-some-axes"
 ]
 
 VerificationTest[
   Length @ FindArcheSpanningAxes[GridGraph[{4, 4}], UpTo[5]] <= 5,
   True,
-  TestID -> "FindInfraSpanningAxes-grid-UpTo-bound"
+  TestID -> "FindArcheSpanningAxes-grid-UpTo-bound"
 ]
 
 VerificationTest[
   FindArcheSpanningAxes[PathGraph[Range[5]], 99],
   { },
-  TestID -> "FindInfraSpanningAxes-strict-fail-too-many"
+  TestID -> "FindArcheSpanningAxes-strict-fail-too-many"
 ]
 
 (* "Hausdorff" scores a candidate by its least Hausdorff distance to one chosen axis, so on the 5 x 5 grid the axes are a few
@@ -486,19 +486,19 @@ VerificationTest[
     { hausdorff = { a, b } |-> Max[ Max[ Min /@ dm[[ a, b ]] ], Max[ Min /@ dm[[ b, a ]] ] ] },
     { Length @ axes < 10, AllTrue[ Subsets[ axes, { 2 } ], hausdorff @@ # >= 4 & ] } ],
   { True, True },
-  TestID -> "FindInfraSpanningAxes-Hausdorff-against-each-axis"
+  TestID -> "FindArcheSpanningAxes-Hausdorff-against-each-axis"
 ]
 
 VerificationTest[
   TimeConstrained[ Length @ FindArcheSpanningAxes[ GridGraph[ { 4, 6 } ], 2, "MinLength" -> 6, "AxisDistance" -> "Hausdorff" ], 10 ],
   2,
-  TestID -> "FindInfraSpanningAxes-stops-at-the-count"
+  TestID -> "FindArcheSpanningAxes-stops-at-the-count"
 ]
 
 VerificationTest[
   MatchQ[ FindArcheSpanningAxes[ GridGraph[ { 4, 4 } ], All, "AxisDistance" -> "Frechet" ], _FindArcheSpanningAxes ],
   True,
-  TestID -> "FindInfraSpanningAxes-unknown-AxisDistance-unevaluated"
+  TestID -> "FindArcheSpanningAxes-unknown-AxisDistance-unevaluated"
 ]
 
 (* ===== FindArcheOrthogonalAxes with an ArchePerpendicularQ method ===== *)
@@ -508,7 +508,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 7, 7 } ] }, { axes = FindArcheOrthogonalAxes[ g, 25, 2, Properties -> "Projection" ] },
     { Length @ axes, AllTrue[ Subsets[ axes, { 2 } ], Intersection @@ # === { 25 } & ] } ],
   { 2, True },
-  TestID -> "FindInfraOrthogonalAxes-Projection-axes-meet-at-the-centre"
+  TestID -> "FindArcheOrthogonalAxes-Projection-axes-meet-at-the-centre"
 ]
 
 (* ===== Z-valued OrthogonalCoordinates from a center ===== *)

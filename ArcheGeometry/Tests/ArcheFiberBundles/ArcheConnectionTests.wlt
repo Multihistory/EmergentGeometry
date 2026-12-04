@@ -3,7 +3,7 @@ BeginTestSection[ "ArcheConnection" ]
 VerificationTest[
   ArcheConnection[ x ],
   ArcheConnection[ x ],
-  TestID -> "InfraConnection-head-is-inert"
+  TestID -> "ArcheConnection-head-is-inert"
 ]
 
 VerificationTest[
@@ -15,7 +15,7 @@ VerificationTest[
     ArcheHorizontalLift[ unknown, ArcheConnection[ { } ], 1, { 1 } ],
     ArcheParallelTransport[ unknown, ArcheConnection[ { } ], { 1 } ],
     ArcheHolonomy[ unknown, ArcheConnection[ { } ], { 1 } ] },
-  TestID -> "InfraConnection-unsupported-context-stays-unevaluated"
+  TestID -> "ArcheConnection-unsupported-context-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -30,7 +30,7 @@ VerificationTest[
       ArcheConnection[ { UndirectedEdge[ 1, 3 ], UndirectedEdge[ 3, 1 ], UndirectedEdge[ 2, 4 ] } ],
       ArcheConnection[ { UndirectedEdge[ 1, 5 ] } ] } ],
   { True, True, False, False, False, False, False, False },
-  TestID -> "InfraConnectionQ-perfect-matchings-over-whole-fibers"
+  TestID -> "ArcheConnectionQ-perfect-matchings-over-whole-fibers"
 ]
 
 VerificationTest[
@@ -40,7 +40,7 @@ VerificationTest[
     { ArcheConnectionQ[ fib, connection ], RandomArcheConnection[ fib ], RandomArcheConnection[ fib, All ],
       Head @ ArcheParallelTransport[ fib, connection, { "p", "q" } ] } ],
   { False, { }, { }, ArcheParallelTransport },
-  TestID -> "InfraConnection-isolated-fiber-vertices-obstruct-completeness"
+  TestID -> "ArcheConnection-isolated-fiber-vertices-obstruct-completeness"
 ]
 
 VerificationTest[
@@ -49,7 +49,7 @@ VerificationTest[
     { RandomArcheConnection[ fib ], RandomArcheConnection[ fib, 1 ], RandomArcheConnection[ fib, UpTo[ 2 ] ],
       RandomArcheConnection[ fib, All ] } ],
   { { }, { }, { }, { } },
-  TestID -> "RandomInfraConnection-unequal-neighboring-fibers"
+  TestID -> "RandomArcheConnection-unequal-neighboring-fibers"
 ]
 
 VerificationTest[
@@ -57,7 +57,7 @@ VerificationTest[
       <| 1 -> "p", 2 -> "p", 3 -> "p", 4 -> "q", 5 -> "q", 6 -> "q" |> ] },
     { Min @ VertexDegree @ ArcheTotalSpace @ fib, RandomArcheConnection[ fib, All ] } ],
   { 1, { } },
-  TestID -> "RandomInfraConnection-Hall-obstruction-without-isolated-vertices"
+  TestID -> "RandomArcheConnection-Hall-obstruction-without-isolated-vertices"
 ]
 
 VerificationTest[
@@ -69,7 +69,7 @@ VerificationTest[
       RandomArcheConnection[ fib, 3 ], Length @ RandomArcheConnection[ fib, UpTo[ 3 ] ],
       RandomArcheConnection[ fib, 0 ], RandomArcheConnection[ fib, UpTo[ 0 ] ] } ],
   { 2, True, True, True, { }, 2, { }, { } },
-  TestID -> "RandomInfraConnection-count-contract-on-two-matchings"
+  TestID -> "RandomArcheConnection-count-contract-on-two-matchings"
 ]
 
 VerificationTest[
@@ -81,7 +81,7 @@ VerificationTest[
         SeedRandom[ 318 ];
         { Head @ first, ArcheConnectionQ[ fib, first ], first === RandomArcheConnection[ fib, Automatic, RandomSeeding -> None ] } ] ] ],
   { ArcheConnection, True, True },
-  TestID -> "RandomInfraConnection-single-shape-and-ambient-seed"
+  TestID -> "RandomArcheConnection-single-shape-and-ambient-seed"
 ]
 
 VerificationTest[
@@ -91,7 +91,7 @@ VerificationTest[
       ArcheConnectionQ[ fib, { ArcheConnection[ { } ] } ], ArcheConnectionQ[ fib, { } ],
       ArcheTrivialMonodromyQ[ fib, ArcheConnection[ { } ] ], ArcheTrivialMonodromyQ[ fib, { } ] } ],
   { ArcheConnection[ { } ], { ArcheConnection[ { } ] }, { }, { ArcheConnection[ { } ] }, True, True, False, True, False },
-  TestID -> "RandomInfraConnection-unique-empty-connection-is-not-absence"
+  TestID -> "RandomArcheConnection-unique-empty-connection-is-not-absence"
 ]
 
 VerificationTest[
@@ -100,7 +100,7 @@ VerificationTest[
       ArcheParallelTransport[ fib, ArcheConnection[ { } ], { "p" } ],
       ArcheHolonomy[ fib, ArcheConnection[ { } ], { "q" } ] } ],
   { { ArcheConnection[ { } ] }, True, <| 1 -> 1, 2 -> 2 |>, Cycles[ { } ] },
-  TestID -> "InfraConnection-isolated-base-fibers-need-no-horizontal-edges"
+  TestID -> "ArcheConnection-isolated-base-fibers-need-no-horizontal-edges"
 ]
 
 VerificationTest[
@@ -110,7 +110,7 @@ VerificationTest[
     { members = RandomArcheConnection[ fib, All ] },
     { Length @ members, DuplicateFreeQ @ members, ArcheConnectionQ[ fib, members ], ArcheTrivialMonodromyQ[ fib, members ] } ],
   { 4, True, True, True },
-  TestID -> "RandomInfraConnection-independent-edge-matchings-multiply"
+  TestID -> "RandomArcheConnection-independent-edge-matchings-multiply"
 ]
 
 VerificationTest[
@@ -126,7 +126,7 @@ VerificationTest[
           RandomArcheConnection[ fib, "NextVertexFunction" -> Identity, RandomSeeding -> None ];
           { allQuiet, RandomInteger[ 10 ^ 9, 4 ] === reference } ] ] ] ],
   { True, True },
-  TestID -> "RandomInfraConnection-All-and-Identity-do-not-draw"
+  TestID -> "RandomArcheConnection-All-and-Identity-do-not-draw"
 ]
 
 VerificationTest[
@@ -137,7 +137,7 @@ VerificationTest[
       ArcheConnectionQ[ fib, RandomArcheConnection[ fib, "NextVertexFunction" -> First ] ],
       RandomArcheConnection[ fib, 2, "NextVertexFunction" -> First ] } ],
   { True, 1, True, { } },
-  TestID -> "RandomInfraConnection-ordering-and-pruned-search-tree"
+  TestID -> "RandomArcheConnection-ordering-and-pruned-search-tree"
 ]
 
 VerificationTest[
@@ -150,7 +150,7 @@ VerificationTest[
         RandomArcheConnection[ fib, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ],
         Head @ RandomArcheConnection[ fib, All, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ] } ] ],
   { True, 1, { }, RandomArcheConnection },
-  TestID -> "RandomInfraConnection-RandomChoice-keeps-one-route"
+  TestID -> "RandomArcheConnection-RandomChoice-keeps-one-route"
 ]
 
 VerificationTest[
@@ -162,7 +162,7 @@ VerificationTest[
       Head @ RandomArcheConnection[ fib, "NextVertexFunction" -> ( Join[ #, # ] & ) ],
       Head @ RandomArcheConnection[ fib, -1 ], Quiet[ Head @ RandomArcheConnection[ fib, UpTo[ -1 ] ], UpTo::innf ] } ],
   ConstantArray[ RandomArcheConnection, 6 ],
-  TestID -> "RandomInfraConnection-unsupported-options-counts-and-callbacks-stay-unevaluated"
+  TestID -> "RandomArcheConnection-unsupported-options-counts-and-callbacks-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -171,7 +171,7 @@ VerificationTest[
     { Length @ RandomArcheConnection[ fib, All, "NextVertexFunction" -> Identity, "NextVertexFunction" -> RandomChoice ],
       Head @ RandomArcheConnection[ fib, All, "NextVertexFunction" -> RandomChoice, "NextVertexFunction" -> Identity ] } ],
   { 2, RandomArcheConnection },
-  TestID -> "RandomInfraConnection-first-duplicate-option-wins"
+  TestID -> "RandomArcheConnection-first-duplicate-option-wins"
 ]
 
 VerificationTest[
@@ -184,7 +184,7 @@ VerificationTest[
       ArcheParallelTransport[ fib, connection, { { "p" }, base[ "q" ] } ],
       ArcheHorizontalLift[ fib, connection, { }, { { "p" }, base[ "q" ], { "p" } } ] } ],
   { 2, True, <| { } -> vertex[ 2 ], { 1 } -> vertex[ 3 ] |>, { { }, vertex[ 2 ], { } } },
-  TestID -> "InfraConnection-literal-list-and-expression-labels"
+  TestID -> "ArcheConnection-literal-list-and-expression-labels"
 ]
 
 VerificationTest[
@@ -194,7 +194,7 @@ VerificationTest[
     { connection = RandomArcheConnection[ fib, "NextVertexFunction" -> First ] },
     { ArcheConnectionQ[ fib, connection ], ArcheHorizontalLift[ fib, connection, { 1 }, { "p", "q" } ] } ],
   { True, { { 1 }, { 3 } } },
-  TestID -> "RandomInfraConnection-callback-list-vertex-is-one-candidate"
+  TestID -> "RandomArcheConnection-callback-list-vertex-is-one-candidate"
 ]
 
 VerificationTest[
@@ -205,7 +205,7 @@ VerificationTest[
       ArcheHorizontalLift[ fib, connection, 1, { 1 } ],
       ArcheParallelTransport[ fib, connection, { 1, 2, 3, 4, 1 } ] } ],
   { { 1, 2, 3, 4, 5 }, { 1, 2, 1, 2 }, { 1 }, <| 1 -> 5, 5 -> 1 |> },
-  TestID -> "InfraHorizontalLift-preserves-walk-order-and-repeated-visits"
+  TestID -> "ArcheHorizontalLift-preserves-walk-order-and-repeated-visits"
 ]
 
 VerificationTest[
@@ -221,7 +221,7 @@ VerificationTest[
       And @@ KeyValueMap[ { source, target } |-> Lookup[ reversed, Key @ target ] === source, firstTransport ],
       ArcheParallelTransport[ fib, connection, { 1 } ] } ],
   { True, True, <| 1 -> 1, 5 -> 5 |> },
-  TestID -> "InfraParallelTransport-identity-composition-and-inverse-laws"
+  TestID -> "ArcheParallelTransport-identity-composition-and-inverse-laws"
 ]
 
 VerificationTest[
@@ -236,7 +236,7 @@ VerificationTest[
       Head @ ArcheParallelTransport[ fib, ArcheConnection[ { } ], { 1 } ] } ],
   { ArcheHorizontalLift, ArcheHorizontalLift, ArcheHorizontalLift, ArcheParallelTransport, ArcheParallelTransport,
     ArcheHolonomy, ArcheParallelTransport },
-  TestID -> "InfraConnection-readers-reject-invalid-walks-starts-and-incomplete-connections"
+  TestID -> "ArcheConnection-readers-reject-invalid-walks-starts-and-incomplete-connections"
 ]
 
 VerificationTest[
@@ -247,7 +247,7 @@ VerificationTest[
       Head @ ArcheParallelTransport[ fib, connection, { "p", "q" } ],
       Head @ ArcheHolonomy[ fib, connection, { "p", "q", "p" } ] } ],
   { False, ArcheHorizontalLift, ArcheParallelTransport, ArcheHolonomy },
-  TestID -> "InfraConnection-readers-never-select-an-ambiguous-lift"
+  TestID -> "ArcheConnection-readers-never-select-an-ambiguous-lift"
 ]
 
 VerificationTest[
@@ -256,7 +256,7 @@ VerificationTest[
     { ArcheHolonomy[ fib, connection, { 1, 2, 3, 4, 1 } ], ArcheHolonomy[ fib, connection, { 1, 2, 1 } ],
       ArcheHolonomy[ fib, connection, { 1 } ], ArcheTrivialMonodromyQ[ fib, connection ] } ],
   { Cycles[ { { 1, 2 } } ], Cycles[ { } ], Cycles[ { } ], False },
-  TestID -> "InfraHolonomy-twisted-double-cover-and-identity-walk"
+  TestID -> "ArcheHolonomy-twisted-double-cover-and-identity-walk"
 ]
 
 VerificationTest[
@@ -264,7 +264,7 @@ VerificationTest[
     { fib = ArcheFiberedGraph[ total, vertex |-> Mod[ vertex, 3, 1 ] ], connection = ArcheConnection[ EdgeList @ total ] },
     { VertexList @ ArcheFiber[ fib, 1 ], PermutationList[ ArcheHolonomy[ fib, connection, { 1, 2, 3, 1 } ], 3 ] } ],
   { { 1, 7, 4 }, { 3, 1, 2 } },
-  TestID -> "InfraHolonomy-indexes-in-the-declared-fiber-vertex-order"
+  TestID -> "ArcheHolonomy-indexes-in-the-declared-fiber-vertex-order"
 ]
 
 VerificationTest[
@@ -273,7 +273,7 @@ VerificationTest[
     { ArcheConnectionQ[ fib, connection ], ArcheHolonomy[ fib, connection, { 1, 2, 3, 4, 1 } ],
       ArcheTrivialMonodromyQ[ fib, connection ] } ],
   { True, Cycles[ { } ], True },
-  TestID -> "InfraTrivialMonodromyQ-product-bundle-has-trivial-global-monodromy"
+  TestID -> "ArcheTrivialMonodromyQ-product-bundle-has-trivial-global-monodromy"
 ]
 
 VerificationTest[
@@ -283,7 +283,7 @@ VerificationTest[
       connection = ArcheConnection[ Join[ EdgeList @ CycleGraph[ 8 ], { UndirectedEdge[ 9, 10 ], UndirectedEdge[ 11, 12 ] } ] ] },
     { ArcheConnectionQ[ fib, connection ], ArcheTrivialMonodromyQ[ fib, connection ] } ],
   { True, False },
-  TestID -> "InfraTrivialMonodromyQ-checks-all-disconnected-base-components"
+  TestID -> "ArcheTrivialMonodromyQ-checks-all-disconnected-base-components"
 ]
 
 VerificationTest[
@@ -299,7 +299,7 @@ VerificationTest[
         ArcheTrivialMonodromyQ[ fib, connection ];
         RandomInteger[ 10 ^ 9, 4 ] === reference ] ] ],
   True,
-  TestID -> "InfraConnection-readers-consume-no-random-draws"
+  TestID -> "ArcheConnection-readers-consume-no-random-draws"
 ]
 
 VerificationTest[
@@ -308,7 +308,7 @@ VerificationTest[
       ArcheTrivialMonodromyQ[ fib, { ArcheConnection[ { } ], unknown } ] } ],
   With[ { fib = ArcheFiberedGraph[ Graph[ { }, { } ], <| |> ] },
     { ArcheConnectionQ[ fib, unknown ], ArcheTrivialMonodromyQ[ fib, unknown ] } ],
-  TestID -> "InfraConnectionQ-collection-does-not-turn-undecided-members-into-False"
+  TestID -> "ArcheConnectionQ-collection-does-not-turn-undecided-members-into-False"
 ]
 
 VerificationTest[
@@ -319,7 +319,7 @@ VerificationTest[
       Graph[ { 1, 2 }, { UndirectedEdge[ 1, 2 ] }, EdgeWeight -> { 2 } ],
       Graph[ { 1, 2 }, { UndirectedEdge[ 1, 2 ], UndirectedEdge[ 1, 2 ] } ] } ] ],
   ConstantArray[ { RandomArcheConnection, ArcheConnectionQ }, 3 ],
-  TestID -> "InfraConnection-unsupported-graph-domains-stay-unevaluated"
+  TestID -> "ArcheConnection-unsupported-graph-domains-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -335,7 +335,7 @@ VerificationTest[
       ArcheHorizontalLift[ fib, connection, 1, { 1, 2, 3, 1 } ],
       ArcheHolonomy[ fib, connection, { 1, 2, 3, 1 } ], ArcheTrivialMonodromyQ[ fib, connection ] } ],
   { True, <| 1 -> 1, 4 -> 4 |>, True, True, { 1, 2, 3, 4 }, Cycles[ { { 1, 2 } } ], False },
-  TestID -> "InfraConnection-general-fibered-graph-transport-and-holonomy-laws"
+  TestID -> "ArcheConnection-general-fibered-graph-transport-and-holonomy-laws"
 ]
 
 VerificationTest[
@@ -346,7 +346,7 @@ VerificationTest[
       Head @ ArcheHorizontalLift[ fib, connection, 1, { "p", "q" } ],
       Head @ ArcheParallelTransport[ fib, connection, { "p", "q" } ] } ],
   { False, { }, ArcheHorizontalLift, ArcheParallelTransport },
-  TestID -> "InfraConnection-general-fibered-graph-still-requires-complete-matchings"
+  TestID -> "ArcheConnection-general-fibered-graph-still-requires-complete-matchings"
 ]
 
 VerificationTest[
@@ -354,7 +354,7 @@ VerificationTest[
       connection = ArcheConnection[ EdgeList @ CycleGraph[ 8 ] ] },
     { ArcheTrivialMonodromyQ[ fib, connection ], ArcheTrivialMonodromyQ[ fib, ArcheConnection[ { } ] ], ArcheTrivialMonodromyQ[ fib, { } ] } ],
   { False, False, False },
-  TestID -> "InfraTrivialMonodromyQ-negative-cases"
+  TestID -> "ArcheTrivialMonodromyQ-negative-cases"
 ]
 
 VerificationTest[
@@ -362,13 +362,13 @@ VerificationTest[
     { connection = RandomArcheConnection[ fib, "NextVertexFunction" -> Identity, RandomSeeding -> 7 ] },
     { ArcheTrivialMonodromyQ[ fib, connection ], ArcheTrivialMonodromyQ[ fib, { connection, connection } ] } ],
   { True, True },
-  TestID -> "InfraTrivialMonodromyQ-positive-and-list-cases"
+  TestID -> "ArcheTrivialMonodromyQ-positive-and-list-cases"
 ]
 
 VerificationTest[
   ArcheTrivialMonodromyQ[ unknown, ArcheConnection[ { } ] ],
   ArcheTrivialMonodromyQ[ unknown, ArcheConnection[ { } ] ],
-  TestID -> "InfraTrivialMonodromyQ-leaves-unsupported-contexts-unevaluated"
+  TestID -> "ArcheTrivialMonodromyQ-leaves-unsupported-contexts-unevaluated"
 ]
 
 EndTestSection[ ]

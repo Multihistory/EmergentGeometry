@@ -3,7 +3,7 @@
 ## Unreleased
 
 - The Emergent Geometry paclet is named `ArcheGeometry` and loads with `` Needs["ArcheGeometry`"] ``.
-- Existing package symbols containing `Infra` now use `Arche`. See [the migration table](MIGRATION.md) for all 181 spelling changes.
+- The renamed public symbols use `Arche`. See [the migration table](MIGRATION.md) for all 181 spelling changes.
 
 ## 2.13.0 (2026-11-08)
 

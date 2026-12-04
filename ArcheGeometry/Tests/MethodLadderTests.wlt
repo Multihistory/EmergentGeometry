@@ -29,14 +29,14 @@ VerificationTest[
   classInvariantQ[ m |-> RandomArcheGeodesic[ TorusGraph[ { 4, 5 } ], { 1, 2 }, Infinity, Infinity, All, "NextVertexFunction" -> m,
       "Direction" -> "BothSides" ] ],
   True,
-  TestID -> "RandomInfraGeodesic-walk-germ-lines-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheGeodesic-walk-germ-lines-class-invariant-under-NextVertexFunction"
 ]
 
 (* the parallels through the centre of the 5 x 5 grid in the level set of its first row: one chain, the middle row *)
 VerificationTest[
   classInvariantQ[ m |-> RandomArcheParallel[ GridGraph[ { 5, 5 } ], Range[ 5 ], 13, All, "NextVertexFunction" -> m ] ],
   True,
-  TestID -> "RandomInfraParallel-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheParallel-class-invariant-under-NextVertexFunction"
 ]
 
 (* two dead ends 11, 12 hang off 8 at distance 1 from the row 1..5: the chain 11-8-12 is inextensible in the level set but shorter than 6-7-8-11, so a longest-only sweep would drop it -- the class holds all six *)
@@ -48,7 +48,7 @@ VerificationTest[
         { 11 <-> 8, 11 <-> 3, 12 <-> 8, 12 <-> 3 } ] ] },
     classInvariantQ[ m |-> RandomArcheParallel[ g, Range[ 5 ], 8, All, "NextVertexFunction" -> m ] ] ],
   True,
-  TestID -> "RandomInfraParallel-class-invariant-dead-ends"
+  TestID -> "RandomArcheParallel-class-invariant-dead-ends"
 ]
 
 (* ===================== Walk family ===================== *)
@@ -57,7 +57,7 @@ VerificationTest[
   classInvariantQ[ f |-> RandomArcheWalk[ GridGraph[ { 3, 3 } ], 1, UpTo[ 6 ], All,
     Properties -> { { "Simple", "Window" -> 2 } }, "StoppingCondition" -> ( Length[ # ] - Length[ DeleteDuplicates @ # ] >= 1 & ), "NextVertexFunction" -> f ] ],
   True,
-  TestID -> "RandomInfraWalk-pointed-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheWalk-pointed-class-invariant-under-NextVertexFunction"
 ]
 
 VerificationTest[
@@ -66,20 +66,20 @@ VerificationTest[
       "StoppingCondition" -> ( Last[ # ] === 9 & ), "NextVertexFunction" -> f ],
     Last @ Last @ VertexList @ # === 9 & ] ],
   True,
-  TestID -> "RandomInfraWalk-endpoint-stopping-condition-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheWalk-endpoint-stopping-condition-class-invariant-under-NextVertexFunction"
 ]
 
 VerificationTest[
   classInvariantQ[ f |-> RandomArcheWalk[ GridGraph[ { 3, 3 } ], { 1, 2 }, UpTo[ 3 ], All, Properties -> { "Simple" }, "NextVertexFunction" -> f,
       "Direction" -> "BothSides" ] ],
   True,
-  TestID -> "RandomInfraWalk-germ-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheWalk-germ-class-invariant-under-NextVertexFunction"
 ]
 
 VerificationTest[
   classInvariantQ[ f |-> RandomArcheGeodesic[ GridGraph[ { 4, 4 } ], 1, 2, UpTo[ 4 ], All, "NextVertexFunction" -> f ] ],
   True,
-  TestID -> "RandomInfraGeodesic-pointed-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheGeodesic-pointed-class-invariant-under-NextVertexFunction"
 ]
 
 VerificationTest[
@@ -88,14 +88,14 @@ VerificationTest[
       "StoppingCondition" -> ( Last[ # ] === 8 & ), "NextVertexFunction" -> f ],
     Last @ Last @ VertexList @ # === 8 & ] ],
   True,
-  TestID -> "RandomInfraGeodesic-endpoint-stopping-condition-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheGeodesic-endpoint-stopping-condition-class-invariant-under-NextVertexFunction"
 ]
 
 VerificationTest[
   classInvariantQ[ f |-> RandomArcheGeodesic[ TorusGraph[ { 4, 5 } ], { 1, 2 }, 2, UpTo[ 3 ], All, "NextVertexFunction" -> f,
       "Direction" -> "BothSides" ] ],
   True,
-  TestID -> "RandomInfraGeodesic-germ-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheGeodesic-germ-class-invariant-under-NextVertexFunction"
 ]
 
 (* a finite β weighs the candidates and never filters them: the class is the
@@ -105,7 +105,7 @@ VerificationTest[
       "NextVertexFunction" -> f ] },
     { classInvariantQ[ call ], classInvariantQ[ f |-> call[ f /. RandomSample -> Automatic ] ] } ],
   { True, True },
-  TestID -> "RandomInfraWalk-soft-rule-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheWalk-soft-rule-class-invariant-under-NextVertexFunction"
 ]
 
 (* on the walk family a count-less call is the first instance of the canonical descent: the same witness twice without a seed, the Identity one, and the First one where the first branch ends the walk, here the stopping condition firing at its first arrival at 2 or the budget spent; a two-sided extension re-checks the joined step, so its first joint move may fail where a later one passes, and First is pinned on the one-sided directions *)
@@ -128,7 +128,7 @@ VerificationTest[
 VerificationTest[
   classInvariantQ[ m |-> RandomArcheSphere[ GridGraph[ { 4, 4 } ], 6, { 1, 2 }, All, Properties -> { "Separating" }, "NextVertexFunction" -> m ], Sort ],
   True,
-  TestID -> "RandomInfraSphere-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheSphere-class-invariant-under-NextVertexFunction"
 ]
 
 (* the band is columns 2 and 3; a minimal separator takes exactly one vertex per row, 2^4 of them *)
@@ -137,7 +137,7 @@ VerificationTest[
       Properties -> { "Separating" }, "NextVertexFunction" -> m ] },
     { classInvariantQ[ call, Sort ], Length @ reps @ call[ Identity ] } ],
   { True, 16 },
-  TestID -> "FindInfraBisectingHyperplane-class-invariant-under-NextVertexFunction"
+  TestID -> "FindArcheBisectingHyperplane-class-invariant-under-NextVertexFunction"
 ]
 
 (* the peel from the centre of the 5 x 5 grid: sixteen minimal separators, and the lazy peel reaches each subset once -- without its visited set this ran minutes *)
@@ -145,7 +145,7 @@ VerificationTest[
   With[ { call = m |-> RandomArcheSphere[ GridGraph[ { 5, 5 } ], 13, { 1, 2 }, All, Properties -> { "Separating" }, "NextVertexFunction" -> m ] },
     { classInvariantQ[ call, Sort ], Length @ reps @ call[ Identity ] } ],
   { True, 16 },
-  TestID -> "RandomInfraSphere-5x5-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheSphere-5x5-class-invariant-under-NextVertexFunction"
 ]
 
 
@@ -155,7 +155,7 @@ VerificationTest[
 VerificationTest[
   classInvariantQ[ m |-> RandomArcheEllipse[ GridGraph[ { 7, 7 } ], { 25, 12 }, { 4, 8 }, All, "NextVertexFunction" -> m ] ],
   True,
-  TestID -> "RandomInfraEllipse-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheEllipse-class-invariant-under-NextVertexFunction"
 ]
 
 (* off the "Shortest" tie the sweep runs every grade: six cycles in the level set of 2, 15 at c = 4 *)
@@ -163,7 +163,7 @@ VerificationTest[
   With[ { call = m |-> RandomArcheEllipse[ GridGraph[ { 4, 4 } ], { 2, 15 }, 4, All, Properties -> { }, "NextVertexFunction" -> m ] },
     { classInvariantQ[ call ], Length @ reps @ call[ Identity ] } ],
   { True, 6 },
-  TestID -> "RandomInfraEllipse-sweep-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheEllipse-sweep-class-invariant-under-NextVertexFunction"
 ]
 
 
@@ -174,7 +174,7 @@ VerificationTest[
   With[ { call = m |-> RandomArcheRegularPolygon[ GridGraph[ { 5, 5 } ], { 1 }, 4, All, "NextVertexFunction" -> m ] },
     { classInvariantQ[ call ], Length @ reps @ call[ Identity ] } ],
   { True, 16 },
-  TestID -> "RandomInfraRegularPolygon-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheRegularPolygon-class-invariant-under-NextVertexFunction"
 ]
 
 (* ===================== Automatic is the deterministic descent ===================== *)
@@ -219,7 +219,7 @@ VerificationTest[
     { classInvariantQ[ m |-> FindArcheOrthogonalAxes[ g, 25, 2, All, "NextVertexFunction" -> m ], Sort ],
       classInvariantQ[ m |-> FindArcheOrthogonalRays[ g, 25, 2, All, "NextVertexFunction" -> m ], Sort ] } ],
   { True, True },
-  TestID -> "FindInfraOrthogonalAxes-Rays-class-invariant-under-NextVertexFunction"
+  TestID -> "FindArcheOrthogonalAxes-Rays-class-invariant-under-NextVertexFunction"
 ]
 
 EndTestSection[]

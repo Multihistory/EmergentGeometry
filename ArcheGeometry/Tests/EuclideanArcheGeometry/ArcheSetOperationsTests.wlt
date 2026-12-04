@@ -34,14 +34,14 @@ VerificationTest[
 VerificationTest[
   With[ { g = PathGraph @ Range[ 7 ] }, Sort @ ArcheUnion[ g, Keys @ ArcheMeasurement[ g, ArcheBall[4, 2], "VertexDensity" ] ] ],
   {2, 3, 4, 5, 6},
-  TestID -> "set-from-InfraBall-support"
+  TestID -> "set-from-ArcheBall-support"
 ]
 
 (* the set operators return the sorted List, so unions of unions stay one shape *)
 VerificationTest[
   Sort @ ArcheUnion[ PathGraph @ Range[ 7 ], <| 1 -> 1, 2 -> 1 |>, <| 2 -> 1, 3 -> 1 |> ],
   {1, 2, 3},
-  TestID -> "InfraUnion-of-multisets"
+  TestID -> "ArcheUnion-of-multisets"
 ]
 
 (* ===== ArcheBoundary / ArcheInterior (combinatorial) ===== *)
@@ -51,13 +51,13 @@ VerificationTest[
 VerificationTest[
   Sort @ ArcheBoundary[ PathGraph @ Range[5], {2, 3, 4} ],
   {2, 4},
-  TestID -> "InfraBoundary-path-inner"
+  TestID -> "ArcheBoundary-path-inner"
 ]
 
 VerificationTest[
   Sort @ ArcheInterior[ PathGraph @ Range[5], {2, 3, 4} ],
   {3},
-  TestID -> "InfraInterior-path-inner"
+  TestID -> "ArcheInterior-path-inner"
 ]
 
 (* Interior and inner boundary partition S: disjoint, and together reconstruct S. *)
@@ -66,7 +66,7 @@ VerificationTest[
     { Union[ ArcheInterior[ g, s ], ArcheBoundary[ g, s ] ],
       Intersection[ ArcheInterior[ g, s ], ArcheBoundary[ g, s ] ] } ],
   { {2, 4, 5, 6, 8}, {} },
-  TestID -> "InfraBoundary-Interior-partition"
+  TestID -> "ArcheBoundary-Interior-partition"
 ]
 
 (* Output is the sorted List, and the density over the same support agrees with it. *)
@@ -75,7 +75,7 @@ VerificationTest[
     { ArcheBoundary[ g, ball ],
       ArcheBoundary[ g, ball ] === ArcheBoundary[ g, <| 2 -> 1, 4 -> 1, 5 -> 1, 6 -> 1, 8 -> 1 |> ] } ],
   { { 2, 4, 6, 8 }, True },
-  TestID -> "InfraBoundary-returns-set-and-coerces"
+  TestID -> "ArcheBoundary-returns-set-and-coerces"
 ]
 
 (* Alexandrov method dispatches to the closed-r-ball topology and returns the set. *)
@@ -83,7 +83,7 @@ VerificationTest[
   ListQ @ ArcheBoundary[ GridGraph[ {3, 3} ], {2, 4, 5, 6, 8},
     Method -> {"Alexandrov", "Radius" -> 1} ],
   True,
-  TestID -> "InfraBoundary-Alexandrov-dispatch"
+  TestID -> "ArcheBoundary-Alexandrov-dispatch"
 ]
 
 (* ===== the two measures ===== *)
@@ -121,14 +121,14 @@ VerificationTest[
 VerificationTest[
   Sort /@ FindAdvancingArcheFront[ CompleteGraph[ 3 ], 1, 5 ],
   {{1}, {2, 3}, {1}, {2, 3}, {1}, {2, 3}},
-  TestID -> "FindAdvancingInfraFront-triangle-bounces"
+  TestID -> "FindAdvancingArcheFront-triangle-bounces"
 ]
 
 (* The defining property: on a finite connected graph the front never empties. *)
 VerificationTest[
   Min[ Length /@ FindAdvancingArcheFront[ GridGraph[ {4, 30} ], 2, 120 ] ] >= 1,
   True,
-  TestID -> "FindAdvancingInfraFront-never-empties"
+  TestID -> "FindAdvancingArcheFront-never-empties"
 ]
 
 (* steps + 1 fronts, each a sorted vertex list, the seed front S_0 = {origin}. *)
@@ -136,7 +136,7 @@ VerificationTest[
   With[ { f = FindAdvancingArcheFront[ CycleGraph[ 9 ], 1, 4 ] },
     Length[ f ] === 5 && AllTrue[ f, ListQ ] && First[ f ] === { 1 } ],
   True,
-  TestID -> "FindAdvancingInfraFront-shape-and-seed"
+  TestID -> "FindAdvancingArcheFront-shape-and-seed"
 ]
 
 (* Locality: S_{i+1} subset of S_i union N(S_i) (each vertex moves to a neighbour). *)
@@ -146,7 +146,7 @@ VerificationTest[
       Partition[ FindAdvancingArcheFront[ g, 13, 6 ], 2, 1 ],
       SubsetQ[ Union[ #[[ 1 ]], Union @@ ( AdjacencyList[ g, # ] & /@ #[[ 1 ]] ) ], #[[ 2 ]] ] & ] ],
   True,
-  TestID -> "FindAdvancingInfraFront-local-step"
+  TestID -> "FindAdvancingArcheFront-local-step"
 ]
 
 (* It bounces: from the centre of a path the wave runs to the ends, reflects, and
@@ -154,21 +154,21 @@ VerificationTest[
 VerificationTest[
   MemberQ[ Rest @ FindAdvancingArcheFront[ PathGraph @ Range @ 9, 5, 12 ], {5} ],
   True,
-  TestID -> "FindAdvancingInfraFront-refocuses-at-origin"
+  TestID -> "FindAdvancingArcheFront-refocuses-at-origin"
 ]
 
 (* Immediate bounce: no two consecutive fronts are equal (longest run is 1). *)
 VerificationTest[
   Max[ Length /@ Split[ Sort /@ FindAdvancingArcheFront[ PathGraph @ Range @ 9, 5, 30 ] ] ],
   1,
-  TestID -> "FindAdvancingInfraFront-immediate-bounce"
+  TestID -> "FindAdvancingArcheFront-immediate-bounce"
 ]
 
 (* a multiset origin seeds a multi-source front: S_0 is the source set. *)
 VerificationTest[
   First @ FindAdvancingArcheFront[ GridGraph[ {6, 6} ], <| 1 -> 1, 36 -> 1 |>, 5 ],
   {1, 36},
-  TestID -> "FindAdvancingInfraFront-multi-source-seed"
+  TestID -> "FindAdvancingArcheFront-multi-source-seed"
 ]
 
 
@@ -246,14 +246,14 @@ VerificationTest[
       ArcheInterior[ g, ArchePoint[ ] ] === VertexList[ g ],
       ArcheBoundary[ g, ArchePoint[ 5 ] ] === ArcheBoundary[ g, { 5 } ] } ],
   { True, True, True },
-  TestID -> "InfraBoundary-and-InfraInterior-of-walk-and-point-tokens"
+  TestID -> "ArcheBoundary-and-ArcheInterior-of-walk-and-point-tokens"
 ]
 
 (* an object without a vertex density is a non-match *)
 VerificationTest[
   With[ { g = PathGraph[ Range[ 3 ] ] }, { Head @ ArcheBoundary[ g, ArcheWalk[ 1, 3 ] ], Head @ ArcheInterior[ g, ArcheWalk[ 1, 3 ] ] } ],
   { ArcheBoundary, ArcheInterior },
-  TestID -> "InfraBoundary-and-InfraInterior-stay-unevaluated-without-a-density"
+  TestID -> "ArcheBoundary-and-ArcheInterior-stay-unevaluated-without-a-density"
 ]
 
 EndTestSection[]

@@ -69,58 +69,58 @@ $memberQ = g |-> AllTrue[ $comparablePairs @ g, pair |->
     AllTrue[ RandomArcheWorldline[ g, ArcheWorldline @@ pair, All ],
       path |-> ArcheMemberQ[ g, ArcheTimelikeGeodesic @@ pair, path ] === MemberQ[ geodesics, path ] ] ] ];
 
-VerificationTest[ $cardinalityQ[ $twoSource ], True, TestID -> "InfraTimelikeGeodesic-TwoSource-cardinality-counts-members" ]
+VerificationTest[ $cardinalityQ[ $twoSource ], True, TestID -> "ArcheTimelikeGeodesic-TwoSource-cardinality-counts-members" ]
 
-VerificationTest[ $cardinalityQ[ $diamond ], True, TestID -> "InfraTimelikeGeodesic-Diamond-cardinality-counts-members" ]
+VerificationTest[ $cardinalityQ[ $diamond ], True, TestID -> "ArcheTimelikeGeodesic-Diamond-cardinality-counts-members" ]
 
-VerificationTest[ $cardinalityQ[ $cylinder ], True, TestID -> "InfraTimelikeGeodesic-Cylinder-cardinality-counts-members" ]
+VerificationTest[ $cardinalityQ[ $cylinder ], True, TestID -> "ArcheTimelikeGeodesic-Cylinder-cardinality-counts-members" ]
 
-VerificationTest[ $longestQ[ $diamond ], True, TestID -> "InfraTimelikeGeodesic-Diamond-members-are-longest-paths" ]
+VerificationTest[ $longestQ[ $diamond ], True, TestID -> "ArcheTimelikeGeodesic-Diamond-members-are-longest-paths" ]
 
-VerificationTest[ $longestQ[ $cylinder ], True, TestID -> "InfraTimelikeGeodesic-Cylinder-members-are-longest-paths" ]
+VerificationTest[ $longestQ[ $cylinder ], True, TestID -> "ArcheTimelikeGeodesic-Cylinder-members-are-longest-paths" ]
 
-VerificationTest[ $longestQ[ $shortcut ], True, TestID -> "InfraTimelikeGeodesic-Shortcut-members-are-longest-paths" ]
+VerificationTest[ $longestQ[ $shortcut ], True, TestID -> "ArcheTimelikeGeodesic-Shortcut-members-are-longest-paths" ]
 
-VerificationTest[ $membersQ[ $twoSource ], True, TestID -> "InfraTimelikeGeodesic-TwoSource-members-are-chains-of-length" ]
+VerificationTest[ $membersQ[ $twoSource ], True, TestID -> "ArcheTimelikeGeodesic-TwoSource-members-are-chains-of-length" ]
 
-VerificationTest[ $membersQ[ $diamond ], True, TestID -> "InfraTimelikeGeodesic-Diamond-members-are-chains-of-length" ]
+VerificationTest[ $membersQ[ $diamond ], True, TestID -> "ArcheTimelikeGeodesic-Diamond-members-are-chains-of-length" ]
 
-VerificationTest[ $membersQ[ $cylinder ], True, TestID -> "InfraTimelikeGeodesic-Cylinder-members-are-chains-of-length" ]
+VerificationTest[ $membersQ[ $cylinder ], True, TestID -> "ArcheTimelikeGeodesic-Cylinder-members-are-chains-of-length" ]
 
-VerificationTest[ $lengthQ[ $diamond ], True, TestID -> "InfraTimelikeGeodesic-Diamond-length-is-negated-weighted-distance" ]
+VerificationTest[ $lengthQ[ $diamond ], True, TestID -> "ArcheTimelikeGeodesic-Diamond-length-is-negated-weighted-distance" ]
 
-VerificationTest[ $lengthQ[ $cylinder ], True, TestID -> "InfraTimelikeGeodesic-Cylinder-length-is-negated-weighted-distance" ]
+VerificationTest[ $lengthQ[ $cylinder ], True, TestID -> "ArcheTimelikeGeodesic-Cylinder-length-is-negated-weighted-distance" ]
 
-VerificationTest[ $lengthQ[ $shortcut ], True, TestID -> "InfraTimelikeGeodesic-Shortcut-length-is-negated-weighted-distance" ]
+VerificationTest[ $lengthQ[ $shortcut ], True, TestID -> "ArcheTimelikeGeodesic-Shortcut-length-is-negated-weighted-distance" ]
 
 VerificationTest[
   ArcheMeasurement[ $diamond, ArcheTimelikeGeodesic[ { 0, 0 }, { 3, 3 } ], "Cardinality" ],
   Binomial[ 2 3, 3 ],
-  TestID -> "InfraTimelikeGeodesic-Diamond-corner-to-corner-central-binomial"
+  TestID -> "ArcheTimelikeGeodesic-Diamond-corner-to-corner-central-binomial"
 ]
 
 VerificationTest[
   AllTrue[ $comparablePairs @ $diamond, pair |->
     ArcheMeasurement[ $diamond, ArcheTimelikeGeodesic @@ pair, "Cardinality" ] == Binomial[ Total[ Last @ pair - First @ pair ], First[ Last @ pair - First @ pair ] ] ],
   True,
-  TestID -> "InfraTimelikeGeodesic-Diamond-cardinality-binomial"
+  TestID -> "ArcheTimelikeGeodesic-Diamond-cardinality-binomial"
 ]
 
-VerificationTest[ $globalQ[ $twoSource ], True, TestID -> "InfraTimelikeGeodesic-TwoSource-global-longest-chains" ]
+VerificationTest[ $globalQ[ $twoSource ], True, TestID -> "ArcheTimelikeGeodesic-TwoSource-global-longest-chains" ]
 
-VerificationTest[ $globalQ[ $cylinder ], True, TestID -> "InfraTimelikeGeodesic-Cylinder-global-longest-chains" ]
+VerificationTest[ $globalQ[ $cylinder ], True, TestID -> "ArcheTimelikeGeodesic-Cylinder-global-longest-chains" ]
 
-VerificationTest[ $globalQ[ $shortcut ], True, TestID -> "InfraTimelikeGeodesic-Shortcut-global-longest-chains" ]
+VerificationTest[ $globalQ[ $shortcut ], True, TestID -> "ArcheTimelikeGeodesic-Shortcut-global-longest-chains" ]
 
 VerificationTest[
   { ArcheWorldlineQ[ $shortcut, { 1, 5, 4 } ], ArcheTimelikeGeodesicQ[ $shortcut, { 1, 5, 4 } ], ArcheChainQ[ $twoSource, { 1, 2 } ], ArcheChainQ[ $twoSource, { 3, 1 } ] },
   { True, False, False, False },
-  TestID -> "InfraTimelikeGeodesicQ-Shortcut-rejects-short-observer"
+  TestID -> "ArcheTimelikeGeodesicQ-Shortcut-rejects-short-observer"
 ]
 
-VerificationTest[ $memberQ[ $diamond ], True, TestID -> "InfraTimelikeGeodesic-Diamond-InfraMemberQ-agrees-with-sampler" ]
+VerificationTest[ $memberQ[ $diamond ], True, TestID -> "ArcheTimelikeGeodesic-Diamond-ArcheMemberQ-agrees-with-sampler" ]
 
-VerificationTest[ $memberQ[ $shortcut ], True, TestID -> "InfraTimelikeGeodesic-Shortcut-InfraMemberQ-agrees-with-sampler" ]
+VerificationTest[ $memberQ[ $shortcut ], True, TestID -> "ArcheTimelikeGeodesic-Shortcut-ArcheMemberQ-agrees-with-sampler" ]
 
 VerificationTest[
   With[ { all = RandomArcheTimelikeGeodesic[ $diamond, ArcheTimelikeGeodesic[ { 0, 0 }, { 3, 3 } ], All ] },
@@ -132,27 +132,27 @@ VerificationTest[
       MemberQ[ all, ( SeedRandom[ 2 ]; RandomArcheTimelikeGeodesic[ $diamond, { 0, 0 }, { 3, 3 } ] ) ],
       RandomArcheTimelikeGeodesic[ $diamond, { 0, 0 }, { 3, 3 }, 3, "NextVertexFunction" -> Identity ] === Take[ Sort @ all, 3 ] } ],
   { 7, 7, True, { }, 20, True, True },
-  TestID -> "RandomInfraTimelikeGeodesic-Diamond-count-contract"
+  TestID -> "RandomArcheTimelikeGeodesic-Diamond-count-contract"
 ]
 
 VerificationTest[
   RandomArcheTimelikeGeodesic[ $diamond, { 0, 0 }, { 3, 3 }, 3, RandomSeeding -> 1 ] === RandomArcheTimelikeGeodesic[ $diamond, { 0, 0 }, { 3, 3 }, 3, RandomSeeding -> 1 ],
   True,
-  TestID -> "RandomInfraTimelikeGeodesic-Diamond-reproducible"
+  TestID -> "RandomArcheTimelikeGeodesic-Diamond-reproducible"
 ]
 
 VerificationTest[
   Values @ ArcheMeasurement[ $lattice, ArcheTimelikeGeodesic @@ $knots, { "Cardinality", "Length" } ],
   { Binomial[ 3, 1 ] Binomial[ 5, 2 ], 3 + 5 },
-  TestID -> "InfraTimelikeGeodesic-Lattice-polyline-product-cardinality-and-summed-length"
+  TestID -> "ArcheTimelikeGeodesic-Lattice-polyline-product-cardinality-and-summed-length"
 ]
 
-VerificationTest[ $polylineQ[ $lattice, $knots ], True, TestID -> "InfraTimelikeGeodesic-Lattice-polyline-members-concatenate-leg-geodesics" ]
+VerificationTest[ $polylineQ[ $lattice, $knots ], True, TestID -> "ArcheTimelikeGeodesic-Lattice-polyline-members-concatenate-leg-geodesics" ]
 
 VerificationTest[
   $polylineQ[ $lattice, { { 0, 0 }, { 1, 1 }, { 2, 1 }, { 4, 4 } } ] && $polylineQ[ $cylinder, { { 0, 0 }, { 1, 1 }, { 1, 3 } } ] && $polylineQ[ $shortcut, { 1, 3, 4 } ],
   True,
-  TestID -> "InfraTimelikeGeodesic-Lattice-Cylinder-Shortcut-polyline-members-concatenate-leg-geodesics"
+  TestID -> "ArcheTimelikeGeodesic-Lattice-Cylinder-Shortcut-polyline-members-concatenate-leg-geodesics"
 ]
 
 VerificationTest[
@@ -160,34 +160,34 @@ VerificationTest[
     AllTrue[ RandomArcheWorldline[ $lattice, ArcheWorldline[ { 0, 0 }, { 4, 4 } ], All ],
       path |-> ArcheMemberQ[ $lattice, ArcheTimelikeGeodesic @@ $knots, path ] === MemberQ[ members, path ] ] ],
   True,
-  TestID -> "InfraTimelikeGeodesic-Lattice-polyline-InfraMemberQ-agrees-with-sampler"
+  TestID -> "ArcheTimelikeGeodesic-Lattice-polyline-ArcheMemberQ-agrees-with-sampler"
 ]
 
 VerificationTest[
   With[ { bad = ArcheTimelikeGeodesic[ { 0, 0 }, { 4, 4 }, { 2, 1 } ] },
     { RandomArcheTimelikeGeodesic[ $lattice, bad, All ], RandomArcheTimelikeGeodesic[ $lattice, bad ], ArcheMeasurement[ $lattice, bad, "Cardinality" ] } ],
   { { }, { }, 0 },
-  TestID -> "InfraTimelikeGeodesic-Lattice-non-monotone-knots-empty-family"
+  TestID -> "ArcheTimelikeGeodesic-Lattice-non-monotone-knots-empty-family"
 ]
 
 VerificationTest[
   With[ { members = RandomArcheTimelikeGeodesic[ $lattice, ArcheTimelikeGeodesic[ { 1, 1 } ], All ] },
     { Length @ members, Union[ Last /@ members ], Union[ Length /@ members ] - 1, ArcheMeasurement[ $lattice, ArcheTimelikeGeodesic[ { 1, 1 } ], "Length" ] } ],
   { 20, { { 4, 4 } }, { 6 }, 6 },
-  TestID -> "InfraTimelikeGeodesic-Lattice-from-event-twenty-longest-chains-to-the-top"
+  TestID -> "ArcheTimelikeGeodesic-Lattice-from-event-twenty-longest-chains-to-the-top"
 ]
 
 VerificationTest[
   $fromQ[ $lattice, { 1, 1 } ] && $fromQ[ $cylinder, { 0, 0 } ] && $fromQ[ $shortcut, 1 ] && $fromQ[ $twoSource, 1 ] &&
     $fromQ[ Graph[ { 1 -> 2, 2 -> 3, 1 -> 4, 4 -> 5, 1 -> 6 } ], 1 ],
   True,
-  TestID -> "InfraTimelikeGeodesic-Lattice-Cylinder-Shortcut-TwoSource-Branching-from-event-longest-chains"
+  TestID -> "ArcheTimelikeGeodesic-Lattice-Cylinder-Shortcut-TwoSource-Branching-from-event-longest-chains"
 ]
 
 VerificationTest[
   { RandomArcheTimelikeGeodesic[ $twoSource, ArcheTimelikeGeodesic[ 2 ], All ], RandomArcheTimelikeGeodesic[ $twoSource, ArcheTimelikeGeodesic[ 5 ], All ] },
   { { { 2, 4, 5 } }, { { 5 } } },
-  TestID -> "InfraTimelikeGeodesic-TwoSource-from-event-literal"
+  TestID -> "ArcheTimelikeGeodesic-TwoSource-from-event-literal"
 ]
 
 VerificationTest[
@@ -195,7 +195,7 @@ VerificationTest[
     AllTrue[ members, ArcheMemberQ[ $lattice, ArcheTimelikeGeodesic[ { 1, 1 } ], # ] & ] &&
       ! ArcheMemberQ[ $lattice, ArcheTimelikeGeodesic[ { 1, 1 } ], { { 1, 1 }, { 2, 1 }, { 3, 1 } } ] ],
   True,
-  TestID -> "InfraTimelikeGeodesic-Lattice-from-event-InfraMemberQ-agrees-with-sampler"
+  TestID -> "ArcheTimelikeGeodesic-Lattice-from-event-ArcheMemberQ-agrees-with-sampler"
 ]
 
 EndTestSection[]

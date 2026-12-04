@@ -6,7 +6,7 @@ Context: ArcheGeometry`
 ContextPath: [WolframInstitute`DiscreteGeometry`]
 Paclet: ArcheGeometry
 URI: ArcheGeometry/guide/RiemannianArcheGeometry
-Keywords: [Riemannian geometry, graph, geodesic, infra-scale, ball, shell, tube, volume growth, dimension, scalar curvature, metric tensor]
+Keywords: [Riemannian geometry, graph, geodesic, scale, ball, shell, tube, volume growth, dimension, scalar curvature, metric tensor]
 RelatedGuides: [EuclideanArcheGeometry, ArcheTopology, ArcheAnalysis, ArcheFiberBundles, Experimental]
 RelatedTutorials: [MetricTensorTutorial, VolumeMeasurementTutorial, DimensionTutorial, SpatialCoordinatization]
 ---
@@ -30,7 +30,7 @@ A geodesic at observer scale $r$ of length $k$, <code>[ArcheGeodesic]()[*germ*, 
 
 We can measure the volumes of <code>[ArcheBall]()[*p*, *r0*]</code> for $r_0 \leq r$, <code>[ArcheTube]()[*axis*, *s*]</code> for any ray or line through $p$ and any thickness $s$, and <code>[ArcheCone]()[*axis*, *s*]</code> for slope $s$. Such measurements have asymptotic expansions in the continuous case and can be used to determine **limiting curvature components**. However, no sphere structure exists a priori on [ArcheShell](), so the limiting linear tensors can be compared only through histograms. We can also obtain the histogram of mutual distances between points, which constrains the limiting Riemannian manifold.
 
-We have <code>[ArcheTangentBundle]()[*g*, *r*]</code> which represents vectors at p by rays of length $r$, and these are compactly encoded as chains in the spray graph at $p$. We have an even simpler infra-bundle, <code>[ArcheDisplacementBundle]()[*g*, *r*]</code>, that keeps only the endpoints of rays. We have a minimal model of the Levi-Civita connection, <code>[FindArcheLeviCivitaConnection]()[ArcheDisplacementBundle[*g*, *r*]]</code>, and <code>[ArcheParallelTransport]()[ArcheDisplacementBundle[*g*, *r*], *walk*]</code>.
+We have <code>[ArcheTangentBundle]()[*g*, *r*]</code> which represents vectors at p by rays of length $r$, and these are compactly encoded as chains in the spray graph at $p$. We have an even simpler bundle, <code>[ArcheDisplacementBundle]()[*g*, *r*]</code>, that keeps only the endpoints of rays. We have a minimal model of the Levi-Civita connection, <code>[FindArcheLeviCivitaConnection]()[ArcheDisplacementBundle[*g*, *r*]]</code>, and <code>[ArcheParallelTransport]()[ArcheDisplacementBundle[*g*, *r*], *walk*]</code>.
 
 We also have <code>[ArcheMetricTensor]()[*g*, *p*, *r*]</code>, which computes shortest path projections of rays, displacement commutator <code>[DisplacementCommutator]()[*g*, *d1*, *d2*]</code>, and addition of displacements via midpoints with <code>[DisplacementSum]()[*g*, *d1*, *d2*]</code>. These can be used to illustrate **emergence of linearity**.
 
@@ -40,9 +40,9 @@ We also have <code>[ArcheMetricTensor]()[*g*, *p*, *r*]</code>, which computes s
 
 ### Scale geodesics
 
-- `ArcheGeodesic` the geodesics at infra-scale $s$ through a germ, walks that are shortest paths in every window of $s$ steps
-- `RandomArcheGeodesic` random geodesics at infra-scale $s$ grown from a vertex or a walk
-- `ArcheGeodesicQ` whether a walk is a geodesic at infra-scale $s$
+- `ArcheGeodesic` the geodesics at scale $s$ through a germ, walks that are shortest paths in every window of $s$ steps
+- `RandomArcheGeodesic` random geodesics at scale $s$ grown from a vertex or a walk
+- `ArcheGeodesicQ` whether a walk is a geodesic at scale $s$
 - `FindShortestPath` (WL) a geodesic at infinite scale, a shortest path
 
 - `ArcheWalkQ`, `ArcheSegmentQ`

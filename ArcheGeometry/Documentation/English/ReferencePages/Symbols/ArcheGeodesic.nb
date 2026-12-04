@@ -29,7 +29,7 @@ Cell[TextData[{
   FontSize->0.9 Inherited,ExpressionUUID->
   "1722e807-dd3a-4288-aa77-a6c84d800da3"],
  "\[LineSeparator]",
- "is the family of the geodesics at infra-scale ",
+ "is the family of the geodesics at scale ",
  StyleBox["s", "TI"],
  " through the vertex list ",
  StyleBox["germ", "TI"],
@@ -38,7 +38,7 @@ Cell[TextData[{
 }], "Usage",ExpressionUUID->"2926bb02-e142-4b06-b8ff-60aa04c04305"],
 
 Cell[TextData[{
- "A walk is a geodesic at infra-scale ",
+ "A walk is a geodesic at scale ",
  StyleBox["s", "TI"],
  " when every ",
  StyleBox["s", "TI"],
@@ -11748,7 +11748,7 @@ TaggingRules->{
  "Metadata" -> {
    "title" -> "ArcheGeodesic", "context" -> "ArcheGeometry`",
      "keywords" -> {
-     "geodesic", "infra-scale", "window graph", "extension", "germ", 
+     "geodesic", "scale", "window graph", "extension", "germ",
       "symbolic object"}, "summary" -> "", "paclet" -> 
     "ArcheGeometry", "uri" ->
     "ArcheGeometry/ref/ArcheGeodesic", "type" -> "Symbol",

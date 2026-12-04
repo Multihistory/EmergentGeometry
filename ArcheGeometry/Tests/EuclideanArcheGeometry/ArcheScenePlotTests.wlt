@@ -15,33 +15,33 @@ scenePlotItems[ call_ ] := Block[ { ArcheSubstrateHighlight },
 VerificationTest[
 	Options[ ArcheScenePlot ] === Options[ ArcheSubstrateHighlight ],
 	True,
-	TestID -> "InfraScenePlot-inherits-renderer-options"
+	TestID -> "ArcheScenePlot-inherits-renderer-options"
 ]
 
 VerificationTest[
 	scenePlotItems[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], scenePlotInstance ] ],
 	{ <| 1 -> 1 |>, <| 3 -> 1 |>, <| 4 -> 1 |>, ArcheWalk[ { 1, 2, 3 } ], <| 1 -> 1, 2 -> 1, 3 -> 1 |> },
-	TestID -> "InfraScenePlot-declaration-order-typed-walk-set-no-extra-binding"
+	TestID -> "ArcheScenePlot-declaration-order-typed-walk-set-no-extra-binding"
 ]
 
 VerificationTest[
 	scenePlotItems[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], ArcheSceneInstance[ <| scenePlotB -> 3 |> ] ] ],
 	{ <| 3 -> 1 |> },
-	TestID -> "InfraScenePlot-default-partial-instance"
+	TestID -> "ArcheScenePlot-default-partial-instance"
 ]
 
 VerificationTest[
 	scenePlotItems[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], scenePlotInstance,
 		{ scenePlotSide, ArcheSegment[ scenePlotA, scenePlotB ], scenePlotExtra } ] ],
 	{ ArcheWalk[ { 1, 2, 3 } ], ArcheSegment[ 1, 3 ], <| 2 -> 1 |> },
-	TestID -> "InfraScenePlot-saved-side-versus-full-family-and-initial-binding"
+	TestID -> "ArcheScenePlot-saved-side-versus-full-family-and-initial-binding"
 ]
 
 VerificationTest[
 	scenePlotItems[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], scenePlotInstance,
 		{ { scenePlotSide, scenePlotSet } } ] ],
 	{ { ArcheWalk[ { 1, 2, 3 } ], <| 1 -> 1, 2 -> 1, 3 -> 1 |> } },
-	TestID -> "InfraScenePlot-nested-collection-preserves-declared-kinds"
+	TestID -> "ArcheScenePlot-nested-collection-preserves-declared-kinds"
 ]
 
 VerificationTest[
@@ -49,7 +49,7 @@ VerificationTest[
 		scenePlotItems[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], instance,
 			{ ArcheSegment[ scenePlotA, scenePlotB ], ArcheSegment[ scenePlotB, scenePlotC ], ArcheSegment[ scenePlotC, scenePlotA ] } ] ] ],
 	{ ArcheSegment[ 1, 3 ], ArcheSegment[ 3, 4 ], ArcheSegment[ 4, 1 ] },
-	TestID -> "InfraScenePlot-triangle-full-families-from-point-only-instance"
+	TestID -> "ArcheScenePlot-triangle-full-families-from-point-only-instance"
 ]
 
 VerificationTest[
@@ -57,7 +57,7 @@ VerificationTest[
 		{ Head[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], instance, { scenePlotSide } ] ],
 			Head[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], instance, { scenePlotVertex } ] ] } ],
 	{ ArcheScenePlot, ArcheScenePlot },
-	TestID -> "InfraScenePlot-requested-missing-and-unknown-name-stay-unevaluated"
+	TestID -> "ArcheScenePlot-requested-missing-and-unknown-name-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -68,7 +68,7 @@ VerificationTest[
 			{ scenePlotA, scenePlotB, scenePlotA -> scenePlotB, Style[ scenePlotA, Red ] } ] ] ],
 	{ <| { 1, 2 } -> 1 |>, <| scenePlotVertex[ _Integer ] -> 1 |>,
 		<| ( scenePlotA -> scenePlotB ) -> 1 |>, <| Style[ scenePlotA, Red ] -> 1 |> },
-	TestID -> "InfraScenePlot-list-pattern-rule-style-vertex-labels-remain-literal"
+	TestID -> "ArcheScenePlot-list-pattern-rule-style-vertex-labels-remain-literal"
 ]
 
 VerificationTest[
@@ -76,7 +76,7 @@ VerificationTest[
 		scenePlotItems[ ArcheScenePlot[ scenePlotScene, graph,
 			ArcheSceneInstance[ <| scenePlotA -> scenePlotVertex[ scenePlotB ], scenePlotB -> 2 |> ], { scenePlotA } ] ] ],
 	{ <| scenePlotVertex[ scenePlotB ] -> 1 |> },
-	TestID -> "InfraScenePlot-inserted-binding-is-opaque"
+	TestID -> "ArcheScenePlot-inserted-binding-is-opaque"
 ]
 
 VerificationTest[
@@ -84,7 +84,7 @@ VerificationTest[
 		ArcheSceneInstance[ <| scenePlotA -> 1, scenePlotB -> 3, scenePlotSide -> { 1, 2, 3 }, scenePlotStyle -> Red |> ],
 		{ Directive[ scenePlotStyle ], Style[ scenePlotSide, scenePlotStyle ], scenePlotSide -> scenePlotStyle } ] ],
 	{ Directive[ scenePlotStyle ], Style[ ArcheWalk[ { 1, 2, 3 } ], scenePlotStyle ], ArcheWalk[ { 1, 2, 3 } ] -> scenePlotStyle },
-	TestID -> "InfraScenePlot-only-object-payloads-resolve-in-style-grammar"
+	TestID -> "ArcheScenePlot-only-object-payloads-resolve-in-style-grammar"
 ]
 
 VerificationTest[
@@ -93,7 +93,7 @@ VerificationTest[
 		scenePlotItems[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ],
 			ArcheSceneInstance[ <| scenePlotExtra -> { 1, 2, 3 } |> ], { ArcheWalk[ scenePlotExtra ] } ] ] },
 	{ ArcheScenePlot, { ArcheWalk[ { 1, 2, 3 } ] } },
-	TestID -> "InfraScenePlot-undeclared-list-requires-explicit-walk-interpretation"
+	TestID -> "ArcheScenePlot-undeclared-list-requires-explicit-walk-interpretation"
 ]
 
 VerificationTest[
@@ -101,7 +101,7 @@ VerificationTest[
 		{ Style[ scenePlotSide, Blue ] }, ImageSize -> 321, ImageSize -> 432, PlotLabel -> "Saved" ] },
 		{ Head[ plot ], ImageSize /. Options[ plot ], PlotLabel /. Options[ plot ] } ],
 	{ Graph, 321, "Saved" },
-	TestID -> "InfraScenePlot-style-rendering-and-native-first-option-precedence"
+	TestID -> "ArcheScenePlot-style-rendering-and-native-first-option-precedence"
 ]
 
 VerificationTest[
@@ -113,7 +113,7 @@ VerificationTest[
 			Options[ ArcheScenePlot ] = defaults;
 			sizes ] ],
 	{ 234, 345 },
-	TestID -> "InfraScenePlot-SetOptions-defaults-and-explicit-override"
+	TestID -> "ArcheScenePlot-SetOptions-defaults-and-explicit-override"
 ]
 
 VerificationTest[
@@ -124,7 +124,7 @@ VerificationTest[
 			ArcheScenePlot[ scenePlotScene, graph, scenePlotInstance, { ArcheSegment[ scenePlotA, scenePlotB ] } ];
 			RandomInteger[ 10^6, 6 ] === expected ] ],
 	True,
-	TestID -> "InfraScenePlot-ambient-random-sequence-preserved-with-layout"
+	TestID -> "ArcheScenePlot-ambient-random-sequence-preserved-with-layout"
 ]
 
 VerificationTest[
@@ -135,7 +135,7 @@ VerificationTest[
 		Catch[ Head[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], scenePlotInstance,
 			{ ArcheSegment[ scenePlotA, scenePlotB ] } ] ] ] ],
 	Graph,
-	TestID -> "InfraScenePlot-multi-member-family-does-not-solve-or-enumerate"
+	TestID -> "ArcheScenePlot-multi-member-family-does-not-solve-or-enumerate"
 ]
 
 VerificationTest[
@@ -145,13 +145,13 @@ VerificationTest[
 		scenePlotItems[ ArcheScenePlot[ scene, CycleGraph[ 4 ], scenePlotInstance,
 			{ scenePlotSide, ArcheSegment[ scenePlotA, scenePlotB ] } ] ] ],
 	{ ArcheWalk[ { 1, 2, 3 } ], ArcheSegment[ 1, 3 ] },
-	TestID -> "InfraScenePlot-explicit-family-not-restricted-by-side-assertions"
+	TestID -> "ArcheScenePlot-explicit-family-not-restricted-by-side-assertions"
 ]
 
 VerificationTest[
 	Head[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], scenePlotInstance, {} ] ],
 	Graph,
-	TestID -> "InfraScenePlot-empty-explicit-display-is-substrate"
+	TestID -> "ArcheScenePlot-empty-explicit-display-is-substrate"
 ]
 
 VerificationTest[
@@ -159,7 +159,7 @@ VerificationTest[
 		{ ArcheTube[ ArcheSegment[ scenePlotA, scenePlotB ], Infinity ],
 			ArcheTube[ ArcheSegment[ scenePlotA, scenePlotB ], scenePlotA |-> 1 + scenePlotA ] } ] ],
 	{ ArcheTube[ ArcheSegment[ 1, 3 ], Infinity ], ArcheTube[ ArcheSegment[ 1, 3 ], scenePlotA |-> 1 + scenePlotA ] },
-	TestID -> "InfraScenePlot-literal-infinite-and-functional-geometry-parameters"
+	TestID -> "ArcheScenePlot-literal-infinite-and-functional-geometry-parameters"
 ]
 
 VerificationTest[
@@ -167,14 +167,14 @@ VerificationTest[
 		Length[ Cases[ EdgeStyle /. Options[ plot ], _UndirectedEdge -> _, Infinity ] ] ],
 		{ scenePlotSide, ArcheSegment[ scenePlotA, scenePlotB ] } ],
 	{ 2, 4 },
-	TestID -> "InfraScenePlot-selected-walk-edges-versus-complete-cycle-interval"
+	TestID -> "ArcheScenePlot-selected-walk-edges-versus-complete-cycle-interval"
 ]
 
 VerificationTest[
 	scenePlotItems[ ArcheScenePlot[ scenePlotScene, Graph[ { scenePlotA, 1, 2 }, {} ],
 		ArcheSceneInstance[ <| scenePlotA -> 2 |> ], { scenePlotA } ] ],
 	{ <| 2 -> 1 |> },
-	TestID -> "InfraScenePlot-exact-binding-precedes-literal-vertex"
+	TestID -> "ArcheScenePlot-exact-binding-precedes-literal-vertex"
 ]
 
 VerificationTest[
@@ -187,7 +187,7 @@ VerificationTest[
 			Options[ plot, VertexSize ] === Options[ direct, VertexSize ],
 			Options[ plot, FormatType ] === Options[ direct, FormatType ] } ],
 	{ True, True, True, True },
-	TestID -> "InfraScenePlot-defaults-preserve-native-layout-styling-and-format"
+	TestID -> "ArcheScenePlot-defaults-preserve-native-layout-styling-and-format"
 ]
 
 ClearAll[ scenePlotCircle, scenePlotLoop, scenePlotArc, scenePlotSquare, scenePlotTriangle ]
@@ -208,12 +208,12 @@ VerificationTest[
 			{ scenePlotCircle, scenePlotLoop, scenePlotArc, scenePlotSquare, scenePlotTriangle } ] ] ],
 	{ ArcheWalk[ { 1, 2, 3, 6, 9, 8, 7, 4, 1 } ], ArcheWalk[ { 2, 3, 6, 9, 8, 7, 4, 1, 2 } ], ArcheWalk[ { 2, 3, 6 } ],
 		ArcheWalk[ { 1, 2, 5, 4, 1 } ], ArcheWalk[ { 5, 2, 3, 6, 5 } ] },
-	TestID -> "InfraScenePlot-saved-closed-constructions-drawn-closed"
+	TestID -> "ArcheScenePlot-saved-closed-constructions-drawn-closed"
 ]
 
 VerificationTest[
 	scenePlotItems[ ArcheScenePlot[ scenePlotScene, CycleGraph[ 4 ], scenePlotInstance,
 		{ ArcheGeodesic[ { scenePlotA, scenePlotB }, 2 ], ArcheEllipse[ { scenePlotA, scenePlotB }, 2 ] } ] ],
 	{ ArcheGeodesic[ { 1, 3 }, 2 ], ArcheEllipse[ { 1, 3 }, 2 ] },
-	TestID -> "InfraScenePlot-geodesic-and-ellipse-tokens-draw-at-the-saved-points"
+	TestID -> "ArcheScenePlot-geodesic-and-ellipse-tokens-draw-at-the-saved-points"
 ]

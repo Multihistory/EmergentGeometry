@@ -11,10 +11,7 @@ RelatedTutorials: [BreathlessLineTutorial, StraighteningAtScaleTutorial]
 ---
 
 <!-- LLM-PROTECTED: Do not rewrite the Abstract or Functions sections unless explicitly asked. -->
-<!-- The protected Functions prose was moved verbatim into the Abstract on 2026-10-13 (user's call):
-     markup only, symbols linked, the dead names InfraGeometricScene and InfraGeometricSceneViewer
-     replaced by InfraScene and InfraSceneViewer, bold dropped. build_docs.wls renders each
-     paragraph as its own GuideAbstract cell. -->
+<!-- The protected Functions prose was moved verbatim into the Abstract on 2026-10-13 (user's call). build_docs.wls renders each paragraph as its own GuideAbstract cell. Source record: ../../../Archive/ArcheGeometryDocSources.md. -->
 
 ## Abstract
 

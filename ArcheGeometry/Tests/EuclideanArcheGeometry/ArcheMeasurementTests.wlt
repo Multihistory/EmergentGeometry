@@ -9,7 +9,7 @@ VerificationTest[
      Length[RandomArcheSegment[ g, ArcheSegment[1, 9], All ]],
      Length[FindPath[g, 1, 9, {4}, All]]}],
   {6, 6, 6},
-  TestID -> "InfraMeasurement-Cardinality-counts-the-members"
+  TestID -> "ArcheMeasurement-Cardinality-counts-the-members"
 ]
 
 (* the vertex density counts the members through each vertex *)
@@ -18,7 +18,7 @@ VerificationTest[
     ArcheMeasurement[g, ArcheSegment[1, 16], "VertexDensity"] ===
       KeySort[Counts[Catenate[RandomArcheSegment[ g, ArcheSegment[1, 16], All ]]]]],
   True,
-  TestID -> "InfraMeasurement-VertexDensity-is-the-occupation"
+  TestID -> "ArcheMeasurement-VertexDensity-is-the-occupation"
 ]
 
 (* the edge density counts the members through each arrow *)
@@ -28,7 +28,7 @@ VerificationTest[
     ArcheMeasurement[g, ArcheSegment[1, 16], "EdgeDensity"] ===
       KeySort[Counts[Catenate[Apply[DirectedEdge, Partition[#, 2, 1], {1}] & /@ members]]]],
   True,
-  TestID -> "InfraMeasurement-EdgeDensity-is-the-arrow-occupation"
+  TestID -> "ArcheMeasurement-EdgeDensity-is-the-arrow-occupation"
 ]
 
 (* every member of a segment has the same length, and the total edge mass is length times count *)
@@ -38,7 +38,7 @@ VerificationTest[
      Total[ArcheMeasurement[g, ArcheSegment[1, 16], "EdgeDensity"]] ==
        ArcheMeasurement[g, ArcheSegment[1, 16], "Length"] ArcheMeasurement[g, ArcheSegment[1, 16], "Cardinality"]}],
   {True, True},
-  TestID -> "InfraMeasurement-Length-and-total-edge-mass"
+  TestID -> "ArcheMeasurement-Length-and-total-edge-mass"
 ]
 
 (* the rays out of a vertex may end on several layers, and then the length is the list of the
@@ -47,7 +47,7 @@ VerificationTest[
   {ArcheMeasurement[PathGraph[Range[7]], ArcheHalfLine[3, 3], "Length"],
    ArcheMeasurement[GridGraph[{3, 3}], ArcheHalfLine[5, 5], "Length"]},
   {{2, 4}, 2},
-  TestID -> "InfraMeasurement-Length-lists-differing-lengths"
+  TestID -> "ArcheMeasurement-Length-lists-differing-lengths"
 ]
 
 (* ===== the two measures of the support ===== *)
@@ -57,7 +57,7 @@ VerificationTest[
   With[{g = GridGraph[{3, 3}]},
     ArcheMeasurement[g, ArcheSegment[1, 3], {"CountingMeasure", "RiemannianMeasure"}]],
   <|"CountingMeasure" -> 3, "RiemannianMeasure" -> 0|>,
-  TestID -> "InfraMeasurement-measures-of-a-boundary-row"
+  TestID -> "ArcheMeasurement-measures-of-a-boundary-row"
 ]
 
 (* the interval from corner to corner fills the grid, so nothing of it touches the outside *)
@@ -65,7 +65,7 @@ VerificationTest[
   With[{g = GridGraph[{3, 3}]},
     ArcheMeasurement[g, ArcheSegment[1, 9], {"CountingMeasure", "RiemannianMeasure"}]],
   <|"CountingMeasure" -> 9, "RiemannianMeasure" -> 9|>,
-  TestID -> "InfraMeasurement-measures-of-a-filling-interval"
+  TestID -> "ArcheMeasurement-measures-of-a-filling-interval"
 ]
 
 (* ===== a List of region heads reads off one distance matrix what the heads read one by one ===== *)
@@ -82,7 +82,7 @@ VerificationTest[
         ArcheMeasurement[g, Join[regions, solids], prop] === (ArcheMeasurement[g, #, prop] & /@ Join[regions, solids])},
       {prop, {"VertexDensity", "CountingMeasure", "RiemannianMeasure"}}]],
   ConstantArray[True, {3, 2}],
-  TestID -> "InfraMeasurement-region-list-agrees-with-the-heads"
+  TestID -> "ArcheMeasurement-region-list-agrees-with-the-heads"
 ]
 
 (* a segment between components has no interval, so its tube is empty; the other component is out of every ball *)
@@ -90,7 +90,7 @@ VerificationTest[
   With[{g = Graph[{1 <-> 2, 2 <-> 3, 4 <-> 5}]},
     ArcheMeasurement[g, {ArcheTube[ArcheSegment[1, 4], 1], ArcheBall[1, 5], ArcheShell[4, 1]}, "CountingMeasure"]],
   {0, 3, 1},
-  TestID -> "InfraMeasurement-region-list-on-a-disconnected-graph"
+  TestID -> "ArcheMeasurement-region-list-on-a-disconnected-graph"
 ]
 
 (* ===== faithfulness ===== *)
@@ -103,7 +103,7 @@ VerificationTest[
       {ArcheSegment[1, 25], ArcheHalfLine[1, 2], ArcheInfiniteLine[1, 2], ArcheCircle[13, 3], ArcheArc[13, {3, 11}]}],
     HoldPattern[ ArcheMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
   {True, True, True, Missing[ "NotCertified" ], Missing[ "NotCertified" ]},
-  TestID -> "InfraMeasurement-Faithful-per-head"
+  TestID -> "ArcheMeasurement-Faithful-per-head"
 ]
 
 (* ===== the calling shapes ===== *)
@@ -116,7 +116,7 @@ VerificationTest[
   {{"Length", "Cardinality"},
    {"Graph", "Faithful", "Cardinality", "Length", "VertexDensity", "EdgeDensity", "Subgraph",
     "CountingMeasure", "RiemannianMeasure"}},
-  TestID -> "InfraMeasurement-property-list-and-All"
+  TestID -> "ArcheMeasurement-property-list-and-All"
 ]
 
 (* a list of heads measures each *)
@@ -124,7 +124,7 @@ VerificationTest[
   With[{g = GridGraph[{3, 3}]},
     ArcheMeasurement[g, {ArcheSegment[1, 3], ArcheSegment[1, 9]}, "Cardinality"]],
   {1, 6},
-  TestID -> "InfraMeasurement-list-of-heads"
+  TestID -> "ArcheMeasurement-list-of-heads"
 ]
 
 (* ===== NamedConstructionSampler: the count contract ===== *)
@@ -192,7 +192,7 @@ VerificationTest[
      ArcheMemberQ[g, obj, {1, 2, 5}],
      ArcheMemberQ[g, obj, {1, 2, 3, 6, 5, 8, 9}]}],
   {True, False, False},
-  TestID -> "InfraMemberQ-accepts-exactly-the-members"
+  TestID -> "ArcheMemberQ-accepts-exactly-the-members"
 ]
 
 (* ===== support and thickening ===== *)
@@ -202,7 +202,7 @@ VerificationTest[
     {Sort[VertexList[ArcheMeasurement[g, ArcheSegment[1, 3], "Subgraph"]]],
      Sort[VertexList[NeighborhoodGraph[g, Keys @ ArcheMeasurement[g, ArcheSegment[1, 3], "VertexDensity"], 1]]]}],
   {{1, 2, 3}, {1, 2, 3, 4, 5, 6}},
-  TestID -> "InfraMeasurement-support-and-built-in-thickening"
+  TestID -> "ArcheMeasurement-support-and-built-in-thickening"
 ]
 
 (* ===== list-valued vertex labels ===== *)
@@ -214,7 +214,7 @@ VerificationTest[
     {ArcheMeasurement[g, obj, "Cardinality"], Length[Replace[ obj, { token_ArchePoint :> RandomArchePoint[ g, token, All ], token_ArcheSegment :> RandomArcheSegment[ g, token, All ], token_ArcheHalfLine :> RandomArcheHalfLine[ g, token, All ], token_ArcheInfiniteLine :> RandomArcheInfiniteLine[ g, token, All ], token_ArcheCircle :> RandomArcheCircle[ g, token, All ], token_ArcheArc :> RandomArcheArc[ g, token, All ], token_ArcheRegularPolygon :> RandomArcheRegularPolygon[ g, token, All ], token_ArchePlane :> RandomArchePlane[ g, token, All ], token_ArcheBall :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheShell :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSphere :> RandomArcheSphere[ g, token, All ], token_ArcheTube :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCylinder :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheCone :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheSolidOfRevolution :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheBallHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheConvexHull :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheQuadric :> { Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] }, token_ArcheWalk :> RandomArcheWalk[ g, token, All ], token_ArcheGeodesic :> RandomArcheGeodesic[ g, token, All ], token_ArcheEllipse :> RandomArcheEllipse[ g, token, All ], token_ArcheIntersection :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ], token_ArcheUnion :> Keys @ ArcheMeasurement[ g, token, "VertexDensity" ] } ]],
      Lookup[ArcheMeasurement[g, obj, "VertexDensity"], Key[{2, 2}]]}],
   {6, 6, 4},
-  TestID -> "InfraMeasurement-list-valued-vertex-labels"
+  TestID -> "ArcheMeasurement-list-valued-vertex-labels"
 ]
 
 (* ===== ArcheIntersection / ArcheUnion ===== *)
@@ -231,7 +231,7 @@ VerificationTest[
      Values @ meet === (Lookup[ds, Key @ #] Lookup[dc, Key @ #] & /@ Keys @ meet),
      meet =!= <||>}],
   {True, True, True},
-  TestID -> "InfraIntersection-segment-meets-circle-density"
+  TestID -> "ArcheIntersection-segment-meets-circle-density"
 ]
 
 (* two triangles of the grid meeting at a corner: 3 x 3 geodesics through 8, 6 x 6 through 13 *)
@@ -239,7 +239,7 @@ VerificationTest[
   With[{g = GridGraph[{5, 5}]},
     ArcheMeasurement[g, ArcheIntersection[ArcheSegment[1, 13], ArcheSegment[5, 13]], "VertexDensity"]],
   <|3 -> 1, 8 -> 9, 13 -> 36|>,
-  TestID -> "InfraIntersection-two-triangles-of-the-grid"
+  TestID -> "ArcheIntersection-two-triangles-of-the-grid"
 ]
 
 (* the union takes the joint support and the sum of the occupations *)
@@ -250,7 +250,7 @@ VerificationTest[
     both === KeySort @ Merge[{ArcheMeasurement[g, a, "VertexDensity"],
                               ArcheMeasurement[g, b, "VertexDensity"]}, Total]],
   True,
-  TestID -> "InfraUnion-density-is-the-sum"
+  TestID -> "ArcheUnion-density-is-the-sum"
 ]
 
 (* so is its edge density, the sum of its parts', for two crossing segments; an intersection has no edge density *)
@@ -264,7 +264,7 @@ VerificationTest[
      Head @ ArcheMeasurement[g, ArcheIntersection[a, b], "EdgeDensity"],
      Keys @ ArcheMeasurement[g, ArcheUnion[a, b], All]}],
   {True, True, ArcheMeasurement, {"VertexDensity", "EdgeDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure"}},
-  TestID -> "InfraUnion-edge-density-is-the-sum"
+  TestID -> "ArcheUnion-edge-density-is-the-sum"
 ]
 
 (* the volumes of an intersection and a union read the same support the density does *)
@@ -277,7 +277,7 @@ VerificationTest[
      ArcheMeasurement[g, ArcheIntersection[a, b], "CountingMeasure"],
      Sort @ VertexList @ ArcheMeasurement[g, ArcheIntersection[a, b], "Subgraph"]}],
   {True, 1, {13}},
-  TestID -> "InfraIntersection-volumes-off-the-support"
+  TestID -> "ArcheIntersection-volumes-off-the-support"
 ]
 
 (* an intersection has no members, so All lists only the properties it has *)
@@ -285,7 +285,7 @@ VerificationTest[
   Keys @ ArcheMeasurement[GridGraph[{5, 5}],
     ArcheIntersection[ArcheSegment[1, 25], ArcheSegment[5, 21]], All],
   {"VertexDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure"},
-  TestID -> "InfraIntersection-All-lists-its-own-properties"
+  TestID -> "ArcheIntersection-All-lists-its-own-properties"
 ]
 
 (* a density is its own vertex density, signed or not *)
@@ -293,7 +293,7 @@ VerificationTest[
   With[{g = GridGraph[{5, 5}]},
     ArcheMeasurement[g, #, "VertexDensity"] & /@ {<|14 -> 1, 12 -> -1|>, <|13 -> 2, 7 -> 1|>}],
   {<|12 -> -1, 14 -> 1|>, <|7 -> 1, 13 -> 2|>},
-  TestID -> "InfraMeasurement-density-is-its-own-vertex-density"
+  TestID -> "ArcheMeasurement-density-is-its-own-vertex-density"
 ]
 
 (* the union of signed densities is the sum, a cancelled mass kept as 0; the difference of two balls is the union with a negative *)
@@ -302,7 +302,7 @@ VerificationTest[
     {ArcheMeasurement[g, ArcheUnion[<|12 -> 1, 13 -> 2|>, <|13 -> -2, 14 -> -1|>], "VertexDensity"],
      ArcheMeasurement[g, ArcheUnion[ArcheBall[12, 1], - ArcheMeasurement[g, ArcheBall[14, 1], "VertexDensity"]], "VertexDensity"]}],
   {<|12 -> 1, 13 -> 0, 14 -> -1|>, <|7 -> 1, 9 -> -1, 11 -> 1, 12 -> 1, 13 -> 0, 14 -> -1, 15 -> -1, 17 -> 1, 19 -> -1|>},
-  TestID -> "InfraUnion-signed-density-is-the-sum"
+  TestID -> "ArcheUnion-signed-density-is-the-sum"
 ]
 
 (* the intersection of signed densities is the product on the common support, also beside a region *)
@@ -311,7 +311,7 @@ VerificationTest[
     {ArcheMeasurement[g, ArcheIntersection[<|12 -> 1, 13 -> 2|>, <|13 -> -2, 14 -> -1|>], "VertexDensity"],
      ArcheMeasurement[g, ArcheIntersection[ArcheBall[13, 1], <|13 -> -2, 14 -> -1, 1 -> 5|>], "VertexDensity"]}],
   {<|13 -> -4|>, <|13 -> -2, 14 -> -1|>},
-  TestID -> "InfraIntersection-signed-density-is-the-product"
+  TestID -> "ArcheIntersection-signed-density-is-the-product"
 ]
 
 (* heads on heads are inert without a graph *)
@@ -320,7 +320,7 @@ VerificationTest[
    ArcheUnion[ArcheSegment[1, 5], ArcheCircle[1, 2]]},
   {ArcheIntersection[ArcheSegment[1, 5], ArcheCircle[1, 2]],
    ArcheUnion[ArcheSegment[1, 5], ArcheCircle[1, 2]]},
-  TestID -> "InfraIntersection-on-heads-stays-inert"
+  TestID -> "ArcheIntersection-on-heads-stays-inert"
 ]
 
 (* a head without a graph is read by its search at the defaults *)
@@ -355,7 +355,7 @@ VerificationTest[
      KeyTake[ArcheMeasurement[g, circle, All], {"CountingMeasure", "RiemannianMeasure"}],
      ArcheMeasurement[g, closed, {"CountingMeasure", "RiemannianMeasure"}]}],
   {True, <|"CountingMeasure" -> 16, "RiemannianMeasure" -> 0|>, <|"CountingMeasure" -> 16, "RiemannianMeasure" -> 0|>},
-  TestID -> "InfraMeasurement-two-measures-on-circle-and-closed-arc"
+  TestID -> "ArcheMeasurement-two-measures-on-circle-and-closed-arc"
 ]
 
 
@@ -372,14 +372,14 @@ g33 = GridGraph[ { 3, 3 } ];
 VerificationTest[
   ArcheMeasurement[ g33, { { 1, 2, 3 }, { 2, 3, 4 } }, "VertexDensity" ],
   <| 1 -> 1, 2 -> 2, 3 -> 2, 4 -> 1 |>,
-  TestID -> "InfraMeasurement-family-of-sets-sums-multiplicities"
+  TestID -> "ArcheMeasurement-family-of-sets-sums-multiplicities"
 ]
 
 (* one walk: every vertex visited exactly once maps to 1 *)
 VerificationTest[
   ArcheMeasurement[ g33, geodesicGraph @ { 1, 2, 3 }, "VertexDensity" ],
   <| 1 -> 1, 2 -> 1, 3 -> 1 |>,
-  TestID -> "InfraMeasurement-single-realisation-all-one"
+  TestID -> "ArcheMeasurement-single-realisation-all-one"
 ]
 
 (* a bundle: the total mass is the total length of its realisations, since every
@@ -388,7 +388,7 @@ VerificationTest[
   With[ { reps = { { 1, 2, 3, 6, 9 }, { 1, 4, 7, 8, 9 }, { 1, 2, 5, 8, 9 } } },
     Total @ Values @ ArcheMeasurement[ g33, geodesicGraph /@ reps, "VertexDensity" ] === Total[ Length /@ reps ] ],
   True,
-  TestID -> "InfraMeasurement-total-mass-is-total-length"
+  TestID -> "ArcheMeasurement-total-mass-is-total-length"
 ]
 
 (* an interval DAG gives its occupation, the segment's vertex density, list-valued labels included *)
@@ -398,14 +398,14 @@ VerificationTest[
         ArcheMeasurement[ g33, ArcheSegment[ 1, 9 ], "VertexDensity" ],
       ArcheMeasurement[ gList, ArcheMeasurement[ gList, ArcheSegment[ { 1, 1 }, { 3, 3 } ], "Graph" ], "VertexDensity" ][ { 2, 2 } ] } ],
   { True, 4 },
-  TestID -> "InfraMeasurement-interval-DAG-is-the-occupation"
+  TestID -> "ArcheMeasurement-interval-DAG-is-the-occupation"
 ]
 
 (* the empty class yields the empty density *)
 VerificationTest[
   ArcheMeasurement[ g33, { }, "VertexDensity" ],
   <||>,
-  TestID -> "InfraMeasurement-empty-class"
+  TestID -> "ArcheMeasurement-empty-class"
 ]
 
 (* a density is already the marginal, so ArcheMeasurement is the identity on it up to
@@ -413,7 +413,7 @@ VerificationTest[
 VerificationTest[
   ArcheMeasurement[ g33, <| 2 -> 3, 1 -> 1 |>, "VertexDensity" ],
   <| 1 -> 1, 2 -> 3 |>,
-  TestID -> "InfraMeasurement-density-is-key-sorted-identity"
+  TestID -> "ArcheMeasurement-density-is-key-sorted-identity"
 ]
 
 (* Counts promotes a list, Keys demotes a density: the two steps ArcheMeasurement sits
@@ -423,7 +423,7 @@ VerificationTest[
     Keys @ ArcheMeasurement[ g33, ball, "VertexDensity" ] === Union[ ball ] &&
       ArcheMeasurement[ g33, ball, "VertexDensity" ] === KeySort @ Counts @ ball ],
   True,
-  TestID -> "InfraMeasurement-Counts-promotes-Keys-demotes"
+  TestID -> "ArcheMeasurement-Counts-promotes-Keys-demotes"
 ]
 
 (* a bare vertex is the unit mass, even where the label is itself a List: only the
@@ -433,7 +433,7 @@ VerificationTest[
     { ArcheMeasurement[ g33, 5, "VertexDensity" ],
       ArcheMeasurement[ TessellationGraph[ { 4, 4 }, 1 ], { 1, 1 }, "VertexDensity" ] } ],
   { <| 5 -> 1 |>, <| { 1, 1 } -> 1 |> },
-  TestID -> "InfraMeasurement-vertex-is-unit-mass"
+  TestID -> "ArcheMeasurement-vertex-is-unit-mass"
 ]
 
 (* normalising is the caller's, and both readings the old measure head carried are
@@ -442,7 +442,7 @@ VerificationTest[
   With[ { d = ArcheMeasurement[ g33, <| 1 -> 3, 2 -> 1 |>, "VertexDensity" ] },
     { Max @ Values[ d / Max @ Values @ d ], Total @ Values[ d / Total @ Values @ d ] } ],
   { 1, 1 },
-  TestID -> "InfraMeasurement-normalisations-are-one-division-away"
+  TestID -> "ArcheMeasurement-normalisations-are-one-division-away"
 ]
 
 (* ===== the shape reader ===== *)
@@ -555,7 +555,7 @@ VerificationTest[
       Length @ RandomArcheSegment[ g, 1, 9, All ] === 6,
       RandomArcheSegment[ g, 1, 9, 7 ] === { } } ],
   { True, True, True, True, True, True },
-  TestID -> "RandomInfraSegment-count-contract"
+  TestID -> "RandomArcheSegment-count-contract"
 ]
 
 (* ===================== the interval DAG carries the family it stands for ===================== *)
@@ -583,7 +583,7 @@ VerificationTest[
       With[ { result = ArcheMeasurement[ graph, object[ ], "Cardinality" ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMeasurement[ graph, object[ ], "Cardinality" ] ] ] ] ],
   True,
-  TestID -> "InfraMeasurement-Cardinality-without-reading-stays-unevaluated"
+  TestID -> "ArcheMeasurement-Cardinality-without-reading-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -592,7 +592,7 @@ VerificationTest[
       With[ { result = ArcheMeasurement[ graph, object[ ], "Length" ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMeasurement[ graph, object[ ], "Length" ] ] ] ] ],
   True,
-  TestID -> "InfraMeasurement-Length-without-reading-stays-unevaluated"
+  TestID -> "ArcheMeasurement-Length-without-reading-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -601,7 +601,7 @@ VerificationTest[
       With[ { result = ArcheMeasurement[ graph, object[ ], "VertexDensity" ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMeasurement[ graph, object[ ], "VertexDensity" ] ] ] ] ],
   True,
-  TestID -> "InfraMeasurement-VertexDensity-without-reading-stays-unevaluated"
+  TestID -> "ArcheMeasurement-VertexDensity-without-reading-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -610,7 +610,7 @@ VerificationTest[
       With[ { result = ArcheMeasurement[ graph, object[ ], "EdgeDensity" ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMeasurement[ graph, object[ ], "EdgeDensity" ] ] ] ] ],
   True,
-  TestID -> "InfraMeasurement-EdgeDensity-without-reading-stays-unevaluated"
+  TestID -> "ArcheMeasurement-EdgeDensity-without-reading-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -619,7 +619,7 @@ VerificationTest[
       With[ { result = ArcheMeasurement[ graph, object[ ], "Subgraph" ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMeasurement[ graph, object[ ], "Subgraph" ] ] ] ] ],
   True,
-  TestID -> "InfraMeasurement-Subgraph-without-reading-stays-unevaluated"
+  TestID -> "ArcheMeasurement-Subgraph-without-reading-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -628,7 +628,7 @@ VerificationTest[
       With[ { result = ArcheMeasurement[ graph, object[ ], "CountingMeasure" ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMeasurement[ graph, object[ ], "CountingMeasure" ] ] ] ] ],
   True,
-  TestID -> "InfraMeasurement-CountingMeasure-without-reading-stays-unevaluated"
+  TestID -> "ArcheMeasurement-CountingMeasure-without-reading-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -637,7 +637,7 @@ VerificationTest[
       With[ { result = ArcheMeasurement[ graph, object[ ], "RiemannianMeasure" ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMeasurement[ graph, object[ ], "RiemannianMeasure" ] ] ] ] ],
   True,
-  TestID -> "InfraMeasurement-RiemannianMeasure-without-reading-stays-unevaluated"
+  TestID -> "ArcheMeasurement-RiemannianMeasure-without-reading-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -646,7 +646,7 @@ VerificationTest[
       With[ { result = ArcheMemberQ[ graph, object[ ], { 1, 2 } ] },
         HoldComplete[ result ] === HoldComplete[ ArcheMemberQ[ graph, object[ ], { 1, 2 } ] ] ] ] ],
   True,
-  TestID -> "InfraMemberQ-without-graph-stays-unevaluated"
+  TestID -> "ArcheMemberQ-without-graph-stays-unevaluated"
 ]
 
 (* ===== a List of vertices is one vertex set ===== *)
@@ -657,7 +657,7 @@ VerificationTest[
     { ArcheMeasurement[ g, { 1, 2, 4, 5 }, "CountingMeasure" ], ArcheMeasurement[ g, { 1, 2, 4, 5 }, "RiemannianMeasure" ],
       VertexList @ ArcheMeasurement[ g, { 1, 2, 4, 5 }, "Subgraph" ] } ],
   { 4, 1, { 1, 2, 4, 5 } },
-  TestID -> "InfraMeasurement-vertex-list-is-one-set"
+  TestID -> "ArcheMeasurement-vertex-list-is-one-set"
 ]
 
 (* a list of properties and All on a vertex list; the density keeps the multiplicity of a repeated vertex *)
@@ -665,7 +665,7 @@ VerificationTest[
   With[ { g = GridGraph[ { 3, 3 } ] },
     { ArcheMeasurement[ g, { 1, 2, 2 }, { "VertexDensity", "CountingMeasure" } ], Keys @ ArcheMeasurement[ g, { 1, 2 }, All ] } ],
   { <| "VertexDensity" -> <| 1 -> 1, 2 -> 2 |>, "CountingMeasure" -> 2 |>, { "VertexDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" } },
-  TestID -> "InfraMeasurement-vertex-list-property-list-and-All"
+  TestID -> "ArcheMeasurement-vertex-list-property-list-and-All"
 ]
 
 (* a density has the properties of a set: All on the corner square's density gives its four set readings *)
@@ -673,7 +673,7 @@ VerificationTest[
   With[ { readings = ArcheMeasurement[ GridGraph[ { 3, 3 } ], <| 1 -> 1, 2 -> 1, 4 -> 1, 5 -> 2 |>, All ] },
     { Keys @ readings, readings[ "CountingMeasure" ], readings[ "RiemannianMeasure" ], VertexList @ readings[ "Subgraph" ] } ],
   { { "VertexDensity", "Subgraph", "CountingMeasure", "RiemannianMeasure" }, 4, 1, { 1, 2, 4, 5 } },
-  TestID -> "InfraMeasurement-density-All-is-the-set-readings"
+  TestID -> "ArcheMeasurement-density-All-is-the-set-readings"
 ]
 
 EndTestSection[]

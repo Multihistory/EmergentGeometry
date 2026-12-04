@@ -3,14 +3,14 @@ BeginTestSection[ "ArcheSection" ]
 VerificationTest[
   ArcheSection[ x ],
   ArcheSection[ x ],
-  TestID -> "InfraSection-head-is-inert"
+  TestID -> "ArcheSection-head-is-inert"
 ]
 
 VerificationTest[
   Head /@ { ArcheSectionQ[ foo, ArcheSection[ <| |> ] ], ArcheContinuousSectionQ[ foo, ArcheSection[ <| |> ] ],
     RandomArcheSection[ foo ] },
   { ArcheSectionQ, ArcheContinuousSectionQ, RandomArcheSection },
-  TestID -> "InfraSection-not-a-fibration-stays-unevaluated"
+  TestID -> "ArcheSection-not-a-fibration-stays-unevaluated"
 ]
 
 VerificationTest[
@@ -18,7 +18,7 @@ VerificationTest[
     { ArcheSectionQ[ fib, ArcheSection[ <| 1 -> 5, 2 -> 6 |> ] ],
       ArcheSectionQ[ fib, ArcheSection[ <| 1 -> 2 |> ] ], ArcheSectionQ[ fib, ArcheSection[ <| 1 -> 9 |> ] ] } ],
   { True, False, False },
-  TestID -> "InfraSectionQ-value-over-its-key"
+  TestID -> "ArcheSectionQ-value-over-its-key"
 ]
 
 VerificationTest[
@@ -27,7 +27,7 @@ VerificationTest[
       ArcheSection[ <| 1 -> 1, 2 -> 2, 3 -> 3 |> ], ArcheSection[ <| 1 -> 1, 2 -> 6 |> ],
       ArcheSection[ <| 1 -> 1, 3 -> 7 |> ], ArcheSection[ <| 1 -> 2 |> ], ArcheSection[ <| |> ] } ],
   { True, False, True, False, True },
-  TestID -> "InfraContinuousSectionQ-partial-domain"
+  TestID -> "ArcheContinuousSectionQ-partial-domain"
 ]
 
 VerificationTest[
@@ -37,7 +37,7 @@ VerificationTest[
       ArcheContinuousSectionQ[ fib, { good } ], ArcheSectionQ[ fib, { } ], ArcheContinuousSectionQ[ fib, { } ],
       ArcheSectionQ[ fib, { unknown } ] === ArcheSectionQ[ fib, unknown ] } ],
   { True, False, True, False, False, True },
-  TestID -> "InfraSection-predicate-collections-are-nonempty-conjunctions"
+  TestID -> "ArcheSection-predicate-collections-are-nonempty-conjunctions"
 ]
 
 VerificationTest[
@@ -46,7 +46,7 @@ VerificationTest[
     { Head @ section, ArcheSectionQ[ fib, section ], Keys @ First @ section,
       RandomArcheSection[ fib, Automatic, "NextVertexFunction" -> Identity ] === section } ],
   { ArcheSection, True, { "a", "b" }, True },
-  TestID -> "RandomInfraSection-default-and-Automatic-return-one-object"
+  TestID -> "RandomArcheSection-default-and-Automatic-return-one-object"
 ]
 
 VerificationTest[
@@ -55,7 +55,7 @@ VerificationTest[
     { Length @ sections, DuplicateFreeQ @ sections, ArcheSectionQ[ fib, sections ],
       Count[ ArcheContinuousSectionQ[ fib, # ] & /@ sections, True ] } ],
   { 4, True, True, 2 },
-  TestID -> "RandomInfraSection-default-enumerates-set-theoretic-class"
+  TestID -> "RandomArcheSection-default-enumerates-set-theoretic-class"
 ]
 
 VerificationTest[
@@ -63,7 +63,7 @@ VerificationTest[
     { sections = RandomArcheSection[ fib, All, Properties -> { "Continuous" } ] },
     { Length @ sections, ArcheContinuousSectionQ[ fib, sections ] } ],
   { 2, True },
-  TestID -> "RandomInfraSection-continuous-class"
+  TestID -> "RandomArcheSection-continuous-class"
 ]
 
 VerificationTest[
@@ -72,7 +72,7 @@ VerificationTest[
     { RandomArcheSection[ fib, All, { Properties -> { "Continuous" } } ],
       RandomArcheSection[ fib, All, { { Properties -> { "Continuous" } }, { { "NextVertexFunction" -> Identity } } } ] } ],
   ConstantArray[ { ArcheSection[ <| "a" -> 1, "b" -> 3 |> ], ArcheSection[ <| "a" -> 2, "b" -> 4 |> ] }, 2 ],
-  TestID -> "RandomInfraSection-explicit-count-accepts-option-lists"
+  TestID -> "RandomArcheSection-explicit-count-accepts-option-lists"
 ]
 
 VerificationTest[
@@ -81,7 +81,7 @@ VerificationTest[
     Length /@ { RandomArcheSection[ fib, All, { Properties -> { }, Properties -> { "Continuous" } } ],
       RandomArcheSection[ fib, All, { Properties -> { "Continuous" }, Properties -> { } } ] } ],
   { 4, 2 },
-  TestID -> "RandomInfraSection-option-list-uses-first-duplicate"
+  TestID -> "RandomArcheSection-option-list-uses-first-duplicate"
 ]
 
 VerificationTest[
@@ -91,7 +91,7 @@ VerificationTest[
       RandomArcheSection[ fib, 0 ], RandomArcheSection[ fib, UpTo[ 0 ] ],
       RandomArcheSection[ fib, 3, Properties -> { "Continuous" } ] } ],
   { 2, 4, 0, 0, 0, 0 },
-  TestID -> "RandomInfraSection-count-shapes-and-shortage"
+  TestID -> "RandomArcheSection-count-shapes-and-shortage"
 ]
 
 VerificationTest[
@@ -101,7 +101,7 @@ VerificationTest[
     { Length @ sections, ArcheContinuousSectionQ[ fib, sections ],
       AllTrue[ sections, Keys @ First @ # === { "a", "c" } & ] } ],
   { 4, True, True },
-  TestID -> "RandomInfraSection-domain-means-induced-base-subgraph"
+  TestID -> "RandomArcheSection-domain-means-induced-base-subgraph"
 ]
 
 VerificationTest[
@@ -112,7 +112,7 @@ VerificationTest[
     { Length @ arbitrary, AllTrue[ arbitrary, Lookup[ First @ #, "b" ] === 4 & ],
       continuous, ArcheContinuousSectionQ[ fib, continuous ] } ],
   { 2, True, ArcheSection[ <| "a" -> 2, "b" -> 4 |> ], True },
-  TestID -> "RandomInfraSection-seed-fixed-values-and-uniform-property-default"
+  TestID -> "RandomArcheSection-seed-fixed-values-and-uniform-property-default"
 ]
 
 VerificationTest[
@@ -122,7 +122,7 @@ VerificationTest[
       RandomArcheSection[ fib, seed, "NextVertexFunction" -> Identity ],
       RandomArcheSection[ fib, seed, Properties -> { "Continuous" } ] } ],
   { True, False, ArcheSection[ <| "a" -> 1, "b" -> 4 |> ], { } },
-  TestID -> "RandomInfraSection-discontinuous-valid-seed-has-no-continuous-extension"
+  TestID -> "RandomArcheSection-discontinuous-valid-seed-has-no-continuous-extension"
 ]
 
 VerificationTest[
@@ -133,7 +133,7 @@ VerificationTest[
       RandomArcheSection[ fib, seed, Properties -> { "Continuous" } ],
       Length @ RandomArcheSection[ fib, seed, All ] } ],
   { True, { }, 2 },
-  TestID -> "RandomInfraSection-nonextendible-continuous-seed"
+  TestID -> "RandomArcheSection-nonextendible-continuous-seed"
 ]
 
 VerificationTest[
@@ -143,7 +143,7 @@ VerificationTest[
     { Length @ sections, ArcheContinuousSectionQ[ fib, sections ],
       AllTrue[ sections, Keys @ First @ # === { "a", "b", "c" } && Lookup[ First @ #, "c" ] === 6 & ] } ],
   { 2, True, True },
-  TestID -> "RandomInfraSection-extends-across-disconnected-base-components"
+  TestID -> "RandomArcheSection-extends-across-disconnected-base-components"
 ]
 
 VerificationTest[
@@ -152,7 +152,7 @@ VerificationTest[
       RandomArcheSection[ fib, All, Properties -> { "Continuous" } ], RandomArcheSection[ fib, 2 ],
       ArcheSectionQ[ fib, empty ], ArcheContinuousSectionQ[ fib, empty ] } ],
   { ArcheSection[ <| |> ], { ArcheSection[ <| |> ] }, { ArcheSection[ <| |> ] }, { }, True, True },
-  TestID -> "RandomInfraSection-empty-base-has-one-empty-section"
+  TestID -> "RandomArcheSection-empty-base-has-one-empty-section"
 ]
 
 VerificationTest[
@@ -160,7 +160,7 @@ VerificationTest[
     { RandomArcheSection[ fib, { } ], RandomArcheSection[ fib, { }, All ],
       RandomArcheSection[ fib, { }, Properties -> { "Continuous" } ] } ],
   { ArcheSection[ <| |> ], { ArcheSection[ <| |> ] }, ArcheSection[ <| |> ] },
-  TestID -> "RandomInfraSection-empty-domain-is-a-section-not-failure"
+  TestID -> "RandomArcheSection-empty-domain-is-a-section-not-failure"
 ]
 
 VerificationTest[
@@ -173,7 +173,7 @@ VerificationTest[
     { ArcheContinuousSectionQ[ fib, section ], Keys @ First @ section,
       Lookup[ First @ section, Key @ right ] === vertices[[ 3 ]], Length @ RandomArcheSection[ fib, { left }, All ] } ],
   { True, { { "left", 1 }, { "right", 2 } }, True, 2 },
-  TestID -> "InfraSection-literal-nested-list-vertices-and-base-labels"
+  TestID -> "ArcheSection-literal-nested-list-vertices-and-base-labels"
 ]
 
 VerificationTest[
@@ -186,14 +186,14 @@ VerificationTest[
       ArcheSectionQ[ fib, ArcheSection @ AssociationThread[ { left }, { "absent" } ] ],
       ArcheContinuousSectionQ[ fib, RandomArcheSection[ fib, Properties -> { "Continuous" }, "NextVertexFunction" -> First ] ] } ],
   { 2, True, False, True },
-  TestID -> "InfraSection-patternlike-labels-are-literal"
+  TestID -> "ArcheSection-patternlike-labels-are-literal"
 ]
 
 VerificationTest[
   With[ { fib = ArcheFiberedGraph[ Graph[ Range[ 4 ], { } ], <| 1 -> "a", 2 -> "a", 3 -> "b", 4 -> "b" |> ] },
     Values @ First @ # & /@ RandomArcheSection[ fib, All, "NextVertexFunction" -> Reverse ] ],
   { { 2, 4 }, { 2, 3 }, { 1, 4 }, { 1, 3 } },
-  TestID -> "RandomInfraSection-callback-orders-each-fiber"
+  TestID -> "RandomArcheSection-callback-orders-each-fiber"
 ]
 
 VerificationTest[
@@ -201,7 +201,7 @@ VerificationTest[
     { RandomArcheSection[ fib, All, "NextVertexFunction" -> ( Take[ #, UpTo[ 1 ] ] & ) ],
       RandomArcheSection[ fib, All, "NextVertexFunction" -> ( { } & ) ] } ],
   { { ArcheSection[ <| "a" -> 1, "b" -> 3 |> ] }, { } },
-  TestID -> "RandomInfraSection-pruning-retains-only-the-selected-tree"
+  TestID -> "RandomArcheSection-pruning-retains-only-the-selected-tree"
 ]
 
 VerificationTest[
@@ -211,7 +211,7 @@ VerificationTest[
         RandomArcheSection[ fib, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ],
         Head @ RandomArcheSection[ fib, All, "NextVertexFunction" -> RandomChoice, RandomSeeding -> None ] }, RandomSeeding -> 7 ] ],
   { 1, { }, RandomArcheSection },
-  TestID -> "RandomInfraSection-RandomChoice-is-one-route-and-refuses-All"
+  TestID -> "RandomArcheSection-RandomChoice-is-one-route-and-refuses-All"
 ]
 
 VerificationTest[
@@ -219,7 +219,7 @@ VerificationTest[
     BlockRandom[ RandomArcheSection[ fib, RandomSeeding -> None ], RandomSeeding -> 37 ] ===
       BlockRandom[ RandomArcheSection[ fib, RandomSeeding -> None ], RandomSeeding -> 37 ] ],
   True,
-  TestID -> "RandomInfraSection-ambient-seed-reproduces-selection"
+  TestID -> "RandomArcheSection-ambient-seed-reproduces-selection"
 ]
 
 VerificationTest[
@@ -228,7 +228,7 @@ VerificationTest[
       With[ { state = $RandomGeneratorState },
         RandomArcheSection[ fib, RandomSeeding -> None ]; $RandomGeneratorState =!= state ], RandomSeeding -> 37 ] ],
   True,
-  TestID -> "RandomInfraSection-default-advances-ambient-random-state"
+  TestID -> "RandomArcheSection-default-advances-ambient-random-state"
 ]
 
 VerificationTest[
@@ -240,7 +240,7 @@ VerificationTest[
         RandomArcheSection[ fib, 0, RandomSeeding -> None ];
         $RandomGeneratorState === state ], RandomSeeding -> 37 ] ],
   True,
-  TestID -> "RandomInfraSection-enumeration-Identity-and-zero-do-not-draw"
+  TestID -> "RandomArcheSection-enumeration-Identity-and-zero-do-not-draw"
 ]
 
 VerificationTest[
@@ -249,7 +249,7 @@ VerificationTest[
       { section = RandomArcheSection[ fib, "NextVertexFunction" -> ( visits++; # & ) ] },
       ArcheSectionQ[ fib, section ] && Length @ First @ section === 24 && visits <= 48 ] ],
   True,
-  TestID -> "RandomInfraSection-bounded-selection-does-not-enumerate-exponential-class"
+  TestID -> "RandomArcheSection-bounded-selection-does-not-enumerate-exponential-class"
 ]
 
 VerificationTest[
@@ -259,7 +259,7 @@ VerificationTest[
       RandomArcheSection[ fib, "NextVertexFunction" -> 17 ], RandomArcheSection[ fib, { 3 } ],
       RandomArcheSection[ fib, ArcheSection[ <| 1 -> 2 |> ] ], RandomArcheSection[ fib, ArcheSection[ { 1, 2 } ] ] } ],
   ConstantArray[ RandomArcheSection, 8 ],
-  TestID -> "RandomInfraSection-unsupported-options-count-domain-and-seed-stay-unevaluated"
+  TestID -> "RandomArcheSection-unsupported-options-count-domain-and-seed-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -268,7 +268,7 @@ VerificationTest[
       RandomArcheSection[ fib, "NextVertexFunction" -> ( { First @ #, First @ # } & ) ],
       RandomArcheSection[ fib, "NextVertexFunction" -> unknownSelector ] } ],
   ConstantArray[ RandomArcheSection, 3 ],
-  TestID -> "RandomInfraSection-invalid-callback-results-stay-unevaluated"
+  TestID -> "RandomArcheSection-invalid-callback-results-stay-unevaluated"
 ]
 
 VerificationTest[
@@ -279,21 +279,21 @@ VerificationTest[
       ArcheParallelSectionQ[ fib, connection, parallel ], ArcheParallelSectionQ[ fib, connection, ArcheSection[ <| "a" -> 1 |> ] ],
       ArcheParallelSectionQ[ fib, connection, { parallel, ArcheSection[ <| |> ] } ], ArcheParallelSectionQ[ fib, connection, { } ] } ],
   { True, False, True, True, True, False },
-  TestID -> "InfraParallelSectionQ-differs-from-ambient-continuity"
+  TestID -> "ArcheParallelSectionQ-differs-from-ambient-continuity"
 ]
 
 VerificationTest[
   With[ { fib = ArcheFiberedGraph[ Graph[ { }, { } ], <| |> ] },
     ArcheParallelSectionQ[ fib, ArcheConnection[ { } ], ArcheSection[ <| |> ] ] ],
   True,
-  TestID -> "InfraParallelSectionQ-empty-base-empty-section"
+  TestID -> "ArcheParallelSectionQ-empty-base-empty-section"
 ]
 
 VerificationTest[
   With[ { fib = ArcheFiberedGraph[ PathGraph[ { 1, 2 } ], Identity ] },
     Head @ ArcheParallelSectionQ[ fib, ArcheConnection[ { } ], ArcheSection[ <| 1 -> 1, 2 -> 2 |> ] ] ],
   ArcheParallelSectionQ,
-  TestID -> "InfraParallelSectionQ-requires-valid-complete-connection"
+  TestID -> "ArcheParallelSectionQ-requires-valid-complete-connection"
 ]
 
 VerificationTest[
@@ -302,14 +302,14 @@ VerificationTest[
     { Length @ sections, ArcheContinuousSectionQ[ fib, sections ],
       Sort[ CountDistinct[ First /@ Values @ First @ # ] & /@ sections ] } ],
   { 3, True, { 1, 1, 1 } },
-  TestID -> "RandomInfraSection-trivial-bundle-constant-sections"
+  TestID -> "RandomArcheSection-trivial-bundle-constant-sections"
 ]
 
 VerificationTest[
   With[ { fib = ArcheFiberedGraph[ CycleGraph[ 8 ], i |-> Mod[ i, 4, 1 ] ] },
     { RandomArcheSection[ fib, Properties -> { "Continuous" } ], RandomArcheSection[ fib, All, Properties -> { "Continuous" } ] } ],
   { { }, { } },
-  TestID -> "InfraSection-connected-double-cover-has-no-continuous-section"
+  TestID -> "ArcheSection-connected-double-cover-has-no-continuous-section"
 ]
 
 VerificationTest[
@@ -321,7 +321,7 @@ VerificationTest[
       RandomArcheSection[ fib, ArcheSection[ <| "a" -> 2 |> ], All, Properties -> { "Continuous" } ],
       Length @ RandomArcheSection[ fib, ArcheSection[ <| "c" -> 5 |> ], All ] } ],
   { False, True, { ArcheSection[ <| "a" -> 1, "b" -> 3, "c" -> 5 |> ] }, { }, 4 },
-  TestID -> "InfraSection-general-fibered-graph-supports-sections-without-edge-lifting"
+  TestID -> "ArcheSection-general-fibered-graph-supports-sections-without-edge-lifting"
 ]
 
 VerificationTest[
@@ -331,7 +331,7 @@ VerificationTest[
       ArcheParallelSectionQ[ fib, connection, ArcheSection[ <| "p" -> 1, "q" -> 4 |> ] ],
       ArcheParallelSectionQ[ fib, connection, ArcheSection[ <| "p" -> 1, "q" -> 3 |> ] ] } ],
   { True, False, True },
-  TestID -> "InfraParallelSection-general-fibered-graph-keeps-connection-relative-contract"
+  TestID -> "ArcheParallelSection-general-fibered-graph-keeps-connection-relative-contract"
 ]
 
 EndTestSection[ ]

@@ -11,25 +11,25 @@ BeginTestSection["ArcheLeviCivita"]
 VerificationTest[
   ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[6]], 1], {3, 4}],
   {<|{3, 2} -> {4, 3}, {3, 4} -> {4, 5}|>},
-  TestID -> "InfraParallelTransport-Levi-Civita-radial-auto-parallel"
+  TestID -> "ArcheParallelTransport-Levi-Civita-radial-auto-parallel"
 ]
 
 VerificationTest[
   ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[6]], 1], {4, 3}],
   {<|{4, 3} -> {3, 2}, {4, 5} -> {3, 4}|>},
-  TestID -> "InfraParallelTransport-Levi-Civita-invertible"
+  TestID -> "ArcheParallelTransport-Levi-Civita-invertible"
 ]
 
 VerificationTest[
   ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[9]], 2], {4, 5}],
   {<|{4, 2} -> {5, 3}, {4, 6} -> {5, 7}|>},
-  TestID -> "InfraParallelTransport-Levi-Civita-radial-auto-parallel-scale-2"
+  TestID -> "ArcheParallelTransport-Levi-Civita-radial-auto-parallel-scale-2"
 ]
 
 VerificationTest[
   ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[6]], 1], {3, 4}, Method -> "Alexandrov"],
   {<|{3, 2} -> {4, 3}, {3, 4} -> {4, 5}|>},
-  TestID -> "InfraParallelTransport-Levi-Civita-Alexandrov-angle"
+  TestID -> "ArcheParallelTransport-Levi-Civita-Alexandrov-angle"
 ]
 
 (* The arc metric tells 120 from 180 degrees, so the bond germ goes to its unique straight continuation and two realisations are left *)
@@ -40,7 +40,7 @@ VerificationTest[
     {transports = ArcheParallelTransport[ArcheDisplacementBundle[tri, 1], {{0, 0}, {1, 0}}]},
     {Length @ transports, Lookup[First @ transports, Key[{{0, 0}, {1, 0}}]]}],
   {2, {{1, 0}, {2, 0}}},
-  TestID -> "InfraParallelTransport-Levi-Civita-arc-resolves-triangular-pin"
+  TestID -> "ArcheParallelTransport-Levi-Civita-arc-resolves-triangular-pin"
 ]
 
 (* ArcheGaugeTheory's zero defect on the octahedron: the transport over an edge preserves every angle, under both angle structures *)
@@ -56,13 +56,13 @@ VerificationTest[
               GraphDistance[ VertexDelete[ oct, { 2 } ], Last @ transport @ #[[1]], Last @ transport @ #[[2]] ] ] &]],
       {method, {"Arclength", "Alexandrov"}}]],
   {True, True},
-  TestID -> "InfraParallelTransport-Levi-Civita-octahedron-is-exact"
+  TestID -> "ArcheParallelTransport-Levi-Civita-octahedron-is-exact"
 ]
 
 VerificationTest[
   Lookup[ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[6]], 1], {2, 3, 4}], Key[{2, 3}]],
   {{4, 5}},
-  TestID -> "InfraParallelTransport-Levi-Civita-auto-parallel-frame"
+  TestID -> "ArcheParallelTransport-Levi-Civita-auto-parallel-frame"
 ]
 
 (* ===== ArcheHolonomyAngle ===== *)
@@ -70,7 +70,7 @@ VerificationTest[
 VerificationTest[
   ArcheHolonomyAngle[ArcheDisplacementBundle[GraphProduct[CycleGraph[4], CycleGraph[4], "Cartesian"], 1], {{1, 1}, {1, 2}, {2, 2}, {2, 1}, {1, 1}}],
   0,
-  TestID -> "InfraHolonomyAngle-flat-is-trivial"
+  TestID -> "ArcheHolonomyAngle-flat-is-trivial"
 ]
 
 VerificationTest[
@@ -79,7 +79,7 @@ VerificationTest[
         UndirectedEdge[{i, j}, {Mod[i + 1, 5], Mod[j + 1, 5]}]}, {i, 0, 4}, {j, 0, 4}]]]},
     ArcheHolonomyAngle[ArcheDisplacementBundle[tri, 1], {{0, 0}, {1, 0}, {1, 1}, {0, 0}}]],
   0,
-  TestID -> "InfraHolonomyAngle-flat-triangular-face-is-trivial"
+  TestID -> "ArcheHolonomyAngle-flat-triangular-face-is-trivial"
 ]
 
 (* An octahedron triangle turns the 4-cycle of directions by one step: 1 arc radian, Pi / 3 under the Alexandrov angle *)
@@ -88,22 +88,22 @@ VerificationTest[
     {ArcheHolonomyAngle[ArcheDisplacementBundle[oct, 1], {1, 2, 3, 1}],
      ArcheHolonomyAngle[ArcheDisplacementBundle[oct, 1], {1, 2, 3, 1}, Method -> "Alexandrov"]}],
   {1, Pi / 3},
-  TestID -> "InfraHolonomyAngle-octahedron-face"
+  TestID -> "ArcheHolonomyAngle-octahedron-face"
 ]
 
-(* InfraConnectionCurvature: the holonomy angle around the closed boundary of a face *)
+(* Connection curvature is the holonomy angle around a face boundary *)
 VerificationTest[
   With[{oct = EdgeDelete[CompleteGraph[6], {1 \[UndirectedEdge] 4, 2 \[UndirectedEdge] 5, 3 \[UndirectedEdge] 6}]},
     ArcheHolonomyAngle[ArcheDisplacementBundle[oct, 1], Append[#, First @ #] & @ {1, 2, 3}]],
   1,
-  TestID -> "InfraHolonomyAngle-face-curvature"
+  TestID -> "ArcheHolonomyAngle-face-curvature"
 ]
 
 VerificationTest[
   With[{oct = EdgeDelete[CompleteGraph[6], {1 \[UndirectedEdge] 4, 2 \[UndirectedEdge] 5, 3 \[UndirectedEdge] 6}]},
     AllTrue[ArcheParallelTransport[ArcheDisplacementBundle[oct, 1], {1, 2, 3, 1}], AssociationQ]],
   True,
-  TestID -> "InfraHolonomyAngle-holonomies-are-self-maps"
+  TestID -> "ArcheHolonomyAngle-holonomies-are-self-maps"
 ]
 
 (* The same face under the connection, which keeps the first realisation over each edge *)
@@ -113,7 +113,7 @@ VerificationTest[
     {conn = FindArcheLeviCivitaConnection[fib]},
     {ArcheHolonomyAngle[fib, conn, #] & /@ (Append[#[[All, 1]], #[[1, 1]]] & /@ FindCycle[oct, {3}, All]), ArcheHolonomy[fib, conn, {1, 2, 3, 1}]}],
   {{1, 1, 1, 1, 1, 1, 1, 1}, Cycles[{{1, 2, 3, 4}}]},
-  TestID -> "InfraHolonomyAngle-octahedron-faces-under-the-connection"
+  TestID -> "ArcheHolonomyAngle-octahedron-faces-under-the-connection"
 ]
 
 VerificationTest[
@@ -121,7 +121,7 @@ VerificationTest[
     {fib = ArcheDisplacementBundle[g, 1], hexagons = Append[#[[All, 1]], #[[1, 1]]] & /@ FindCycle[g, {6}, All]},
     {Length @ hexagons, Union[ArcheHolonomyAngle[fib, #] & /@ hexagons]}],
   {558, {0}},
-  TestID -> "InfraHolonomyAngle-triangular-torus-hexagons-are-flat"
+  TestID -> "ArcheHolonomyAngle-triangular-torus-hexagons-are-flat"
 ]
 
 (* The first transport over an edge need not map adjacent directions to adjacent ones: on the triangular torus 12 of the 108 edges
@@ -135,14 +135,14 @@ VerificationTest[
      {conn = FindArcheLeviCivitaConnection[fib]},
      {ArcheConnectionQ[fib, conn], ArcheTrivialMonodromyQ[fib, conn]}]},
   {{False, <|6 -> 96, 2 -> 12|>}, {True, True}},
-  TestID -> "FindInfraLeviCivitaConnection-tori"
+  TestID -> "FindArcheLeviCivitaConnection-tori"
 ]
 
 VerificationTest[
   With[{fib = ArcheDisplacementBundle[TorusTessellation[{6, 6}, "Square"], 1]},
     ArcheHolonomyAngle[fib, FindArcheLeviCivitaConnection[fib], {{1, 1}, {1, 2}, {2, 2}, {2, 1}, {1, 1}}]],
   0,
-  TestID -> "InfraHolonomyAngle-square-torus-plaquette-is-flat"
+  TestID -> "ArcheHolonomyAngle-square-torus-plaquette-is-flat"
 ]
 
 (* ===== FindArcheLeviCivitaConnection ===== *)
@@ -152,14 +152,14 @@ VerificationTest[
     {conn = FindArcheLeviCivitaConnection[fib]},
     {ArcheParallelTransport[fib, conn, {3, 4}], ArcheParallelTransport[fib, conn, {4, 3}]}],
   {<|{3, 2} -> {4, 3}, {3, 4} -> {4, 5}|>, <|{4, 3} -> {3, 2}, {4, 5} -> {3, 4}|>},
-  TestID -> "FindInfraLeviCivitaConnection-path-auto-parallel-and-invertible"
+  TestID -> "FindArcheLeviCivitaConnection-path-auto-parallel-and-invertible"
 ]
 
 VerificationTest[
   With[{fib = ArcheDisplacementBundle[PathGraph[Range[6]], 1]},
     FindArcheLeviCivitaConnection[fib, Method -> "Alexandrov"] === FindArcheLeviCivitaConnection[fib]],
   True,
-  TestID -> "FindInfraLeviCivitaConnection-path-Alexandrov-agrees"
+  TestID -> "FindArcheLeviCivitaConnection-path-Alexandrov-agrees"
 ]
 
 (* ArcheGaugeTheory's fibration triple feeding HolonomyMatrix: a connection whose holonomy permutes the four directions *)
@@ -169,46 +169,46 @@ VerificationTest[
     {conn = FindArcheLeviCivitaConnection[fib]},
     {Head @ conn, ArcheConnectionQ[fib, conn], ArcheTrivialMonodromyQ[fib, conn], Length @ ArcheParallelTransport[fib, conn, {1, 2, 3, 1}]}],
   {ArcheConnection, True, False, 4},
-  TestID -> "FindInfraLeviCivitaConnection-octahedron-is-a-curved-connection"
+  TestID -> "FindArcheLeviCivitaConnection-octahedron-is-a-curved-connection"
 ]
 
 VerificationTest[
   FindArcheLeviCivitaConnection[ArcheDisplacementBundle[CycleGraph[4], 1], Method -> "Ribbon"],
   FindArcheLeviCivitaConnection[ArcheDisplacementBundle[CycleGraph[4], 1], Method -> "Ribbon"],
-  TestID -> "FindInfraLeviCivitaConnection-unknown-method-stays-unevaluated"
+  TestID -> "FindArcheLeviCivitaConnection-unknown-method-stays-unevaluated"
 ]
 
-(* ===== transport of vectors, ArcheGaugeTheory's InfraVectorTransport ===== *)
+(* ===== transport of vectors along a connection ===== *)
 
 VerificationTest[
   Lookup[ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[9]], 2], {4, 5}], Key[{4, 6}]],
   {{5, 7}},
-  TestID -> "InfraParallelTransport-vector-auto-parallel"
+  TestID -> "ArcheParallelTransport-vector-auto-parallel"
 ]
 
 VerificationTest[
   Lookup[ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[9]], 1], {4, 5}], Key[{4, 6}], Nothing],
   {},
-  TestID -> "InfraParallelTransport-vector-scale-restriction"
+  TestID -> "ArcheParallelTransport-vector-scale-restriction"
 ]
 
 VerificationTest[
   With[{field = ArcheSection[<|4 -> {4, 6}|>]},
     Lookup[ArcheParallelTransport[ArcheDisplacementBundle[PathGraph[Range[9]], 2], {4, 5}], Key[First[field][4]]]],
   {{5, 7}},
-  TestID -> "InfraParallelTransport-vector-field-value"
+  TestID -> "ArcheParallelTransport-vector-field-value"
 ]
 
 VerificationTest[
   Lookup[ArcheParallelTransport[ArcheDisplacementBundle[GridGraph[{7, 7}], 2], {18, 25, 32}], Key[{18, 20}]],
   {{32, 34}},
-  TestID -> "InfraParallelTransport-vector-grid-rigid-scale-2"
+  TestID -> "ArcheParallelTransport-vector-grid-rigid-scale-2"
 ]
 
 VerificationTest[
   Lookup[ArcheParallelTransport[ArcheDisplacementBundle[GridGraph[{7, 7}], 2], {25, 26, 33, 32, 25}], Key[{25, 27}]],
   {{25, 27}},
-  TestID -> "InfraParallelTransport-vector-flat-loop-returns"
+  TestID -> "ArcheParallelTransport-vector-flat-loop-returns"
 ]
 
 VerificationTest[
@@ -216,7 +216,7 @@ VerificationTest[
     {conn = FindArcheLeviCivitaConnection[fib]},
     {ArcheParallelTransport[fib, conn, {18, 25, 32}][{18, 20}], ArcheParallelTransport[fib, conn, {25, 26, 33, 32, 25}][{25, 27}]}],
   {{32, 34}, {25, 27}},
-  TestID -> "FindInfraLeviCivitaConnection-grid-scale-2-rigid-and-flat"
+  TestID -> "FindArcheLeviCivitaConnection-grid-scale-2-rigid-and-flat"
 ]
 
 (* Around a buckyball pentagon a scale-2 vector comes back rotated, in a single realisation *)
@@ -228,7 +228,7 @@ VerificationTest[
     {out = Lookup[ArcheParallelTransport[fib, loop], Key @ vector]},
     {Length @ out, out =!= {vector}, ArcheHolonomyAngle[fib, loop] > 0}],
   {1, True, True},
-  TestID -> "InfraParallelTransport-vector-curved-loop-rotates"
+  TestID -> "ArcheParallelTransport-vector-curved-loop-rotates"
 ]
 
 VerificationTest[
@@ -237,7 +237,7 @@ VerificationTest[
     {transports = ArcheParallelTransport[fib, loop]},
     {Length @ transports, Length @ First @ transports, Count[Normal @ First @ transports, x_ -> x_], ArcheHolonomyAngle[fib, loop]}],
   {1, 6, 0, 4 / 3},
-  TestID -> "InfraHolonomyAngle-buckyball-pentagon-scale-2"
+  TestID -> "ArcheHolonomyAngle-buckyball-pentagon-scale-2"
 ]
 
 (* ===== ArcheCovariantDerivative ===== *)
@@ -246,7 +246,7 @@ VerificationTest[
   With[{fib = ArcheDisplacementBundle[PathGraph[Range[9]], 1]},
     ArcheCovariantDerivative[fib, FindArcheLeviCivitaConnection[fib], ArcheSection[AssociationMap[i |-> {i, i + 1}, Range[8]]], {3, 4, 5}]],
   <|3 -> 3, 4 -> 4|>,
-  TestID -> "InfraCovariantDerivative-parallel-field-is-zero"
+  TestID -> "ArcheCovariantDerivative-parallel-field-is-zero"
 ]
 
 VerificationTest[
@@ -254,14 +254,14 @@ VerificationTest[
     ArcheCovariantDerivative[fib, FindArcheLeviCivitaConnection[fib], ArcheSection[<|18 -> {18, 19}, 25 -> {25, 26}, 32 -> {32, 33}|>],
       {18, 25, 32}]],
   <|18 -> 18, 25 -> 25|>,
-  TestID -> "InfraCovariantDerivative-grid-parallel-field"
+  TestID -> "ArcheCovariantDerivative-grid-parallel-field"
 ]
 
 VerificationTest[
   With[{fib = ArcheDisplacementBundle[PathGraph[Range[9]], 1]},
     MissingQ @ ArcheCovariantDerivative[fib, FindArcheLeviCivitaConnection[fib], ArcheSection[<|3 -> {3, 4}|>], {3, 4}][3]],
   True,
-  TestID -> "InfraCovariantDerivative-dead-transport-is-missing"
+  TestID -> "ArcheCovariantDerivative-dead-transport-is-missing"
 ]
 
 (* The field flips from +1 to -1 and back: the derivatives are -2 and +2 *)
@@ -269,7 +269,7 @@ VerificationTest[
   With[{fib = ArcheDisplacementBundle[PathGraph[Range[9]], 1]},
     ArcheCovariantDerivative[fib, FindArcheLeviCivitaConnection[fib], ArcheSection[<|3 -> {3, 4}, 4 -> {4, 3}, 5 -> {5, 6}|>], {3, 4, 5}]],
   <|3 -> 1, 4 -> 6|>,
-  TestID -> "InfraCovariantDerivative-path-flip"
+  TestID -> "ArcheCovariantDerivative-path-flip"
 ]
 
 (* east then south then east on the grid: the differences south - east and east - south, carried to the base point *)
@@ -278,7 +278,7 @@ VerificationTest[
     ArcheCovariantDerivative[fib, FindArcheLeviCivitaConnection[fib], ArcheSection[<|18 -> {18, 19}, 25 -> {25, 32}, 32 -> {32, 33}|>],
       {18, 25, 32}]],
   <|18 -> 24, 25 -> 19|>,
-  TestID -> "InfraCovariantDerivative-grid-turning-field"
+  TestID -> "ArcheCovariantDerivative-grid-turning-field"
 ]
 
 (* ===== ArcheCanonicalOneForm ===== *)
@@ -287,7 +287,7 @@ VerificationTest[
   {ArcheCanonicalOneForm[PathGraph[Range[9]], {4, 6}, {4, 7}], ArcheCanonicalOneForm[PathGraph[Range[9]], {4, 6}, {5, 7}],
     ArcheCanonicalOneForm[PathGraph[Range[9]], {4, 6}, {3, 5}]},
   {0, 2, -2},
-  TestID -> "InfraCanonicalOneForm-vertical-spray-antispray"
+  TestID -> "ArcheCanonicalOneForm-vertical-spray-antispray"
 ]
 
 (* On the geodesic spray, a ray of length r stepping to the same geodesic shifted by one, the form is r d(x, y) = r *)
@@ -295,7 +295,7 @@ VerificationTest[
   With[{g = GridGraph[{5, 5}]},
     Table[Union[ArcheCanonicalOneForm[g, Most @ #, Rest @ #] & /@ ArcheRays[g, 13, r + 1]], {r, 1, 2}]],
   {{1}, {2}},
-  TestID -> "InfraCanonicalOneForm-grid-geodesic-spray"
+  TestID -> "ArcheCanonicalOneForm-grid-geodesic-spray"
 ]
 
 
@@ -310,7 +310,7 @@ VerificationTest[
       Head @ ArcheParallelTransport[ ArcheFiberedGraph[ fib ], connection, { 3, 4 } ] } ],
   { False, <| { 3, 2 } -> { 4, 3 } |>, <| |>, <| { 3, 2 } -> { 3, 2 }, { 3, 4 } -> { 3, 4 } |>,
     ArcheParallelTransport, ArcheParallelTransport },
-  TestID -> "InfraParallelTransport-Experimental-partial-model-remains-distinct-from-general-reader"
+  TestID -> "ArcheParallelTransport-Experimental-partial-model-remains-distinct-from-general-reader"
 ]
 
 VerificationTest[
@@ -319,7 +319,7 @@ VerificationTest[
         UndirectedEdge[ { 1, 2 }, { 2, 1 } ], UndirectedEdge[ { 1, 2 }, { 2, 3 } ] } ] },
     Head @ ArcheParallelTransport[ fib, connection, { 1, 2 } ] ],
   ArcheParallelTransport,
-  TestID -> "InfraParallelTransport-Experimental-model-rejects-ambiguous-matching"
+  TestID -> "ArcheParallelTransport-Experimental-model-rejects-ambiguous-matching"
 ]
 
 VerificationTest[
@@ -327,7 +327,7 @@ VerificationTest[
       connection = ArcheConnection[ { UndirectedEdge[ { { 2 }, { 1 } }, { { 3 }, { 2 } } ] } ] },
     ArcheParallelTransport[ fib, connection, { { 2 }, { 3 } } ] ],
   <| { { 2 }, { 1 } } -> { { 3 }, { 2 } } |>,
-  TestID -> "InfraParallelTransport-Experimental-partial-model-preserves-literal-list-labels"
+  TestID -> "ArcheParallelTransport-Experimental-partial-model-preserves-literal-list-labels"
 ]
 
 EndTestSection[]

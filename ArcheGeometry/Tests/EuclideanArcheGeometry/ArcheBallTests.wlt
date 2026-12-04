@@ -5,70 +5,70 @@ BeginTestSection["ArcheBall"]
 VerificationTest[
   Keys @ ArcheMeasurement[ PathGraph[Range[5]], ArcheBall[3, 1], "VertexDensity" ],
   {2, 3, 4},
-  TestID -> "InfraBall-PathGraph-interior-r1"
+  TestID -> "ArcheBall-PathGraph-interior-r1"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ PathGraph[Range[5]], ArcheBall[1, 2], "VertexDensity" ],
   {1, 2, 3},
-  TestID -> "InfraBall-PathGraph-endpoint-r2"
+  TestID -> "ArcheBall-PathGraph-endpoint-r2"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ CycleGraph[6], ArcheBall[1, 1], "VertexDensity" ],
   {1, 2, 6},
-  TestID -> "InfraBall-CycleGraph6-r1"
+  TestID -> "ArcheBall-CycleGraph6-r1"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ CompleteGraph[4], ArcheBall[1, 1], "VertexDensity" ],
   {1, 2, 3, 4},
-  TestID -> "InfraBall-CompleteGraph4-r1"
+  TestID -> "ArcheBall-CompleteGraph4-r1"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ StarGraph[5], ArcheBall[1, 1], "VertexDensity" ],
   {1, 2, 3, 4, 5},
-  TestID -> "InfraBall-StarGraph5-hub"
+  TestID -> "ArcheBall-StarGraph5-hub"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ StarGraph[5], ArcheBall[2, 1], "VertexDensity" ],
   {1, 2},
-  TestID -> "InfraBall-StarGraph5-leaf"
+  TestID -> "ArcheBall-StarGraph5-leaf"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ PathGraph[Range[5]], ArcheBall[3, 0], "VertexDensity" ],
   {3},
-  TestID -> "InfraBall-r0-singleton"
+  TestID -> "ArcheBall-r0-singleton"
 ]
 
 (* an anchor of several vertices weights one carrier: the ball of a set is its closed r-neighbourhood, the union of the balls around its members *)
 VerificationTest[
   Keys @ ArcheMeasurement[ PathGraph[Range[5]], ArcheBall[<| 1 -> 1, 5 -> 1 |>, 1], "VertexDensity" ],
   {1, 2, 4, 5},
-  TestID -> "InfraBall-multi-anchor"
+  TestID -> "ArcheBall-multi-anchor"
 ]
 
 VerificationTest[
   Keys @ ArcheMeasurement[ PathGraph[Range[5]], ArcheBall[{1, 5}, 1], "VertexDensity" ],
   {1, 2, 4, 5},
-  TestID -> "InfraBall-multi-anchor-vertex-list"
+  TestID -> "ArcheBall-multi-anchor-vertex-list"
 ]
 
 (* the ball of a walk is the tube around it *)
 VerificationTest[
   Keys @ ArcheMeasurement[ GridGraph[{3, 3}], ArcheBall[RandomArcheSegment[GridGraph[{3, 3}], 1, 3], 1], "VertexDensity" ],
   {1, 2, 3, 4, 5, 6},
-  TestID -> "InfraBall-walk-anchor-is-the-tube"
+  TestID -> "ArcheBall-walk-anchor-is-the-tube"
 ]
 
 (* a ball is a legal HighlightGraph argument *)
 VerificationTest[
   Head @ HighlightGraph[PathGraph[Range[5]], Keys @ ArcheMeasurement[ PathGraph[Range[5]], ArcheBall[3, 1], "VertexDensity" ]],
   Graph,
-  TestID -> "InfraBall-is-a-HighlightGraph-argument"
+  TestID -> "ArcheBall-is-a-HighlightGraph-argument"
 ]
 
 (* ===== ArcheBall: the measured region ===== *)
@@ -79,14 +79,14 @@ VerificationTest[
      "EdgeDensity" -> <| UndirectedEdge[8, 13] -> 1, UndirectedEdge[12, 13] -> 1, UndirectedEdge[13, 14] -> 1, UndirectedEdge[13, 18] -> 1 |>,
      "Subgraph" -> Subgraph[GridGraph[{5, 5}], {8, 12, 13, 14, 18}],
      "CountingMeasure" -> 5, "RiemannianMeasure" -> 1 |>,
-  TestID -> "InfraBall-All-seven-properties"
+  TestID -> "ArcheBall-All-seven-properties"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[{5, 5}] },
     { ArcheMeasurement[g, ArcheBall[13, 1], "Length"], ArcheMeasurement[g, ArcheBall[13, 1], "Graph"] } ],
   { ArcheMeasurement[GridGraph[{5, 5}], ArcheBall[13, 1], "Length"], ArcheMeasurement[GridGraph[{5, 5}], ArcheBall[13, 1], "Graph"] },
-  TestID -> "InfraBall-no-Length-no-Graph-stays-unevaluated"
+  TestID -> "ArcheBall-no-Length-no-Graph-stays-unevaluated"
 ]
 
 
@@ -95,14 +95,14 @@ VerificationTest[
   With[ { g = GridGraph[{5, 5}] },
     { Keys @ ArcheMeasurement[ g, ArcheBall[13, Infinity], "VertexDensity" ], Keys @ ArcheMeasurement[ g, ArcheBall[13, 3/2], "VertexDensity" ] } ],
   { Range[25], {8, 12, 13, 14, 18} },
-  TestID -> "InfraBall-radius-infinite-and-fractional"
+  TestID -> "ArcheBall-radius-infinite-and-fractional"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[{5, 5}] },
     Keys @ ArcheMeasurement[ g, ArcheBall[13, {1, 2}], "VertexDensity" ] === Keys @ ArcheMeasurement[ g, ArcheShell[13, {1, 2}], "VertexDensity" ] ],
   True,
-  TestID -> "InfraBall-band-is-the-shell"
+  TestID -> "ArcheBall-band-is-the-shell"
 ]
 
 (* |B_r| = 2r^2 + 2r + 1 on the square grid away from the rim *)
@@ -110,7 +110,7 @@ VerificationTest[
   With[ { g = GridGraph[{11, 11}] },
     ArcheMeasurement[g, ArcheBall[61, #], "CountingMeasure"] & /@ Range[0, 5] ],
   2 Range[0, 5]^2 + 2 Range[0, 5] + 1,
-  TestID -> "InfraBall-square-grid-counting-measure-2r2+2r+1"
+  TestID -> "ArcheBall-square-grid-counting-measure-2r2+2r+1"
 ]
 
 (* the Riemannian measure drops the boundary shell, so on the square grid it is the counting measure one radius
@@ -119,7 +119,7 @@ VerificationTest[
   With[ { g = GridGraph[{11, 11}] },
     ArcheMeasurement[g, ArcheBall[61, #], "RiemannianMeasure"] & /@ Range[0, 5] ],
   { 0, 1, 5, 13, 25, 41 },
-  TestID -> "InfraBall-square-grid-Riemannian-measure-one-radius-earlier"
+  TestID -> "ArcheBall-square-grid-Riemannian-measure-one-radius-earlier"
 ]
 
 VerificationTest[
@@ -130,13 +130,13 @@ VerificationTest[
       ArcheMeasurement[g, ArcheBall[c, #], "CountingMeasure"] & /@ Range[0, Length[profile] - 1] === profile ],
     { name, { "SquareTilingGraph", "TriangularTilingGraph" } } ],
   { True, True },
-  TestID -> "InfraBall-counting-measure-is-the-cumulative-distance-histogram"
+  TestID -> "ArcheBall-counting-measure-is-the-cumulative-distance-histogram"
 ]
 
 VerificationTest[
   Head @ ArcheSubstrateHighlight[GridGraph[{5, 5}], { ArcheBall[13, 1] }],
   Graph,
-  TestID -> "InfraBall-draws"
+  TestID -> "ArcheBall-draws"
 ]
 
 (* ===== ArcheBallQ ===== *)
@@ -144,56 +144,56 @@ VerificationTest[
 VerificationTest[
   ArcheBallQ[PathGraph[Range[5]], {2, 3, 4}],
   True,
-  TestID -> "InfraBallQ-PathGraph-r1-ball-true"
+  TestID -> "ArcheBallQ-PathGraph-r1-ball-true"
 ]
 
 VerificationTest[
   ArcheBallQ[PathGraph[Range[5]], {1, 2}],
   True,
-  TestID -> "InfraBallQ-PathGraph-endpoint-r1-true"
+  TestID -> "ArcheBallQ-PathGraph-endpoint-r1-true"
 ]
 
 VerificationTest[
   ArcheBallQ[PathGraph[Range[5]], {1, 5}],
   False,
-  TestID -> "InfraBallQ-PathGraph-endpoints-only-false"
+  TestID -> "ArcheBallQ-PathGraph-endpoints-only-false"
 ]
 
 VerificationTest[
   ArcheBallQ[CompleteGraph[4], {1, 2, 3, 4}],
   True,
-  TestID -> "InfraBallQ-CompleteGraph4-full-true"
+  TestID -> "ArcheBallQ-CompleteGraph4-full-true"
 ]
 
 VerificationTest[
   ArcheBallQ[CompleteGraph[4], {1, 2}],
   False,
-  TestID -> "InfraBallQ-CompleteGraph4-half-false"
+  TestID -> "ArcheBallQ-CompleteGraph4-half-false"
 ]
 
 VerificationTest[
   ArcheBallQ[StarGraph[5], {1, 2, 3, 4, 5}],
   True,
-  TestID -> "InfraBallQ-StarGraph5-full-true"
+  TestID -> "ArcheBallQ-StarGraph5-full-true"
 ]
 
 VerificationTest[
   ArcheBallQ[StarGraph[5], {1, 2}],
   True,
-  TestID -> "InfraBallQ-StarGraph5-leaf-with-hub-true"
+  TestID -> "ArcheBallQ-StarGraph5-leaf-with-hub-true"
 ]
 
 VerificationTest[
   ArcheBallQ[PathGraph[Range[5]], {}],
   False,
-  TestID -> "InfraBallQ-empty-false"
+  TestID -> "ArcheBallQ-empty-false"
 ]
 
 (* a family of sets passes iff every member does *)
 VerificationTest[
   { ArcheBallQ[PathGraph[Range[5]], {{2, 3, 4}, {1, 2}}], ArcheBallQ[PathGraph[Range[5]], {{2, 3, 4}, {1, 5}}] },
   { True, False },
-  TestID -> "InfraBallQ-family-is-the-conjunction"
+  TestID -> "ArcheBallQ-family-is-the-conjunction"
 ]
 
 (* ===== ArcheDistance between balls ===== *)
@@ -201,14 +201,14 @@ VerificationTest[
 VerificationTest[
   ArcheDistance[PathGraph[Range[7]], Keys @ ArcheMeasurement[ PathGraph[Range[7]], ArcheBall[2, 1], "VertexDensity" ], Keys @ ArcheMeasurement[ PathGraph[Range[7]], ArcheBall[7, 1], "VertexDensity" ]],
   3,
-  TestID -> "InfraDistance-ball-ball"
+  TestID -> "ArcheDistance-ball-ball"
 ]
 
 (* the one member of a ball is its vertex set, in any order *)
 VerificationTest[
   With[ { g = GridGraph[ { 3, 3 } ] }, { ArcheMemberQ[ g, ArcheBall[ 1, 1 ], { 4, 1, 2 } ], ArcheMemberQ[ g, ArcheBall[ 1, 1 ], { 1, 2 } ] } ],
   { True, False },
-  TestID -> "InfraMemberQ-ball-member-is-its-vertex-set"
+  TestID -> "ArcheMemberQ-ball-member-is-its-vertex-set"
 ]
 
 EndTestSection[]

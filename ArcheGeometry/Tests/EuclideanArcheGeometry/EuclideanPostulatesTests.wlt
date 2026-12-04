@@ -15,13 +15,13 @@ endingAt[ ws_List, q_ ] := Select[ ws, Last @ Last @ VertexList @ # === q & ]
 (* ===== RandomArchePoint ===== *)
 
 (* RandomArchePoint[graph, reg, n] after RandomPoint[reg, n]: the region is a vertex List, a density or an inert head,
-   its pool the keys of the density; "PairwiseDistance" is a condition on the drawn tuple (FindInfraPointRegion, T1). *)
+   its pool the keys of the density; "PairwiseDistance" is a condition on the drawn tuple (point region work, T1). *)
 
 VerificationTest[
   With[ { g = PetersenGraph[ ] },
     MemberQ[ VertexList @ g, RandomArchePoint[ g ] ] ],
   True,
-  TestID -> "RandomInfraPoint-single-vertex"
+  TestID -> "RandomArchePoint-single-vertex"
 ]
 
 VerificationTest[
@@ -29,20 +29,20 @@ VerificationTest[
     With[ { pts = RandomArchePoint[ g, 3 ] },
       Length @ pts == 3 && DuplicateFreeQ @ pts && SubsetQ[ VertexList @ g, pts ] ] ],
   True,
-  TestID -> "RandomInfraPoint-multiple-vertices"
+  TestID -> "RandomArchePoint-multiple-vertices"
 ]
 
 VerificationTest[
   Keys @ Options @ RandomArchePoint,
   { "PairwiseDistance", "MaxCliques", "NextVertexFunction", RandomSeeding },
-  TestID -> "RandomInfraPoint-options-From-and-Distance-gone"
+  TestID -> "RandomArchePoint-options-From-and-Distance-gone"
 ]
 
 VerificationTest[
   With[ { g = PathGraph[ Range[ 5 ] ] },
     { RandomArchePoint[ g, { 5 } ], Length @ RandomArchePoint[ g, 5 ] } ],
   { 5, 5 },
-  TestID -> "RandomInfraPoint-bare-integer-is-a-count"
+  TestID -> "RandomArchePoint-bare-integer-is-a-count"
 ]
 
 (* ----- one pool test per row of the translation table ----- *)
@@ -51,27 +51,27 @@ VerificationTest[
   With[ { g = GridGraph[ { 4, 4 } ] },
     Sort @ RandomArchePoint[ g, GraphCenter @ g, All ] === Sort @ GraphCenter @ g ],
   True,
-  TestID -> "RandomInfraPoint-pool-center"
+  TestID -> "RandomArchePoint-pool-center"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 5, 5 } ] },
     RandomArchePoint[ g, { First @ GraphCenter @ g } ] ],
   13,
-  TestID -> "RandomInfraPoint-pool-one-vertex"
+  TestID -> "RandomArchePoint-pool-one-vertex"
 ]
 
 VerificationTest[
   With[ { g = PathGraph[ Range[ 5 ] ] },
     Sort @ RandomArchePoint[ g, GraphPeriphery @ g, All ] ],
   { 1, 5 },
-  TestID -> "RandomInfraPoint-pool-periphery"
+  TestID -> "RandomArchePoint-pool-periphery"
 ]
 
 VerificationTest[
   Sort @ RandomArchePoint[ PetersenGraph[ ], { 4, 2, 3, 2 }, All ],
   { 2, 3, 4 },
-  TestID -> "RandomInfraPoint-pool-vertex-list-distinct"
+  TestID -> "RandomArchePoint-pool-vertex-list-distinct"
 ]
 
 VerificationTest[
@@ -79,7 +79,7 @@ VerificationTest[
     { pts = RandomArchePoint[ g, { 2, 3, 4 }, 2 ] },
     Length @ pts == 2 && SubsetQ[ { 2, 3, 4 }, pts ] ],
   True,
-  TestID -> "RandomInfraPoint-draw-from-vertex-list"
+  TestID -> "RandomArchePoint-draw-from-vertex-list"
 ]
 
 VerificationTest[
@@ -87,14 +87,14 @@ VerificationTest[
     Sort @ RandomArchePoint[ g, ArcheMeasurement[ g, ArcheSegment[ 1, 25 ], "Midpoint" ], All ] ===
       Select[ VertexList @ g, v |-> GraphDistance[ g, 1, v ] == 4 && GraphDistance[ g, v, 25 ] == 4 ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-density-support"
+  TestID -> "RandomArchePoint-pool-density-support"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 9, 9 } ] },
     Sort @ RandomArchePoint[ g, ArcheShell[ 41, 3 ], All ] === Select[ VertexList @ g, GraphDistance[ g, 41, # ] == 3 & ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-shell"
+  TestID -> "RandomArchePoint-pool-shell"
 ]
 
 VerificationTest[
@@ -102,21 +102,21 @@ VerificationTest[
     Sort @ RandomArchePoint[ g, ArcheShell[ 41, { 2, 3 } ], All ] ===
       Select[ VertexList @ g, 2 <= GraphDistance[ g, 41, # ] <= 3 & ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-shell-band"
+  TestID -> "RandomArchePoint-pool-shell-band"
 ]
 
 VerificationTest[
   With[ { g = GridGraph[ { 9, 9 } ] },
     Sort @ RandomArchePoint[ g, ArcheBall[ 41, 2 ], All ] === Select[ VertexList @ g, GraphDistance[ g, 41, # ] <= 2 & ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-ball"
+  TestID -> "RandomArchePoint-pool-ball"
 ]
 
 VerificationTest[
   With[ { g = CycleGraph[ 9 ] },
     Sort @ RandomArchePoint[ g, ArcheShell[ 1, VertexEccentricity[ g, 1 ] ], All ] ],
   { 5, 6 },
-  TestID -> "RandomInfraPoint-pool-farthest"
+  TestID -> "RandomArchePoint-pool-farthest"
 ]
 
 VerificationTest[
@@ -124,7 +124,7 @@ VerificationTest[
     Sort @ RandomArchePoint[ g, ArcheIntersection[ ArcheShell[ 1, 8 ], ArcheShell[ 81, 8 ] ], All ] ===
       Select[ VertexList @ g, GraphDistance[ g, 1, # ] == 8 && GraphDistance[ g, 81, # ] == 8 & ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-every-anchor"
+  TestID -> "RandomArchePoint-pool-every-anchor"
 ]
 
 (* the distance to a vertex set C is d(v, C) = min over c in C of d(v, c): the shell about C is a layer of the set *)
@@ -134,7 +134,7 @@ VerificationTest[
     Sort @ RandomArchePoint[ g, ArcheShell[ GraphCenter @ g, 1 ], All ] ===
       Select[ VertexList @ g, v |-> Min[ GraphDistance[ g, #, v ] & /@ GraphCenter @ g ] == 1 ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-shell-about-center"
+  TestID -> "RandomArchePoint-pool-shell-about-center"
 ]
 
 VerificationTest[
@@ -142,7 +142,7 @@ VerificationTest[
     Sort @ RandomArchePoint[ g, ArcheBall[ GraphCenter @ g, 1 ], All ] ===
       Select[ VertexList @ g, v |-> Min[ GraphDistance[ g, #, v ] & /@ GraphCenter @ g ] <= 1 ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-ball-about-center"
+  TestID -> "RandomArchePoint-pool-ball-about-center"
 ]
 
 VerificationTest[
@@ -151,7 +151,7 @@ VerificationTest[
     { Length @ pool,
       pool === Union[ Select[ VertexList @ g, GraphDistance[ g, 12, # ] <= 3 & ], Select[ VertexList @ g, GraphDistance[ g, 89, # ] <= 3 & ] ] } ],
   { 34, True },
-  TestID -> "RandomInfraPoint-pool-union-of-balls"
+  TestID -> "RandomArchePoint-pool-union-of-balls"
 ]
 
 VerificationTest[
@@ -160,7 +160,7 @@ VerificationTest[
     { Length @ pool, IntersectingQ[ pool, { 45, 47 } ],
       pool === Select[ VertexList @ g, Min[ GraphDistance[ g, 45, # ], GraphDistance[ g, 47, # ] ] == 2 & ] } ],
   { 12, False, True },
-  TestID -> "RandomInfraPoint-pool-shell-of-a-set-is-the-outer-layer"
+  TestID -> "RandomArchePoint-pool-shell-of-a-set-is-the-outer-layer"
 ]
 
 VerificationTest[
@@ -168,19 +168,19 @@ VerificationTest[
     Sort @ RandomArchePoint[ g, ArcheSegment[ 1, 13 ], All ] ===
       Select[ VertexList @ g, GraphDistance[ g, 1, # ] + GraphDistance[ g, #, 13 ] == GraphDistance[ g, 1, 13 ] & ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-segment"
+  TestID -> "RandomArchePoint-pool-segment"
 ]
 
 VerificationTest[
   Sort @ RandomArchePoint[ PathGraph[ Range[ 6 ] ], ArcheInfiniteLine[ 2, 3 ], All ],
   Range[ 6 ],
-  TestID -> "RandomInfraPoint-pool-line"
+  TestID -> "RandomArchePoint-pool-line"
 ]
 
 VerificationTest[
   Sort @ RandomArchePoint[ GridGraph[ { 5, 5 } ], ArcheUnion[ ArcheShell[ 1, 1 ], ArcheShell[ 25, 1 ] ], All ],
   { 2, 6, 20, 24 },
-  TestID -> "RandomInfraPoint-pool-union"
+  TestID -> "RandomArchePoint-pool-union"
 ]
 
 VerificationTest[
@@ -188,7 +188,7 @@ VerificationTest[
     Sort @ RandomArchePoint[ g, Complement[ VertexList @ g, RandomArchePoint[ g, ArcheBall[ 13, 1 ], All ] ], All ] ===
       Select[ VertexList @ g, GraphDistance[ g, 13, # ] > 1 & ] ],
   True,
-  TestID -> "RandomInfraPoint-pool-complement"
+  TestID -> "RandomArchePoint-pool-complement"
 ]
 
 (* ----- "PairwiseDistance": a condition on the drawn tuple ----- *)
@@ -196,7 +196,7 @@ VerificationTest[
 VerificationTest[
   Sort @ RandomArchePoint[ PathGraph[ Range[ 5 ] ], 2, "PairwiseDistance" -> 4 ],
   { 1, 5 },
-  TestID -> "RandomInfraPoint-pairwise-distance-exact"
+  TestID -> "RandomArchePoint-pairwise-distance-exact"
 ]
 
 VerificationTest[
@@ -204,7 +204,7 @@ VerificationTest[
     With[ { vs = RandomArchePoint[ g, 4, "PairwiseDistance" -> "Max" ] },
       Min[ GraphDistance[ g, #[[ 1 ]], #[[ 2 ]] ] & /@ Subsets[ vs, { 2 } ] ] == 5 ] ],
   True,
-  TestID -> "RandomInfraPoint-Max-maximizes-minimum-gap"
+  TestID -> "RandomArchePoint-Max-maximizes-minimum-gap"
 ]
 
 VerificationTest[
@@ -214,7 +214,7 @@ VerificationTest[
               cornerDists = GraphDistance[ g, #[[ 1 ]], #[[ 2 ]] ] & /@ Subsets[ corners, { 2 } ] },
         Min @ spreadDists == 5 && Variance @ spreadDists <= Variance @ cornerDists ] ] ],
   True,
-  TestID -> "RandomInfraPoint-Spread-minimizes-variance-at-optimal-gap"
+  TestID -> "RandomArchePoint-Spread-minimizes-variance-at-optimal-gap"
 ]
 
 VerificationTest[
@@ -224,7 +224,7 @@ VerificationTest[
     { pts = ( SeedRandom[ 1 ]; RandomArchePoint[ g, ArcheShell[ GraphCenter @ g, 3 ], 3, "PairwiseDistance" -> "Max", RandomSeeding -> None ] ) },
     Length @ pts == 3 && SubsetQ[ shell, pts ] && gap @ pts == Max[ gap /@ Subsets[ shell, { 3 } ] ] ],
   True,
-  TestID -> "RandomInfraPoint-spread-on-the-circle-about-the-center"
+  TestID -> "RandomArchePoint-spread-on-the-circle-about-the-center"
 ]
 
 VerificationTest[
@@ -237,7 +237,7 @@ VerificationTest[
         Length @ pts == 3 && DuplicateFreeQ @ pts && SubsetQ[ pool, pts ] &&
           AllTrue[ Subsets[ pts, { 2 } ], 2 <= GraphDistance[ g, #[[ 1 ]], #[[ 2 ]] ] <= 4 & ] ] ] ] ],
   True,
-  TestID -> "RandomInfraPoint-draws-lie-in-the-region-and-meet-the-pairwise-distance"
+  TestID -> "RandomArchePoint-draws-lie-in-the-region-and-meet-the-pairwise-distance"
 ]
 
 VerificationTest[
@@ -246,7 +246,7 @@ VerificationTest[
       seed |-> With[ { pts = ( SeedRandom[ seed ]; RandomArchePoint[ g, ArcheBall[ 25, 2 ], 2, "PairwiseDistance" -> "Max", RandomSeeding -> None ] ) },
         SubsetQ[ Select[ VertexList @ g, GraphDistance[ g, 25, # ] <= 2 & ], pts ] && GraphDistance[ g, Sequence @@ pts ] == 4 ] ] ],
   True,
-  TestID -> "RandomInfraPoint-Max-draws-lie-in-the-region"
+  TestID -> "RandomArchePoint-Max-draws-lie-in-the-region"
 ]
 
 (* ----- empty results ----- *)
@@ -256,7 +256,7 @@ VerificationTest[
     { RandomArchePoint[ g, { } ], RandomArchePoint[ g, { }, 2 ], RandomArchePoint[ g, { }, UpTo[ 2 ] ], RandomArchePoint[ g, { }, All ],
       RandomArchePoint[ g, { }, 2, "PairwiseDistance" -> "Max" ] } ],
   { { }, { }, { }, { }, { } },
-  TestID -> "RandomInfraPoint-empty-vertex-list"
+  TestID -> "RandomArchePoint-empty-vertex-list"
 ]
 
 VerificationTest[
@@ -264,32 +264,32 @@ VerificationTest[
     { RandomArchePoint[ g, ArcheShell[ 13, 100 ] ], RandomArchePoint[ g, ArcheShell[ 13, 100 ], 1 ],
       RandomArchePoint[ g, ArcheShell[ 13, 100 ], UpTo[ 3 ], "PairwiseDistance" -> { 1, 2 } ] } ],
   { { }, { }, { } },
-  TestID -> "RandomInfraPoint-empty-region"
+  TestID -> "RandomArchePoint-empty-region"
 ]
 
 VerificationTest[
   RandomArchePoint[ GridGraph[ { 5, 5 } ], ArcheBall[ 13, 1 ], 2, "PairwiseDistance" -> 4 ],
   { },
-  TestID -> "RandomInfraPoint-no-tuple-meets-the-pairwise-distance"
+  TestID -> "RandomArchePoint-no-tuple-meets-the-pairwise-distance"
 ]
 
 VerificationTest[
   RandomArchePoint[ PathGraph[ Range[ 3 ] ], 3, "PairwiseDistance" -> 5 ],
   { },
-  TestID -> "RandomInfraPoint-exact-fails-impossible-distance"
+  TestID -> "RandomArchePoint-exact-fails-impossible-distance"
 ]
 
 VerificationTest[
   RandomArchePoint[ PathGraph[ Range[ 3 ] ], 10 ],
   { },
-  TestID -> "RandomInfraPoint-exact-fails-when-too-few"
+  TestID -> "RandomArchePoint-exact-fails-when-too-few"
 ]
 
 VerificationTest[
   With[ { pts = RandomArchePoint[ PathGraph[ Range[ 3 ] ], UpTo[ 10 ] ] },
     Sort @ pts ],
   { 1, 2, 3 },
-  TestID -> "RandomInfraPoint-upto-returns-available"
+  TestID -> "RandomArchePoint-upto-returns-available"
 ]
 
 (* ----- list-labelled vertices: a region is a List of vertices, and the graph settles { 2, 2 } ----- *)
@@ -299,7 +299,7 @@ VerificationTest[
     { VertexQ[ g, RandomArchePoint[ g ] ], VertexQ[ g, RandomArchePoint[ g, ArcheBall[ { 1, 1 }, 1 ] ] ],
       AllTrue[ RandomArchePoint[ g, 3 ], VertexQ[ g, # ] & ] } ],
   { True, True, True },
-  TestID -> "RandomInfraPoint-list-labelled-draws-are-vertices"
+  TestID -> "RandomArchePoint-list-labelled-draws-are-vertices"
 ]
 
 VerificationTest[
@@ -307,14 +307,14 @@ VerificationTest[
     { Sort @ RandomArchePoint[ g, { { 1, 1 }, { 3, 3 } }, All ], RandomArchePoint[ g, { { 2, 2 } } ], RandomArchePoint[ g, { 2, 2 } ],
       RandomArchePoint[ PathGraph[ Range[ 3 ] ], { 2, 2 }, All ] } ],
   { { { 1, 1 }, { 3, 3 } }, { 2, 2 }, { 2, 2 }, { 2 } },
-  TestID -> "RandomInfraPoint-list-labelled-graph-settles-the-region"
+  TestID -> "RandomArchePoint-list-labelled-graph-settles-the-region"
 ]
 
 VerificationTest[
   With[ { g = VertexReplace[ GridGraph[ { 3, 3 } ], Thread[ Range[ 9 ] -> Tuples[ Range[ 3 ], 2 ] ] ] },
     Sort @ RandomArchePoint[ g, ArcheBall[ { 2, 2 }, 1 ], All ] ],
   { { 1, 2 }, { 2, 1 }, { 2, 2 }, { 2, 3 }, { 3, 2 } },
-  TestID -> "RandomInfraPoint-list-labelled-ball"
+  TestID -> "RandomArchePoint-list-labelled-ball"
 ]
 
 VerificationTest[
@@ -322,11 +322,11 @@ VerificationTest[
     MemberQ[ { { { 1, 1 }, { 3, 3 } }, { { 1, 3 }, { 3, 1 } } },
       Sort @ RandomArchePoint[ g, ArcheShell[ { 2, 2 }, 2 ], 2, "PairwiseDistance" -> 4 ] ] ],
   True,
-  TestID -> "RandomInfraPoint-list-labelled-pairwise-distance"
+  TestID -> "RandomArchePoint-list-labelled-pairwise-distance"
 ]
 
 (* RandomArcheSegment's members, densities and count contract are pinned against
-   brute force in InfraSegmentTests.wlt / InfraMeasurementTests.wlt
+   brute force in ArcheSegmentTests.wlt / ArcheMeasurementTests.wlt
    (EuclideanInertHeads, T2); this section tested the old Method / Properties /
    DAG-return API, since removed -- the count-less call is a vertex list, not a
    geodesic DAG, and there is no Properties or Method axis to reject any more. *)
@@ -344,7 +344,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-Minimal-stays-geodesic"
+  TestID -> "RandomArcheGeodesic-Minimal-stays-geodesic"
 ]
 
 VerificationTest[
@@ -357,7 +357,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-Minimal-pruning-beam-1"
+  TestID -> "RandomArcheGeodesic-Minimal-pruning-beam-1"
 ]
 
 VerificationTest[
@@ -367,7 +367,7 @@ VerificationTest[
   ],
   _Integer?(# <= 2 &),
   SameTest -> MatchQ,
-  TestID -> "RandomInfraGeodesic-Minimal-UpTo-truncates"
+  TestID -> "RandomArcheGeodesic-Minimal-UpTo-truncates"
 ]
 
 (* RandomArcheSegment carries no Method any more (EuclideanInertHeads, T2). *)
@@ -382,14 +382,14 @@ VerificationTest[
        Properties -> { "Simple" }], 9]},
     ArcheWalkQ[g, w] && DuplicateFreeQ[w]],
   True,
-  TestID -> "RandomInfraWalk-simple-properties-class"
+  TestID -> "RandomArcheWalk-simple-properties-class"
 ]
 
 VerificationTest[
   With[{g = GridGraph[{3, 3}]},
     AllTrue[walkSeqs @ endingAt[RandomArcheWalk[g, 1, UpTo[ 8 ], All, stopAt[9], Properties -> { "Simple" }], 9], DuplicateFreeQ]],
   True,
-  TestID -> "RandomInfraWalk-Simple-paths"
+  TestID -> "RandomArcheWalk-Simple-paths"
 ]
 
 (* "Simple" has no repeats at any length. *)
@@ -401,7 +401,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraWalk-Simple-no-repeats"
+  TestID -> "RandomArcheWalk-Simple-no-repeats"
 ]
 
 (* The local geodesic rules live on RandomArcheGeodesic: the shortest window at scale
@@ -414,7 +414,7 @@ VerificationTest[
       Sort @ RandomArcheSegment[g, 1, 9, All]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-Shortest-scale-Infinity-equals-geodesics"
+  TestID -> "RandomArcheGeodesic-Shortest-scale-Infinity-equals-geodesics"
 ]
 
 VerificationTest[
@@ -423,7 +423,7 @@ VerificationTest[
         Properties -> { "Simple" }], 4]
   ],
   Sort[{{1, 2, 3, 4}, {1, 6, 5, 4}}],
-  TestID -> "RandomInfraGeodesic-Shortest-scale-2-cycle-geodesics"
+  TestID -> "RandomArcheGeodesic-Shortest-scale-2-cycle-geodesics"
 ]
 
 
@@ -433,7 +433,7 @@ VerificationTest[
         Properties -> { "Simple", { "Geodesic", "Window" -> 2 } }], 4]
   ],
   Sort[{{1, 2, 3, 4}, {1, 6, 5, 4}}],
-  TestID -> "RandomInfraGeodesic-Straightness-scale-2-cycle-symmetric"
+  TestID -> "RandomArcheGeodesic-Straightness-scale-2-cycle-symmetric"
 ]
 
 VerificationTest[
@@ -445,7 +445,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-Straightness-pruning-beam-1"
+  TestID -> "RandomArcheGeodesic-Straightness-pruning-beam-1"
 ]
 
 (* A selector composed with "Simple" still gives simple walks. *)
@@ -459,23 +459,23 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-Simple-Minimal-valid-walks"
+  TestID -> "RandomArcheGeodesic-Simple-Minimal-valid-walks"
 ]
 
 (* RandomArcheInfiniteLine's atoms, members, densities and the C6 compatibility fixture are
-   pinned against brute force in InfraInfiniteLineTests.wlt (EuclideanInertHeads, T3); this
+   pinned against brute force in ArcheInfiniteLineTests.wlt (EuclideanInertHeads, T3); this
    whole section tested the old Method / Properties / DAG-pool API, since removed. *)
 
 (* ===== ArcheShell ===== *)
 
-(* the level surface { v : d(c, v) = r }; the separating subsets are RandomArcheSphere's, InfraSphereTests.wlt *)
+(* the level surface { v : d(c, v) = r }; the separating subsets are RandomArcheSphere's, ArcheSphereTests.wlt *)
 
 VerificationTest[
   With[{g = PathGraph[Range[5]]},
     Sort @ Keys @ ArcheMeasurement[ g, ArcheShell[ 3, 2 ], "VertexDensity" ]
   ],
   {1, 5},
-  TestID -> "InfraShell-default-equidistant"
+  TestID -> "ArcheShell-default-equidistant"
 ]
 
 VerificationTest[
@@ -486,7 +486,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraShell-range-radius"
+  TestID -> "ArcheShell-range-radius"
 ]
 
 VerificationTest[
@@ -494,7 +494,7 @@ VerificationTest[
     MatchQ[Keys @ ArcheMeasurement[ g, ArcheShell[ 1, 2 ], "VertexDensity" ], {__Integer}]
   ],
   True,
-  TestID -> "InfraShell-default-single-result"
+  TestID -> "ArcheShell-default-single-result"
 ]
 
 VerificationTest[
@@ -503,7 +503,7 @@ VerificationTest[
       FindArcheBisectingHyperplane[ g, 1, 36, 1, Properties -> { "Separating" } ]
   ],
   True,
-  TestID -> "FindInfraBisectingHyperplane-default-deterministic"
+  TestID -> "FindArcheBisectingHyperplane-default-deterministic"
 ]
 
 VerificationTest[
@@ -512,11 +512,11 @@ VerificationTest[
       BlockRandom[ FindArcheBisectingHyperplane[ g, 1, 36, 1, Properties -> { "Separating" }, "NextVertexFunction" -> RandomSample ], RandomSeeding -> 4 ]
   ],
   True,
-  TestID -> "FindInfraBisectingHyperplane-RandomSample-seeded-reproducible"
+  TestID -> "FindArcheBisectingHyperplane-RandomSample-seeded-reproducible"
 ]
 
 (* RandomArcheSegment carries no Method any more (EuclideanInertHeads, T2): its "RandomChoice"
-   modifier on NamedConstructionSampler is the uniform witness now, tested in InfraMeasurementTests.wlt. *)
+   modifier on NamedConstructionSampler is the uniform witness now, tested in ArcheMeasurementTests.wlt. *)
 
 
 (* ===== FindArcheOsculatingShell ===== *)
@@ -532,7 +532,7 @@ VerificationTest[
     Sort[Sort /@ result] === Sort[{Sort[{1, 2, 3, 5}], Sort[{1, 2, 3, 4}]}]
   ],
   True,
-  TestID -> "FindInfraOsculatingShell-K5-two-osculating-centers"
+  TestID -> "FindArcheOsculatingShell-K5-two-osculating-centers"
 ]
 
 (* Realisations are sorted by ascending radius, so the first one is the
@@ -542,7 +542,7 @@ VerificationTest[
 VerificationTest[
   Sort @ First @ FindArcheOsculatingShell[CompleteGraph[5], {1, 2, 3}, 2, 3],
   Sort[{1, 2, 3, 5}],
-  TestID -> "FindInfraOsculatingShell-K5-default-smallest-radius"
+  TestID -> "FindArcheOsculatingShell-K5-default-smallest-radius"
 ]
 
 (* PathGraph: window {3, 4, 5} has no integer vertex equidistant from
@@ -551,20 +551,20 @@ VerificationTest[
 VerificationTest[
   FindArcheOsculatingShell[PathGraph[Range[7]], Range[7], 4, 3, All],
   { },
-  TestID -> "FindInfraOsculatingShell-PathGraph-no-centers-All"
+  TestID -> "FindArcheOsculatingShell-PathGraph-no-centers-All"
 ]
 
 VerificationTest[
   FindArcheOsculatingShell[PathGraph[Range[7]], Range[7], 4, 3, 1],
   { },
-  TestID -> "FindInfraOsculatingShell-PathGraph-no-centers-default-fails"
+  TestID -> "FindArcheOsculatingShell-PathGraph-no-centers-default-fails"
 ]
 
 
 VerificationTest[
   FindArcheOsculatingShell[CompleteGraph[5], walkGraph @ {1, 2, 3}, 2, 3, All],
   FindArcheOsculatingShell[CompleteGraph[5], {1, 2, 3}, 2, 3, All],
-  TestID -> "FindInfraOsculatingShell-walk-graph-equiv-bare-list"
+  TestID -> "FindArcheOsculatingShell-walk-graph-equiv-bare-list"
 ]
 
 (* a bundle of walk graphs: centers union across walks. *)
@@ -573,21 +573,21 @@ VerificationTest[
   Length @ FindArcheOsculatingShell[CompleteGraph[5],
     walkGraph /@ {{1, 2, 3}, {1, 4, 5}}, 2, 3, All],
   4,
-  TestID -> "FindInfraOsculatingShell-multi-realisation-union"
+  TestID -> "FindArcheOsculatingShell-multi-realisation-union"
 ]
 
 
 VerificationTest[
   Length @ FindArcheOsculatingShell[CompleteGraph[5], {1, 2, 3}, 2, 3, UpTo[1]],
   1,
-  TestID -> "FindInfraOsculatingShell-UpTo-caps"
+  TestID -> "FindArcheOsculatingShell-UpTo-caps"
 ]
 
 
 VerificationTest[
   FindArcheOsculatingShell[CompleteGraph[5], {1, 2, 3}, 2, 3, 3],
   { },
-  TestID -> "FindInfraOsculatingShell-count-exceeds-fails"
+  TestID -> "FindArcheOsculatingShell-count-exceeds-fails"
 ]
 
 (* k = 1: trivial window {path[[i]]}; every vertex is an osculating
@@ -597,7 +597,7 @@ VerificationTest[
 VerificationTest[
   Length @ FindArcheOsculatingShell[CompleteGraph[5], {1, 2, 3}, 2, 1, All],
   VertexCount[CompleteGraph[5]],
-  TestID -> "FindInfraOsculatingShell-k1-every-vertex"
+  TestID -> "FindArcheOsculatingShell-k1-every-vertex"
 ]
 
 (* Shells sorted by ascending radius: in K5 with k=1 the r=0 shell
@@ -607,12 +607,12 @@ VerificationTest[
 VerificationTest[
   Length /@ FindArcheOsculatingShell[CompleteGraph[5], {1, 2, 3}, 2, 1, All],
   {1, 4, 4, 4, 4},
-  TestID -> "FindInfraOsculatingShell-sorted-by-radius"
+  TestID -> "FindArcheOsculatingShell-sorted-by-radius"
 ]
 
 (* The circle's seam necklaces, its radius and band forms, cyclic instances,
    and the Q_4 / octagon / Petersen fixtures are pinned against brute force in
-   InfraCircleTests.wlt (EuclideanInertHeads, T4); this section and the circle-pool
+   ArcheCircleTests.wlt (EuclideanInertHeads, T4); this section and the circle-pool
    section that followed it tested the old Method / Properties / DAG-pool API and the
    positional-tuple radius spec (a bare {rmin, rmax} third argument), both removed. *)
 
@@ -621,37 +621,37 @@ VerificationTest[
 VerificationTest[
   archeSpread @ RandomArcheParallel[GridGraph[{4, 4}], {1, 2, 3, 4}, 5, All],
   {{5, 6, 7, 8}},
-  TestID -> "RandomInfraParallel-GridGraph-row-from-row"
+  TestID -> "RandomArcheParallel-GridGraph-row-from-row"
 ]
 
 VerificationTest[
   archeSpread @ RandomArcheParallel[GridGraph[{4, 4}], {1, 2, 3, 4}, 6, All],
   {{5, 6, 7, 8}},
-  TestID -> "RandomInfraParallel-GridGraph-row-interior-vertex"
+  TestID -> "RandomArcheParallel-GridGraph-row-interior-vertex"
 ]
 
 VerificationTest[
   archeSpread @ RandomArcheParallel[PathGraph[Range[5]], {1, 2, 3, 4, 5}, 3, All],
   {{1, 2, 3, 4, 5}},
-  TestID -> "RandomInfraParallel-self-on-line"
+  TestID -> "RandomArcheParallel-self-on-line"
 ]
 
 VerificationTest[
   RandomArcheParallel[Graph[{1, 2, 3, 4}, {1 <-> 2, 3 <-> 4}], {1, 2}, 3, All],
   { },
-  TestID -> "RandomInfraParallel-disconnected-empty"
+  TestID -> "RandomArcheParallel-disconnected-empty"
 ]
 
 VerificationTest[
   walkSequence /@ RandomArcheParallel[GridGraph[{4, 4}], {1, 2, 3, 4}, 5, 1],
   {{5, 6, 7, 8}},
-  TestID -> "RandomInfraParallel-strict-1"
+  TestID -> "RandomArcheParallel-strict-1"
 ]
 
 VerificationTest[
   RandomArcheParallel[GridGraph[{4, 4}], {1, 2, 3, 4}, 5, 2],
   { },
-  TestID -> "RandomInfraParallel-strict-fails-when-too-few"
+  TestID -> "RandomArcheParallel-strict-fails-when-too-few"
 ]
 
 (* All under "Exhaustive" hands back the pool itself, as RandomArcheInfiniteLine does; its
@@ -661,20 +661,20 @@ VerificationTest[
   With[{pa = RandomArcheParallel[GridGraph[{5, 5}], Range[5], 13, All]},
     {MatchQ[pa, _Graph | {__Graph}], archeSpread @ pa}],
   {True, {{11, 12, 13, 14, 15}}},
-  TestID -> "RandomInfraParallel-All-returns-the-pool"
+  TestID -> "RandomArcheParallel-All-returns-the-pool"
 ]
 
 VerificationTest[
   RandomArcheParallel[CycleGraph[8], {1, 2, 3}, 6, All],
   { },
-  TestID -> "RandomInfraParallel-CycleGraph-no-parallel"
+  TestID -> "RandomArcheParallel-CycleGraph-no-parallel"
 ]
 
 VerificationTest[
   ArcheParallelQ[GridGraph[{4, 4}], {1, 2, 3, 4},
     First @ archeSpread @ RandomArcheParallel[GridGraph[{4, 4}], {1, 2, 3, 4}, 5]],
   True,
-  TestID -> "RandomInfraParallel-output-passes-InfraParallelQ"
+  TestID -> "RandomArcheParallel-output-passes-ArcheParallelQ"
 ]
 
 
@@ -685,7 +685,7 @@ VerificationTest[
     Sort @ (RandomArchePoint[ g, All ]) === VertexList[ g ]
   ],
   True,
-  TestID -> "RandomInfraPoint-All-returns-every-vertex"
+  TestID -> "RandomArchePoint-All-returns-every-vertex"
 ]
 
 VerificationTest[
@@ -693,12 +693,12 @@ VerificationTest[
     Length @ RandomArchePoint[ g, All ] == VertexCount[ g ]
   ],
   True,
-  TestID -> "RandomInfraPoint-All-length-equals-vertex-count"
+  TestID -> "RandomArchePoint-All-length-equals-vertex-count"
 ]
 
 
 (* RandomArcheInfiniteLine carries no Method axis any more (EuclideanInertHeads, T3): the count
-   fixes the mode, and its class is pinned against brute force in InfraInfiniteLineTests.wlt.
+   fixes the mode, and its class is pinned against brute force in ArcheInfiniteLineTests.wlt.
    The determinism and BothSides regression guards above stay
    meaningful only for RandomArcheParallel, which the walk-family item left untouched. *)
 
@@ -707,7 +707,7 @@ VerificationTest[
     RandomArcheParallel[ g, line, 20, 1 ] === RandomArcheParallel[ g, line, 20, 1 ]
   ],
   True,
-  TestID -> "RandomInfraParallel-default-deterministic"
+  TestID -> "RandomArcheParallel-default-deterministic"
 ]
 
 VerificationTest[
@@ -716,7 +716,7 @@ VerificationTest[
       BlockRandom[ RandomArcheParallel[ g, line, 20, 1, "NextVertexFunction" -> RandomSample, RandomSeeding -> None ], RandomSeeding -> 3 ]
   ],
   True,
-  TestID -> "RandomInfraParallel-RandomSample-seeded-reproducible"
+  TestID -> "RandomArcheParallel-RandomSample-seeded-reproducible"
 ]
 
 (* ===== RandomArcheInfiniteLine[g, segment] overload (the lines through a geodesic, ArcheInfiniteLine[seg]) ===== *)
@@ -731,7 +731,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraInfiniteLine-segment-contains-segment"
+  TestID -> "RandomArcheInfiniteLine-segment-contains-segment"
 ]
 
 VerificationTest[
@@ -743,7 +743,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraInfiniteLine-segment-matches-endpoint-filtered"
+  TestID -> "RandomArcheInfiniteLine-segment-matches-endpoint-filtered"
 ]
 
 VerificationTest[
@@ -751,13 +751,13 @@ VerificationTest[
     RandomArcheInfiniteLine[ g, { 2, 3 }, 1 ] === { { 1, 2, 3, 4, 5 } }
   ],
   True,
-  TestID -> "RandomInfraInfiniteLine-segment-PathGraph-recovers-full-path"
+  TestID -> "RandomArcheInfiniteLine-segment-PathGraph-recovers-full-path"
 ]
 
 VerificationTest[
   RandomArcheInfiniteLine[ PathGraph[ Range[ 5 ] ], { 2, 3 }, 99 ],
   { },
-  TestID -> "RandomInfraInfiniteLine-segment-strict-undersupply-Failed"
+  TestID -> "RandomArcheInfiniteLine-segment-strict-undersupply-Failed"
 ]
 
 
@@ -779,7 +779,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraInfiniteLine-germ-is-RandomInfraInfiniteLine"
+  TestID -> "ArcheInfiniteLine-germ-is-RandomArcheInfiniteLine"
 ]
 
 (* a bent germ keeps its own edges in the middle, so it has fewer lines than its ends; a vertex germ, also a list-labelled one, is ArcheInfiniteLine[p, p] *)
@@ -791,7 +791,7 @@ VerificationTest[
       Sort @ archeSpread @ ArcheMeasurement[ torus, ArcheInfiniteLine[ { 1, 1 } ], "Graph" ] ===
         Sort @ archeSpread @ ArcheMeasurement[ torus, ArcheInfiniteLine[ { 1, 1 }, { 1, 1 } ], "Graph" ] } ],
   { 1, True, True, True },
-  TestID -> "InfraInfiniteLine-germ-bent-and-vertex"
+  TestID -> "ArcheInfiniteLine-germ-bent-and-vertex"
 ]
 
 (* a budget of no edge is the bundle itself: all six geodesics from 1 to 11 *)
@@ -802,7 +802,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-UpTo-0-is-the-bundle"
+  TestID -> "RandomArcheGeodesic-UpTo-0-is-the-bundle"
 ]
 
 (* every extension is a geodesic containing the seed, with at most k edges added on each side *)
@@ -814,7 +814,7 @@ VerificationTest[
           pos =!= { } && pos[[ 1, 1 ]] - 1 <= k && Length[ w ] - pos[[ 1, 2 ]] <= k ] ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-germ-extensions-are-geodesics-within-budget"
+  TestID -> "RandomArcheGeodesic-germ-extensions-are-geodesics-within-budget"
 ]
 
 (* inextensible within the budget: a side still under budget has no neighbour prolonging the geodesic *)
@@ -828,7 +828,7 @@ VerificationTest[
           NoneTrue[ AdjacencyList[ g, Last @ w ], GraphDistance[ g, First @ w, # ] == Length[ w ] & ] ) ] ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-germ-maximal-within-budget"
+  TestID -> "RandomArcheGeodesic-germ-maximal-within-budget"
 ]
 
 (* where the two ends never interact -- the interior grid edge and the path -- the extensions within a budget are the lines through the germ cut at
@@ -845,7 +845,7 @@ VerificationTest[
       Apply[ { k, range } |-> Sort @ walkSeqs @ RandomArcheGeodesic[ g, seed, Infinity, k, All, "Direction" -> "BothSides" ] === cut @@ range ] ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-germ-is-the-cut-lines-GridGraph"
+  TestID -> "RandomArcheGeodesic-germ-is-the-cut-lines-GridGraph"
 ]
 
 VerificationTest[
@@ -860,7 +860,7 @@ VerificationTest[
       Apply[ { k, range } |-> Sort @ walkSeqs @ RandomArcheGeodesic[ g, seed, Infinity, k, All, "Direction" -> "BothSides" ] === cut @@ range ] ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-germ-is-the-cut-lines-PathGraph-asymmetric"
+  TestID -> "RandomArcheGeodesic-germ-is-the-cut-lines-PathGraph-asymmetric"
 ]
 
 (* a geodesic-DAG germ is its geodesics: the extensions and the line atoms spread to the union over the six geodesics from 1 to 11 *)
@@ -875,7 +875,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraInfiniteLine-bundle-germ-spreads-to-its-geodesics"
+  TestID -> "ArcheInfiniteLine-bundle-germ-spreads-to-its-geodesics"
 ]
 
 (* on C_6 through the edge 1-2 the ends interact: a budget of 2 already buys all three lines, the atoms of ArcheInfiniteLine[{1, 2}] *)
@@ -883,7 +883,7 @@ VerificationTest[
   { Sort @ archeSpread @ ArcheMeasurement[ CycleGraph[ 6 ], ArcheInfiniteLine[ { 1, 2 } ], "Graph" ],
     Sort @ walkSeqs @ RandomArcheGeodesic[ CycleGraph[ 6 ], { 1, 2 }, Infinity, UpTo[ 2 ], All, "Direction" -> "BothSides" ] },
   { Sort @ { { 6, 1, 2, 3 }, { 1, 2, 3, 4 }, { 5, 6, 1, 2 } }, Sort @ { { 6, 1, 2, 3 }, { 1, 2, 3, 4 }, { 5, 6, 1, 2 } } },
-  TestID -> "InfraInfiniteLine-germ-C6-compatibility"
+  TestID -> "ArcheInfiniteLine-germ-C6-compatibility"
 ]
 
 (* "Direction": only past the right end, only past the left end *)
@@ -892,7 +892,7 @@ VerificationTest[
     walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 7 ] ], { 3, 4 }, Infinity, UpTo[ 2 ], All, "Direction" -> "Backward" ],
     walkSeqs @ RandomArcheGeodesic[ PathGraph[ Range[ 7 ] ], { 3, 4 }, Infinity, Infinity, All, "Direction" -> "Forward" ] },
   { { { 3, 4, 5, 6 } }, { { 1, 2, 3, 4 } }, { { 3, 4, 5, 6, 7 } } },
-  TestID -> "RandomInfraGeodesic-germ-Direction"
+  TestID -> "RandomArcheGeodesic-germ-Direction"
 ]
 
 (* one class under every next-vertex function *)
@@ -903,7 +903,7 @@ VerificationTest[
       { Identity, RandomSample } )
   ],
   True,
-  TestID -> "RandomInfraGeodesic-germ-class-invariant-under-NextVertexFunction"
+  TestID -> "RandomArcheGeodesic-germ-class-invariant-under-NextVertexFunction"
 ]
 
 (* the line atoms carry the family by DP -- one atom per admissible end pair, count, occupation, lengths and ends without enumeration *)
@@ -919,7 +919,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraInfiniteLine-germ-DP-counts-match-enumeration"
+  TestID -> "ArcheInfiniteLine-germ-DP-counts-match-enumeration"
 ]
 
 (* the longest lines are a selection on the atoms, and keep the atom form *)
@@ -933,7 +933,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "InfraInfiniteLine-germ-longest-by-SelectInfraWalk"
+  TestID -> "ArcheInfiniteLine-germ-longest-by-SelectArcheWalk"
 ]
 
 (* the count contract: count-less is one witness of the class, UpTo is soft, a strict n fails on under-supply *)
@@ -947,7 +947,7 @@ VerificationTest[
     ]
   ],
   True,
-  TestID -> "RandomInfraGeodesic-germ-count-contract"
+  TestID -> "RandomArcheGeodesic-germ-count-contract"
 ]
 
 (* ArcheShell / the circle's representatives: a bounded radius makes the answer depend only on
@@ -961,7 +961,7 @@ VerificationTest[
     Keys @ ArcheMeasurement[ g, ArcheShell[ p, 2 ], "VertexDensity" ] === Keys @ ArcheMeasurement[ NeighborhoodGraph[ g, p, 3 ], ArcheShell[ p, 2 ], "VertexDensity" ]
   ],
   True,
-  TestID -> "InfraShell-locality-Metric"
+  TestID -> "ArcheShell-locality-Metric"
 ]
 
 VerificationTest[
@@ -983,13 +983,13 @@ VerificationTest[
         SubsetQ[ family, RandomArcheInfiniteLine[ g, 1, 9, UpTo[ 3 ] ] ] ]
   ],
   True,
-  TestID -> "RandomInfraInfiniteLine-cap-subset-of-family"
+  TestID -> "RandomArcheInfiniteLine-cap-subset-of-family"
 ]
 
 VerificationTest[
   Length @ RandomArcheInfiniteLine[ GridGraph[ { 3, 3 } ], 1, 9, 3 ],
   3,
-  TestID -> "RandomInfraInfiniteLine-strict-count-exact"
+  TestID -> "RandomArcheInfiniteLine-strict-count-exact"
 ]
 
 (* the diameter lines through opposite corners are the longest ones, a selection on the pool *)
@@ -999,7 +999,7 @@ VerificationTest[
       AllTrue[ longest, Length[ # ] - 1 == GraphDiameter[ g ] & ] ]
   ],
   True,
-  TestID -> "RandomInfraInfiniteLine-diameter-lines-by-MaxLength"
+  TestID -> "RandomArcheInfiniteLine-diameter-lines-by-MaxLength"
 ]
 
 EndTestSection[]

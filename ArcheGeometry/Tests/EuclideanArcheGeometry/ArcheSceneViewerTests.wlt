@@ -30,7 +30,7 @@ VerificationTest[
     FreeQ[ ArcheSceneViewer[ scene, g ], $Failed ]
   ],
   True,
-  TestID -> "InfraSceneViewer-constructs"
+  TestID -> "ArcheSceneViewer-constructs"
 ]
 
 VerificationTest[
@@ -41,5 +41,5 @@ VerificationTest[
     FreeQ[ ArcheSceneViewer[ scene, g, <| a -> 1, b -> 16 |>, ImageSize -> 300 ], $Failed ]
   ],
   True,
-  TestID -> "InfraSceneViewer-steps-init-constructs"
+  TestID -> "ArcheSceneViewer-steps-init-constructs"
 ]
