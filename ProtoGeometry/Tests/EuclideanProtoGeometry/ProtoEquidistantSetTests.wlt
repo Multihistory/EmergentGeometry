@@ -216,3 +216,22 @@ VerificationTest[
   True,
   TestID -> "FindProtoEquidistantSet-window-monotone"
 ]
+
+VerificationTest[
+  With[ { p = { 1, 10 }, q = { 2, 20 }, outside = { 3, 30 } },
+    { g = Graph[ { p, q, outside }, { UndirectedEdge[ p, q ] } ] },
+    { FindProtoEquidistantSet[ g, { p } ],
+      Keys @ ProtoMeasurement[ g, ProtoEquidistantSet[ { p } ], "VertexDensity" ],
+      FindProtoEquidistantSet[ g, { p, q }, { -1, 0 } ] } ],
+  { { { 1, 10 }, { 2, 20 } }, { { 1, 10 }, { 2, 20 } }, { { 1, 10 } } },
+  TestID -> "equidistant-locus-uses-finite-distances-with-list-labels"
+]
+
+VerificationTest[
+  With[ { g = Graph[ Range[ 4 ], { 1 <-> 2, 3 <-> 4 } ] },
+    Table[ { FindProtoEquidistantSet[ g, anchors ],
+        Keys @ ProtoMeasurement[ g, ProtoEquidistantSet[ anchors ], "VertexDensity" ] },
+      { anchors, { { }, { 1, 1 }, { 1, 3 } } } ] ],
+  { { Range[ 4 ], Range[ 4 ] }, { { 1, 2 }, { 1, 2 } }, { { }, { } } },
+  TestID -> "equidistant-empty-repeated-and-separated-anchors"
+]
