@@ -33,7 +33,15 @@ Options:
 | `"NextVertexFunction"` | `Automatic` | `Automatic`: every shortest path equally likely; `RandomChoice`: each step uniform among the next vertices; `Identity`: the first paths in vertex order |
 | [RandomSeeding]() | `Automatic` | an integer or a string for a reproducible draw; `Inherited` to draw from the current random state |
 
-`RandomChoice` is a greedy walk, not a uniform draw: a path that passes vertices with few onward choices is more likely.
+`RandomChoice` picks a source uniformly and then chooses uniformly among the next vertices.
+A path through vertices with few onward choices can be more likely.
+For a bounded sample, each draw chooses among branches with at least one unused completion.
+With `Automatic` each remaining whole path has the same probability.
+
+For a closed polyline with vertex waypoints, a single `Identity` draw seeks a walk whose sides share no undirected edge.
+Omitting the count and giving `Automatic` as the count make the same request.
+If no such walk is found, the draw returns the first member in vertex order, or `{}` for an empty family.
+An explicit integer count, `UpTo[n]` or `All` with `Identity` lists members in vertex order, allowing repeated edges.
 
 Corresponding notions in the classical axiom systems:
 
