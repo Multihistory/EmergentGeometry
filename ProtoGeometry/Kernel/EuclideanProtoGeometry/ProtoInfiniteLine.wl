@@ -1,5 +1,8 @@
 Package[ "ProtoGeometry`" ]
 
+PackageScope[ sampleProtoPathDAGs ]
+PackageScope[ enumerateProtoPathDAGs ]
+
 (* ProtoGeometry` :: EuclideanProtoGeometry :: ProtoInfiniteLine *)
 
 (* ProtoInfiniteLine[p, q] is inert: the line through p and q.  Its graph is the List of atoms K_{a, b} = I(a, p) union I(p, q) union I(q, b), one per pair
@@ -16,8 +19,8 @@ ProtoMeasurement[ graph_Graph,
     { d = dist[ p, q ] },
     { pairs = If[ d === Infinity, { },
         Select[
-          Tuples @ { Select[ vs, dist[ #, q ] == dist[ #, p ] + d & ],
-                     Select[ vs, dist[ p, # ] == d + dist[ q, # ] & ] },
+          Tuples @ { Select[ vs, dist[ #, p ] < Infinity && dist[ #, q ] == dist[ #, p ] + d & ],
+                     Select[ vs, dist[ q, # ] < Infinity && dist[ p, # ] == d + dist[ q, # ] & ] },
           Apply[ { a, b } |->
             dist[ a, b ] == dist[ a, p ] + d + dist[ q, b ] &&
             NoneTrue[ AdjacencyList[ graph, a ], dist[ #, b ] > dist[ a, b ] & ] &&
@@ -39,6 +42,15 @@ ProtoMeasurement[ graph_Graph,
 (* ProtoInfiniteLine[germ] is the line through a geodesic germ from p to q: a vertex (p == q), a vertex list, a position-spelled walk or a geodesic DAG
    from its source p to its sink q.  Its atoms are those of ProtoInfiniteLine[p, q] with the middle interval I(p, q) replaced by the germ's own edges *)
 
+(* A list can be an actual substrate vertex. Otherwise it must be a shortest path
+   before its directed edges can be part of a line DAG. *)
+ProtoMeasurement[ graph_Graph, ProtoInfiniteLine[ path_List ], "Graph" ] /;
+    ! VertexQ[ graph, path ] &&
+    ( path === { } || ! AllTrue[ path, VertexQ[ graph, # ] & ] ||
+      ! AllTrue[ Partition[ path, 2, 1 ], EdgeQ[ graph, UndirectedEdge @@ # ] & ] ||
+      GraphDistance[ graph, First @ path, Last @ path ] != Length[ path ] - 1 ) :=
+  { }
+
 ProtoMeasurement[ graph_Graph, ProtoInfiniteLine[ germ : Except[ _Rule | _RuleDelayed ] ], "Graph" ] :=
   With[ { vs = VertexList @ graph, dm = GraphDistanceMatrix @ graph,
           middle = Which[
@@ -59,8 +71,8 @@ ProtoMeasurement[ graph_Graph, ProtoInfiniteLine[ germ : Except[ _Rule | _RuleDe
           interval ] ] },
     { pairs = If[ d === Infinity, { },
         Select[
-          Tuples @ { Select[ vs, dist[ #, q ] == dist[ #, p ] + d & ],
-                     Select[ vs, dist[ p, # ] == d + dist[ q, # ] & ] },
+          Tuples @ { Select[ vs, dist[ #, p ] < Infinity && dist[ #, q ] == dist[ #, p ] + d & ],
+                     Select[ vs, dist[ q, # ] < Infinity && dist[ p, # ] == d + dist[ q, # ] & ] },
           Apply[ { a, b } |->
             dist[ a, b ] == dist[ a, p ] + d + dist[ q, b ] &&
             NoneTrue[ AdjacencyList[ graph, a ], dist[ #, b ] > dist[ a, b ] & ] &&
@@ -545,21 +557,6 @@ UniversalLineQ[ graph_Graph ] :=
         d < Infinity && AllTrue[ Select[ Transpose @ dm[[ { i, j } ]], First @ # < Infinity & ],
           Apply[ { x, y } |-> x + y == d || x + d == y || d + y == x ] ] ] ] ] ]
 
-RandomProtoInfiniteLine[ graph_Graph, ProtoInfiniteLine[ path_List ],
-    count : ( _Integer?( n |-> n >= 0 ) | UpTo[ _Integer?( n |-> n >= 0 ) ] | All | Automatic ) : Automatic, opts : OptionsPattern[] ] /; MemberQ[ Flatten @ { opts }, RandomSeeding -> None ] &&
-    ( SubsetQ[ First /@ Options[ RandomProtoInfiniteLine ], First /@ { opts } ] &&
-    ! VertexQ[ graph, path ] && path =!= { } &&
-    ( OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ] =!= RandomChoice || count =!= All ) ) :=
-  With[ { members = RandomProtoInfiniteLine[ graph, path, All, RandomSeeding -> None ],
-          nextFn = OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ] },
-    { ordered = Sort @ members },
-    Which[
-      count === Automatic, If[ ordered === { }, { }, If[ nextFn === Identity, First @ ordered, RandomChoice @ ordered ] ],
-      count === All,       members,
-      nextFn === Identity, If[ IntegerQ @ count && Length @ ordered < count, { }, Take[ ordered, count ] ],
-      IntegerQ @ count && Length @ ordered < count, { },
-      True, RandomSample[ ordered, count ] ] ]
-
 (* with a budget of k vertices per side the token is prolonged from its shortest paths, as RandomProtoInfiniteLine[graph, seq, UpTo[k], count]
    does, and no longer drawn uniformly from its atoms *)
 
@@ -602,148 +599,15 @@ RandomProtoInfiniteLine[ graph_Graph, ProtoInfiniteLine[ germ : Except[ _Rule | 
       _UpTo,     Take[ lines, count ],
       _,         If[ Length @ lines < count, { }, Take[ lines, count ] ] ] ]
 
+(* An unbounded line object uses one atom per compatible ordered pair of ends.
+   The germ specifies the middle interval, independently of the sampling law. *)
 RandomProtoInfiniteLine[ graph_Graph,
-    obj : ProtoInfiniteLine[ Except[ _Rule | _RuleDelayed ], Except[ _Rule | _RuleDelayed ] ],
+    obj : ProtoInfiniteLine[ Repeated[ Except[ _Rule | _RuleDelayed ], { 1, 2 } ] ],
     count : ( _Integer?( n |-> n >= 0 ) | UpTo[ _Integer?( n |-> n >= 0 ) ] | All | Automatic ) : Automatic, opts : OptionsPattern[] ] /; MemberQ[ Flatten @ { opts }, RandomSeeding -> None ] &&
     ( SubsetQ[ First /@ Options[ RandomProtoInfiniteLine ], First /@ { opts } ] &&
-    ( OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ] =!= RandomChoice || count =!= All ) ) :=
-  With[ {
-      cap = Replace[ count, { All -> Infinity, Automatic -> 1, UpTo[ n_ ] :> n } ],
-      nextFn = OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ],
-      dags = Select[ Replace[ ProtoMeasurement[ graph, obj, "Graph" ], dag_Graph :> { dag } ], VertexCount[ # ] > 0 & ] },
-    { engines = Map[
-        dag |-> With[ { out = GroupBy[ List @@@ EdgeList @ dag, First -> Last ] },
-          { beta = Fold[ { a, w } |-> Append[ a, w -> Replace[ Lookup[ out, Key @ w, { } ],
-                  { { } -> 1, qs_ :> Total @ Lookup[ a, Key /@ qs ] } ] ],
-              <| |>, Reverse @ TopologicalSort @ dag ] },
-          { out, beta, Sort @ Pick[ VertexList @ dag, VertexInDegree @ dag, 0 ] } ],
-        dags ] },
-    { draw = { out, beta, sources } |->
-        NestWhile[
-          path |-> With[ { nexts = Lookup[ out, Key @ Last @ path, { } ] },
-            Append[ path, RandomChoice[ Lookup[ beta, Key /@ nexts ] -> nexts ] ] ],
-          { RandomChoice[ Lookup[ beta, Key /@ sources ] -> sources ] },
-          path |-> Lookup[ out, Key @ Last @ path, { } ] =!= { } ] },
-    { randomDraw = ignored |-> If[ engines === { }, { },
-        With[ { weights = Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines },
-          draw @@ RandomChoice[ weights -> engines ] ] ] },
-    { enumerate = limit |-> Catenate @ Last @ Reap @ Fold[
-          { found, engine } |-> With[ { out = First @ engine },
-            Last @ NestWhile[
-              Apply[ { stack, got } |-> With[ { path = First @ stack },
-                { nexts = Sort @ Lookup[ out, Key @ Last @ path, { } ] },
-                { selected = If[ nexts === { } || nextFn === Automatic, nexts,
-                    Replace[ nextFn @ nexts,
-                      candidate_ /; MemberQ[ nexts, Verbatim @ candidate ] :> { candidate } ] ] },
-                If[ nexts === { },
-                  ( Sow[ path ]; { Rest @ stack, got + 1 } ),
-                  { Join[ Append[ path, # ] & /@ selected, Rest @ stack ],
-                    got } ] ] ],
-              { List /@ Last @ engine, found },
-              state |-> First @ state =!= { } && Last @ state < limit ] ],
-          0, engines ] },
-    { randomWalk = ignored |-> First[ enumerate @ 1, { } ] },
-    { cardinality = Total @ ( Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines ) },
-    { members = Which[
-        count === Automatic && nextFn === Automatic,
-          { randomDraw[ Null ] },
-        nextFn === RandomChoice,
-          If[ cap > cardinality && ! MatchQ[ count, _UpTo ], { },
-            First @ NestWhile[
-              state |-> With[ { member = randomWalk[ Null ] },
-                If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-              { { }, 0 },
-              Last @ # < If[ MatchQ[ count, _UpTo ], Min[ cap, cardinality ], cap ] & ] ],
-        nextFn =!= Automatic,
-          enumerate @ cap,
-        count === All,
-          enumerate @ Infinity,
-        cap > cardinality && ! MatchQ[ count, _UpTo ],
-          { },
-        2 cap >= cardinality,
-          RandomSample[ enumerate @ Infinity, Replace[ count, UpTo[ n_ ] :> UpTo[ n ] ] ],
-        True,
-          First @ NestWhile[
-            state |-> With[ { member = randomDraw[ Null ] },
-              If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-            { { }, 0 },
-            Last @ # < cap & ] ] },
-    Switch[ count,
-      Automatic, First[ members, { } ],
-      All,       members,
-      _UpTo,     If[ nextFn === Automatic, members, Take[ members, count ] ],
-      _,         If[ Length[ members ] < count, { }, Take[ members, count ] ] ] ]
-
-
-RandomProtoInfiniteLine[ graph_Graph,
-    obj : ProtoInfiniteLine[ germ : Except[ _Rule | _RuleDelayed ] ],
-    count : ( _Integer?( n |-> n >= 0 ) | UpTo[ _Integer?( n |-> n >= 0 ) ] | All | Automatic ) : Automatic, opts : OptionsPattern[] ] /; MemberQ[ Flatten @ { opts }, RandomSeeding -> None ] &&
-    ( SubsetQ[ First /@ Options[ RandomProtoInfiniteLine ], First /@ { opts } ] &&
-    ( OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ] =!= RandomChoice || count =!= All ) && ( VertexQ[ graph, germ ] || GraphQ[ germ ] ) ) :=
-  With[ {
-      cap = Replace[ count, { All -> Infinity, Automatic -> 1, UpTo[ n_ ] :> n } ],
-      nextFn = OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ],
-      dags = Select[ Replace[ ProtoMeasurement[ graph, obj, "Graph" ], dag_Graph :> { dag } ], VertexCount[ # ] > 0 & ] },
-    { engines = Map[
-        dag |-> With[ { out = GroupBy[ List @@@ EdgeList @ dag, First -> Last ] },
-          { beta = Fold[ { a, w } |-> Append[ a, w -> Replace[ Lookup[ out, Key @ w, { } ],
-                  { { } -> 1, qs_ :> Total @ Lookup[ a, Key /@ qs ] } ] ],
-              <| |>, Reverse @ TopologicalSort @ dag ] },
-          { out, beta, Sort @ Pick[ VertexList @ dag, VertexInDegree @ dag, 0 ] } ],
-        dags ] },
-    { draw = { out, beta, sources } |->
-        NestWhile[
-          path |-> With[ { nexts = Lookup[ out, Key @ Last @ path, { } ] },
-            Append[ path, RandomChoice[ Lookup[ beta, Key /@ nexts ] -> nexts ] ] ],
-          { RandomChoice[ Lookup[ beta, Key /@ sources ] -> sources ] },
-          path |-> Lookup[ out, Key @ Last @ path, { } ] =!= { } ] },
-    { randomDraw = ignored |-> If[ engines === { }, { },
-        With[ { weights = Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines },
-          draw @@ RandomChoice[ weights -> engines ] ] ] },
-    { enumerate = limit |-> Catenate @ Last @ Reap @ Fold[
-          { found, engine } |-> With[ { out = First @ engine },
-            Last @ NestWhile[
-              Apply[ { stack, got } |-> With[ { path = First @ stack },
-                { nexts = Sort @ Lookup[ out, Key @ Last @ path, { } ] },
-                { selected = If[ nexts === { } || nextFn === Automatic, nexts,
-                    Replace[ nextFn @ nexts,
-                      candidate_ /; MemberQ[ nexts, Verbatim @ candidate ] :> { candidate } ] ] },
-                If[ nexts === { },
-                  ( Sow[ path ]; { Rest @ stack, got + 1 } ),
-                  { Join[ Append[ path, # ] & /@ selected, Rest @ stack ],
-                    got } ] ] ],
-              { List /@ Last @ engine, found },
-              state |-> First @ state =!= { } && Last @ state < limit ] ],
-          0, engines ] },
-    { randomWalk = ignored |-> First[ enumerate @ 1, { } ] },
-    { cardinality = Total @ ( Total @ Lookup[ #[[ 2 ]], Key /@ #[[ 3 ]] ] & /@ engines ) },
-    { members = Which[
-        count === Automatic && nextFn === Automatic,
-          { randomDraw[ Null ] },
-        nextFn === RandomChoice,
-          If[ cap > cardinality && ! MatchQ[ count, _UpTo ], { },
-            First @ NestWhile[
-              state |-> With[ { member = randomWalk[ Null ] },
-                If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-              { { }, 0 },
-              Last @ # < If[ MatchQ[ count, _UpTo ], Min[ cap, cardinality ], cap ] & ] ],
-        nextFn =!= Automatic,
-          enumerate @ cap,
-        count === All,
-          enumerate @ Infinity,
-        cap > cardinality && ! MatchQ[ count, _UpTo ],
-          { },
-        2 cap >= cardinality,
-          RandomSample[ enumerate @ Infinity, Replace[ count, UpTo[ n_ ] :> UpTo[ n ] ] ],
-        True,
-          First @ NestWhile[
-            state |-> With[ { member = randomDraw[ Null ] },
-              If[ MemberQ[ First @ state, member ], state, { Append[ First @ state, member ], Last @ state + 1 } ] ],
-            { { }, 0 },
-            Last @ # < cap & ] ] },
-    Switch[ count,
-      Automatic, First[ members, { } ],
-      All,       members,
-      _UpTo,     If[ nextFn === Automatic, members, Take[ members, count ] ],
-      _,         If[ Length[ members ] < count, { }, Take[ members, count ] ] ] ]
-
+    ( OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ] =!= RandomChoice || count =!= All ) &&
+    ( Length[ obj ] == 2 || VertexQ[ graph, First @ obj ] || GraphQ[ First @ obj ] || MatchQ[ First @ obj, { __ } ] ) ) :=
+  With[ { dags = Select[ ProtoMeasurement[ graph, obj, "Graph" ], VertexCount[ # ] > 0 & ],
+          nextFn = OptionValue[ RandomProtoInfiniteLine, { opts }, "NextVertexFunction" ] },
+    If[ count =!= All && MemberQ[ { Automatic, RandomChoice }, nextFn ],
+      sampleProtoPathDAGs[ { dags }, count, nextFn ], enumerateProtoPathDAGs[ dags, count, nextFn ] ] ]

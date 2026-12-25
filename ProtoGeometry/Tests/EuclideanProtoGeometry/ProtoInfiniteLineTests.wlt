@@ -515,4 +515,50 @@ VerificationTest[
   TestID -> "RandomProtoInfiniteLine-side-budget-tokens"
 ]
 
+VerificationTest[
+  With[{g = CycleGraph[4], obj = ProtoInfiniteLine[1, 2]},
+    {Sort[RandomProtoInfiniteLine[g, obj, 2, "NextVertexFunction" -> RandomChoice, RandomSeeding -> 17]],
+     RandomProtoInfiniteLine[g, obj, 3, "NextVertexFunction" -> RandomChoice]}],
+  {{{1, 2, 3}, {4, 1, 2}}, {}},
+  TestID -> "RandomProtoInfiniteLine-samples-both-cycle-atoms-without-retries"
+]
+
+VerificationTest[
+  With[{g = Graph[{1, 2, 3}, {1 <-> 2}], obj = ProtoInfiniteLine[1, 2]},
+    With[{atoms = ProtoMeasurement[g, obj, "Graph"]},
+      {Length[atoms], VertexList /@ atoms, AllTrue[atoms, AcyclicGraphQ],
+       RandomProtoInfiniteLine[g, obj, All], ProtoMeasurement[g, ProtoInfiniteLine[1, 3], "Graph"],
+       RandomProtoInfiniteLine[g, ProtoInfiniteLine[3], All]}]],
+  {1, {{1, 2}}, True, {{1, 2}}, {}, {{3}}},
+  TestID -> "ProtoInfiniteLine-atoms-stay-in-the-anchor-component"
+]
+
+(* The first random choice is the end pair. Compare to the exact weights
+   on each seed, independently of any empirical frequency threshold. *)
+VerificationTest[
+  With[{g = Graph[{1 <-> 2, 2 <-> 3, 2 <-> 4, 3 <-> 5, 4 <-> 5, 2 <-> 6}],
+        tokens = {ProtoInfiniteLine[1, 2], ProtoInfiniteLine[{1, 2}],
+                  ProtoInfiniteLine[PathGraph[{1, 2}, DirectedEdges -> True]]},
+        members = {{1, 2, 3, 5}, {1, 2, 4, 5}, {1, 2, 6}}},
+    AllTrue[tokens, token |-> Sort[RandomProtoInfiniteLine[g, token, All]] === Sort[members] &&
+      AllTrue[{Automatic, RandomChoice}, method |->
+        Sort[RandomProtoInfiniteLine[g, token, UpTo[4], "NextVertexFunction" -> method,
+             RandomSeeding -> 9]] === Sort[members] &&
+        With[{weights = If[method === Automatic, {2, 1}, {1, 1}]},
+          AllTrue[Range[24], seed |->
+            Last[RandomProtoInfiniteLine[g, token, "NextVertexFunction" -> method, RandomSeeding -> seed]] ===
+            BlockRandom[RandomChoice[weights -> {5, 6}], RandomSeeding -> seed]]]]]],
+  True,
+  TestID -> "RandomProtoInfiniteLine-equivalent-germs-share-the-selected-law"
+]
+
+VerificationTest[
+  With[{g = CycleGraph[4]},
+    {RandomProtoInfiniteLine[g, ProtoInfiniteLine[{1, 2, 3}], All],
+     RandomProtoInfiniteLine[g, ProtoInfiniteLine[{1, 2, 3, 4}], All],
+     RandomProtoInfiniteLine[g, ProtoInfiniteLine[{1, 3}], All]}],
+  {{{1, 2, 3}}, {}, {}},
+  TestID -> "RandomProtoInfiniteLine-germ-prescribes-only-a-geodesic-middle"
+]
+
 EndTestSection[]

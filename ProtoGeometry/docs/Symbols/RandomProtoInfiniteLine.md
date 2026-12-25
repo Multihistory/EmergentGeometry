@@ -34,7 +34,19 @@ In the plane two points lie on one line. On a graph they lie on many: two vertic
 
 The lines through *p* and *q* are the lines through the shortest paths from *p* to *q*, each line through exactly one of them.
 
-A line through a shortest path grows on both sides in turn, the shorter side first. A side that cannot continue stays stopped, and the other side continues alone.
+For a symbolic [ProtoInfiniteLine]() with no side budget, group the lines by their ordered pair of ends.
+Each group is represented by a directed acyclic graph called an atom.
+A draw with `"NextVertexFunction" -> RandomChoice` chooses uniformly among eligible atoms, then sources, then onward vertices.
+In a sample without replacement each choice must lead to an unused line.
+With `Automatic` each remaining whole line has the same probability.
+
+For example, take the graph with edges 1–2, 2–3, 2–4, 3–5, 4–5 and 2–6.
+Both `ProtoInfiniteLine[1, 2]` and `ProtoInfiniteLine[{1, 2}]` give two lines ending at 5 and one ending at 6.
+The probability of ending at 6 is 1/2 under `RandomChoice` and 1/3 under `Automatic`.
+
+Passing a path or two points directly requests extension of a shortest path.
+It grows on both sides in turn, the shorter side first.
+A side that cannot continue stays stopped, and the other side continues alone.
 
 With `UpTo[k]` before the count, each side stops after *k* added vertices; a side ends earlier only where the stretch cannot continue. Without it there is no limit. A token with `UpTo[k]` is grown from its shortest paths, not drawn uniformly from its lines.
 
@@ -44,7 +56,7 @@ Options:
 
 | Option | Default | Values |
 |---|---|---|
-| `"NextVertexFunction"` | `Automatic` | `Automatic` random; `Identity` the first lines in vertex order |
+| `"NextVertexFunction"` | `Automatic` | `Automatic` uniform on lines for a symbolic object, `RandomChoice` uniform at each eligible choice, `Identity` the first lines in traversal order |
 | [RandomSeeding]() | `Automatic` | an integer or a string for a reproducible draw; `Inherited` to draw from the current random state |
 
 Corresponding notions in the classical axiom systems:
