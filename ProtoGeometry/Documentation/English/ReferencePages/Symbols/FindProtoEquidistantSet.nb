@@ -13,7 +13,7 @@ Cell["FindProtoEquidistantSet", "ObjectName",
  CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"27908db5-5efa-43bc-b7dd-540fb4773a92"],
+ Cell["   ", "ModInfo",ExpressionUUID->"4e000585-30a1-4dad-a4bc-c984f192255a"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -30,14 +30,14 @@ Cell[TextData[{
       StyleBox["p1", "TI"], ",", " ", "\[Ellipsis]", ",", " ", 
       StyleBox["pn", "TI"]}], "}"}]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "0b43699d-64d3-4da7-8619-6117a424238a"],
+  "c767fa31-88c2-44ad-ba78-8051c5e1aeb7"],
  "\[LineSeparator]",
- "gives the sorted list of the vertices at equal distance from all the points \
-",
+ "gives the sorted list of the vertices at equal finite distance from all the \
+points ",
  StyleBox["p\:1d62", "TI"],
  ".",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"f336a2fd-48fe-424a-9b34-1369276564a0"],
+ Cell["   ", "ModInfo",ExpressionUUID->"f382b2bc-3905-48a7-a5d4-8c7c86950081"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -58,7 +58,7 @@ Cell[TextData[{
       StyleBox["lo", "TI"], ",", " ", 
       StyleBox["hi", "TI"]}], "}"}]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "da4fc6fb-e201-4c79-a229-3fd3894303d3"],
+  "17a25284-5147-4741-80c3-ecd97c9784bf"],
  "\[LineSeparator]",
  "gives the vertices ",
  StyleBox["v", "TI"],
@@ -68,27 +68,37 @@ Cell[TextData[{
  " for each ",
  StyleBox["i", "TI"],
  "."
-}], "Usage",ExpressionUUID->"1a086aeb-db9a-4b30-94de-84bccf017fbf"],
+}], "Usage",ExpressionUUID->"3163dfd7-38d0-41ed-9ccd-6bc03ad72e82"],
 
 Cell[TextData[{
  "The equidistant set is ",
  StyleBox["E(p\:2081, \[Ellipsis], p\:2099) = {v : d(p\:2081, v) = \
-\[Ellipsis] = d(p\:2099, v)}", "TI"],
- ", the intersection of the bisectors of consecutive points. For two points \
-it is their bisector. For three points it is the set of the circumcentres: \
-the centres of the circles through all three."
-}], "Notes",ExpressionUUID->"f5b59edd-357b-4106-8380-be0bc55e9336"],
+\[Ellipsis] = d(p\:2099, v) < \[Infinity]}", "TI"],
+ ". For a single point it is the set of vertices reachable from that point. \
+For two points it is their bisector. For three points its vertices are metric \
+circumcentres. A separating ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ProtoCircle"]],
+    "paclet:ProtoGeometry/ref/ProtoCircle",
+    "ProtoGeometry Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "359a5719-872b-4e11-a1e5-974fb7781fff"],
+ " through the points also requires an admissible cycle."
+}], "Notes",ExpressionUUID->"17c51f54-2338-4594-b34a-218709852a61"],
 
 Cell["\<\
 In the plane three points not on a line have one circumcentre. On a graph \
 there can be none or several, at different radii.\
-\>", "Notes",ExpressionUUID->"1a058a20-d121-427e-9d59-a7dfe0e2a30b"],
+\>", "Notes",ExpressionUUID->"a3266c1e-2452-4ffb-b01f-0ad914061abd"],
 
 Cell["\<\
 On a bipartite graph, such as the square grid, the set is empty when two of \
 the points are at odd distance. The slab form thickens each bisector and \
 catches the vertices next to the missing one.\
-\>", "Notes",ExpressionUUID->"49c8dd0c-c3f9-47f0-a096-c170bdc491f5"],
+\>", "Notes",ExpressionUUID->"c7974b00-af00-47d3-a849-8ac75ec1e805"],
 
 Cell[TextData[{
  Cell[BoxData[
@@ -99,9 +109,9 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "64350bec-0e60-4658-b2d6-aaa9fadde473"],
+  "0d1f6a08-f530-4fc4-a2cf-b67b4f972daa"],
  " is the same set as a symbolic object."
-}], "Notes",ExpressionUUID->"3c99d5d0-6f4e-4248-bfa1-74a3f0c4290d"]
+}], "Notes",ExpressionUUID->"93f2ac44-68b6-4ba9-8657-50fcb1749b6e"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -130,7 +140,7 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "ff450ca6-389a-4174-8404-8c7b6a316a4f"],
+  "f66dad9e-2977-44f0-b7dc-453d31b5278c"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -140,7 +150,7 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "aaf187ba-4939-49cf-8d38-8aec04148a3b"],
+  "dca1acbd-330c-4aa9-9b9b-66be52e0ee30"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -150,7 +160,7 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "30c52c78-cb0b-4042-ad7b-88d605f27530"],
+  "57d6d2c1-1b2c-4b93-acc6-73f5d318c470"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -160,8 +170,8 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "3753883a-fd1f-4239-b51e-b90c0235c04e"]
-}], "SeeAlso",ExpressionUUID->"121a33aa-05d9-4a0e-adf5-55380a8a7ac0"]
+  "70773fe2-877a-4544-885a-1c7b112cdf4d"]
+}], "SeeAlso",ExpressionUUID->"fcfc149b-f22a-4bf9-976b-a41f3b82f437"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -188,8 +198,8 @@ Cell[TextData[Cell[BoxData[
   BaseStyle->"Link",
   ButtonData->
    "paclet:ProtoGeometry/guide/EuclideanProtoGeometry"]], \
-"InlineFormula",ExpressionUUID->"327e4814-73af-405a-88d9-a4b306ca3de9"]], \
-"MoreAbout",ExpressionUUID->"07d41fb6-c303-43e4-9958-7b936a1ea555"]
+"InlineFormula",ExpressionUUID->"080d0f1d-61ab-4f5d-8736-a520d11b089c"]], \
+"MoreAbout",ExpressionUUID->"812eea5c-284a-4b5c-8f92-339f095ccc86"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -251,7 +261,7 @@ Cell[BoxData[
 Cell["\<\
 The equidistant set of three points of the circle of radius 4, on the square \
 grid and on the square mesh:\
-\>", "ExampleText",ExpressionUUID->"68909430-43f4-4f62-83c3-00adb6cd5b3a"],
+\>", "ExampleText",ExpressionUUID->"cbd96e9f-02fb-4ca2-aebf-46d89657cc39"],
 
 Cell[CellGroupData[{
 
@@ -292,7 +302,7 @@ Cell[BoxData[
        RowBox[{"\"\<SquareGridGraph\>\"", ",", 
         " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]}]], "Input",\
 
- CellLabel->"In[1]:= ",ExpressionUUID->"c375665a-1eae-4265-a555-f6587ceee43a"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"9aa0cb2e-86a7-4e89-9f07-28d96a659b40"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -2141,13 +2151,13 @@ K0F0RFSdXj+zDJP4N/eeeMI=
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 640.}, {-319.52160000000003`, 0}},
   PlotRangePadding->Automatic]], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"c31970cc-df76-4b9c-9245-decfe697783f"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"9b5b1e88-406f-4388-a524-6fa2a7c2eb8d"]
 }, Open  ]],
 
 Cell["\<\
 On the grid the only circumcentre is the centre. On the mesh there are three, \
 at the radii 4, 3 and 5:\
-\>", "ExampleText",ExpressionUUID->"9ff37157-5dc0-4c62-b247-d93aafbe7262"],
+\>", "ExampleText",ExpressionUUID->"b95dac70-5d5d-4c1c-aefa-8feab1a79bea"],
 
 Cell[CellGroupData[{
 
@@ -2191,7 +2201,7 @@ Cell[BoxData[
      RowBox[{"{", 
       RowBox[{"\"\<SquareGridGraph\>\"", ",", 
        " ", "\"\<SquareMeshGraph\>\""}], "}"}]}], "}"}]}], "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"c0b3a815-3d57-4f49-b263-8e606af7cbf1"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"d6cf475e-8315-4ada-b8e6-523bbec49459"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -2212,7 +2222,7 @@ Cell[BoxData[
       RowBox[{"{", 
        RowBox[{"5", ",", "5", ",", "5"}], "}"}]}]}], 
     "\[RightAssociation]"}]}], "}"}]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"8d4b1723-ae39-4ddb-87ad-c5a76ddc0939"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"f4078b93-1684-47d2-80d3-fb8d8375d7e6"]
 }, Open  ]]
 }, Open  ]],
 
@@ -2242,7 +2252,7 @@ Cell[BoxData[
   $Line = 0; Null]], "ExampleSection",
  CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
 
-Cell["For two points it is the bisector:", "ExampleText",ExpressionUUID->"38a6f193-3381-4a02-95c9-7ea21dd20296"],
+Cell["For two points it is the bisector:", "ExampleText",ExpressionUUID->"76173f57-23aa-499f-a098-f3e15d096858"],
 
 Cell[CellGroupData[{
 
@@ -2275,16 +2285,16 @@ Cell[BoxData[
        RowBox[{"a", ",", " ", "b"}], "}"}]}], "]"}], " ", "===", " ", 
     RowBox[{"FindProtoBisectingHyperplane", "[",
      RowBox[{"g", ",", " ", "a", ",", " ", "b"}], "]"}]}]}], "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"e48eabc6-3fea-480a-9041-5f51cd0f1482"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"5df68d92-84ed-439d-b4cc-945e7f85d6a1"],
 
 Cell[BoxData["True"], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"b73ff3c6-220e-4e4c-88fa-162ee9c92f6d"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"ba394590-8170-483d-9900-c1037a63943e"]
 }, Open  ]],
 
 Cell["\<\
 Three points of the grid at the distances 11, 9 and 6 have no circumcentre. \
 The slab {\[Minus]1, 1} has two vertices:\
-\>", "ExampleText",ExpressionUUID->"08d3c013-c2b5-43e1-ac84-7ee73ae94c88"],
+\>", "ExampleText",ExpressionUUID->"3c1e91ee-faf2-42c1-baa8-4d725d23466f"],
 
 Cell[CellGroupData[{
 
@@ -2329,7 +2339,7 @@ Cell[BoxData[
          RowBox[{"g", ",", " ", "pts"}], "]"}]}], "}"}]}], ",", " ", 
      RowBox[{"ImageSize", " ", "->", " ", "Medium"}]}], "]"}]}], 
   "]"}]], "Input",
- CellLabel->"In[2]:= ",ExpressionUUID->"d132821e-2c39-4710-809c-b3e06ce08847"],
+ CellLabel->"In[2]:= ",ExpressionUUID->"df886d33-8c2f-47dc-b6f5-2375c09e6426"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -3173,7 +3183,7 @@ v/rvTHbP7LU9cm7mpC+1o6v/jnvuXtlje+Ocfrk8AR3NT+Y=
         RowBox[{"{", 
           RowBox[{"11", ",", "9", ",", "6"}], "}"}], ",", 
         RowBox[{"{", "}"}]}], "}"}], TraditionalForm]]], "Output",
- CellLabel->"Out[2]= ",ExpressionUUID->"89bbdffb-6831-4723-8ae0-46a5a2dffbe8"]
+ CellLabel->"Out[2]= ",ExpressionUUID->"2a18c348-2edf-4442-9b1a-92bb30c85402"]
 }, Open  ]]
 }, Open  ]],
 
@@ -3217,9 +3227,9 @@ Cell[TextData[{
     "ProtoGeometry Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "8a141dcb-30d6-450d-aaa6-f760a51953af"],
+  "5a7047a1-6604-4d2a-b23e-9cd5d13a0e8d"],
  ":"
-}], "ExampleText",ExpressionUUID->"f8174120-cd7e-4eba-bcbb-57cc3fcbd100"],
+}], "ExampleText",ExpressionUUID->"47f1ddd3-b145-4c02-89b4-0822942defc6"],
 
 Cell[CellGroupData[{
 
@@ -3253,10 +3263,10 @@ Cell[BoxData[
       RowBox[{"g", ",", " ", 
        RowBox[{"ProtoEquidistantSet", "[", "pts", "]"}], ",",
        " ", "\"\<VertexDensity\>\""}], "]"}]}]}]}], "]"}]], "Input",
- CellLabel->"In[1]:= ",ExpressionUUID->"44364cd2-81c7-4b7b-8c69-b144bc6daeee"],
+ CellLabel->"In[1]:= ",ExpressionUUID->"75f7e010-5cea-4942-979c-7c871c19fc46"],
 
 Cell[BoxData["True"], "Output",
- CellLabel->"Out[1]= ",ExpressionUUID->"b1caaf26-910a-4d05-a66d-afc88435edb3"]
+ CellLabel->"Out[1]= ",ExpressionUUID->"cf3a88cf-01fe-4fb1-b059-023e97d061c1"]
 }, Open  ]]
 }, Open  ]],
 
@@ -3332,7 +3342,7 @@ Cell["ProtoGeometry`", "Categorization",
 
 Cell["ProtoGeometry/ref/FindProtoEquidistantSet", \
 "Categorization",
- CellLabel->"URI",ExpressionUUID->"911b8ba1-4b7e-4f0a-94f7-054ad4fe61df"]
+ CellLabel->"URI",ExpressionUUID->"7e22f4a5-5d1f-446d-9e33-0c6637ca772d"]
 }, Closed]],
 
 Cell["Keywords", "KeywordsSection",
