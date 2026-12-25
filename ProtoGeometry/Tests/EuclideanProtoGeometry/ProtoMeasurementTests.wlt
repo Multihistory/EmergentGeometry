@@ -95,14 +95,14 @@ VerificationTest[
 
 (* ===== faithfulness ===== *)
 
-(* segments, rays and lines carry a theorem; circles and arcs need (W), and this band of the circle is cut by its seam into pieces *)
+(* Circle families have exact carriers; an open arc has its own faithfulness contract. *)
 VerificationTest[
   Replace[
     With[{g = GridGraph[{5, 5}]},
     ProtoMeasurement[g, #, "Faithful"] & /@
       {ProtoSegment[1, 25], ProtoHalfLine[1, 2], ProtoInfiniteLine[1, 2], ProtoCircle[13, 3], ProtoArc[13, {3, 11}]}],
     HoldPattern[ ProtoMeasurement[ _Graph, _, "Faithful" ] ] :> Missing[ "NotCertified" ], { 0, Infinity } ],
-  {True, True, True, Missing[ "NotCertified" ], Missing[ "NotCertified" ]},
+  {True, True, True, True, Missing[ "NotCertified" ]},
   TestID -> "ProtoMeasurement-Faithful-per-head"
 ]
 
