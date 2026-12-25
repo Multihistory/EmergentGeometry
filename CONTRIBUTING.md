@@ -151,6 +151,43 @@ Keep generated changes confined to affected pages.
 For a built paclet the [documentation check](Scripts/README.md) runs locally with `--check`.
 Publication is a separate action.
 
+## Types and labels
+
+We follow [SetReplace’s conventions](https://github.com/maxitg/SetReplace/blob/master/.github/CONTRIBUTING.md#types-and-labels).
+Choose one GitHub issue **type** for the main purpose of the work.
+Multihistory shares the available types across repositories.
+In Emergent Geometry, use `Weed` for a defect and choose the most specific type below for other work.
+Record dependencies with GitHub’s **Blocked by** and **Blocking** relationships.
+
+| Type | When to use it |
+| --- | --- |
+| `Feature` | Add a capability or deliberately change what an operation computes. |
+| `Weed` | Correct a result that violates the definition or fix a failure in existing functionality. |
+| `Test` | Add checks for an existing construction. |
+| `Documentation` | Explain an existing definition, interface or worked example. |
+| `Optimization` | Reduce time or memory while preserving the answer, including any sampling law. |
+| `Convenience` | Simplify how a user expresses the same request. |
+| `Design` | Change the visual style of a plot, scene or interface. |
+| `Refactor` | Reorganize the implementation while preserving its behavior. |
+| `Research` | Propose a mathematical model, investigate a conjecture or establish a new result. |
+
+For example, suppose a circle is a shortest simple cycle whose deletion separates the center from the exterior.
+Missing a minimizing cycle is a `Weed`.
+Counting the same cycles without listing them is an `Optimization`.
+Offering a separate method that counts paths across a radial seam is a `Feature`.
+Determining when the two counts agree is `Research`.
+
+Apply [labels](https://github.com/Multihistory/EmergentGeometry/labels) to **both issues and pull requests**.
+Pull requests take the relevant labels from the issue and have no issue type.
+
+- **Component (purple).** Choose the affected areas.
+  Use `synthetic geometry`, `riemannian geometry`, `symplectic geometry`, `causal geometry`, `fiber bundles`, `topology`, `analysis` or `convergence` for the mathematics.
+  Use `graph construction`, `visualization`, `utilities` or `infrastructure` for shared tools and workflows.
+- **Language (pale yellow).** Use `wolfram language` for implementation, tests or executable examples and `english` for prose-only work.
+- **Impact.** Use `breaking` (orange) when existing calls may fail or previous results may change meaning.
+  Use `critical` (red) for a weed that makes core functionality unusable or unreliable.
+- **Participation (green).** Use `good first issue` for a self-contained introduction to the project and `help wanted` to invite contributions.
+
 ## Open a pull request
 
 Branch from the current integration branch of [Multihistory/EmergentGeometry](https://github.com/Multihistory/EmergentGeometry).

@@ -1,4 +1,6 @@
 <!-- Use a Conventional Commit title. Link the issue, e.g. Closes #123.
+     Apply the relevant component and language labels from the issue.
+     Mark breaking changes and explain their effect on existing calls or results.
      State any base PR and merge order. Remove inapplicable sections.
      For maintenance, describe the operational invariant and failure mode. -->
 
