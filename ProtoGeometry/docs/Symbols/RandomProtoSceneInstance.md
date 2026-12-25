@@ -28,7 +28,15 @@ RelatedGuides: [EuclideanProtoGeometry]
 
 A substrate-bound result retains the [ProtoScene]() head, substrate, hypotheses and construction steps.
 Its `"Parameters"` property gives saved rules and its `"Graphics"` property draws the saved branch.
-Sampling an already instantiated scene keeps its saved bindings; a supplied binding association overrides those initial values.
+Sampling an already instantiated scene uses its saved bindings.
+A supplied binding association can override those values.
+A full instance requires initial values for declared objects that have no construction.
+
+Each fixed target must be a member of its construction after any selection and branch limit.
+A region is a set, and a circle is unchanged by rotation or reversal.
+The scene retains the representative supplied in the binding.
+The order of a segment matters.
+Fixed entries of a tuple must admit a common completion in the specified positions.
 A partial instance can therefore be continued by passing it back to this function.
 
 An instance binds every object of the scene to a vertex, a vertex list or a member of its construction, so that every assertion holds. With an explicit graph argument it is an [ProtoSceneInstance]() and gives the value of an object *x* as <code>[ProtoSceneInstance]()[*inst*, *x*]</code>.

@@ -161,11 +161,17 @@ ProtoScene[ graph_Graph, objects_List, hypotheses_List ] :=
     ProtoScene[ Append[ First[ scene ], "Substrate" -> graph ] ] /;
       MatchQ[ scene, ProtoScene[ _Association ] ] ]
 
+validSceneHypothesesQ[ objects_List, hypotheses_List ] :=
+  With[ { entries = Join[ DeleteCases[ hypotheses, _ProtoSceneStep ],
+      Catenate[ First /@ Cases[ hypotheses, _ProtoSceneStep ] ] ] },
+    DuplicateFreeQ[ Flatten[ First /@ Select[ entries, constructionPatternQ[ objects, # ] & ], 1 ] ] &&
+      undecidableAssertions[ Select[ entries, ! constructionPatternQ[ objects, # ] & ] ] === { } ]
+
 ProtoScene[ objects_List, hypotheses_List ] /;
-  MemberQ[ hypotheses, _ProtoSceneStep ] &&
-    undecidableAssertions[ Select[ Join[ DeleteCases[ hypotheses, _ProtoSceneStep ], Catenate[ First /@ Cases[ hypotheses, _ProtoSceneStep ] ] ],
-      ! constructionPatternQ[ objects, # ] & ] ] === { } :=
-  With[ { gSteps = Cases[ hypotheses, _ProtoSceneStep ] },
+    MemberQ[ hypotheses, _ProtoSceneStep ] && validSceneHypothesesQ[ objects, hypotheses ] :=
+  With[ { gSteps = Replace[
+      Select[ hypotheses, MatchQ[ #, _ProtoSceneStep ] || constructionPatternQ[ objects, # ] & ],
+      construction : Except[ _ProtoSceneStep ] :> ProtoSceneStep[ { construction } ], { 1 } ] },
     { perStep = Map[
         gStep |-> With[ { hyps = gStep[[ 1 ]] },
           <| "Constructions" -> Association @ Cases[ hyps,
@@ -191,8 +197,7 @@ ProtoScene[ objects_List, hypotheses_List ] /;
     |> ] ]
 
 ProtoScene[ objects_List, hypotheses_List ] /;
-    undecidableAssertions[ Select[ Join[ DeleteCases[ hypotheses, _ProtoSceneStep ], Catenate[ First /@ Cases[ hypotheses, _ProtoSceneStep ] ] ],
-      ! constructionPatternQ[ objects, # ] & ] ] === { } :=
+    FreeQ[ hypotheses, _ProtoSceneStep, { 1 } ] && validSceneHypothesesQ[ objects, hypotheses ] :=
   With[ {
       constructions = Association @ Cases[ hypotheses,
         ( key_ == rhs_ ) /; constructionPatternQ[ objects, key == rhs ] :> ( key -> rhs ) ],
@@ -265,7 +270,37 @@ RandomProtoSceneInstance[ scene : ProtoScene[ data_Association ],
       ProtoScene[ Append[ data, "Bindings" -> First[ instance ] ] ], { 0, 1 } ] /;
       MatchQ[ result, _ProtoSceneInstance | { ___ProtoSceneInstance } ] ]
 
-RandomProtoSceneInstance[ scene_ProtoScene, graph_Graph,
+(* A fixed object specifies a member, not the particular representative chosen
+   by the enumerator. Branch and selection options still restrict that family. *)
+sceneSameMemberQ[ _ProtoCircle | _ProtoCircleThrough, a_List, b_List ] :=
+  Length[ a ] == Length[ b ] && a =!= { } &&
+    With[ { start = FirstPosition[ b, Verbatim[ First @ a ], Missing[], { 1 }, Heads -> False ] },
+      ListQ[ start ] && With[ { rotated = RotateLeft[ b, First[ start ] - 1 ] },
+        a === rotated || a === RotateRight[ Reverse @ rotated ] ] ]
+
+sceneSameMemberQ[ _ProtoBall | _ProtoShell | _ProtoTube | _ProtoCylinder | _ProtoCone |
+    _ProtoSolidOfRevolution | _ProtoBallHull | _ProtoConvexHull | _ProtoQuadric |
+    _ProtoIntersection | _ProtoUnion | _ProtoPerpendicularBisector | _ProtoEquidistantSet,
+    a_List, b_List ] :=
+  Union[ a ] === Union[ b ]
+
+sceneSameMemberQ[ _, a_, b_ ] := a === b
+
+sceneFixedMemberQ[ graph_, token_, value_, pool_ ] :=
+  Module[ { result, members },
+    If[ VertexQ[ graph, token ], Return[ token === value ] ];
+    If[ FreeQ[ token, ( "Select" | "Branches" ) -> _, { 1 } ] &&
+        MatchQ[ token, _ProtoSegment | _ProtoHalfLine | _ProtoInfiniteLine |
+          _ProtoBall | _ProtoShell | _ProtoTube | _ProtoCylinder | _ProtoCone |
+          _ProtoSolidOfRevolution | _ProtoBallHull | _ProtoConvexHull | _ProtoQuadric |
+          _ProtoPerpendicularBisector | _ProtoEquidistantSet | _ProtoMidpoint | _ProtoRegionNearest ],
+      result = ProtoMemberQ[ graph, token, value ];
+      If[ BooleanQ[ result ], Return[ result ] ] ];
+    members = pool[ token ];
+    If[ ! ListQ[ members ], Throw[ "UnsupportedConstruction", "UnsupportedConstruction" ] ];
+    AnyTrue[ members, member |-> sceneSameMemberQ[ token, value, member ] ] ]
+
+RandomProtoSceneInstance[ scene : ProtoScene[ _Association ], graph_Graph,
     count : ( _Integer?( n |-> n >= 0 ) | UpTo[ _Integer?( n |-> n >= 0 ) ] | All | Automatic ) : Automatic,
     init : _Association : <| |>, opts : OptionsPattern[] ] :=
   With[ { result = BlockRandom[ Catch[
@@ -321,11 +356,12 @@ RandomProtoSceneInstance[ scene_ProtoScene, graph_Graph,
         capBranches[ applySelectOption[ graph, members, Lookup[ settings, "Select", None ],
           MatchQ[ token, ( ProtoCircle | ProtoCircleThrough | ProtoRegularPolygon )[ __ ] | ProtoArc[ _, { p_, ___, p_ } | { _ }, ___ ] ],
           selectContext[ graph, token ] ], Lookup[ settings, "Branches", All ] ], members ] ] },
+    { activeSteps = Take[ scene[ "Steps" ], steps ] },
     { keys = Catenate @ Map[
-        step |-> With[ { effective = Select[ step, ! KeyExistsQ[ init, # ] & ] },
-          { tuples = Select[ Select[ Keys @ constructions, ListQ ], ContainsAny[ #, effective ] & ] },
-          Join[ Select[ Complement[ effective, Flatten @ tuples ], KeyExistsQ[ constructions, # ] & ], tuples ] ],
-        Take[ scene[ "Steps" ], steps ] ],
+        step |-> With[ { tuples = Select[ Select[ Keys @ constructions, ListQ ], ContainsAny[ #, step ] & ] },
+          Join[ Select[ Complement[ step, Flatten @ tuples ], KeyExistsQ[ constructions, # ] & ], tuples ] ],
+        activeSteps ],
+      missingParameters = Complement[ objects, Flatten[ Keys[ constructions ], 1 ], Keys[ init ] ],
       assertions = Map[ assertion |-> { assertion, Select[ objects, object |->
           AnyTrue[ Position[ assertion, part_ /; part === object, { 0, Infinity }, Heads -> False ],
             position |-> AllTrue[ Range[ 0, Length[ position ] - 1 ],
@@ -348,19 +384,23 @@ RandomProtoSceneInstance[ scene_ProtoScene, graph_Graph,
             True,
               With[ { key = keys[[ index ]] },
                 { targets = If[ ListQ @ key, key, { key } ] },
-                { candidates = If[ AllTrue[ targets, KeyExistsQ[ bindings, # ] & ],
-                    { bindings },
-                    Select[ With[ { members = pool[ resolveExpression[ constructions[ key ], bindings, graph ] ] },
-                      If[ ListQ[ members ],
-                        If[ ListQ[ key ], Join[ bindings, AssociationThread[ key, # ] ] & /@ members,
-                          Append[ bindings, key -> # ] & /@ members ],
-                        Throw[ "UnsupportedConstruction", "UnsupportedConstruction" ] ] ],
-                      candidate |-> AllTrue[ Intersection[ targets, Keys @ bindings ],
-                        target |-> candidate[ target ] === bindings[ target ] ] ] ] },
-                { next = If[ candidates === { }, { },
-                    Replace[ nextFunction @ candidates, binding_Association :> { binding } ] ] },
+                { token = resolveExpression[ constructions[ key ], bindings, graph ] },
+                { candidates = If[ ! ListQ[ key ] && KeyExistsQ[ bindings, key ],
+                    If[ sceneFixedMemberQ[ graph, token, bindings[ key ], pool ], { bindings }, { } ],
+                    With[ { members = pool[ token ] },
+                      Which[
+                        ! ListQ[ members ], Throw[ "UnsupportedConstruction", "UnsupportedConstruction" ],
+                        ! ListQ[ key ], Append[ bindings, key -> # ] & /@ members,
+                        True, With[ { fixed = Intersection[ targets, Keys @ bindings ],
+                            tuples = Select[ members, ListQ[ # ] && Length[ # ] == Length[ key ] & ] },
+                          Join[ bindings, # ] & /@ Select[ AssociationThread[ key, # ] & /@ tuples,
+                            extension |-> AllTrue[ fixed, target |-> extension[ target ] === bindings[ target ] ] ] ] ] ] ] },
+                { next = Which[
+                    candidates === { }, { },
+                    AllTrue[ targets, KeyExistsQ[ bindings, # ] & ], { bindings },
+                    True, Replace[ nextFunction @ candidates, binding_Association :> { binding } ] ] },
                 { Join[ { #, index + 1 } & /@ next, Rest @ stack ], found } ] ] ] ],
-        { { { init, 1 } }, <| |> },
+        { If[ activeSteps === scene[ "Steps" ] && missingParameters =!= { }, { }, { { init, 1 } } ], <| |> },
         state |-> First @ state =!= { } && Length[ Last @ state ] < cap ] },
     Switch[ count,
       Automatic, First[ instances, { } ],
