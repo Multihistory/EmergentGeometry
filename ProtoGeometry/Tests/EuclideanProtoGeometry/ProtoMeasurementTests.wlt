@@ -676,4 +676,67 @@ VerificationTest[
   TestID -> "ProtoMeasurement-density-All-is-the-set-readings"
 ]
 
+VerificationTest[
+  With[ { g = PathGraph[ { 1, 2 } ], density = <| 1 -> -1, 2 -> 0 |> },
+    { ProtoMeasurement[ g, density, "VertexDensity" ],
+      ProtoMeasurement[ g, density, "CountingMeasure" ],
+      ProtoMeasurement[ g, density, "RiemannianMeasure" ],
+      VertexList @ ProtoMeasurement[ g, density, "Subgraph" ],
+      ProtoDistance[ g, density, 2 ],
+      ProtoGeometricTest[ g, ProtoGeometricAssertion[ { 2, density }, "Member" ] ],
+      ProtoMeasurement[ g, ProtoUnion[ density, <| 1 -> 1 |> ], "CountingMeasure" ] } ],
+  { <| 1 -> -1, 2 -> 0 |>, 1, 0, { 1 }, 1, False, 0 },
+  TestID -> "ProtoMeasurement-nonzero-support-agrees-with-distance-and-membership"
+]
+
+VerificationTest[
+  With[ { p = { 1, 10 }, q = { 2, 20 } },
+    { g = PathGraph[ { p, q } ], carrier = Graph[ { p, q }, { DirectedEdge[ p, q ] } ] },
+    ProtoMeasurement[ g, carrier, "VertexDensity" ] ],
+  <| { 1, 10 } -> 1, { 2, 20 } -> 1 |>,
+  TestID -> "ProtoMeasurement-preserves-position-shaped-substrate-labels"
+]
+
+VerificationTest[
+  With[ { g = PathGraph[ { 1, 2 } ] },
+    Table[
+      With[ { regions = { ProtoTube[ d, 0 ], ProtoBall[ d, 0 ], ProtoShell[ d, 0 ] } },
+        { ProtoMeasurement[ g, #, "CountingMeasure" ] & /@ regions,
+          ProtoMeasurement[ g, regions, "CountingMeasure" ],
+          ProtoMeasurement[ g, ProtoTube[ d, 0, Method -> "Balls" ], "CountingMeasure" ],
+          ProtoBoundary[ g, d ], ProtoInterior[ g, d ],
+          ProtoUnion[ g, d, { 1 } ], ProtoIntersection[ g, d, { 2 } ] } ],
+      { d, { <| 1 -> 1 |>, <| 1 -> 1, 2 -> 0 |> } } ] ],
+  ConstantArray[ { { 1, 1, 1 }, { 1, 1, 1 }, 1, { 1 }, { }, { 1 }, { } }, 2 ],
+  TestID -> "ProtoMeasurement-zero-extension-preserves-regions-and-their-batch"
+]
+
+VerificationTest[
+  With[ { p = { 1, 10 }, q = { 2, 20 } },
+    { g = PathGraph[ { p, q } ], d = <| p -> -1, q -> 0 |> },
+    { ProtoMeasurement[ g, ProtoSegment[ d, q ], "Length" ],
+      ProtoMeasurement[ g, ProtoSegment[ q, d ], "Length" ],
+      FindBallCover[ g, 0, d ], BallCoverNumber[ g, 0, d ],
+      BallCoverQ[ g, 0, { p }, d ], BallCoverQ[ g, 0, { }, d ],
+      ProtoMeasurement[ g, ProtoIntegral[ 1 &, d ], "Value" ],
+      ProtoMeasurement[ g, ProtoIntegral[ <| p -> 3, q -> 8 |>, d ], "Value" ],
+      ProtoMeasurement[ g, ProtoIntegral[ <| DirectedEdge[ p, q ] -> 1 |>, d ], "Flux" ] } ],
+  { 1, 1, { { 1, 10 } }, 1, True, False, 1, 3, -1 },
+  TestID -> "ProtoMeasurement-signed-support-on-pair-labels"
+]
+
+VerificationTest[
+  With[ { g = PathGraph[ { 1, 2 } ] },
+    Table[
+      { ProtoMeasurement[ g, ProtoTube[ d, 1 ], "CountingMeasure" ],
+        ProtoMeasurement[ g, { ProtoTube[ d, 1 ] }, "CountingMeasure" ],
+        ProtoMeasurement[ g, ProtoSegment[ d, 2 ], "Cardinality" ],
+        ProtoMeasurement[ g, ProtoSegment[ 1, d ], "Length" ],
+        BallCoverNumber[ g, 0, d ], BallCoverQ[ g, 0, { }, d ],
+        ProtoMeasurement[ g, ProtoIntegral[ 1 &, d ], "Value" ] },
+      { d, { <| |>, <| 1 -> 0, 2 -> 0. |> } } ] ],
+  ConstantArray[ { 0, { 0 }, 0, { }, 0, True, 0 }, 2 ],
+  TestID -> "ProtoMeasurement-empty-support-has-no-segments"
+]
+
 EndTestSection[]

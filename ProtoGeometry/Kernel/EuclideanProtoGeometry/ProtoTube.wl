@@ -8,9 +8,7 @@ Package[ "ProtoGeometry`" ]
 
 ProtoMeasurement[ graph_Graph, ProtoTube[ core_, s : _?NumericQ | Infinity ], "VertexDensity" ] :=
   With[
-    { support = Keys @ If[ VertexQ[ graph, core ] || MatchQ[ core, _List | _Association | _Graph ],
-        ProtoMeasurement[ graph, core, "VertexDensity" ],
-        ProtoMeasurement[ graph, core, "VertexDensity" ] ] },
+    { support = protoDensitySupport @ ProtoMeasurement[ graph, core, "VertexDensity" ] },
     AssociationThread[ Union @ VertexList @ NeighborhoodGraph[ graph, support, Floor @ Min[ s, VertexCount @ graph ] ], 1 ] ]
 
 ProtoMeasurement[ graph_Graph, ProtoTube[ core_, { s : _?NumericQ | Infinity, t : _?NumericQ | Infinity } ], "VertexDensity" ] :=
@@ -39,8 +37,7 @@ ProtoMeasurement[ graph_Graph, ProtoTube[ core_, profile_, Method -> method : "B
           Sort[ First /@ VertexList @ core ] === Range @ VertexCount @ core,
           Last /@ SortBy[ VertexList @ core, First ],
         GraphQ @ core && PathGraphQ @ core, If[ AcyclicGraphQ @ core, #, Append[ #, First @ # ] ] & @ FindHamiltonianPath @ core,
-        MatchQ[ core, _Association | _Graph ], Keys @ ProtoMeasurement[ graph, core, "VertexDensity" ],
-        True, Keys @ ProtoMeasurement[ graph, core, "VertexDensity" ] ] },
+        True, protoDensitySupport @ ProtoMeasurement[ graph, core, "VertexDensity" ] ] },
     { cyclic = Length @ walk > 1 && First @ walk === Last @ walk },
     { axis = If[ cyclic, Most @ walk, walk ] },
     { m = Length @ axis, dm = Clip[ GraphDistanceMatrix @ graph, { 0, n + 1 } ] },

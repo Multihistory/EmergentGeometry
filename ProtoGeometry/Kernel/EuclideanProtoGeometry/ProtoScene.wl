@@ -136,7 +136,7 @@ ProtoDistance[ graph_Graph, p_, q_, opts : OptionsPattern[] ] /;
     With[ { vertices = VertexList[ graph ] },
       { indices = AssociationThread[ vertices, Range[ Length[ vertices ] ] ],
         indexedGraph = VertexReplace[ graph, Thread[ vertices -> Range[ Length[ vertices ] ] ] ],
-        supports = Keys /@ Map[ density |-> Select[ density, value |-> value != 0 ], densities ] },
+        supports = protoDensitySupport /@ densities },
       If[ MemberQ[ supports, { } ], Infinity,
         OptionValue[ "Aggregation" ] @ Flatten @ Outer[
           { source, target } |-> GraphDistance[ indexedGraph, Lookup[ indices, Key[ source ] ], Lookup[ indices, Key[ target ] ] ],
@@ -148,12 +148,12 @@ $protoRealisationPattern = _List | _Association | _Graph
 
 ProtoIntersection[ graph_Graph, args__ ] /; AllTrue[ { args }, MatchQ[ $protoRealisationPattern ] ] :=
   With[ { densities = ProtoMeasurement[ graph, #, "VertexDensity" ] & /@ { args } },
-    Intersection @@ Keys @ densities /;
+    Intersection @@ ( protoDensitySupport /@ densities ) /;
       AllTrue[ densities, density |-> AssociationQ[ density ] && AllTrue[ Keys @ density, vertex |-> VertexQ[ graph, vertex ] ] ] ]
 
 ProtoUnion[ graph_Graph, args__ ] /; AllTrue[ { args }, MatchQ[ $protoRealisationPattern ] ] :=
   With[ { densities = ProtoMeasurement[ graph, #, "VertexDensity" ] & /@ { args } },
-    Union @@ Keys @ densities /;
+    Union @@ ( protoDensitySupport /@ densities ) /;
       AllTrue[ densities, density |-> AssociationQ[ density ] && AllTrue[ Keys @ density, vertex |-> VertexQ[ graph, vertex ] ] ] ]
 
 ProtoScene[ graph_Graph, objects_List, hypotheses_List ] :=
@@ -287,7 +287,7 @@ RandomProtoSceneInstance[ scene_ProtoScene, graph_Graph,
       { members = Which[
           VertexQ[ graph, token ], { token },
           ListQ[ token ] && SubsetQ[ VertexList @ graph, token ], token,
-          AssociationQ[ token ] && SubsetQ[ VertexList @ graph, Keys @ token ], Keys @ token,
+          AssociationQ[ token ] && SubsetQ[ VertexList @ graph, Keys @ token ], protoDensitySupport[ token ],
           True, Replace[ token, {
         token_ProtoPoint :> RandomProtoPoint[ graph, token, All, RandomSeeding -> None ],
         token_ProtoMidpoint :> RandomProtoMidpoint[ graph, token, All, RandomSeeding -> None ],
@@ -315,8 +315,8 @@ RandomProtoSceneInstance[ scene_ProtoScene, graph_Graph,
         token_ProtoWalk :> RandomProtoWalk[ graph, token, All, RandomSeeding -> None ],
         token_ProtoGeodesic :> RandomProtoGeodesic[ graph, token, All, RandomSeeding -> None ],
         token_ProtoEllipse :> RandomProtoEllipse[ graph, token, All, RandomSeeding -> None ],
-        token_ProtoIntersection :> { Keys @ ProtoMeasurement[ graph, token, "VertexDensity" ] },
-        token_ProtoUnion :> { Keys @ ProtoMeasurement[ graph, token, "VertexDensity" ] } } ] ] },
+        token_ProtoIntersection :> { protoDensitySupport @ ProtoMeasurement[ graph, token, "VertexDensity" ] },
+        token_ProtoUnion :> { protoDensitySupport @ ProtoMeasurement[ graph, token, "VertexDensity" ] } } ] ] },
       If[ ListQ[ members ],
         capBranches[ applySelectOption[ graph, members, Lookup[ settings, "Select", None ],
           MatchQ[ token, ( ProtoCircle | ProtoCircleThrough | ProtoRegularPolygon )[ __ ] | ProtoArc[ _, { p_, ___, p_ } | { _ }, ___ ] ],
@@ -418,7 +418,7 @@ walkVertexSet[ w_Graph ] :=
   Sort @ DeleteDuplicates @ If[ positionSpelledQ @ w, Last /@ VertexList @ w, VertexList @ w ]
 
 protoSpread[ fam_Association ]       :=
-  Keys @ fam
+  protoDensitySupport[ fam ]
 protoSpread[ w_Graph ]               :=
   walkRealisations @ w
 protoSpread[ ws : { __Graph } ]      :=
@@ -432,7 +432,7 @@ vertexSet[ vs_List ] :=
   Sort @ DeleteDuplicates @ vs
 
 protoVertexSet[ fam_Association ]  :=
-  Keys @ fam
+  protoDensitySupport[ fam ]
 protoVertexSet[ w_Graph ]          :=
   walkVertexSet @ w
 protoVertexSet[ ws : { __Graph } ] :=
@@ -447,7 +447,7 @@ protoVertexSet[ v_ ]               :=
   { v }
 
 protoVertexSet[ graph_Graph, x_ ]  :=
-  Keys @ ProtoMeasurement[ graph, x, "VertexDensity" ]
+  protoDensitySupport @ ProtoMeasurement[ graph, x, "VertexDensity" ]
 
 polylineToVertexSeq[ { } ] :=
   { }

@@ -37,8 +37,9 @@ ProtoIntegral /: ProtoMeasurement[ graph_Graph,
     ProtoIntegral[ f : Except[ <| ( _DirectedEdge -> _ ) .. |> | _ProtoDifferential | _ProtoCodifferential | _ProtoAntiderivative | _ProtoDerivative ], obj_ ],
     "ValueDensity" ] :=
   With[ { carrier = ProtoMeasurement[ graph, obj, "Graph" ] },
-    With[ { support = ProtoMeasurement[ graph, obj, "VertexDensity" ] },
-      <| Total[ If[ AssociationQ @ f, Lookup[ f, Key /@ Keys @ support, 0 ], f /@ Keys @ support ] ] -> 1 |> /; AssociationQ @ support ] /;
+    With[ { density = ProtoMeasurement[ graph, obj, "VertexDensity" ] },
+      With[ { support = protoDensitySupport[ density ] },
+        <| Total[ If[ AssociationQ @ f, Lookup[ f, Key /@ support, 0 ], f /@ support ] ] -> 1 |> ] /; AssociationQ @ density ] /;
       ! MatchQ[ carrier, _Graph | { ___Graph } ] ]
 
 ProtoIntegral /: ProtoMeasurement[ graph_Graph,
@@ -83,12 +84,12 @@ ProtoIntegral /: ProtoMeasurement[ graph_Graph,
 ProtoIntegral /: ProtoMeasurement[ graph_Graph, ProtoIntegral[ form : <| ( _DirectedEdge -> _ ) ... |>, obj_ ], "Flux" ] /;
     ( DirectedGraphQ @ graph && AcyclicGraphQ @ graph ) || UndirectedGraphQ @ graph :=
   With[ { carrier = ProtoMeasurement[ graph, obj, "Graph" ] },
-    With[ { support = ProtoMeasurement[ graph, obj, "VertexDensity" ] },
-      With[ { inside = AssociationThread[ Keys @ support, 1 ] },
+    With[ { density = ProtoMeasurement[ graph, obj, "VertexDensity" ] },
+      With[ { inside = AssociationThread[ protoDensitySupport[ density ], 1 ] },
         Total @ Map[
           e |-> ( Lookup[ inside, Key @ Last @ e, 0 ] - Lookup[ inside, Key @ First @ e, 0 ] ) Lookup[ form, Key @ e, - Lookup[ form, Key @ Reverse @ e, 0 ] ],
           If[ UndirectedGraphQ @ graph, DirectedEdge @@@ EdgeList @ graph, EdgeList @ TransitiveReductionGraph @ graph ] ] ] /;
-        AssociationQ @ support ] /;
+        AssociationQ @ density ] /;
       ! MatchQ[ carrier, _Graph | { ___Graph } ] ]
 
 ProtoIntegral /: ProtoMeasurement[ graph_Graph, integral_ProtoIntegral, All ] :=

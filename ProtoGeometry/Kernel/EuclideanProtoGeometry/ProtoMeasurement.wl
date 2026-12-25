@@ -2,6 +2,13 @@ Package[ "ProtoGeometry`" ]
 
 (* ProtoGeometry` :: EuclideanProtoGeometry :: ProtoMeasurement *)
 
+PackageScope[ protoDensitySupport ]
+
+(* Keep the weights, including explicit zeros, in the density. A support query
+   drops only known zeros, including cancellations in a sum of signed densities. *)
+protoDensitySupport[ density_Association ] :=
+  Keys @ Select[ density, value |-> ! TrueQ[ value == 0 ] ]
+
 ProtoMeasurement[ graph_Graph, objs : { __ }, spec_ ] /;
     ! VertexQ[ graph, objs ] && ! AllTrue[ objs, vertex |-> VertexQ[ graph, vertex ] ] &&
       ( spec =!= "VertexDensity" || ! MatchQ[ objs, { ( _Graph | _List ) .. } ] ) :=
@@ -31,12 +38,11 @@ ProtoMeasurement[ graph_Graph,
         core |-> Clip[
           Min /@ dm[[ All, Lookup[ index, Which[
             VertexQ[ graph, core ], { core },
-            MatchQ[ core, _List | _Association | _Graph ], Keys @ ProtoMeasurement[ graph, core, "VertexDensity" ],
             MatchQ[ core, ProtoSegment[ p_, q_ ] /; VertexQ[ graph, p ] && VertexQ[ graph, q ] ],
               With[ { d = dm[[ Lookup[ index, Key @ First @ core ], Lookup[ index, Key @ Last @ core ] ]] },
                 If[ d === Infinity, { },
                   Pick[ vlist, dm[[ Lookup[ index, Key @ First @ core ] ]] + dm[[ Lookup[ index, Key @ Last @ core ] ]], d ] ] ],
-            True, Keys @ ProtoMeasurement[ graph, core, "VertexDensity" ] ] ] ]],
+            True, protoDensitySupport @ ProtoMeasurement[ graph, core, "VertexDensity" ] ] ] ]],
           { 0, n + 1 } ],
         DeleteDuplicates @ Catenate[ bands ][[ All, 1 ]] ] },
     Map[
@@ -105,7 +111,8 @@ ProtoMeasurement[ graph_Graph, object_Graph, "VertexDensity" ] :=
   If[ VertexQ[ graph, object ], <| object -> 1 |>,
     KeySort @ Which[
       AllTrue[ VertexList[ object ], MatchQ[ { _Integer, _ } ] ] &&
-          Sort[ First /@ VertexList[ object ] ] === Range[ VertexCount[ object ] ],
+          Sort[ First /@ VertexList[ object ] ] === Range[ VertexCount[ object ] ] &&
+          ! AllTrue[ VertexList[ object ], vertex |-> VertexQ[ graph, vertex ] ],
         Counts[ Last /@ VertexList[ object ] ],
       ! LoopFreeGraphQ[ object ] || ! AcyclicGraphQ[ object ], Counts[ VertexList[ object ] ],
       True,
@@ -188,15 +195,15 @@ ProtoMeasurement[ graph_Graph,
 
 ProtoMeasurement[ graph_Graph, obj : Except[ _ProtoDeformation | _ProtoCircleThrough | _ProtoMidpoint | _ProtoPerpendicularBisector | _ProtoEquidistantSet | _ProtoRegionNearest | _List ], "Subgraph" ] :=
   With[ { density = ProtoMeasurement[ graph, obj, "VertexDensity" ] },
-    Subgraph[ graph, Keys @ density ] /; AssociationQ @ density ]
+    Subgraph[ graph, protoDensitySupport[ density ] ] /; AssociationQ @ density ]
 
 ProtoMeasurement[ graph_Graph, obj : Except[ _ProtoDeformation | _ProtoCircleThrough | _ProtoMidpoint | _ProtoPerpendicularBisector | _ProtoEquidistantSet | _ProtoRegionNearest | _List ], "CountingMeasure" ] :=
   With[ { density = ProtoMeasurement[ graph, obj, "VertexDensity" ] },
-    Length @ density /; AssociationQ @ density ]
+    Length @ protoDensitySupport[ density ] /; AssociationQ @ density ]
 
 ProtoMeasurement[ graph_Graph, obj : Except[ _ProtoDeformation | _ProtoCircleThrough | _ProtoMidpoint | _ProtoPerpendicularBisector | _ProtoEquidistantSet | _ProtoRegionNearest | _List ], "RiemannianMeasure" ] :=
   With[ { density = ProtoMeasurement[ graph, obj, "VertexDensity" ] },
-    With[ { support = Keys @ density },
+    With[ { support = protoDensitySupport[ density ] },
       { inside = AssociationThread[ support, True ] },
       Count[ support, v_ /; AllTrue[ AdjacencyList[ graph, v ], TrueQ @ Lookup[ inside, Key @ # ] & ] ] ] /; AssociationQ @ density ]
 
