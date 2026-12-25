@@ -156,10 +156,10 @@ VerificationTest[
 	With[ { vertices = { { }, { 1, 2 }, { { 1 } }, Blank[ Integer ], All, "end" } },
 		{ graph = PathGraph[ vertices ] },
 		{ FindBallCover[ graph, 0, { } ], FindBallCover[ graph, 0, { 1, 2 } ], FindBallCover[ graph, 0, Blank[ Integer ] ],
-			FindBallCover[ graph, 0, <| All -> 0 |> ], FindBallCover[ graph, 0, <| |> ],
+			FindBallCover[ graph, 0, <| All -> -1 |> ], FindBallCover[ graph, 0, <| All -> 0 |> ], FindBallCover[ graph, 0, <| |> ],
 			BallCoverQ[ graph, 0, { Blank[ Integer ] }, Blank[ Integer ] ],
 			BallCoverQ[ graph, 0, { All }, <| All -> 1 |> ], BallCoverQ[ graph, 0, { All }, { } ] } ],
-	{ { { } }, { { 1, 2 } }, { Blank[ Integer ] }, { All }, { }, True, True, False },
+	{ { { } }, { { 1, 2 } }, { Blank[ Integer ] }, { All }, { }, { }, True, True, False },
 	TestID -> "BallCover-literal-list-pattern-and-All-labels"
 ]
 
@@ -234,7 +234,7 @@ VerificationTest[
 VerificationTest[
 	With[ { graph = PathGraph[ { { }, { 1, 2 }, Blank[ Integer ], All, "end" } ] },
 		{ BallCoverQ[ graph, 1, FindBallCover[ graph, 1, { } ], { } ],
-			BallCoverQ[ graph, 1, FindBallCover[ graph, 1, <| All -> 0 |> ], <| All -> 0 |> ],
+			BallCoverQ[ graph, 1, FindBallCover[ graph, 1, <| All -> 1 |> ], <| All -> 1 |> ],
 			BallCoverNumber[ graph, 1, Blank[ Integer ] ], BallCoverQ[ graph, 1, { { 1, 2 } }, { } ] } ],
 	{ True, True, 1, True },
 	TestID -> "BallCover-literal-labels-in-nonzero-radius-neighbourhoods"
@@ -338,8 +338,9 @@ VerificationTest[
 		{ graph = PathGraph[ vertices ] },
 		{ RandomBallCover[ graph, 0, { } ], RandomBallCover[ graph, 0, { 1, 2 } ],
 			RandomBallCover[ graph, 0, { { 1 } } ], RandomBallCover[ graph, 0, Blank[ Integer ] ],
-			RandomBallCover[ graph, 0, <| All -> 0 |> ], RandomBallCover[ graph, 0, <| |> ] } ],
-	{ { { } }, { { 1, 2 } }, { { { 1 } } }, { Blank[ Integer ] }, { All }, { } },
+			RandomBallCover[ graph, 0, <| All -> -1 |> ], RandomBallCover[ graph, 0, <| All -> 0 |> ],
+			RandomBallCover[ graph, 0, <| |> ] } ],
+	{ { { } }, { { 1, 2 } }, { { { 1 } } }, { Blank[ Integer ] }, { All }, { }, { } },
 	TestID -> "RandomBallCover-literal-empty-nested-list-pattern-and-All-labels"
 ]
 

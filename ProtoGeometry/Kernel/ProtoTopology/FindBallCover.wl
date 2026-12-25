@@ -22,7 +22,7 @@ FindBallCover[ graph_Graph, radius_Integer?( r |-> r >= 0 ), target_ : All,
 			AtomQ[ target ] || MatchQ[ target, _List | _Association | _Graph ], ProtoMeasurement[ graph, target, "VertexDensity" ],
 			True, Quiet[ ProtoMeasurement[ graph, target, "VertexDensity" ] ] ] },
 		With[
-			{ targets = Keys[ density ], method = OptionValue[ FindBallCover, { opts }, Method ] },
+			{ targets = protoDensitySupport[ density ], method = OptionValue[ FindBallCover, { opts }, Method ] },
 			Which[
 				count === 0 || count === UpTo[ 0 ], { },
 				targets === { },
@@ -106,7 +106,7 @@ BallCoverQ[ graph_Graph, radius_Integer?( r |-> r >= 0 ), centres_List, target_ 
 		With[
 			{ index = AssociationThread[ VertexList[ graph ], Range[ VertexCount[ graph ] ] ], distances = GraphDistanceMatrix[ graph ] },
 			{ columns = Lookup[ index, Key /@ centres ] },
-			AllTrue[ Keys[ density ], vertex |-> AnyTrue[ columns,
+			AllTrue[ protoDensitySupport[ density ], vertex |-> AnyTrue[ columns,
 				column |-> distances[[ Lookup[ index, Key[ vertex ] ], column ]] <= radius ] ] ] /;
 			AssociationQ[ density ] && AllTrue[ Keys[ density ], vertex |-> VertexQ[ graph, vertex ] ] ]
 

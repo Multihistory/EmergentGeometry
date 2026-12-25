@@ -6,7 +6,7 @@ Package[ "ProtoGeometry`" ]
 
 ProtoMeasurement[ graph_Graph, ProtoBall[ center_, r : Except[ _List ] ], "VertexDensity" ] :=
   AssociationThread[
-    Union @ VertexList @ NeighborhoodGraph[ graph, Keys @ ProtoMeasurement[ graph, center, "VertexDensity" ], Floor @ Min[ r, VertexCount @ graph ] ], 1 ]
+    Union @ VertexList @ NeighborhoodGraph[ graph, protoDensitySupport @ ProtoMeasurement[ graph, center, "VertexDensity" ], Floor @ Min[ r, VertexCount @ graph ] ], 1 ]
 
 ProtoMeasurement[ graph_Graph, ProtoBall[ center_, { r_, s_ } ], "VertexDensity" ] :=
   ProtoMeasurement[ graph, ProtoShell[ center, { r, s } ], "VertexDensity" ]
@@ -32,7 +32,7 @@ ProtoMemberQ[ graph_Graph, ball : ProtoBall[ _, _ ], vertices_List ] :=
 (* vs is a closed ball iff some c in vs has { v : d(c, v) <= max_{w in vs} d(c, w) } == vs; a family of sets passes iff each does *)
 
 ProtoBallQ[ graph_Graph, fam_Association ] :=
-  ProtoBallQ[ graph, Keys @ fam ]
+  ProtoBallQ[ graph, protoDensitySupport @ fam ]
 
 ProtoBallQ[ graph_Graph, sets : { __List } ] /; ! AllTrue[ sets, VertexQ[ graph, # ] & ] :=
   AllTrue[ sets, ProtoBallQ[ graph, # ] & ]

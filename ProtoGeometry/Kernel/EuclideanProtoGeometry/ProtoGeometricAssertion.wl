@@ -11,7 +11,7 @@ ProtoGeometricTest[ graph_Graph, ProtoGeometricAssertion[ { vertex_, object_ }, 
       VertexQ[ graph, object ], <| object -> 1 |>,
       MatchQ[ object, _List | _Association | _Graph ], Quiet[ ProtoMeasurement[ graph, object, "VertexDensity" ] ],
       True, Quiet[ ProtoMeasurement[ graph, object, "VertexDensity" ] ] ] },
-    With[ { support = Keys @ Select[ density, value |-> value != 0 ] },
+    With[ { support = protoDensitySupport[ density ] },
       AnyTrue[ support, point |-> point === vertex ] ] /;
       AssociationQ[ density ] && AllTrue[ Values[ density ], NumericQ ] &&
       AllTrue[ Keys[ density ], point |-> VertexQ[ graph, point ] ] ]

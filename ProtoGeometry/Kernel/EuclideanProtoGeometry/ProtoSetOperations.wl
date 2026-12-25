@@ -10,7 +10,7 @@ Package[ "ProtoGeometry`" ]
 FindAdvancingProtoFront[ graph_Graph, origin_, steps_Integer ] :=
   With[
     { vl  = VertexList[ graph ],
-      src = Keys @ ProtoMeasurement[ graph, origin, "VertexDensity" ] },
+      src = protoDensitySupport @ ProtoMeasurement[ graph, origin, "VertexDensity" ] },
     { adj  = AssociationMap[ AdjacencyList[ graph, # ] &, vl ],
       vidx = AssociationThread[ vl, Range[ Length @ vl ] ],
       dm   = GraphDistanceMatrix[ graph ] },
@@ -32,16 +32,16 @@ ProtoBoundary[ g_Graph, s_, opts : OptionsPattern[] ] /;
     MatchQ[ OptionValue[ ProtoBoundary, { opts }, Method ], "Combinatorial" | "Alexandrov" | { "Combinatorial" | "Alexandrov", ___ } ] :=
   With[ { density = ProtoMeasurement[ g, s, "VertexDensity" ] },
     Switch[ Replace[ OptionValue[ Method ], { m_String, ___ } :> m ],
-      "Combinatorial", Union @ GraphBoundary[ g, Keys @ density ],
+      "Combinatorial", Union @ GraphBoundary[ g, protoDensitySupport[ density ] ],
       "Alexandrov",    Union @ TopologicalBoundary[
-        BallTopology[ g, Lookup[ Replace[ OptionValue[ Method ], { { _String, o___ } :> { o }, _ -> { } } ], "Radius", 1 ] ], Keys @ density ] ] /;
+        BallTopology[ g, Lookup[ Replace[ OptionValue[ Method ], { { _String, o___ } :> { o }, _ -> { } } ], "Radius", 1 ] ], protoDensitySupport[ density ] ] ] /;
       AssociationQ @ density ]
 
 ProtoInterior[ g_Graph, s_, opts : OptionsPattern[] ] /;
     MatchQ[ OptionValue[ ProtoInterior, { opts }, Method ], "Combinatorial" | "Alexandrov" | { "Combinatorial" | "Alexandrov", ___ } ] :=
   With[ { density = ProtoMeasurement[ g, s, "VertexDensity" ] },
     Switch[ Replace[ OptionValue[ Method ], { m_String, ___ } :> m ],
-      "Combinatorial", Union @ GraphInterior[ g, Keys @ density ],
+      "Combinatorial", Union @ GraphInterior[ g, protoDensitySupport[ density ] ],
       "Alexandrov",    Union @ TopologicalInterior[
-        BallTopology[ g, Lookup[ Replace[ OptionValue[ Method ], { { _String, o___ } :> { o }, _ -> { } } ], "Radius", 1 ] ], Keys @ density ] ] /;
+        BallTopology[ g, Lookup[ Replace[ OptionValue[ Method ], { { _String, o___ } :> { o }, _ -> { } } ], "Radius", 1 ] ], protoDensitySupport[ density ] ] ] /;
       AssociationQ @ density ]

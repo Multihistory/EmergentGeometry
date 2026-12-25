@@ -62,7 +62,7 @@ FindProtoOsculatingShell[ graph_Graph, path_, i_Integer, k_Integer,
 Options[ FindProtoShellCenter ] = { Method -> "MaximalChordsBisectors" }
 
 FindProtoShellCenter[ graph_Graph, fam_Association, opts : OptionsPattern[] ] :=
-  FindProtoShellCenter[ graph, Keys @ fam, opts ]
+  FindProtoShellCenter[ graph, protoDensitySupport @ fam, opts ]
 
 FindProtoShellCenter[ graph_Graph, vs_List, opts : OptionsPattern[] ] /;
     MatchQ[ OptionValue[ FindProtoShellCenter, { opts }, Method ],
@@ -116,7 +116,7 @@ FindProtoShellCenter[ graph_Graph, vs_List, opts : OptionsPattern[] ] /;
 (* vs is a metric shell iff some c is equidistant from all of vs at a common finite radius r and vs is exactly { v : d(c, v) == r } *)
 
 ProtoShellQ[ graph_Graph, fam_Association ] :=
-  ProtoShellQ[ graph, Keys @ fam ]
+  ProtoShellQ[ graph, protoDensitySupport @ fam ]
 
 ProtoShellQ[ graph_Graph, sets : { __List } ] /; ! AllTrue[ sets, VertexQ[ graph, # ] & ] :=
   AllTrue[ sets, ProtoShellQ[ graph, # ] & ]
@@ -134,7 +134,7 @@ SeparatesQ[ graph_Graph, vs_List, u_, v_ ] :=
 (* the shell { v : r <= d(v, C) <= s } with d(v, C) = min_{c in C} d(v, c), the complement of the ball of radius s by the open ball of radius r *)
 
 ProtoMeasurement[ graph_Graph, ProtoShell[ center_, { r_, s_ } ], "VertexDensity" ] :=
-  With[ { centers = Keys @ ProtoMeasurement[ graph, center, "VertexDensity" ], n = VertexCount @ graph },
+  With[ { centers = protoDensitySupport @ ProtoMeasurement[ graph, center, "VertexDensity" ], n = VertexCount @ graph },
     { far = VertexList @ NeighborhoodGraph[ graph, centers, Floor @ Min[ s, n ] ],
       near = If[ r > 0, VertexList @ NeighborhoodGraph[ graph, centers, Min[ Ceiling[ r ] - 1, n ] ], { } ] },
     AssociationThread[ Complement[ far, near ], 1 ] ]
