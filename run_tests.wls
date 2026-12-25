@@ -1,15 +1,31 @@
 #!/usr/bin/env wolframscript
 
-$pacletDir = DirectoryName[$InputFileName];
+$pacletDir = DirectoryName[ExpandFileName[$InputFileName]];
 
 (* No sister paclet is loaded: since the PacletSplit this paclet depends on
    WolframInstitute`DiscreteGeometry` not at all, and loading it here would only
    let a pre-split copy shadow the symbols that moved in. *)
 
-PacletDirectoryLoad[$pacletDir <> "/ProtoGeometry"];
-Needs["ProtoGeometry`"];
+$sourceDir = FileNameJoin[{$pacletDir, "ProtoGeometry"}];
+PacletDirectoryLoad[$sourceDir];
+$context = "ProtoGeometry`";
+$entryPoint = FindFile[$context];
+Print["Resolved kernel source: ", $entryPoint];
 
-$testFiles = FileNames["*.wlt", FileNameJoin[{$pacletDir, "ProtoGeometry", "Tests"}], Infinity];
+If[$entryPoint =!= FileNameJoin[{$sourceDir, "Kernel", "ProtoGeometry.wl"}],
+    Print["Test run requires the checkout's kernel source."];
+    Exit[1]
+];
+If[Needs[$context] === $Failed || ! MemberQ[$Packages, $context],
+    Print["Failed to load the checkout's package."];
+    Exit[1]
+];
+
+$testFiles = FileNames["*.wlt", FileNameJoin[{$sourceDir, "Tests"}], Infinity];
+If[$testFiles === {},
+    Print["No test files found."];
+    Exit[1]
+];
 
 Print["Running ", Length[$testFiles], " test files..."];
 Print[""];
@@ -23,6 +39,11 @@ Scan[
     Function[testFile,
         Print["Running: ", FileNameTake[testFile]];
         With[{report = TestReport[testFile]},
+            If[Head[report] =!= TestReportObject || Length[report["TestResults"]] == 0,
+                Print["  No test results."];
+                $totalErrored++;
+                Return[]
+            ];
             With[{
                 passed = Length[report["TestsSucceededIndices"]],
                 failed = Length[report["TestsFailedIndices"]],
@@ -61,7 +82,7 @@ Print["Failed:  ", $totalFailed];
 Print["Errors:  ", $totalErrored];
 Print[""];
 
-If[$totalFailed > 0 || $totalErrored > 0,
+If[$totalTests == 0 || $totalPassed != $totalTests || $totalFailed > 0 || $totalErrored > 0,
     Print["Some tests failed."];
     Exit[1],
     Print["All tests passed!"];
